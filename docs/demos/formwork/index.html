@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formwork - Construction projects and preliminary quotes | OpenWebX</title>
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/formwork/">
+<meta name="description" content="Browse a fictional general contractor’s project archive, compare scope and finish options and prepare a local construction estimate.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/formwork.webp">
+<meta property="og:title" content="Formwork - Construction projects and preliminary quotes | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Browse a fictional general contractor’s project archive, compare scope and finish options and prepare a local construction estimate.">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}a,button,select,summary{cursor:pointer}
+button{padding:0;background:none;border:0}a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #ab61ed;outline-offset:5px}main:focus{outline:0}
+.wrap{width:min(89%,1380px);margin:auto}.row,nav,header .wrap,footer .wrap,.actions{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}header .wrap{padding-block:20px}nav{font-size:15px}
+footer{border-top:1px solid var(--rule);font-size:13px}footer .wrap{padding:24px 0}footer a,.link{text-decoration:underline;text-underline-offset:4px}
+main{min-height:74vh}section{padding-block:clamp(44px,6vw,104px)}.stack>*+*{margin-top:22px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(45px,6vw,94px)}h2{font-size:clamp(35px,4.6vw,72px)}h3{font-size:clamp(23px,2.1vw,35px)}
+p{max-width:50ch}.lead{font-size:clamp(17px,1.4vw,21px);max-width:39ch}.label{font:bold 12px/1.45 Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+img{display:block;width:100%;object-fit:cover}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.split>*{min-width:0}.actions{justify-content:flex-start;gap:14px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 23px;background:var(--action);color:var(--fg);font-weight:bold;font-size:15px;min-height:48px}.btn:hover{text-decoration:none;filter:brightness(.89)}
+label{display:block;font-weight:600;font-size:14px}input:not([type=range]),select{width:100%;min-width:0;padding:12px;border:1px solid var(--rule);color:var(--ink);background:var(--bg);margin-top:6px;min-height:48px;font-size:16px}
+details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}details p{padding-top:14px}
+@media(max-width:840px){header .wrap{padding:14px 0;gap:15px}nav{order:3;justify-content:space-between;width:100%;font-size:14px;gap:8px}.split{grid-template-columns:1fr}.btn{padding-inline:15px;font-size:14px}}
+
+:root{--bg:#faf9f4;--ink:#1c281e;--rule:#b7bbb2;--action:#234733;--fg:white}
+.logo{font:700 31px Georgia;letter-spacing:-.07em}.logo b{font-size:19px;margin-right:10px}
+header{border-bottom:1px solid var(--rule)}h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.06em;line-height:1.05}
+.hero{padding:clamp(32px,4vw,70px) 0 0}.hero h1{font-size:clamp(53px,7vw,116px)}
+.hero .row{align-items:end;margin-bottom:40px}.hero p{max-width:30ch}.hero img{height:clamp(340px,43vw,680px);object-position:50% 56%}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:44px 32px;margin-top:34px}.projects img{aspect-ratio:1.48}.projects a:first-child:nth-last-child(3){grid-column:1/3}.projects a:first-child:nth-last-child(3) img{aspect-ratio:2.5}
+.projects h3{margin-top:14px}.projects .label{display:block;margin-top:8px}.dark{background:#203d2e;color:white}.dark img,.feature{aspect-ratio:1.2}
+.line{padding:18px 0;border-top:1px solid var(--rule)}.paper{background:#e8e7dc;padding:clamp(22px,3vw,52px)}
+.filter button{border:1px solid var(--rule);padding:9px 15px;border-radius:50px}.filter [aria-pressed=true]{color:white;background:var(--ink)}
+@media(max-width:840px){.projects{display:flex;flex-direction:column}.projects a:first-child:nth-last-child(3) img{aspect-ratio:1.4}.logo{font-size:25px}.hero .row{margin-bottom:26px}.filter{gap:7px}.filter button{font-size:14px;padding:8px 12px}}
+
+</style>
+<header><div class="wrap"><a href="#home" class="logo"><b>▰</b>Formwork</a><nav><a href="#projects">Projects</a><a href="#approach">Our process</a><a href="#saved">My quote</a></nav><a class="btn" href="#quote">Get a quote →</a></div></header>
+<main tabindex="-1"><section class="wrap stack"><h1>Formwork - Construction projects and preliminary quotes</h1><p>Browse a fictional general contractor’s project archive, compare scope and finish options and prepare a local construction estimate.</p><a class="link" href="../../prompts/formwork.txt">Read the prompt</a></section></main>
+<footer><div class="wrap"><span>Formwork · Fictional interactive demo</span><a href="#guide">Estimate guide</a><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const main=document.querySelector('main'), $=id=>document.getElementById(id)
+const money=value=>'$'+value.toLocaleString('en-US',{maximumFractionDigits:2})
+const read=(key,fallback=null)=>{try{return JSON.parse(localStorage.getItem('formwork-'+key))??fallback}catch{return fallback}}
+function write(key,value){try{localStorage.setItem('formwork-'+key,JSON.stringify(value))}catch{}}
+function button(path,text){return '<a class="btn" href="#'+path+'">'+text+' →</a>'}
+function link(path,text){return '<a class="link" href="#'+path+'">'+text+'</a>'}
+function option(value,label,current){return '<option value="'+value+'"'+(value===current?' selected':'')+'>'+label+'</option>'}
+
+const work=[
+ {id:'hall',type:'Civic',name:'Harbour Arts Hall',size:2600,year:2025,alt:'Angular white civic building against a pale sky',scope:'A riverside exhibition hall organised around two large galleries. The public stair doubles as seating for weekend events.',detail:'We split the build into the concrete core, the angled exterior shell and a final interior fit-out. Sequencing the gallery floors last left room for access equipment.'},
+ {id:'house',type:'Residential',name:'Courtyard House',size:240,year:2024,alt:'Light-filled open living area with timber screens',scope:'A compact two-storey home with a light timber screen that opens the living room to a long garden.',detail:'A full-scale joinery sample settled the spacing of the timber fins. The same dimensions carry through to the cabinetry and stair.'},
+ {id:'towers',type:'Commercial',name:'Exchange Offices',size:8400,year:2023,alt:'Glass office towers rising around a courtyard',scope:'A city office project with a shared entry court and a modular floor plan for changing tenants.',detail:'The delivery team completed each office level in zones so the fit-out could follow behind the façade work. The lobby and courtyard were handed over together.'}
+]
+const rates=[1850,1320,1550],finishes=['Standard','Enhanced','Bespoke'],factors=[1,1.18,1.38]
+const valid=d=>d&&[0,1,2].includes(d.project)&&[0,1,2].includes(d.finish)&&Number.isInteger(d.area)&&d.area>=40&&d.area<=10000
+let draft=read('draft'),saved=read('saved'),filter='All'
+if(!valid(draft))draft={project:1,area:180,finish:0}
+if(!valid(saved))saved=null
+const photo=(p,cls='')=>`<img class="${cls}" src="${p.id}.webp" alt="${p.alt}">`
+const grid=()=>`<div class="projects">${work.filter(p=>filter==='All'||filter===p.type).map(p=>`<a href="#project/${p.id}">${photo(p)}<h3>${p.name} →</h3><span class="label">${p.type} / ${p.size.toLocaleString('en')} m² / ${p.year}</span></a>`).join('')}</div>`
+const guide=`<div><details open><summary>How is the estimate calculated?</summary><p>The sample base rates per m² are $1,320 for homes, $1,550 for commercial spaces and $1,850 for civic projects. Enhanced finishes add 18%, bespoke finishes add 38%.</p></details>
+<details><summary>Which costs are excluded?</summary><p>Land, permits, design fees, financing and tax sit outside this fictional construction model. The estimate is for a demo only.</p></details>
+<details><summary>Can I keep a copy?</summary><p>Save one quote in this browser, then use the print option to keep a paper or PDF copy. No details are sent to a contractor.</p></details></div>`
+const breakdown=d=>`<p class="label">Preliminary quote · USD</p><h2>${money(Math.round(rates[d.project]*d.area*factors[d.finish]))}</h2><p>${work[d.project].type} · ${d.area.toLocaleString('en')} m²</p><div class="line row"><span>Base · ${money(rates[d.project])}/m²</span><b>${money(rates[d.project]*d.area)}</b></div><div class="line row"><span>${finishes[d.finish]} finish</span><b>+${money(Math.round(rates[d.project]*d.area*(factors[d.finish]-1)))}</b></div><p>Illustrative construction costs only. Excludes land, fees and tax.</p>`
+function page(view,id){
+ const p=work.find(o=>o.id===id)
+ if(view==='projects'||view==='project'&&!p)return `<section class="wrap stack"><p class="label">01 / Portfolio</p><h1>Project archive.</h1><div class="actions filter">${['All',...work.map(p=>p.type)].map(t=>`<button data-filter="${t}" aria-pressed="${filter===t}">${t}</button>`).join('')}</div>${grid()}</section>`
+ if(view==='project')return `<section class="wrap split">${photo(p,'feature')}<div class="stack">${link('projects','← Project archive')}<h1>${p.name}</h1><p class="label">${p.type} / ${p.year} / ${p.size} m²</p><p class="lead">${p.scope}</p><p>${p.detail}</p><button id="similar" class="btn">Estimate a similar project →</button></div></section>`
+ if(view==='approach')return `<section class="wrap split"><div class="stack"><p class="label">02 / Construction management</p><h1>How we build.</h1><p class="line"><b>01 · Brief</b><br>Map the proposed rooms, site limits and finish level. Compare a base cost against the available budget.</p><p class="line"><b>02 · Programme</b><br>Agree on milestones, a materials schedule and time for client reviews.</p><p class="line"><b>03 · Handover</b><br>Walk the finished spaces together and record remaining items in the project file.</p>${button('quote','Explore costs')}</div><img class="feature" src="plan.webp" alt="Reviewing plans at a drawing table"></section>`
+ if(view==='guide')return '<section class="wrap split"><div class="stack"><h1>Estimate guide.</h1>'+button('quote','Calculate a quote')+'</div>'+guide+'</section>'
+ if(view==='quote')return `<section class="wrap split"><form class="stack" id="estimate"><p class="label">03 / Budget planning</p><h1>Project quote.</h1>
+ <label>Building type<select id="project">${work.map((p,n)=>option(n,p.type,draft.project)).join('')}</select></label>
+ <label>Floor area · m²<input id="area" required type="number" value="${draft.area}" min="40" max="10000"></label>
+ <label>Finishes<select id="finish">${finishes.map((f,n)=>option(n,f,draft.finish)).join('')}</select></label>
+ <button class="btn">Review estimate →</button></form><div class="paper stack" id="total" aria-live="polite"></div></section><section class="wrap split"><h2>What’s included?</h2>${guide}</section>`
+ if(view==='review'||view==='saved'){
+ const d=view==='review'?draft:saved
+ if(!d)return '<section class="wrap stack"><h1>No saved estimate.</h1>'+button('quote','Start a quote')+'</section>'
+ return `<section class="wrap split"><div class="stack"><h1>${view==='review'?'Review estimate.':'Saved estimate.'}</h1><p>One fictional quote per browser. Saving a new version replaces the previous quote.</p><div class="actions">${view==='review'?'<button id="save" class="btn">Save quote</button>':'<button id="print" class="btn">Print quote</button>'+link('delete','Remove')}<button class="link" id="edit">Edit details</button></div></div><div class="stack paper">${breakdown(d)}</div></section>`
+ }
+ if(view==='delete'&&saved)return '<section class="wrap stack"><h1>Remove estimate?</h1><button id="remove" class="btn">Remove</button> '+link('saved','Keep quote')+'</section>'
+ filter='All'
+ return `<section class="hero"><div class="wrap row"><h1>Building for<br><i>the everyday.</i></h1><div class="stack"><p class="lead">A general contractor for homes, workplaces and public buildings.</p>${link('projects','Selected projects →')}</div></div><a href="#project/hall">${photo(work[0])}</a></section>
+ <section class="wrap"><div class="row"><h2>Selected projects</h2>${link('projects','Explore the archive →')}</div>${grid().replace(/<a href="#project\/hall".*?<\/a>/,'')}</section>
+ <section class="dark"><div class="wrap split"><img src="site.webp" alt="Construction crew preparing a concrete floor"><div class="stack"><p class="label">On site</p><h2>From drawings to handover.</h2><p class="lead">Our project leads coordinate the trades, track material deliveries and host regular site walks from the first pour to the final inspection.</p>${link('approach','How we build →')}</div></div></section>
+ <section class="wrap split"><div class="stack"><h2>Start with a number.</h2>${button('quote','Get an estimate')}</div>${guide}</section>`
+}
+function bind(view,id){
+ main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render(false);main.querySelector('[aria-pressed=true]').focus()})
+ if($('similar'))$('similar').onclick=()=>{draft={project:work.findIndex(p=>p.id===id),area:work.find(p=>p.id===id).size,finish:0};write('draft',draft);location.hash='quote'}
+ if($('estimate')){
+  const calc=()=>{
+   const d={area:+$('area').value,project:+$('project').value,finish:+$('finish').value}
+   if(!valid(d)){$('total').textContent='Choose a whole area from 40 to 10,000 m².';return}
+   draft=d;write('draft',draft);$('total').innerHTML=breakdown(d)
+  }
+  $('estimate').oninput=calc;$('estimate').onsubmit=e=>{e.preventDefault();calc();location.hash='review'};calc()
+ }
+ if($('save'))$('save').onclick=()=>{saved={...draft};write('saved',saved);location.hash='saved'}
+ if($('edit'))$('edit').onclick=()=>{if(view==='saved')draft={...saved};write('draft',draft);location.hash='quote'}
+ if($('remove'))$('remove').onclick=()=>{saved=null;write('saved',null);location.hash='saved'}
+ if($('print'))$('print').onclick=()=>window.print()
+}
+
+function render(focus=true){
+ const [view,id]=location.hash.slice(1).split('/')
+ main.innerHTML=page(view,id)
+ for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
+ bind(view,id)
+ if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
+}
+addEventListener('hashchange',()=>render())
+render(false)
+</script></html>

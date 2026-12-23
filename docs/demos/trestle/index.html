@@ -87,10 +87,11 @@ progress{width:100%;height:10px;accent-color:var(--blue)}
  .form .grid{grid-template-columns:1fr;gap:0}footer{gap:12px}
 }
 @media(max-width:540px){.board{grid-template-columns:1fr}header nav{width:100%;justify-content:space-between}header .cta{padding:9px 12px}.toolbar select{width:100%}}
+header.wrap,header nav{flex-wrap:wrap;gap:14px}#controls{display:grid;gap:12px;justify-items:start;margin:16px 0}#controls br{display:none}@media(max-width:780px){header.wrap{height:auto;padding:14px 0}header nav a[href="#account"]{display:inline-flex}}
 </style>
 <header class="wrap">
 <a class="brand" href="#home"><svg viewBox="0 0 35 32" aria-hidden="true"><path d="M3 1h32l-3 7H0zm5 10h8L8 31H0zm10 0h8l8 20h-8z"/></svg>Trestle</a>
-<nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a class="cta" href="#board">Open workspace →</a></nav>
+<nav><a href="#account">Account</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a class="cta" href="#board">Open workspace →</a></nav>
 </header>
 <main><h1>Trestle</h1><p>Compare plans and open a creative studio workspace to assign and move tasks.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/trestle.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
 <footer class="wrap"><a href="#home">Trestle</a><span>Fictional studio demo · Changes stay in this browser</span><a href="https://platprompt.github.io/work/trestle/">Project notes →</a></footer>
@@ -162,7 +163,7 @@ function lanes(){
 }
 function workspace(workload){
  return `<section class="wrap workspace"><div class="line"><div><span class="k"><i></i>Studio Alder / Local demo</span><h1>${workload?'Workload':'Project board'}</h1></div>${cta('Add task','new')}</div>
- <div class="toolbar"><a href="#board" ${!workload?'aria-current="page"':''}>Board</a><a href="#workload" ${workload?'aria-current="page"':''}>Workload</a>
+ <div class="toolbar"><a href="#account">Account</a><a href="#board" ${!workload?'aria-current="page"':''}>Board</a><a href="#workload" ${workload?'aria-current="page"':''}>Workload</a>
  ${workload?'':`<select aria-label="Filter by project" id="project"><option value="">All projects</option>${options(projects,project)}</select><select aria-label="Filter by owner" id="owner"><option value="">Everyone</option>${options(people,owner)}</select><button id="clear">Clear</button>`}</div>
  ${workload?`<p class="intro">Choose a creative or project to open their tasks.</p>${metrics(true)}<br><h2>Delivery by project</h2>${metrics()}`:'<div id="lanes">'+lanes()+'</div>'}</section>`;
 }
@@ -178,6 +179,56 @@ function editor(task,stage){
  <div id="confirm" hidden><p class="intro">Delete this local task permanently?</p><button type="button" class="danger" id="yes">Confirm delete</button> <button type="button" id="no">Keep task</button></div>
  </form></section>`;
 }
+
+const profileKey='trestle.profile.v1'
+let profile={signed:false,plan:'Studio',invite:'None',role:'Editor'}
+try{profile={...profile,...JSON.parse(localStorage.getItem(profileKey)||'{}')}}catch{}
+function accountPage(page){
+ const box=document.createElement('section')
+ box.className='wrap workspace'
+ box.innerHTML='<div class="form"><span class="k">Studio Alder / Simulation only</span><h1></h1><p class="intro"></p><div id="controls"></div><br><a href="#board">Back to board →</a><p role="status"></p></div>'
+ main.replaceChildren(box)
+ const controls=box.querySelector('#controls')
+ function show(title,copy){box.querySelector('h1').textContent=title;box.querySelector('.intro').textContent=copy}
+ function link(text,hash){const a=document.createElement('a');a.href='#'+hash;a.textContent=text+' →';controls.append(a,document.createElement('br'))}
+ function action(label,fn){
+  const button=document.createElement('button');button.className='cta';button.textContent=label
+  button.onclick=()=>{fn();try{localStorage.setItem(profileKey,JSON.stringify(profile))}catch{box.querySelector('[role=status]').textContent='Changes are temporary in this browser.'}}
+  controls.append(button,document.createTextNode(' '))
+ }
+ if(!profile.signed){
+  show('Sign in','Try a fictional studio account. No password, email or payment is needed. Guest access to the board stays open.')
+  action('Sign in as Rae',()=>{profile.signed=true;location.hash='account';view()})
+  action('Create sample account',()=>{profile.signed=true;location.hash='onboarding'})
+ }else if(page==='onboarding'){
+  show('Set up your studio','Start with the sample workspace, choose a teammate and make a test task.')
+  link('Set up a teammate','team');link('Create a task','new');link('View account','account')
+ }else if(page==='team'){
+  show('Team permissions','Rae manages this workspace. The guest is fictional and no invitation is sent.')
+  const select=document.createElement('select')
+  select.setAttribute('aria-label','Guest role')
+  for(const r of ['Editor','Viewer'])select.add(new Option(r,r))
+  select.value=profile.role
+  controls.append(select)
+  const p=document.createElement('p')
+  controls.append(p)
+  function info(){p.textContent=profile.invite==='None'?'No pending invitations.':'Lee · '+profile.role+' · Pending · '+(profile.role==='Editor'?'Can edit tasks':'Read only')}
+  action(profile.invite==='None'?'Invite sample guest':'Update role',()=>{profile.role=select.value;profile.invite='Pending';view()})
+  if(profile.invite!=='None')action('Revoke invitation',()=>{profile.invite='None';view()})
+  info();link('Account','account')
+ }else if(page==='billing'){
+  show('Billing preview','Sample monthly plan for four team members. No card or real subscription.')
+  function label(){return profile.plan==='Collective'?'Collective · $120 per month':'Studio · $60 per month'}
+  const bill=document.createElement('h3');bill.textContent=label();controls.append(bill)
+  action(profile.plan==='Collective'?'Switch to Studio':'Switch to Collective',()=>{profile.plan=profile.plan==='Collective'?'Studio':'Collective';view()})
+  link('Compare pricing','pricing');link('Account','account')
+ }else{
+  show('My studio','Rae / Workspace owner')
+  link('Getting started','onboarding');link('Manage invitations','team');link('Plan and billing','billing')
+  action('Sign out',()=>{profile.signed=false;view()})
+ }
+}
+
 function view(focus=false){
  const [route,id,index]=location.hash.slice(1).split('/');
  const task=tasks.find(t=>String(t.id)===id);
@@ -186,7 +237,8 @@ function view(focus=false){
    owner=id==='owner'?index:'';
    history.replaceState(null,'','#board');
  }
- if(route==='pricing')main.innerHTML=pricing();
+ if(['account','onboarding','billing','team'].includes(route))accountPage(route);
+ else if(route==='pricing')main.innerHTML=pricing();
  else if(route==='features')main.innerHTML='<section class="pad wrap"><span class="k">Product tour</span><h1>How a studio runs.</h1><p class="intro">Open the demo to try each step with Studio Alder’s sample projects.</p></section>'+tour()+faq()+end;
  else if(route==='board'||route==='workload')main.innerHTML=workspace(route==='workload');
  else if(route==='new'||route==='task'){

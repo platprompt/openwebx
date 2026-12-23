@@ -114,7 +114,7 @@ footer a{font-weight:650}.notice{font-weight:600;color:var(--teal);margin:12px 0
 </style>
 <header><div class="wrap bar"><a class="brand" href="#overview"><svg viewBox="0 0 36 33" aria-hidden="true"><path d="M0 27 12 4h8L8 27zm12 0L24 4h9L21 27z" fill="#61e1cb"/><path d="M25 27 35 9v18z" fill="#ff905a"/></svg>Bayline</a>
 <nav><a href="#overview">Overview</a><a href="#orders">Orders</a><a href="#inventory">Inventory</a></nav><span class="k"><i></i>Pier 04 / Demo depot</span></div></header>
-<main class="wrap"><h1>Bayline</h1><p>Inspect order status, receive inventory and export filtered fulfillment records.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/bayline.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
+<div class="wrap" style="padding-top:18px"><label>Demo access <select id="permission"><option>Operator</option><option>Viewer</option></select></label> <span id="access-hint" role="status"></span></div><main class="wrap"><h1>Bayline</h1><p>Inspect order status, receive inventory and export filtered fulfillment records.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/bayline.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
 <footer class="wrap"><span>Bayline · Fictional orders and stock · Saved on this device</span><a href="https://platprompt.github.io/work/bayline/">Project notes →</a></footer>
 <script>
 const main=document.querySelector('main');
@@ -216,6 +216,7 @@ function orderPage(o,message=''){
  <p class="notice" role="status">${message}</p></article></div>`;
  const advance=document.querySelector('#advance');
  if(advance)advance.onclick=()=>{
+   if(access.value==="Viewer")return;
    if(o.stage===1)p.stock-=o.qty;
    o.stage++;
    updates.unshift(o.id+' · '+statuses[o.stage]+' · '+p.name+' × '+o.qty);
@@ -232,6 +233,7 @@ function itemPage(p,message=''){
  ${open.length?table(open,false,'Reserved orders'):'<p class="panel">No open orders for this product.</p>'}`;
  main.querySelector('form').onsubmit=e=>{
    e.preventDefault();
+   if(access.value==='Viewer')return;
    const n=Number(new FormData(e.target).get('units'));
    p.stock+=n;
    updates.unshift(p.sku+' · Received '+n+' units · '+p.name);
@@ -248,6 +250,9 @@ function download(){
  a.download='bayline-'+(stock?'inventory':'orders')+'.csv';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
+const access=document.getElementById('permission')
+try{access.value=sessionStorage.getItem('bayline.access')==='Viewer'?'Viewer':'Operator'}catch{}
+access.onchange=()=>{try{sessionStorage.setItem('bayline.access',access.value)}catch{}render()}
 function render(focus=false){
  const [route,param]=location.hash.slice(1).split('/');
  const o=orders.find(t=>t.id===param),p=catalog.find(t=>t.sku===param);
@@ -257,6 +262,8 @@ function render(focus=false){
  else{visible=orders;main.innerHTML=overview()}
  const active=route==='order'||route==='orders'?'orders':route==='item'||route==='inventory'?'inventory':'overview';
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.getElementById('access-hint').textContent=access.value==='Viewer'?'Read only. Switch to Operator to change stock or orders.':'Can receive and dispatch stock.'
+ main.querySelectorAll('#advance,form [name=units],form button[type=submit],form button.primary').forEach(x=>x.disabled=access.value==='Viewer')
  const heading=main.querySelector('h1');
  document.title=heading.textContent+' | Bayline';
  if(focus){heading.tabIndex=-1;heading.focus({preventScroll:true});scrollTo(0,0)}

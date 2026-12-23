@@ -158,6 +158,7 @@ function renderRoute() {
   else if (view === 'bag') showCart();
   else if (view === 'checkout') showCheckout();
   else if (view === 'order') showOrder();
+  else if (view === 'return' && order) showReturn();
   else if (view === 'studio') openPage('The studio', '<div class="product-page">' + art(products[1],true) + '<div><span class="micro">Nestwood / studio notes</span><h1 tabindex="-1">A quiet corner.</h1><p>Our first collection began as a sketch for a single corner in a rented apartment. A broad chair for reading, a low table for an open book and a lamp for the last light of the day.</p><p>Plan the room from the floor up. Mark out the chair and table dimensions in paper, checking the door swing before you settle on a layout.</p><a href="#product-chair">Start with the Field Chair →</a></div></div>',null,true);
   else if (view === 'care') openPage('Materials & care','<h2>Woven upholstery</h2><p>Vacuum lightly along the weave. Blot spills with a clean dry towel without rubbing.</p><a href="#product-chair">Field Chair →</a><h2>Finished timber</h2><p>Use a coaster, wipe with a soft damp cloth and dry immediately. Keep the surface away from direct heat.</p><a href="#product-table">Mesa Table →</a><h2>Pleated paper</h2><p>Unplug the lamp and let it cool. Dust between the folds with a clean soft brush.</p><a href="#product-lamp">Husk Lamp →</a>');
   else if (view === 'delivery') openPage('Delivery & returns','<h2>Studio pickup</h2><p>Free for the whole order. Choose pickup at checkout and allow two working days for packing.</p><h2>Room delivery</h2><p>One $45 charge per order. Allow five working days and measure the narrowest doorway before ordering.</p><h2>Returns</h2><p>In this sample policy, unused objects can be returned in their original packaging within 14 days. This demo never dispatches goods or takes payment.</p><a href="#bag">Go to bag →</a>');
@@ -233,7 +234,7 @@ function showCheckout() {
   form.onchange = () => {shipping = selection().id;try {sessionStorage.setItem('nestwood-shipping',shipping);} catch {} page.querySelector('#checkout-summary').innerHTML = summary(cart,selection());};
   form.onsubmit = event => {
     event.preventDefault();
-    order = {items:cart, delivery:selection()};
+    order = {items:cart, delivery:selection(),stage:0};
     try {sessionStorage.setItem('nestwood-order',JSON.stringify(order));} catch {}
     cart = [];
     save();
@@ -241,11 +242,34 @@ function showCheckout() {
     renderRoute();
   };
 }
+function rememberOrder(){
+  try {sessionStorage.setItem('nestwood-order',JSON.stringify(order));} catch {}
+}
+function showReturn(){
+  const reasons=['Finish mismatch','Fit or dimensions','Damaged item'];
+  const request=order.request;
+  const selected=request&&order.items[request.item];
+  const form=selected&&reasons.includes(request.reason)
+    ? `<h2>Return requested</h2><p>${products.find(p=>p.id===selected.id).name} · ${selected.finish} × ${selected.quantity}</p><p>${request.reason}</p><button class="primary" id="withdraw">Withdraw request</button>`
+    : `<form id="return-form"><fieldset><legend>Choose a line to return</legend><div class="choices">${order.items.map((row,i)=>`<label><input type="radio" name="line" value="${i}" ${i===0?'checked':''}>${products.find(p=>p.id===row.id).name} · ${row.finish} × ${row.quantity}</label>`).join('')}</div></fieldset>
+       <fieldset><legend>Choose a reason</legend><div class="choices">${reasons.map((r,i)=>`<label><input type="radio" name="reason" value="${r}" ${i===0?'checked':''}>${r}</label>`).join('')}</div></fieldset>
+       <button class="primary">Request demo return</button></form>`;
+  openPage('Returns',`<p>Sample returns cover the full quantity of one item and finish. Nothing is shipped or refunded.</p>${form}<p><a href="#order">Back to order →</a></p>`);
+  const fields=page.querySelector('#return-form');
+  if(fields)fields.onsubmit=e=>{
+    e.preventDefault();const data=new FormData(fields);
+    order.request={item:Number(data.get('line')),reason:data.get('reason')};rememberOrder();showReturn();
+  };
+  else page.querySelector('#withdraw').onclick=()=>{delete order.request;rememberOrder();navigate('order')};
+}
 function showOrder() {
+  const stages=order?.delivery.id==='pickup'?['Confirmed','Ready for pickup','Collected']:['Confirmed','In transit','Delivered'];
+  const stage=order?.stage||0;
   const body = order
-    ? '<p>Your demo order is complete.</p>' + summary(order.items,order.delivery) + '<p class="note">No charge was made.</p>'
+    ? `<h2>${stages[stage]}</h2><p>Step ${stage+1} of 3 · Sample tracking</p>${stage<2?'<button class="primary" id="advance">Simulate next step →</button>':''}` + summary(order.items,order.delivery) + `<p class="note">No charge was made. Only the latest receipt is saved in this tab.</p><p><a href="#return">${order.request?'View return request':'Start a demo return'} →</a></p>`
     : '<p>There is no completed order in this session.</p>';
   openPage('Order summary',body + '<button type="button" class="primary" id="continue">Back to collection</button>');
+  if(page.querySelector('#advance'))page.querySelector('#advance').onclick=()=>{order.stage=stage+1;rememberOrder();showOrder()};
   page.querySelector('#continue').onclick = finishBrowsing;
 }
 document.querySelector('#items').innerHTML = products.map(product => '<button type="button" class="item" data-product="' + product.id + '">' + art(product) + '<span class="item-copy"><strong>' + product.name + '</strong><span class="price">' + money.format(product.price) + '</span><small>' + product.type + '</small><span class="arrow" aria-hidden="true">→</span></span></button>').join('');

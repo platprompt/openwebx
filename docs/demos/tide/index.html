@@ -35,7 +35,7 @@ details{border-top:1px solid #143f4a44;padding:18px 0}summary{cursor:pointer;fon
 @media(max-width:440px){header{padding-inline:4vw}nav{font-size:12px;gap:9px}header .cta{padding:11px 9px}strong{font-size:31px}.rooms h3{font-size:31px}}
 </style>
 <header><strong><a href="#home">Tide.</a></strong><nav><a href="#rooms">Suites</a><a href="#island">Island</a><a href="#visit">Visit</a><a class="cta" href="#dates">Book a stay</a></nav></header>
-<main tabindex="-1"><h1>Tide</h1><p>Explore seaside stays, pick travel dates, and try the reservation flow.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/tide.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main><footer><a href="https://platprompt.github.io/work/tide/">← PlatPrompt</a><a href="#visit">Arrival and FAQ</a><span>Fictional retreat · Demo bookings only</span></footer>
+<main tabindex="-1"><h1>Tide</h1><p>Explore seaside stays, pick travel dates, and try the reservation flow.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/tide.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main><footer><a href="#manage">My stay</a><a href="../../">← OpenWebX</a><a href="#visit">Arrival and FAQ</a><span>Fictional retreat · Demo bookings only</span></footer>
 
 <script>
 const main=document.querySelector('main')
@@ -73,11 +73,17 @@ function roomList(home){
  ${home?link('rooms','Compare all suites'):'<p>All rates include breakfast, pier transfers and taxes for up to two guests.</p>'}</section>`
 }
 const link=(url,title)=>'<a class="cta" href="#'+url+'">'+title+' →</a>'
+let savedBooking=null
+try{
+ const v=JSON.parse(sessionStorage.getItem('tide-booking'))||state
+ if(typeof v.receipt==='string'&&[0,1,2].includes(v.room)&&[1,2].includes(v.guests)&&validDate(v.start)&&validDate(v.end)&&v.start>=today&&v.end>v.start)savedBooking={...v}
+}catch{}
 function render(moveFocus=false){
  let view=location.hash.slice(1)||'home'
  const suite=slugs.indexOf(view.split('/')[1])
  if(view==='suite'||view.startsWith('suite/'))view=suite<0?'rooms':'suite'
- if(!['home','rooms','suite','visit','island','dates','guest','confirmed'].includes(view))view='home'
+ if(!['home','rooms','suite','visit','island','dates','guest','confirmed','manage','cancel'].includes(view))view='home'
+ if(view==='cancel'&&!savedBooking)view='manage'
  if(view==='guest'&&!state.dated)view='dates'
  if(view==='confirmed'&&!state.receipt)view='home'
  if(view!=='suite'&&location.hash&&location.hash!=='#'+view)history.replaceState(null,'','#'+view)
@@ -97,9 +103,11 @@ function render(moveFocus=false){
  <h3>Check in from 3 pm.</h3><p>Leave your bags on the terrace if you arrive early. For a later crossing, choose After 19:00 when you plan your stay.</p>
  <h3>Check out by 11 am.</h3><p>The return launch leaves at 9 am and 11:15 am. Both transfers are included.</p>${link('dates','Plan your stay')}`
  else if(view==='island')content='<h2>At the cove.</h2><p>Start the day on the east terrace. Borrow a paddleboard at sunrise and walk to the village for lunch.</p><h3>8 am · The terrace</h3><p>Pick a table in the shade for rice porridge, fruit and coffee. Breakfast runs until 10:30 am.</p><h3>Noon · Market lane</h3><p>Leave your bike at the boat sheds and wander through the lunchtime stalls. The last one on the left presses fresh sugarcane.</p><h3>5 pm · West beach</h3><p>Follow the sand past the pier for a sunset picnic. Borrow a mat and a basket from the terrace.</p>'+link('visit','Getting here')
- else if(view==='guest')content='<a class="back" href="#dates">← Edit dates</a><h2>Guest details</h2><p>'+summary+'</p><form><label>Guest alias · use a fictional name<input required maxlength="36" pattern=".*\\S.*" autocomplete="off"></label><label>Arrival<select><option>15:00 - 17:00</option><option>17:00 - 19:00</option><option>After 19:00</option></select></label><p>This demo sends nothing and takes no payment.</p><button>Confirm demo stay →</button></form>'
- else if(view==='confirmed')content='<small>Demo confirmation</small><h2>See you by<br>the sea.</h2><p id="receipt"></p><p>No room has been reserved or charged.</p>'+'<button id="again">Explore another stay →</button><p><a class="more" href="#visit">Arrival guide →</a></p>'
- else content='<a class="back" href="#rooms">← Change suite</a><h2>'+name+'</h2><p>'+desc+'</p><form><label>Check in<input name="start" required type="date" min="'+today+'" value="'+state.start+'"></label><label>Check out<input required name="end" type="date" value="'+state.end+'"></label><label>Guests<select name="guests"><option>1</option><option>2</option></select></label><p aria-live="polite" id="total"></p><button>Guest details →</button></form>'
+ else if(view==='guest')content='<a class="back" href="#dates">← Edit dates</a><h2>Review your stay</h2><p>'+summary+'</p><form><label>Arrival<select><option>15:00 - 17:00</option><option>17:00 - 19:00</option><option>After 19:00</option></select></label><p>This demo sends nothing and takes no payment.</p><button>Confirm demo stay →</button></form>'
+ else if(view==='manage')content=savedBooking?'<h2>My stay.</h2><p id="receipt"></p><p>A new confirmation will replace this sample stay.</p><button id="change-booking">Change stay</button><p><a class="more" href="#cancel">Cancel stay</a></p>':'<h2>My stay.</h2><p>No confirmed stay in this tab.</p>'+link('rooms','Find your suite')
+ else if(view==='cancel')content='<h2>Cancel stay?</h2><p id="receipt"></p><button id="cancel-yes">Yes, cancel</button><p><a href="#manage">Keep stay</a></p>'
+ else if(view==='confirmed')content='<small>Demo confirmation</small><h2>See you by<br>the sea.</h2><p id="receipt"></p><p>No room has been reserved or charged.</p>'+'<a class="more" href="#manage">Manage stay →</a><br><button id="again">Explore another stay →</button><p><a class="more" href="#visit">Arrival guide →</a></p>'
+ else content='<a class="back" href="#rooms">← Change suite</a><h2>'+name+'</h2><p>'+desc+'</p><form><label>Check in<input name="start" required type="date" min="'+today+'" value="'+state.start+'"></label><label>Check out<input required name="end" type="date" value="'+state.end+'"></label><label>Guests<select name="guests"><option>1</option><option>2</option></select></label><p aria-live="polite" id="total"></p><button>Review your stay →</button></form>'
  html='<section class="side"><div>'+content+'</div>'+photo(view==='suite'?suite:view==='island'?2:view==='visit'?0:state.room)+'</section>'+(view==='visit'?questions.replace('<a class="more" href="#visit">Arrival guide →</a>',''):view==='suite'?questions:'')
  }
  document.body.classList.toggle('arrival',view==='home')
@@ -110,11 +118,19 @@ function render(moveFocus=false){
    if(item.hash==='#'+(view==='suite'?'rooms':view))item.setAttribute('aria-current','page')
    else item.removeAttribute('aria-current')
  }
+ if(view==='manage'&&savedBooking){
+ document.querySelector('#receipt').textContent=savedBooking.receipt
+ document.querySelector('#change-booking').onclick=()=>{state={...savedBooking};save();location.hash='dates'}
+ }
+ if(view==='cancel'){
+ document.querySelector('#receipt').textContent=savedBooking.receipt
+ document.querySelector('#cancel-yes').onclick=()=>{savedBooking=null;delete state.receipt;save();try{sessionStorage.removeItem('tide-booking')}catch{}location.hash='manage'}
+ }
  if(view==='confirmed')document.querySelector('#again').onclick=()=>{state=fresh();save();location.hash='rooms'}
  if(view==='confirmed')document.querySelector('#receipt').textContent=state.receipt
  main.querySelectorAll('[data-room]').forEach(btn=>btn.onclick=()=>{state.room=+btn.dataset.room;state.dated=false;delete state.receipt;save();location.hash='dates'})
  const form=main.querySelector('form')
- if(form&&view==='guest')form.onsubmit=e=>{e.preventDefault();state.receipt=summary+' · Arrival '+form.querySelector('select').value;save();location.hash='confirmed'}
+ if(form&&view==='guest')form.onsubmit=e=>{e.preventDefault();state.receipt=summary+' · Arrival '+form.querySelector('select').value;savedBooking={...state};try{sessionStorage.setItem('tide-booking',JSON.stringify(savedBooking))}catch{}save();location.hash='confirmed'}
  else if(form){
  const {start,end,guests}=form.elements
  guests.value=state.guests

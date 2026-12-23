@@ -310,9 +310,20 @@ function checkout(){
  ${delivery.map((d,i)=>`<label><input type="radio" name="method" value="${i}" ${method===i?'checked':''}>${d} · ${fee(i)?'$4':'Free'}</label>`).join('')}</article>
  <article class="box"><h3>Order review</h3><div id="summary" aria-live="polite">${summary(state.basket,method)}</div><button class="pill solid" id="order">Place demo order →</button></article></div></section>`;
 }
+function tracking(r){
+ const states=['Confirmed',r.method===2?'On the way':'Ready for pickup',r.method===2?'Delivered':'Collected','Return requested','Return complete'];
+ const step=r.step||0;
+ const actions=[r.method===2?'Simulate shipping':'Prepare pickup',r.method===2?'Simulate delivery':'Confirm pickup','Request a return','Complete demo return'];
+ return `<article class="box"><p class="k">Sample order progress</p><h3 role="status">${states[step]}</h3>
+ <progress aria-label="Order progress" max="${step>2?4:2}" value="${step}" style="width:100%;accent-color:var(--ink)"></progress>
+ ${step===2?'<p>Return the whole order in this simulation. Delivery fees are excluded.</p>':''}
+ ${step===3?'<p>Drop all boxes at the mock kiosk to finish the return.</p>':''}
+ ${step===4?'<p>Simulated refund of $'+subtotal(r.items)+' recorded. No money moved.</p>':'<button class="pill solid" id="track">'+actions[step]+'</button>'}
+ <button class="under" id="again">Add this order to basket</button></article>`;
+}
 function receipts(receipt){
  return `<section class="wrap page receipt">${receipt?back('Receipts','orders'):back('Home','home')}
- ${receipt?`<p class="k">Receipt / ZP-${receipt.id}</p><h1>You’re all set.</h1><p class="notice">Demo order saved locally. No charge or fulfillment.</p><article class="box"><h3>${receipt.date}</h3>${summary(receipt.items,receipt.method)}</article>${link('Shop again','shop')}`:
+ ${receipt?`<p class="k">Receipt / ZP-${receipt.id}</p><h1>You’re all set.</h1><p class="notice">Demo order saved locally. No charge or fulfillment.</p>${tracking(receipt)}<article class="box"><h3>${receipt.date}</h3>${summary(receipt.items,receipt.method)}</article>${link('Shop again','shop')}`:
  `<h1>Receipts.</h1><p class="lead">Your simulated orders in this browser.</p>${state.receipts.map(r=>`<a class="line notice" href="#receipt/${r.id}"><span>ZP-${r.id} · ${r.date}</span><strong>$${subtotal(r.items)+fee(r.method)} →</strong></a>`).join('')||'<p class="lead">No orders yet.</p>'+link('Browse flavors','shop')}`}</section>`;
 }
 let draft,edit=-1,method=0;
@@ -347,6 +358,12 @@ main.addEventListener('click',e=>{
  if(!b||b.disabled)return;
  const {slide,minus,plus,size,remove}=b.dataset;
  const route=location.hash.slice(1).split('/')[0];
+ if(route==='receipt'&&(b.id==='track'||b.id==='again')){
+   const r=state.receipts.find(x=>String(x.id)===location.hash.split('/')[1]);
+   if(!r)return;
+   if(b.id==='again'){state.basket.push(...structuredClone(r.items));save();location.hash='basket';return}
+   r.step=Math.min(4,(r.step||0)+1);save();render();($('#track')||$('#again')).focus({preventScroll:true});return;
+ }
  const target=minus??plus,delta=minus!==undefined?-1:1;
  if(b.matches('.pause')){paused=!paused;pause();return}
  if(slide){
