@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Furrow - Farm shop demo | OpenWebX</title>
+<meta name="description" content="Interactive demo. Browse weekly farm boxes, edit quantities and arrange a farm gate pickup.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/furrow/">
+<meta property="og:title" content="Furrow - Farm shop demo | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/furrow/">
+<meta property="og:description" content="Interactive demo. Browse weekly farm boxes, edit quantities and arrange a farm gate pickup.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/furrow.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Arial,sans-serif;background:#fbf7e8;color:#283514}h1,h2,h3,p{margin:0}h1,h2,h3,.logo{font-family:Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.054em}h1{font-size:clamp(64px,8vw,145px)}h2{font-size:clamp(42px,5vw,82px)}h3{font-size:32px}a{color:inherit;text-underline-offset:5px}nav a,header a,.btn{text-decoration:none}nav a:hover{text-decoration:underline}header,footer,.row,nav{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}header,footer{padding:20px 5%}.logo{font-size:44px;display:flex;gap:9px;align-items:center}.logo svg{width:42px}.btn,button{display:inline-block;border:0;background:#253b19;color:#fffef0;border-radius:6px;font:600 16px Arial;cursor:pointer;padding:15px 22px}button:hover,.btn:hover{background:#bc521e;color:white}button:disabled{opacity:.45;cursor:default}p{max-width:45ch;margin:18px 0 30px}small{font:bold 12px monospace;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:24px}
+.hero{min-height:min(720px,77vh);display:flex;align-items:center;padding:6% 7%;background:linear-gradient(90deg,#152009b8,transparent),url(wheat.webp) center 58%/cover;color:#fff9dd}.hero .btn{background:#fbe772;color:#263618}.hero .btn:hover{background:white}.hero p{font-size:19px}
+.wrap{width:min(1200px,89%);margin:0 auto;padding:clamp(45px,6vw,104px) 0}.split{display:grid;grid-template-columns:1fr 1fr;background:#e7ebcb;align-items:center}.split>div{padding:10%}.split img{width:100%;height:100%;min-height:480px;max-height:670px;object-fit:cover}.items{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:35px}.item{text-decoration:none}.item:hover h3{text-decoration:underline}.item img{width:100%;aspect-ratio:1.22;object-fit:cover;display:block;margin-bottom:22px}.item b{display:block;margin-top:10px}.line{padding:20px 0;border-bottom:1px solid #c9caaf}.qty{display:flex;align-items:center;gap:16px}.qty button{padding:10px 15px}.paper{max-width:780px}.paper h1{font-size:clamp(55px,7vw,92px);margin-bottom:40px}.paper .btn{margin-top:22px}details{border-top:1px solid #9ca484;padding:20px 0}summary{font-size:21px;cursor:pointer}footer{background:#253b19;color:#fff9dd;font-size:14px;padding-block:44px}footer p{margin:0}label{display:block;padding:16px 0;cursor:pointer}input{accent-color:#233b1c;margin-right:14px}main{min-height:72vh}fieldset{border:1px solid #b7ba9f;padding:15px 22px;margin:28px 0}legend{font-size:21px}a:focus-visible,button:focus-visible{outline:3px solid #e78d21;outline-offset:4px}
+@media(max-width:760px){nav{order:3;width:100%;font-size:14px;gap:5px}.logo{font-size:34px}.logo svg{width:32px}.hero{padding:64px 6%;min-height:570px;background-position:66% center}.hero h1{font-size:clamp(53px,13vw,90px)}.split,.items{grid-template-columns:1fr}.items{gap:35px}.split img{height:330px;min-height:0}.split>div{padding:10% 6%}.item img{aspect-ratio:1.55}.btn,button{padding:14px}.row{gap:12px}.line .qty{gap:9px}h3{font-size:27px}}
+</style>
+<header><a class="logo" href="#home"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M3 23q19 0 31 20M7 31q11 1 19 14M13 37l4 6M12 24q13-9 32-4M20 29q12-8 25-4M26 34q8-6 18-4M31 39l9-4M10 19a9 9 0 0 1 18-1"/></svg>Furrow</a><nav><a href="#shop">Farm shop</a><a href="#farm">Our fields</a><a href="#pickup">Pickups</a><a href="#orders">My box</a></nav><a class="btn" href="#basket" id="count">Basket</a></header>
+<main><h1>Furrow</h1><p>Browse weekly farm boxes, edit quantities and arrange a farm gate pickup.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/furrow.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main><footer><p>Furrow is a fictional farm. This demo has no real pickups, payments or deliveries.</p><a href="#help">Farm shop FAQ</a><a href="https://platprompt.github.io/work/furrow/">Project notes →</a></footer>
+<script>
+const boxes=[
+ ['Garden crate',24,'harvest','Carrots, cucumbers, fresh greens and herbs. A changing selection of eight bunches and loose vegetables.','Make a shaved carrot salad with fresh herbs.'],
+ ['Milling box',16,'field','Two 1 kg bags of stoneground whole wheat flour and a little jar of bran.','Fold the bran into your next batch of breakfast muffins.'],
+ ['Field share',35,'wheat','The garden crate and a bag of milling wheat, packed together for collection.','Bring the season to the table with a vegetable flatbread.']
+]
+const times=['Friday, 15:00 - 18:00','Saturday, 08:00 - 11:00']
+let basket=[0,0,0],order=null,slot=0
+try{const state=JSON.parse(localStorage.getItem('furrow.shop'));if(state)({basket,order,slot}=state)}catch{}
+const save=()=>{try{localStorage.setItem('furrow.shop',JSON.stringify({basket,order,slot}))}catch{}}
+const main=document.querySelector('main'),link=(id,label)=>'<a class="btn" href="#'+id+'">'+label+' →</a>'
+const collection=()=>'<div class="items">'+boxes.map(([name,price,img],i)=>'<a class="item" href="#box/'+i+'"><img src="'+img+'.webp" alt=""><h3>'+name+'</h3><b>$'+price+' / box · See what’s inside →</b></a>').join('')+'</div>'
+const faq='<details><summary>Can I choose the vegetables?</summary><p>Boxes are packed to match the week’s harvest. Pick a box to see its sample mix. Substitutions are not available in this example.</p></details><details><summary>What should I bring?</summary><p>Bring a reusable bag to the farm gate. Flour comes in paper sacks. Vegetable crates stay on the farm for reuse.</p></details><details><summary>Can I change my collection?</summary><p>Open My box and change the pickup slot, or cancel the reservation and build another basket.</p><a href="#orders">Open My box →</a></details>'
+const calendar='<h2>Meet at the gate.</h2><p>Find the yellow shed just past the orchard at the fictional Willow Bend Farm. The farm shop packs boxes to order twice a week.</p>'+times.map(t=>'<div class="line">'+t+'</div>').join('')
+function summary(items,edit=false){
+ return items.map((q,i)=>q?'<div class="row line"><a href="#box/'+i+'">'+boxes[i][0]+'</a>'+(edit?'<div class="qty"><button data-delta="-1" data-id="'+i+'" aria-label="Decrease '+boxes[i][0]+'">-</button>'+q+'<button data-delta="1" data-id="'+i+'" aria-label="Increase '+boxes[i][0]+'" '+(q>=9?'disabled':'')+'>+</button></div>':'× '+q)+'<b>$'+q*boxes[i][1]+'</b></div>':'').join('')+'<div class="row line"><b>Sample total</b><b>$'+items.reduce((s,q,i)=>s+q*boxes[i][1],0)+'</b></div>'
+}
+function render(){
+ const [v,id]=location.hash.slice(1).split('/'),n=basket.reduce((s,q)=>s+q,0)
+ document.querySelector('#count').textContent='Basket ('+n+')'
+ let html='',title='Farm shop'
+ const paper=(heading,body)=>{title=heading;return '<div class="wrap paper"><h1>'+heading+'</h1>'+body+'</div>'}
+ if(v==='shop')html='<div class="wrap"><small>Weekly harvest</small><h1>Farm shop</h1>'+collection()+'</div>'
+ else if(v==='box'&&/^[012]$/.test(id)){
+  const [name,price,img,copy,idea]=boxes[id];title=name
+  html='<div class="split"><img src="'+img+'.webp" alt=""><div><small>Weekly harvest / $'+price+'</small><h2>'+name+'</h2><p>'+copy+'</p><p>'+idea+'</p><button id="add" '+(basket[id]>=9?'disabled':'')+'>'+(basket[id]>=9?'Box limit reached':'Add to basket · $'+price)+'</button><p><a href="#basket">View basket →</a></p></div></div><div class="wrap"><h2>Other boxes</h2>'+collection()+'</div>'
+ }
+ else if(v==='farm'){title='Our fields';html='<div class="split"><img src="field.webp" alt="Hands touching tall wheat"><div><small>Willow Bend / Farm journal</small><h2>Two fields, one harvest.</h2><p>The field beside the orchard grows wheat for our mill. Across the track, the vegetable beds follow a shorter rhythm. We harvest greens on pickup mornings and lift carrots the day before.</p>'+link('shop','Find a box')+'</div></div><div class="wrap">'+calendar+'</div>'}
+ else if(v==='pickup')html=paper('Pickup days',calendar+'<p>'+link('shop','Choose a box')+'</p>'+faq)
+ else if(v==='help')html=paper('Farm shop FAQ',faq+link('pickup','See pickup times'))
+ else if(v==='basket'||(v==='checkout'&&!n))html=paper('Your basket',n?summary(basket,true)+link('checkout','Choose pickup')+'<p><a href="#shop">Continue shopping</a></p>':'<p>Your basket is empty.</p>'+link('shop','See boxes'))
+ else if(v==='checkout'||(v==='change'&&order))html=paper('Choose pickup',summary(v==='change'?order.items:basket)+'<form><fieldset><legend>Farm gate time</legend>'+times.map((t,i)=>'<label><input required type="radio" name="slot" value="'+i+'" '+(i===slot?'checked':'')+'>'+t+'</label>').join('')+'</fieldset><p>This example stores only one reservation on this device. A new box replaces the previous reservation. No payment will be taken.</p><button>'+(v==='change'?'Update time':'Reserve sample box')+'</button></form>')
+ else if(v==='orders'||v==='change')html=paper('My box',order?'<h3>Demo reservation</h3><p>'+times[order.slot]+'</p>'+summary(order.items)+'<p class="row">'+link('change','Change time')+'<button id="cancel">Cancel reservation</button></p>':'<p>No pickup scheduled.</p>'+link('shop','Browse the farm shop'))
+ else html='<section class="hero"><div><small>Willow Bend Farm / Weekly shares</small><h1>From our fields<br>to your table.</h1><p>Fresh vegetables and stoneground flour, packed for Friday and Saturday pickup.</p>'+link('shop','Shop this harvest')+'</div></section><section class="wrap"><small>01 / The farm shop</small><h2>Inside this week’s boxes</h2>'+collection()+'</section><section class="split"><img src="harvest.webp" alt="Carrots, cucumbers and fresh garden produce"><div><small>02 / Our fields</small><h2>Picked for the weekend.</h2><p>Follow the farm track from a patch of leafy greens to the wheat that fills our mill.</p>'+link('farm','Read our field notes')+'</div></section><section class="wrap">'+calendar+'<p><a href="#pickup">Plan your pickup →</a></p>'+faq+'</section>'
+ main.innerHTML=html;document.title=title+' - Furrow'
+ const add=main.querySelector('#add'),form=main.querySelector('form'),cancel=main.querySelector('#cancel')
+ if(add)add.onclick=()=>{basket[id]++;save();location.hash='basket'}
+ if(cancel)cancel.onclick=()=>{order=null;save();render()}
+ for(const b of main.querySelectorAll('[data-delta]'))b.onclick=()=>{basket[b.dataset.id]+=+b.dataset.delta;save();render()}
+ if(form)form.onsubmit=e=>{e.preventDefault();slot=Number(new FormData(form).get('slot'));if(v==='change')order.slot=slot;else{order={items:basket,slot};basket=[0,0,0]}save();location.hash='orders'}
+}
+onhashchange=()=>{render();scrollTo(0,0)};render()
+</script></html>

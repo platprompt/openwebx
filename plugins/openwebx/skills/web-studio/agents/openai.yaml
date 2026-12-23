@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenWebX Web Studio"
+  short_description: "Design, build and test websites and web apps"
+  default_prompt: "Use $web-studio to turn my brief into a distinctive working website or web app and verify its primary journey."

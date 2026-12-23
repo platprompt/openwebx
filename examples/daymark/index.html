@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daymark แผนที่แสง</title><style>body{margin:0}</style></head><body><style>
+.owx-page{background:#faf6ea;color:#282b23;font:16px/1.6 Tahoma,Arial,sans-serif;padding:clamp(18px,4vw,72px);container-type:inline-size;min-height:100svh}
+.owx-page,.owx-page *{box-sizing:border-box}
+.owx-page header,.owx-page footer,.owx-page figcaption,.owx-page strong{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.owx-page header{border-bottom:1px solid;padding-bottom:17px}
+.owx-page strong{font:700 31px/1 Georgia,serif;letter-spacing:-1.5px}
+.owx-page strong svg,.owx-page .dm-tag{color:#ab3618}
+.owx-page header span,.owx-page footer span,.owx-page .dm-lat{font:12px/1.4 monospace;letter-spacing:1.5px}
+.owx-page section{display:grid;grid-template-columns:4fr 6fr;gap:6%;margin:4% 0;align-items:center}
+.owx-page h1{font:700 clamp(38px,4.8cqw,80px)/1.28 Tahoma,sans-serif;margin:16px 0}
+.owx-page p{max-width:340px;margin:0 0 24px}
+.owx-page label{display:grid;grid-template-columns:24% 76%;align-items:center;border-top:1px solid #b6b4a8;padding:10px 0}
+.owx-page select,.owx-page input,.owx-page button{font:inherit;color:inherit;min-width:0;width:100%;background:transparent;border:0;padding:7px 2px;cursor:pointer}
+.owx-page button{display:flex;justify-content:space-between;background:#292e23;color:white;padding:13px 20px;margin-top:10px}
+.owx-page button:hover{background:#95351b}
+.owx-page button span{font-size:21px;line-height:1.2}
+.owx-page :focus-visible{outline:3px solid #a63919;outline-offset:3px}
+.owx-page figure{margin:0;background:#eee7d6;padding:5%;text-align:center}
+.owx-page .dm-plot{display:block;width:100%;height:auto;margin:4% 0}
+.owx-page output{font:normal clamp(22px,3.1cqw,54px)/1.5 Tahoma,sans-serif;color:inherit}
+.owx-page footer{border-top:1px solid;padding-top:16px;font-size:14px}
+.owx-page details{max-width:580px}
+.owx-page summary{cursor:pointer}
+@container(max-width:720px){.owx-page section{grid-template-columns:1fr;gap:24px;margin:26px 0}.owx-page header span,.owx-page footer span{font-size:10px;letter-spacing:0}.owx-page strong{font-size:24px}.owx-page footer span{display:none}.owx-page h1{font-size:34px}.owx-page header span{max-width:92px;text-align:right}}
+</style>
+<div class="owx-page" lang="th">
+<header><strong><svg width="36" height="33" viewBox="0 0 36 33" aria-hidden="true"><path d="M1 19a17 17 0 0 1 34 0Z" fill="currentColor"/><path d="M1 23h34m-30 4h26m-20 4h14" stroke="currentColor" stroke-width="2"/></svg>Daymark</strong><span>SOLAR ALMANAC &nbsp; / &nbsp; 01</span></header>
+<section>
+  <div class="dm-copy">
+    <span class="dm-tag">แผนที่แสง &nbsp; / &nbsp; ประเทศไทย</span>
+    <h1>วันหนึ่งมีแสง<br>นานแค่ไหน</h1>
+    <p>เลือกเมืองและวัน เพื่อดูว่าดวงอาทิตย์อยู่เหนือขอบฟ้านานเท่าไร</p>
+    <label>เมือง<select><option value="13.756">กรุงเทพมหานคร</option><option value="18.788">เชียงใหม่</option><option value="7.88">ภูเก็ต</option><option value="16.44">ขอนแก่น</option></select></label>
+    <label>วันที่<input type="date" value="2026-06-21" min="1900-01-01" max="2100-12-31"></label>
+    <button type="button">กลับมาวันนี้ <span aria-hidden="true">↺</span></button>
+  </div>
+  <figure>
+    <figcaption><span>ระยะเวลากลางวัน</span><span class="dm-lat"></span></figcaption>
+    <svg class="dm-plot" viewBox="0 0 540 330" role="img" aria-label="ภาพจำลองดวงอาทิตย์และแนวขอบฟ้า">
+      <circle cx="270" cy="277" r="242" fill="none" stroke="currentColor" stroke-dasharray="1 5" stroke-width="6"/>
+      <g class="dm-rays" stroke="currentColor" fill="none"></g>
+      <circle cx="270" cy="179" r="99" fill="#da4a27" class="dm-sun"/>
+      <path d="M0 264 Q90 245 193 261T365 256T540 261V330H0Z" fill="#eee7d6"/>
+      <g class="dm-water" stroke="currentColor" fill="none"></g>
+    </svg>
+    <output aria-live="polite">กำลังคำนวณ</output>
+    <noscript>เปิด JavaScript เพื่อคำนวณตามเมืองและวันที่</noscript>
+  </figure>
+</section>
+<footer><details><summary>คำนวณอย่างไร</summary>ประมาณช่วงที่ศูนย์กลางดวงอาทิตย์อยู่เหนือขอบฟ้าจากละติจูดและลำดับวันในปี โดยไม่รวมภูมิประเทศและการหักเหของแสง ตัวเลขจึงต่างจากเวลาพระอาทิตย์ขึ้นและตกที่สังเกตจริง</details><span>DAYMARK &nbsp; / &nbsp; TH</span></footer>
+</div>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling
+  const find = selector => root.querySelector(selector)
+  const date = find('input')
+  const city = find('select')
+  const draw = (selector, d) => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    path.setAttribute('d', d)
+    find(selector).append(path)
+  }
+  for (let i = 0; i <= 48; i++) {
+    const a = i * Math.PI / 48
+    const pt = r => [270 + r * Math.cos(a), 277 - r * Math.sin(a)].join(' ')
+    draw('.dm-rays', 'M' + pt(i % 4 ? 216 : 205) + 'L' + pt(231))
+  }
+  for (let i = 0; i < 12; i++) {
+    draw('.dm-water', 'M0 ' + (265 + i * 5.4) + 'q90 -19 193 -3t172 -5t175 5')
+  }
+  function refresh() {
+    const out = find('output')
+    const latitude = Number(city.value)
+    find('.dm-lat').textContent = latitude.toFixed(2) + '° N'
+    const valid = date.value && date.validity.valid
+    find('.dm-plot').style.visibility = valid ? 'visible' : 'hidden'
+    if (!valid) {
+      out.textContent = 'เลือกวันที่ในปี ค.ศ. 1900 ถึง 2100'
+      return
+    }
+    const year = date.valueAsDate.getUTCFullYear()
+    const day = (date.valueAsNumber - Date.UTC(year, 0, 1)) / 86400000 + 1
+    const rad = Math.PI / 180
+    const tilt = 23.44 * rad * Math.sin(2 * Math.PI * (day - 81) / 365.2425)
+    const hours = 24 * Math.acos(-Math.tan(latitude * rad) * Math.tan(tilt)) / Math.PI
+    const total = Math.round(hours * 60)
+    find('.dm-sun').setAttribute('cy', 179 - (hours - 12) * 27)
+    out.textContent = Math.floor(total / 60) + ' ชั่วโมง ' + total % 60 + ' นาที'
+  }
+  function today() {
+    const parts = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Bangkok' }).format(new Date())
+    date.value = parts
+    refresh()
+  }
+  find('button').addEventListener('click', today)
+  city.addEventListener('change', refresh)
+  date.addEventListener('input', refresh)
+  today()
+})()
+</script></body></html>

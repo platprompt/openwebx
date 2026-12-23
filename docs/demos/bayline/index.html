@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10263b">
+<title>Bayline - Order operations demo | OpenWebX</title>
+<meta name="description" content="Interactive demo. Inspect order status, receive inventory and export filtered fulfillment records.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/bayline/">
+<meta property="og:title" content="Bayline - Order operations demo | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/bayline/">
+<meta property="og:description" content="Interactive demo. Inspect order status, receive inventory and export filtered fulfillment records.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/bayline.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--navy:#10263b;--teal:#006f69;--line:#d5dfe2;--muted:#526778;--sea:#1bbfa7;--orange:#ff905a;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f6;color:var(--navy);font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.04em;line-height:1.15}
+h1{font-size:clamp(32px,3vw,46px)}h2{font-size:22px}h3{font-size:18px}
+a{text-decoration:none;color:inherit}a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #b6c4c9;padding:9px 14px;border-radius:6px;max-width:100%;min-height:42px}
+button,select{cursor:pointer}button:hover{border-color:var(--teal)}button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #de6326;outline-offset:3px}
+.wrap{width:min(1290px,92%);margin:auto}
+header{background:var(--navy);color:white}
+.line,.bar,.brand,nav,.actions,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.line,footer{justify-content:space-between}
+.bar{min-height:72px;gap:clamp(25px,5vw,90px)}
+.brand{font-size:28px;font-weight:700;letter-spacing:-.055em;gap:8px}
+.brand svg{width:33px}
+nav{gap:28px}nav a{display:block;color:#c7d3d9;font-weight:600;padding:24px 0;border-bottom:3px solid transparent}
+nav [aria-current]{color:white;border-color:#50dcc6}
+.bar .k{margin-left:auto;color:#c7d3d9}
+.k{font:600 12px/1.45 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.k i{display:inline-block;height:8px;width:8px;margin-right:7px;background:#50dcc6;border-radius:50%}
+main{min-height:80vh;padding:35px 0 55px}
+.top{margin-bottom:24px}.top p{color:var(--muted);margin-top:7px}
+.primary{background:var(--teal);border:1px solid var(--teal);color:white;padding:10px 17px;font-weight:600;border-radius:6px;display:inline-flex;gap:12px;justify-content:center;align-items:center}
+.primary:hover{background:#00534f;text-decoration:none}
+.actions{gap:10px}
+.panel,.stat{background:white;border:1px solid var(--line);border-radius:10px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{padding:20px 23px;position:relative}
+.stat:hover{border-color:var(--teal);text-decoration:none}
+.stat strong{font-size:clamp(32px,3vw,46px);line-height:1.25;letter-spacing:-.05em;display:block;margin:7px 0}
+.stat p,.muted{color:var(--muted);font-size:14px}
+.stat .k{color:var(--muted)}
+.stat svg{position:absolute;right:20px;top:18px;width:25px;height:25px;fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linejoin:round}
+.chart-grid{display:grid;grid-template-columns:1.75fr 1fr;gap:17px;margin:18px 0}
+.panel{padding:24px}
+.plot{display:flex;gap:12px;justify-content:space-around;align-items:flex-end;height:210px;margin-top:25px;background:repeating-linear-gradient(to top,transparent 0, transparent 44px,#e1e7ea 44px,#e1e7ea 45px);background-position:0 -26px}
+.day{flex:1;height:100%;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:5px;font:13px var(--mono)}
+.day b{font-size:12px}.day span{display:block;width:min(66%,52px);background:var(--sea);border-radius:4px 4px 0 0}
+.day:last-child span{background:var(--navy)}.day:hover span{background:#00746e}
+.dark{background:var(--navy);color:white;border-color:var(--navy);display:flex;flex-direction:column}
+.dark .muted{color:#c9d8df}.dark a{margin-top:auto;color:#69e3cf;font-weight:600}
+.ringrow{display:flex;align-items:center;justify-content:space-evenly;gap:18px;flex-wrap:wrap;padding:25px 0}
+.ring{width:155px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.ring div{display:grid;text-align:center;align-content:center;width:76%;height:76%;background:var(--navy);border-radius:50%;font-size:13px;color:#b6c9d3}
+.ring strong{font-size:37px;letter-spacing:-.05em;line-height:1.1;color:white}
+.legend{display:grid;gap:12px;width:min(150px,100%)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend b{margin-left:auto}.legend i{width:10px;height:10px;border-radius:2px}
+.textlink{color:var(--teal);font-weight:650}
+.table{margin-top:18px;padding:0;overflow:hidden}
+.table .line{padding:20px 24px}
+.row{display:grid;grid-template-columns:.8fr 1.5fr .9fr .8fr .7fr .85fr 20px;gap:12px;align-items:center;padding:15px 24px;border-top:1px solid #e2e8eb;font-size:14px}
+.row.stock{grid-template-columns:1.35fr 1fr .7fr .7fr .7fr 1fr 20px}
+.row.labels{background:#f8fafb;color:var(--muted);font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+a.row:hover{background:#eef9f8;text-decoration:none}
+.row b{font-family:var(--mono)}.row>span:last-child{color:var(--teal);font-size:19px}
+.badge{font-size:12px;font-weight:650;border-radius:4px;background:#e5edff;color:#294c83;padding:4px 8px;width:max-content}
+.badge.good{color:#11584c;background:#d5f4e9}.badge.warn{color:#8c3a08;background:#ffebdf}
+.empty{padding:30px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters input{flex:1;min-width:140px}
+.detail{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin:22px 0}
+dl{margin:20px 0 0}dl div{border-top:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:10px}
+dt{color:var(--muted)}dd{font-weight:650;text-align:right;margin:0}
+.detail p{max-width:55ch;margin:16px 0}.detail label{font-weight:600;display:grid;gap:7px;margin:15px 0}
+.detail input{width:100%}
+.back{display:inline-block;margin-bottom:20px;font-weight:600;color:var(--teal)}
+.track{display:flex;justify-content:space-between;gap:7px;margin:27px 0}
+.track span{flex:1;border-top:5px solid var(--line);padding-top:8px;font-size:14px}
+.track .done{border-color:var(--sea);font-weight:bold}
+footer{padding:22px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{font-weight:650}.notice{font-weight:600;color:var(--teal);margin:12px 0}
+@media(max-width:980px){
+ .bar .k{display:none}.chart-grid{grid-template-columns:1.3fr 1fr}
+ .row,.row.stock{gap:8px;padding:15px 13px}.stat{padding:15px}.stat svg{display:none}.plot{gap:4px}
+ .dark .ringrow{gap:15px}.ring{width:125px}.legend{width:118px}
+}
+@media(max-width:800px){
+ .detail,.chart-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:10px}
+ .bar{justify-content:space-between}.bar nav{gap:17px}.panel:not(.table){padding:18px}
+ .row.labels{display:none}.row,.row.stock{grid-template-columns:1fr auto auto;gap:5px 12px;padding:16px}
+ .row>span:last-child{display:none}.row>span:nth-child(2){grid-row:1;grid-column:1}.row>b{grid-row:2;grid-column:1;color:var(--muted)}
+ .row .badge{grid-row:1;grid-column:3;justify-self:end}.row.stock>span:first-child{grid-area:1/1}
+ .row>span:nth-child(3),.row>span:nth-child(4),.row>span:nth-child(5){font-size:13px;color:var(--muted)}
+ .stock span[data-label]::before{content:attr(data-label) " ";display:block;font-size:11px}
+ .filters select{flex:1}.filters input{flex-basis:100%}.actions{gap:7px}
+}
+@media(max-width:550px){
+ .bar{gap:0;padding-top:13px}nav{width:100%;justify-content:space-between}nav a{padding:15px 0}
+ main{padding:23px 0}.stat p{font-size:12px}.stat .k{font-size:11px}
+ .filters select{font-size:14px;padding:9px 6px}.stat{padding:13px}
+ .table .line{padding:16px}.row,.row.stock{grid-template-columns:1fr auto;gap:6px}
+ .row .badge{grid-column:2}.row>span:nth-child(3){grid-area:2/2;text-align:right}
+ .row>span:nth-child(5){text-align:right}.stock span[data-label]::before{display:inline}
+ .ring{width:117px}.ringrow{padding:23px 0}.plot .day{font-size:11px}
+ .top .actions{width:100%}.top .actions>*{flex:auto}
+}
+</style>
+<header><div class="wrap bar"><a class="brand" href="#overview"><svg viewBox="0 0 36 33" aria-hidden="true"><path d="M0 27 12 4h8L8 27zm12 0L24 4h9L21 27z" fill="#61e1cb"/><path d="M25 27 35 9v18z" fill="#ff905a"/></svg>Bayline</a>
+<nav><a href="#overview">Overview</a><a href="#orders">Orders</a><a href="#inventory">Inventory</a></nav><span class="k"><i></i>Pier 04 / Demo depot</span></div></header>
+<main class="wrap"><h1>Bayline</h1><p>Inspect order status, receive inventory and export filtered fulfillment records.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/bayline.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
+<footer class="wrap"><span>Bayline · Fictional orders and stock · Saved on this device</span><a href="https://platprompt.github.io/work/bayline/">Project notes →</a></footer>
+<script>
+const main=document.querySelector('main');
+const statuses=['Queued','Packed','Shipped'];
+const catalog=[
+ ['BL-104','Canvas tote',28,17,'A01'],['BL-221','Harbor cap',24,24,'A02'],
+ ['BL-305','Field bottle',36,16,'B04'],['BL-419','Trail pouch',18,28,'B07'],
+ ['BL-554','Camp blanket',68,7,'C02'],['BL-678','Pier towel',32,14,'C03']
+].map(([sku,name,price,stock,bin],i)=>({sku,name,price,stock,bin,i}));
+const channels=['Online','Retail','Wholesale'];
+const dates=[3,4,5,6,7,8,9];
+const money=n=>'$'+n.toLocaleString('en-US');
+const key='bayline-v1';
+const orders=[6,9,7,12,10,8,14].flatMap((n,d)=>Array.from({length:n},(_,j)=>({
+ id:'BY-'+(1000+d*100+j),day:dates[d],channel:channels[(j+d)%3],sku:(d+j)%catalog.length,qty:1+(j+d)%3,stage:d<5?2:d===5?(j<4?2:1):j%3===0?1:0
+}))).reverse();
+let updates=[];
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved){orders.forEach((o,i)=>o.stage=saved.stages[i]);catalog.forEach((p,i)=>p.stock=saved.stock[i]);updates=saved.updates}
+}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({stages:orders.map(o=>o.stage),stock:catalog.map(p=>p.stock),updates}))}
+ catch{document.querySelector('footer span').textContent='Storage unavailable. Edits last for this visit.'}
+}
+const hold=p=>orders.filter(o=>o.sku===p.i&&o.stage<2).reduce((n,o)=>n+o.qty,0);
+const available=p=>p.stock-hold(p);
+const low=p=>available(p)<=5;
+const total=o=>catalog[o.sku].price*o.qty;
+const amount=list=>list.reduce((n,o)=>n+total(o),0);
+const pill=(s,c='')=>`<span class="badge ${c}">${s}</span>`;
+const stagePill=i=>pill(statuses[i],['warn','','good'][i]);
+const stockPill=p=>low(p)?pill('Low stock','warn'):pill('Healthy','good');
+const pageHeading=(title,copy,tools='')=>`<div class="line top"><div><h1>${title}</h1><p>${copy}</p></div><div class="actions">${tools}</div></div>`;
+const exportBtn='<button class="primary" id="csv">Export CSV ↓</button>';
+function table(list,stock=false,title='',link=''){
+ const labels=stock?['Product','SKU','On hand','Held','Free','Health']:['Order','Product','Channel','Placed','Total','Status'];
+ return `<div class="panel table"><div class="line"><h2>${title||list.length+(stock?' products':' orders')}</h2>${link||(!stock?'<strong>'+money(amount(list))+'</strong>':'')}</div>
+ <div class="row labels ${stock?'stock':''}">${labels.map(t=>'<span>'+t+'</span>').join('')}</div>
+ ${list.map(t=>stock?`<a class="row stock" href="#item/${t.sku}"><span>${t.name}</span><b>${t.sku}</b><span data-label="On hand">${t.stock}</span><span data-label="Held">${hold(t)}</span><span data-label="Free">${available(t)}</span>${stockPill(t)}<span>→</span></a>`:
+ `<a class="row" href="#order/${t.id}"><b>${t.id}</b><span>${catalog[t.sku].name} × ${t.qty}</span><span>${t.channel}</span><span>Apr ${t.day}</span><span>${money(total(t))}</span>${stagePill(t.stage)}<span>→</span></a>`).join('')||'<p class="empty">No matches. Try clearing your filters.</p>'}</div>`
+}
+const icons=['M3 6h18v14H3zM3 10h18M7 16h5','M4 5h16v16H4zM8 2v6m8-6v6M4 11h16M8 15h4','M2 5h12v12H2zM14 10h5l3 4v3h-8M5 17v3h3v-3m9 0v3h3v-3','M12 2 2 20h20zM12 8v6m0 1v2'];
+function overview(){
+ const counts=statuses.map((s,i)=>orders.filter(o=>o.stage===i).length);
+ const pct=i=>100*i/orders.length;
+ const stats=[['Order value',money(amount(orders)),orders.length+' orders','orders'],['To pack',counts[0],'Awaiting picking','orders/Queued'],['Ready to ship',counts[1],'Packed orders','orders/Packed'],['Low stock',catalog.filter(low).length,'5 free units or fewer','inventory/Low']];
+ return pageHeading('Fulfillment overview','Apr 3 - 9, 2027 · All channels · USD','<a href="#inventory" class="textlink">View inventory</a>'+exportBtn)+
+ `<section class="stats">${stats.map(([label,n,note,url],i)=>`<a class="stat" href="#${url}"><span class="k">${label}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg><strong>${n}</strong><p>${note} →</p></a>`).join('')}</section>
+ <section class="chart-grid"><article class="panel"><div class="line"><h2>Incoming orders</h2><span class="muted">Select a day to inspect</span></div>
+ <div class="plot">${dates.map(d=>{const n=orders.filter(o=>o.day===d).length;return `<a class="day" href="#orders/day-${d}" aria-label="April ${d}, ${n} orders"><b>${n}</b><span style="height:${n*10}px"></span>Apr ${d}</a>`}).join('')}</div></article>
+ <article class="panel dark"><h2>Dispatch progress</h2><div class="ringrow"><div class="ring" style="background:conic-gradient(#57deca ${pct(counts[2])}%,#869ed7 0 ${pct(counts[2]+counts[1])}%,#ff905a 0)"><div><strong>${Math.round(pct(counts[2]))}%</strong>Shipped</div></div>
+ <div class="legend">${[2,1,0].map(i=>`<a href="#orders/${statuses[i]}"><span><i style="background:${['#ff905a','#869ed7','#57deca'][i]}"></i>${statuses[i]}<b>${counts[i]}</b></span></a>`).join('')}</div></div>
+ <a href="#orders">Manage orders →</a></article></section>
+ ${table(orders.slice(0,5),false,'Latest orders','<a class="textlink" href="#orders">All orders →</a>')}
+ ${table(catalog.filter(low),true,'Restock watch','<a class="textlink" href="#inventory">All inventory →</a>')}
+ <div class="panel table"><div class="line"><h2>Depot activity</h2><span class="muted">Latest local changes</span></div>${updates.slice(0,5).map(t=>'<div class="line">'+t+'</div>').join('')||'<p class="empty">Packing, dispatch and stock changes will appear here.</p>'}</div>`;
+}
+let visible=orders;
+function listing(stock,param){
+ const options=(name,all,values)=>`<select id="${name}" aria-label="${all}"><option value="">${all}</option>${values.map(v=>'<option>'+v+'</option>').join('')}</select>`;
+ main.innerHTML=pageHeading(stock?'Inventory':'Orders',stock?'Held units are reserved for open orders. Low stock starts at five free units.':'Apr 3 - 9, 2027 · Select an order to manage fulfillment.',exportBtn)+
+ `<div class="filters"><input type="search" id="search" placeholder="Search ${stock?'SKU or product':'order, SKU or product'}" aria-label="Search">
+ ${stock?options('status','All stock',['Low','Healthy']):options('status','All stages',statuses)+options('source','All channels',channels)+options('day','All dates',dates.map(d=>'Apr '+d))}
+ <button id="clear">Clear</button></div><div id="results" aria-live="polite"></div>`;
+ const filters=main.querySelector('.filters');
+ const [status,source,day,query]=(param||'').split(',');
+ const q=main.querySelector('#search'),s=main.querySelector('#status'),c=main.querySelector('#source'),d=main.querySelector('#day');
+ if(status)s.value=status;
+ if(!stock){c.value=source||'';d.value=status.startsWith('day-')?'Apr '+status.slice(4):day?'Apr '+day:''}
+ try{q.value=decodeURIComponent(query||'')}catch{}
+ function update(){
+   const text=q.value.trim().toLowerCase();
+   visible=(stock?catalog:orders).filter(t=>{
+     const p=stock?t:catalog[t.sku];
+     if(![p.name,p.sku,t.id||''].join(' ').toLowerCase().includes(text))return false;
+     if(stock)return !s.value||s.value===(low(t)?'Low':'Healthy');
+     return (!c.value||c.value===t.channel)&&(!s.value||s.value===statuses[t.stage])&&(!d.value||d.value==='Apr '+t.day);
+   });
+   main.querySelector('#results').innerHTML=table(visible,stock);
+   main.querySelector('#csv').disabled=!visible.length;
+   const params=[s.value,c?.value||'',d?.value.slice(4)||'',encodeURIComponent(q.value)].join(',').replace(/,+$/,'');
+   history.replaceState(null,'','#'+(stock?'inventory':'orders')+(params?'/'+params:''));
+ }
+ filters.oninput=update;
+ main.querySelector('#clear').onclick=()=>{filters.querySelectorAll('input,select').forEach(el=>el.value='');update();q.focus()};
+ update();
+}
+const facts=items=>'<dl>'+items.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')+'</dl>';
+function orderPage(o,message=''){
+ const p=catalog[o.sku];
+ main.innerHTML='<a class="back" href="#orders">← All orders</a>'+pageHeading('Order '+o.id,'Placed Apr '+o.day+', 2027 · '+o.channel,stagePill(o.stage))+
+ `<div class="detail"><article class="panel"><h2>Order summary</h2>
+ ${facts([['Product',p.name],['Stock code',p.sku],['Pick location',p.bin],['Quantity',o.qty],['Unit price',money(p.price)],['Order value',money(total(o))]])}
+ <a href="#item/${p.sku}" class="textlink">View inventory record →</a></article>
+ <article class="panel"><h2>Fulfillment</h2><div class="track">${statuses.map((s,i)=>`<span class="${i<=o.stage?'done':''}">${s}</span>`).join('')}</div>
+ <p>${['Pick '+o.qty+' from bin '+p.bin+' and confirm packing. The units are already reserved.','Dispatch will deduct '+o.qty+' held units from on-hand stock. This demo creates no real shipment.','This sample order has left the depot. Its units have been deducted from stock.'][o.stage]}</p>
+ ${o.stage<2?`<button class="primary" id="advance">${o.stage===0?'Mark packed':'Confirm dispatch'}</button>`:'<a href="#orders/Packed" class="textlink">Check packed orders →</a>'}
+ <p class="notice" role="status">${message}</p></article></div>`;
+ const advance=document.querySelector('#advance');
+ if(advance)advance.onclick=()=>{
+   if(o.stage===1)p.stock-=o.qty;
+   o.stage++;
+   updates.unshift(o.id+' · '+statuses[o.stage]+' · '+p.name+' × '+o.qty);
+   save();
+   orderPage(o,'Saved locally. Order '+o.id+' is now '+statuses[o.stage].toLowerCase()+'.');
+ };
+}
+function itemPage(p,message=''){
+ const open=orders.filter(o=>o.sku===p.i&&o.stage<2);
+ main.innerHTML='<a class="back" href="#inventory">← All inventory</a>'+pageHeading(p.name,p.sku+' · Bin '+p.bin,stockPill(p))+
+ `<div class="detail"><article class="panel"><h2>Available stock</h2>${facts([['On hand',p.stock],['Held for orders',hold(p)],['Free to sell',available(p)],['Unit price',money(p.price)]])}</article>
+ <article class="panel"><h2>Receive stock</h2><p>Enter the number of units received at Pier 04. Existing reservations stay in place.</p>
+ <form><label>Units received<input type="number" required min="1" max="9999" step="1" name="units"></label><button class="primary">Add to inventory</button></form><p class="notice" role="status">${message}</p></article></div>
+ ${open.length?table(open,false,'Reserved orders'):'<p class="panel">No open orders for this product.</p>'}`;
+ main.querySelector('form').onsubmit=e=>{
+   e.preventDefault();
+   const n=Number(new FormData(e.target).get('units'));
+   p.stock+=n;
+   updates.unshift(p.sku+' · Received '+n+' units · '+p.name);
+   save();itemPage(p,'Added '+n+' units to '+p.sku+'.');
+ };
+}
+function download(){
+ const stock=location.hash.startsWith('#inventory');
+ const columns=stock?['SKU','Product','Location','On hand','Held','Free','Health']:['Order','Date','Channel','SKU','Product','Units','Total USD','Status'];
+ const rows=visible.map(t=>stock?[t.sku,t.name,t.bin,t.stock,hold(t),available(t),low(t)?'Low':'Healthy']:[t.id,'2027-04-0'+t.day,t.channel,catalog[t.sku].sku,catalog[t.sku].name,t.qty,total(t),statuses[t.stage]]);
+ const csv=[columns,...rows].map(r=>r.join(',')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='bayline-'+(stock?'inventory':'orders')+'.csv';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function render(focus=false){
+ const [route,param]=location.hash.slice(1).split('/');
+ const o=orders.find(t=>t.id===param),p=catalog.find(t=>t.sku===param);
+ if(route==='orders'||route==='inventory')listing(route==='inventory',param);
+ else if(route==='order'&&o)orderPage(o);
+ else if(route==='item'&&p)itemPage(p);
+ else{visible=orders;main.innerHTML=overview()}
+ const active=route==='order'||route==='orders'?'orders':route==='item'||route==='inventory'?'inventory':'overview';
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const heading=main.querySelector('h1');
+ document.title=heading.textContent+' | Bayline';
+ if(focus){heading.tabIndex=-1;heading.focus({preventScroll:true});scrollTo(0,0)}
+}
+main.addEventListener('click',e=>{if(e.target.closest('#csv'))download()});
+addEventListener('hashchange',()=>render(true));
+render();
+</script>
+</html>

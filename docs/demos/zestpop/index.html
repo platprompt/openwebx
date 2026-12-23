@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffbd50">
+<title>Zestpop - Fruit soda shop demo | OpenWebX</title>
+<meta name="description" content="Interactive demo. Switch flavors, build a mixed six-pack and check out in a motion-led soda shop.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/zestpop/">
+<meta property="og:title" content="Zestpop - Fruit soda shop demo | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/zestpop/">
+<meta property="og:description" content="Interactive demo. Switch flavors, build a mixed six-pack and check out in a motion-led soda shop.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/zestpop.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#340f19;--paper:#fff7e3;--bg:#ffbd50;--pop:#ff501c;--deep:#ad2412;--pale:#fff091;--rule:#4c212b40}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:none;padding:0}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #1951dd;outline-offset:5px}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3,.logo,.display{font-family:"Arial Black",Arial,sans-serif;font-weight:1000;letter-spacing:-.075em;line-height:.95}
+h1{font-size:clamp(55px,7.4vw,118px)}h2{font-size:clamp(40px,5.5vw,90px)}h3{font-size:clamp(25px,2.5vw,40px)}
+svg{display:block;width:100%;overflow:visible}
+.wrap{width:min(90%,1420px);margin:auto}
+.line,.actions,nav,.logo,.nav,footer,.qty{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+.line,.nav,footer{justify-content:space-between}
+.logo{font-size:clamp(31px,3.3vw,51px);font-style:italic;letter-spacing:-.095em;gap:4px;transform:rotate(-4deg)}
+.logo span{display:inline-block;font-size:.48em;align-self:start}
+.logo:hover{text-decoration:none}
+header{background:var(--paper)}
+[data-home] header{background:var(--bg);transition:background .5s}
+.nav{min-height:90px;border-bottom:1px solid var(--rule)}
+nav{font-weight:bold;font-size:16px;gap:clamp(18px,3vw,50px)}
+.nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
+.pill,.circle{display:inline-flex;justify-content:center;align-items:center;gap:16px;border:2px solid var(--ink);border-radius:50px;font-weight:bold;line-height:1.2;min-height:50px;padding:14px 23px;transition:transform .2s,box-shadow .2s}
+.pill:hover,.circle:hover:not(:disabled){text-decoration:none;transform:translateY(-3px);box-shadow:0 4px var(--ink)}
+.solid{background:var(--ink);color:var(--paper)}
+.solid:hover{box-shadow:0 4px var(--pop)}
+.circle{width:48px;min-height:48px;padding:0;font-size:22px}
+.nav .pill{min-height:43px;padding:9px 16px;font-size:15px;gap:10px}
+.nav b{background:var(--paper);color:var(--ink);min-width:24px;line-height:24px;border-radius:24px}
+main{min-height:70vh;overflow:hidden}
+.home{background:var(--bg);position:relative;isolation:isolate;transition:background .5s}
+.hero{min-height:clamp(590px,51vw,795px);display:grid;grid-template-columns:48% 52%;align-items:center;position:relative}
+.copy{padding:42px 0 55px;z-index:2}
+.k{font:700 13px/1.5 "Courier New",monospace;text-transform:uppercase;letter-spacing:.08em}
+.copy .k{display:inline-flex;align-items:center;gap:11px}
+.copy .k::before{content:"";width:11px;height:11px;background:var(--pop);border:1px solid;border-radius:100%}
+.copy h1{font-size:clamp(75px,9.45vw,150px);letter-spacing:-.086em;line-height:.85;margin:24px 0 30px;transform:rotate(-4deg) skewX(-7deg);transform-origin:30% 65%;text-transform:uppercase}
+.word{display:block;white-space:nowrap;animation:reveal .62s cubic-bezier(.2,.9,.25,1.1) both}
+.word+.word{animation-delay:.085s;color:var(--paper);-webkit-text-stroke:clamp(1.5px,.2vw,4px) var(--ink);text-shadow:.025em .05em var(--ink)}
+@keyframes reveal{from{transform:translateX(-22%) scaleY(.76);opacity:0}}
+.copy p{font-size:clamp(18px,1.5vw,23px);max-width:31ch;margin:0 0 25px}
+.copy .actions{font-weight:bold}
+.switcher{display:flex;align-items:center;gap:12px;margin-top:34px}
+.switcher .k{margin-left:7px}.switcher .k:before{display:none}
+.stage{position:relative;width:100%;aspect-ratio:1/1.03;isolation:isolate;display:grid;place-items:center}
+.stage:before{content:"";position:absolute;inset:9% 5%;border-radius:50%;background:var(--pale);z-index:-2;box-shadow:0 0 0 16px var(--bg),0 0 0 18px var(--pale);transition:background .5s,box-shadow .5s}
+.orbit{position:absolute;width:115%;z-index:-1;transform:rotate(-19deg)}
+.can{position:relative;width:44%;transform:rotate(12deg);z-index:2}
+.stage .can{animation:float 5s ease-in-out infinite}
+.stage .can svg{animation:land .73s cubic-bezier(.2,.9,.25,1.12) both;filter:drop-shadow(10px 23px 13px #50201046)}
+@keyframes float{50%{transform:translateY(-3%) rotate(8deg)}}
+@keyframes land{from{transform:translate(16%,-5%) rotate(23deg) scale(.75);opacity:0}}
+.fruit{position:absolute;width:41%;top:8%;left:2%;z-index:1;animation:swim 7s ease-in-out infinite;filter:drop-shadow(4px 10px 7px #5924083d)}
+.fruit.front{width:35%;top:58%;left:62%;z-index:3;animation-delay:-3s}
+.fruit svg{animation:land .79s .06s both}
+@keyframes swim{0%,100%{transform:rotate(-25deg) scaleY(.78)}50%{transform:translateY(7%) rotate(-12deg) scaleY(.88)}}
+.pause{position:absolute;z-index:5;right:0;bottom:22px;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:bold;padding:9px 2px}
+.pause b{border:1px solid;border-radius:50%;width:31px;line-height:29px;text-align:center;font-size:12px}
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden}
+.tape{display:flex;width:max-content;animation:roll 27s linear infinite}
+.tape span{white-space:nowrap;display:flex;align-items:center;gap:26px;padding:10px 26px 10px 0;font-size:clamp(22px,2.4vw,40px);letter-spacing:-.04em;font-weight:900}
+.tape i{font:normal 1.1em Arial;color:var(--bg)}
+@keyframes roll{to{transform:translateX(-50%)}}
+.pad{padding:clamp(48px,6vw,96px) 0}
+.lead{margin:17px 0 25px;color:#563a3e;max-width:48ch;font-size:19px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.product{padding:24px;text-align:center;background:var(--bg);border-radius:23px;display:block}
+.product .can{width:39%;margin:20px auto 38px;transform:rotate(-10deg);transition:transform .45s;filter:drop-shadow(5px 12px 7px #340f1933)}
+.product:hover .can{transform:rotate(6deg) translateY(-4%)}
+.product:hover{text-decoration:none}.product p{margin:10px 0 19px}
+.feature{background:#c9e480}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.feature .pile{display:flex;align-items:center;padding:45px 0}
+.pile .can{width:35%;transform:rotate(-12deg);filter:drop-shadow(6px 16px 10px #3c321e44)}
+.pile .can:nth-child(2){margin:0 -5%;z-index:4;transform:translateY(-6%)}.pile .can:last-child{transform:rotate(12deg)}
+details{border-top:1px solid var(--rule);padding:21px 0}
+summary{cursor:pointer;font-weight:bold;font-size:20px;letter-spacing:-.03em}
+details p{margin-top:13px;max-width:60ch}
+footer{border-top:2px solid var(--ink);padding:28px 0;font-size:14px}
+footer a{font-weight:bold}
+.back{display:inline-block;font-weight:bold;margin-bottom:29px;text-decoration:underline;text-underline-offset:5px}
+.page{padding:35px 0 70px}
+.sheet{background:var(--bg);border-radius:25px}
+.sheet .stage:before{inset:12% 10%}
+.sheet .can{animation:none;width:39%}
+.sheet .fruit,.sheet .fruit svg,.sheet .can svg{animation:none}
+.sheet .fruit{transform:rotate(-18deg) scaleY(.82)}
+.size{display:flex;gap:12px;margin:25px 0}
+.size button{border:2px solid var(--rule);border-radius:14px;padding:14px;flex:1}
+.size strong{display:block;font-size:22px}
+.size [aria-pressed=true]{border-color:var(--ink);background:var(--bg)}
+.qty{display:inline-flex;gap:10px;flex-wrap:nowrap;font-weight:bold}
+.qty .circle{width:42px;min-height:42px;font-size:19px}
+.qty span{min-width:20px;text-align:center}
+.mix-grid,.pay{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:start;margin-top:28px}
+.mix-row,.cart-row{display:flex;align-items:center;gap:20px;border-top:1px solid var(--rule);padding:20px 0}
+.mix-row .can,.cart-row .can{width:54px;transform:rotate(-7deg);flex:none}
+.mix-row h3,.cart-row h3{font-size:clamp(22px,1.9vw,31px)}
+.mix-row .qty{margin-left:auto}
+.box{background:#ffe3ae;padding:clamp(20px,3vw,42px);border-radius:19px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.slot{aspect-ratio:.77;display:grid;place-items:center;background:#ffffff50;border-radius:12px;border:1px dashed #987547}
+.slot .can{width:53%;transform:none}.slot:empty:after{content:"+";font-size:27px;color:#957344}
+.under{text-decoration:underline;text-underline-offset:4px;font-weight:bold}
+.cart-row{flex-wrap:wrap}.cart-item{flex:1;min-width:145px}
+.cart-item .under{font-size:14px;margin:7px 12px 0 0}
+.box .line{margin:15px 0;border-bottom:1px solid var(--rule);padding-bottom:14px;gap:8px}
+.box .pill{width:100%;margin:15px 0}
+.pay label{display:flex;align-items:center;gap:13px;padding:18px 0;border-top:1px solid var(--rule);cursor:pointer}
+.pay input{width:20px;height:20px;accent-color:var(--ink)}
+.notice{border:1px solid;padding:13px 17px;border-radius:10px;margin:18px 0}
+.receipt{max-width:720px}.receipt h1{font-size:clamp(50px,6vw,85px)}
+.receipt article{margin:26px 0}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}}
+::view-transition-old(root){animation:out .24s ease-in both}
+::view-transition-new(root){animation:enter .34s .09s ease-out both}
+@keyframes out{to{opacity:0;transform:translateY(-20px)}}
+[data-paused] *,[data-paused] *::after,[data-paused] *::before{animation:none!important;transition:none!important}
+@media(max-width:950px){
+ .hero{min-height:500px}.copy h1{font-size:9vw}.stage .can{width:48%}.copy .actions{font-size:15px;gap:11px}
+ .products{gap:10px}.product{padding:18px 10px}.product .pill{font-size:15px;padding:10px 13px}
+ .mix-grid,.pay{gap:24px}.mix-row{gap:13px}
+}
+@media(max-width:760px){
+ .nav{min-height:0;padding:15px 0 10px;gap:12px}.nav nav{order:3;width:100%;justify-content:space-between;font-size:15px}
+ .hero,.split,.mix-grid,.pay{grid-template-columns:1fr}.copy{padding:28px 0 0}.copy h1{font-size:clamp(59px,17vw,98px);line-height:.87;margin:16px 0 23px}
+ .copy p{font-size:17px;max-width:36ch;margin-bottom:18px}
+ .stage{width:min(100%,480px);margin:auto}.stage .can{width:41%}
+ .hero{padding-bottom:68px;gap:8px}.switcher{position:absolute;bottom:17px;left:0;margin:0;gap:9px}
+ .switcher .k{margin:0;font-size:12px}.pause{bottom:15px}
+ .products{grid-template-columns:1fr}.product{padding:24px}.product .can{max-width:160px}
+ .split{gap:27px}.feature .pile{max-width:430px;margin:auto}
+ .sheet .stage{max-width:340px}.sheet .can{width:35%}
+ .mix-row h3{font-size:22px}.mix-row .can{width:38px}.mix-row .qty{gap:5px}
+ .cart-row{gap:13px}.cart-row .can{width:48px}
+ .actions{gap:13px}.pill{font-size:16px;gap:9px;padding:13px 17px}
+ .page{padding:25px 0 40px}footer{gap:14px}
+}
+@media(max-width:375px){
+ .wrap{width:92%}.nav .pill{font-size:14px;padding:8px 11px}.switcher .circle{width:41px;min-height:41px}
+ .copy .pill{font-size:14px;padding:12px 13px}.mix-row{gap:7px}.mix-row h3{font-size:18px}.qty .circle{width:37px;min-height:37px}
+ .mix-row small{font-size:13px}.pause{font-size:12px}.size button{padding:10px}.word{letter-spacing:-.09em}
+}
+</style>
+<header><div class="wrap nav">
+<a class="logo" href="#home">Zestpop<span>✳</span></a>
+<nav><a href="#shop">All flavors</a><a href="#mix">Mix a pack</a><a href="#orders">Receipts</a></nav>
+<a href="#basket" class="pill solid">Basket <b id="count">0</b></a>
+</div></header>
+<main><h1>Zestpop</h1><p>Switch flavors, build a mixed six-pack and check out in a motion-led soda shop.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/zestpop.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
+<footer class="wrap"><a class="logo" href="#home">Zestpop<span>✳</span></a><span>Fictional soda shop · Local demo · No payments</span><a href="https://platprompt.github.io/work/zestpop/">Project notes →</a></footer>
+<script>
+const flavors=[
+ {id:'citrus',name:'Citrus Crush',fruit:'Orange + mandarin',bg:'#ffb745',pop:'#ff5514',deep:'#aa260c',pale:'#ffe47c',flesh:'#ff9616',copy:'A bright hit of mandarin, sweet orange and a little bite of peel.',pair:'Pour over cracked ice and add a twist of orange. Pair it with salty fries and a sunny seat.'},
+ {id:'ruby',name:'Ruby Rush',fruit:'Pink grapefruit + lemon',bg:'#ffa6b8',pop:'#ee295c',deep:'#9b1645',pale:'#ffdcbb',flesh:'#fe6172',copy:'Tart pink grapefruit, mellow lemon and a finish that keeps you guessing.',pair:'Chill the glass, add a generous wedge of pink grapefruit and serve alongside a spicy taco.'},
+ {id:'lime',name:'Lime Loop',fruit:'Lime + yuzu',bg:'#c6e474',pop:'#83c42d',deep:'#377617',pale:'#eff58b',flesh:'#bbdf43',copy:'Sharp lime meets fragrant yuzu in a long, crisp swirl of fizz.',pair:'Try a fresh mint sprig and a squeeze of lime. A crunchy cucumber sandwich makes a fine partner.'}
+];
+const theme=f=>`--bg:${f.bg};--pop:${f.pop};--deep:${f.deep};--pale:${f.pale}`;
+const $=s=>document.querySelector(s);
+const main=$('main');
+let uid=0;
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function segments(f,r){
+ return `<circle r="100" fill="${f.pop}" stroke="${f.deep}" stroke-width="2"/><circle r="95" fill="${f.pale}"/><circle r="89" fill="#fff1ce"/>
+ ${repeat(10,i=>`<g transform="rotate(${i*36})"><path d="M-3-8Q-25-74-23-80Q0-89 23-80Q27-76 3-8Z" fill="${f.flesh}"/><path d="M-17-74 -4-19 -7-76M4-20 17-74 12-76" fill="${f.pop}" opacity=".4"/>
+ ${r?repeat(8,j=>`<ellipse transform="rotate(${-13+j*3.7})" cy="${-62+12*Math.cos(i+j)}" rx="1.5" ry="${10+5*Math.sin(j)}" fill="white" opacity=".3"/>`):''}</g>`)}
+ <circle r="6" fill="#fff1ce"/>`;
+}
+function slice(f,front){
+ const id='fruit'+uid++;
+ return `<div class="fruit ${front?'front':''}" aria-hidden="true"><svg viewBox="-110 -112 220 238"><defs><linearGradient id="${id}"><stop stop-color="${f.pop}"/><stop offset=".38" stop-color="${f.flesh}"/><stop offset="1" stop-color="${f.deep}"/></linearGradient></defs>
+ <path d="M-101 0A101 101 0 0 0 101 0V20A101 101 0 0 1-101 20Z" fill="url(#${id})"/>
+ ${segments(f,true)}<path d="M-78-56Q-37-106 31-90" stroke="white" opacity=".85" stroke-width="3" fill="none"/></svg></div>`
+}
+function can(f,detail=false){
+ const id='can'+uid++;
+ const url=k=>'url(#'+id+k+')';
+ let seed=791;
+ function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+ return `<div class="can"><svg viewBox="0 0 260 532" role="img" aria-label="${f.name} fruit soda, 330 ml">
+ <defs>
+ <linearGradient id="${id}silver">${['#353432','#a39d97','#f8f8f8','#908a86','#d4d3d2','#f8f7f4','#bebaba','#918a87','#6c6865','#4e4845','#efeee9','#74716f'].map((color,i)=>`<stop offset="${i/11}" stop-color="${color}"/>`).join('')}</linearGradient>
+ <linearGradient id="${id}light">${[[0,'#310d09',.52],[.035,'#2f0d08',.13],[.09,'#ffecd9',.18],[.22,'white',.04],[.33,'white',.29],[.41,'white',.1],[.58,'white',0],[.77,'#3b0711',.15],[.92,'#3b0711',.46],[.98,'#fff8e7',.15],[1,'#4b180d',.4]].map(([off,c,a])=>`<stop offset="${off}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>
+ <linearGradient id="${id}shade" x2="0" y2="1"><stop stop-opacity=".74"/><stop offset=".035" stop-color="#fff" stop-opacity=".31"/><stop offset=".092" stop-color="white" stop-opacity="0"/><stop offset=".92" stop-opacity="0"/><stop offset=".97" stop-opacity=".23"/><stop offset="1" stop-opacity=".62"/></linearGradient>
+ <radialGradient id="${id}dew" cx=".35" cy=".23" r=".76"><stop stop-color="#ffffff" stop-opacity=".8"/><stop offset=".22" stop-color="#392207" stop-opacity=".18"/><stop offset=".82" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-opacity=".31"/></radialGradient>
+ <path id="${id}body" d="M28 18Q27 30 13 44Q5 54 5 69V468Q5 485 17 494L26 510Q131 533 234 510L244 494Q255 484 255 468V69Q255 54 247 44Q233 30 232 18Q130 31 28 18Z"/>
+ <clipPath id="${id}clip"><use href="#${id}body"/></clipPath>
+ </defs>
+ <path d="M24 498H236V516C230 534 32 534 24 516Z" fill="${url('silver')}"/>
+ <use href="#${id}body" fill="${f.pop}"/>
+ <g clip-path="${url('clip')}">
+ <path d="M0 74Q138 86 260 74M0 466Q138 486 260 466" fill="none" stroke="#fff6b5" stroke-width="2"/>
+ <text x="130" y="102" text-anchor="middle" font-size="12" font-weight="900" letter-spacing="2.5" fill="#370f18">REAL FRUIT SODA</text>
+ <g transform="rotate(-9 130 260)">
+ <path d="M-30 274Q108 170 280 250L292 340Q127 279-30 356Z" fill="${f.pale}"/>
+ <text x="130" y="197" fill="#350e18" stroke="#350e18" stroke-width="9" paint-order="stroke" text-anchor="middle" font-family="Arial Black,Arial" font-size="77" textLength="230" lengthAdjust="spacingAndGlyphs" letter-spacing="-6" font-weight="1000" font-style="italic">Zestpop</text>
+ <text x="130" y="192" fill="#fff9df" text-anchor="middle" font-family="Arial Black,Arial" font-size="77" textLength="230" lengthAdjust="spacingAndGlyphs" letter-spacing="-6" font-weight="1000" font-style="italic">Zestpop</text>
+ <g transform="translate(128 291) scale(.68)">${segments(f,false)}</g>
+ <path d="M148 230Q173 188 216 218Q189 245 148 230" fill="#1e673b" stroke="#340f19" stroke-width="2"/>
+ <path d="m151 229 47-12" stroke="#c7ff8d" stroke-width="2"/>
+ ${repeat(5,i=>`<path d="M0-15Q1-2 11 0Q1 2 0 15Q-1 2-11 0Q-1-2 0-15Z" fill="#fff8de" transform="translate(${[38,215,225,44,187][i]} ${[214,323,236,356,355][i]})"/>`)}
+ </g>
+ <text x="130" y="409" text-anchor="middle" textLength="199" lengthAdjust="spacingAndGlyphs" font-size="32" font-family="Arial Black,Arial" font-weight="1000" letter-spacing="-1.5" fill="#340f19">${f.name.toUpperCase()}</text>
+ <text x="130" y="434" text-anchor="middle" font-size="14" font-weight="bold" fill="#340f19">${f.fruit}</text>
+ <text x="130" y="463" text-anchor="middle" font-size="11" font-weight="bold" letter-spacing="2" fill="#340f19">330 ML / 11.2 FL OZ</text>
+ <rect width="260" height="532" fill="${url('light')}"/>
+ <rect y="18" width="260" height="499" fill="${url('shade')}"/>
+ ${detail?repeat(205,i=>{const x=7+245*rand(),y=40+445*rand(),r=.5+Math.pow(rand(),3)*3.6;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${r.toFixed(1)})"><ellipse rx="1" ry="1.2" fill="${url('dew')}"/><circle cx="-.32" cy="-.53" r=".2" fill="white" opacity=".87"/></g>`}):''}
+ </g>
+ <path d="M23 10C23 0 237 0 237 10V19C234 31 26 31 23 19Z" fill="${url('silver')}" stroke="#736059" stroke-width="1"/>
+ <ellipse cx="130" cy="10" rx="103" ry="6.5" fill="#cecac4" stroke="#fff" stroke-width="1.5"/>
+ <ellipse cx="130" cy="10" rx="93" ry="4.7" fill="#807d78"/>
+ <ellipse cx="130" cy="10" rx="88" ry="4" fill="#c9c4bf"/>
+ <path d="M115 8h34l4 5h-34Z" fill="#625f5b" stroke="#f2f0ea"/>
+ <path d="M29 20C57 28 204 28 231 20M27 516Q130 536 233 516" stroke="#fff" fill="none" opacity=".59" stroke-width="2"/>
+ </svg></div>`;
+}
+function stage(f){
+ return `<div class="stage"><svg aria-hidden="true" class="orbit" viewBox="0 0 640 390"><g fill="none" stroke="#fff5b9" stroke-width="4"><ellipse cx="320" cy="195" rx="310" ry="116"/>${repeat(16,i=>`<circle cx="${320+290*Math.cos(i*2.4)}" cy="${195+180*Math.sin(i*2.4)}" r="${2+i*.72}" fill="#ffffff50"/>`)}</g><path d="M548 42Q550 82 580 83Q550 84 548 124Q546 84 516 83Q546 82 548 42ZM105 251Q107 295 138 297Q107 299 105 343Q103 299 72 297Q103 295 105 251Z" fill="#fff9da"/></svg>${slice(f,false)}${can(f,true)}${slice(f,true)}</div>`;
+}
+let index=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pause(){
+ document.documentElement.toggleAttribute('data-paused',paused);
+ if($('.pause'))$('.pause').innerHTML=paused?'<b>▶</b>Play motion':'<b>Ⅱ</b>Pause motion';
+}
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{paused=e.matches;pause()});
+const link=(label,to,solid=true)=>`<a class="pill ${solid?'solid':''}" href="#${to}">${label} →</a>`;
+function hero(){
+ const f=flavors[index];
+ document.documentElement.style.cssText=theme(f);
+ $('meta[name="theme-color"]').content=f.bg;
+ return `<div class="copy"><span class="k">Fruit soda · 330 ml</span><div aria-live="polite"><h1>${f.name.split(' ').map(w=>'<span class="word">'+w+'</span>').join(' ')}</h1><p>${f.copy}</p></div><div class="actions">${link('Shop '+f.name,'flavor/'+f.id)}<a class="under" href="#mix">Mix a six</a></div>
+ <div class="switcher"><button class="circle" data-slide="-1" aria-label="Previous flavor">←</button><button class="circle" data-slide="1" aria-label="Next flavor">→</button><span class="k">0${index+1} / 03</span></div></div>${stage(f)}<button class="pause"></button>`;
+}
+function products(shop=false){
+ const tag=shop?'h1':'h2';
+ return `<section class="wrap pad"><div class="line"><${tag}>Pick your fizz.</${tag}><span class="k">6 cans from $18</span></div>
+ <div class="products">${flavors.map(f=>`<a href="#flavor/${f.id}" class="product" style="${theme(f)}">${can(f)}<h3>${f.name}</h3><p>${f.fruit}</p><span class="pill">Choose pack →</span></a>`).join('')}</div></section>`;
+}
+function feature(){
+ return `<section class="feature"><div class="wrap pad split"><div class="pile">${flavors.map(f=>can(f)).join('')}</div><div><span class="k">The mixed six / $20</span><h2>All in one box.</h2><p class="lead">A pair of each for the table, or five of your favorite and a wild card. Pack six cans any way you like.</p>${link('Build my box','mix')}</div></div></section>
+ <section class="wrap split pad"><h2>Before you pop.</h2><div><details open><summary>How big is a pack?</summary><p>Each can holds 330 ml. Choose six or twelve of a single flavor, or put six different picks in a mixed box.</p></details>
+ <details><summary>What’s the best way to serve it?</summary><p>Chill your cans, pour slowly over ice and finish with a fresh slice. Open a flavor page for a pairing idea.</p></details>
+ <details><summary>Can I place a real order?</summary><p>This fictional shop runs in your browser. Try the sample checkout without paying or sharing any personal details. Your basket and receipts stay on this device.</p></details></div></section>`;
+}
+function home(){
+ const tape=repeat(4,()=>'<i>✳</i> FRUIT SODA <i>✳</i> SERVE COLD');
+ return `<section class="home"><div class="hero wrap">${hero()}</div></section><div class="ticker" aria-hidden="true"><div class="tape"><span>${tape}</span><span>${tape}</span></div></div>${products()}${feature()}`;
+}
+const storageKey='zestpop-shop-1';
+let state={basket:[],receipts:[]};
+try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved&&Array.isArray(saved.basket)&&Array.isArray(saved.receipts))state=saved}catch{}
+const back=(label='All flavors',url='shop')=>`<a class="back" href="#${url}">← ${label}</a>`;
+const sum=a=>a.reduce((n,t)=>n+t,0);
+const qty=(n,key,min=1,max=24)=>`<div class="qty"><button class="circle" data-minus="${key}" aria-label="Decrease quantity" ${n<=min?'disabled':''}>-</button><span>${n}</span><button class="circle" data-plus="${key}" aria-label="Increase quantity" ${n>=max?'disabled':''}>+</button></div>`;
+const title=t=>t.mix?'Mixed six':flavors[t.flavor].name;
+const price=t=>t.mix?20:t.size===6?18:32;
+const description=t=>t.mix?t.mix.map((n,i)=>n?n+' × '+flavors[i].name:'').filter(Boolean).join(' · '):t.size+' cans × 330 ml';
+const subtotal=items=>sum(items.map(t=>price(t)*t.qty));
+function save(){
+ $('#count').textContent=sum(state.basket.map(t=>t.qty));
+ try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{$('footer>span').textContent='Storage unavailable. Demo purchases last for this visit.'}
+}
+function product(f){
+ return `<section class="wrap page">${back()}<div class="split" style="${theme(f)}"><div class="sheet">${stage(f)}</div><article><span class="k">${f.fruit} / 330 ml</span><h1>${f.name}</h1><p class="lead">${f.copy}</p>
+ <div class="size">${[6,12].map(n=>`<button data-size="${n}" aria-pressed="${draft.size===n}"><strong>${n} cans</strong>$${n===6?18:32}</button>`).join('')}</div>
+ <div class="actions">${qty(draft.qty,'product')}<button class="pill solid" id="add">Add to basket · $${price(draft)*draft.qty}</button></div>
+ <br><details open><summary>Serving suggestion</summary><p>${f.pair}</p></details>
+ <a class="under" href="#mix">Make a mixed six →</a></article></div></section>`;
+}
+function mixer(){
+ const n=sum(draft.mix);
+ return `<section class="wrap page">${edit>=0?back('Basket','basket'):back()}<h1>${edit>=0?'Edit your six.':'Mix your six.'}</h1><p class="lead">Choose six cans for $20 per box. Use the controls to set the number of each flavor.</p>
+ <div class="mix-grid"><div>${flavors.map((f,i)=>`<div class="mix-row" role="group" aria-label="${f.name}">${can(f)}<div><h3>${f.name}</h3><small>${f.fruit}</small></div>${qty(draft.mix[i],i,0,6-n+draft.mix[i])}</div>`).join('')}
+ <div class="actions"><button class="under" id="pair">Two of each</button><button class="under" id="clear">Start over</button></div></div>
+ <article class="box"><div class="line"><h3>Your box</h3><span role="status">${n} / 6 cans</span></div><div class="slots">${draft.mix.map((count,i)=>repeat(count,()=>'<div class="slot">'+can(flavors[i])+'</div>')).join('')+repeat(6-n,()=>'<div class="slot"></div>')}</div>
+ <button class="pill solid" id="add" ${n===6?'':'disabled'}>${n<6?'Pick '+(6-n)+' more':edit>=0?'Update box':'Add to basket · $20'}</button></article></div></section>`;
+}
+function basket(){
+ return `<section class="wrap page">${back()}<h1>Your basket.</h1>${!state.basket.length?'<p class="lead">Your basket is empty.</p>'+link('Shop flavors','shop'):`<div class="pay"><div>${state.basket.map((t,i)=>`<article class="cart-row">
+ ${can(flavors[t.mix?t.mix.findIndex(n=>n>0):t.flavor])}<div class="cart-item"><h3>${title(t)}</h3><p>${description(t)}</p>
+ ${t.mix?`<a class="under" href="#mix/${i}">Edit mix</a>`:''}<button class="under" data-remove="${i}">Remove</button></div>
+ ${qty(t.qty,i)}<strong>$${price(t)*t.qty}</strong></article>`).join('')}</div>
+ <article class="box"><h3>Basket summary</h3><div class="line"><span>Subtotal</span><strong>$${subtotal(state.basket)}</strong></div>
+ <p>Free pickup or $4 sample delivery. No real charges.</p>${link('Checkout','checkout')}<a class="under" href="#mix">Mix another box</a></article></div>`}</section>`;
+}
+const delivery=['Market kiosk pickup','Beach kiosk pickup','Sample delivery'];
+const fee=method=>method===2?4:0;
+function summary(items,method){
+ return `${items.map(t=>`<div class="line"><div><strong>${t.qty} × ${title(t)}</strong><br><small>${description(t)}</small></div><strong>$${price(t)*t.qty}</strong></div>`).join('')}
+ <div class="line"><span>${delivery[method]}</span><span>$${fee(method)}</span></div><div class="line"><strong>Total · USD</strong><h3>$${subtotal(items)+fee(method)}</h3></div>`;
+}
+function checkout(){
+ return `<section class="page wrap">${back('Basket','basket')}<h1>Checkout.</h1><div class="pay"><article><h3>Choose fulfillment</h3><p class="lead">This is a simulated order. No payment or address is needed. Nothing will be shipped.</p>
+ ${delivery.map((d,i)=>`<label><input type="radio" name="method" value="${i}" ${method===i?'checked':''}>${d} · ${fee(i)?'$4':'Free'}</label>`).join('')}</article>
+ <article class="box"><h3>Order review</h3><div id="summary" aria-live="polite">${summary(state.basket,method)}</div><button class="pill solid" id="order">Place demo order →</button></article></div></section>`;
+}
+function receipts(receipt){
+ return `<section class="wrap page receipt">${receipt?back('Receipts','orders'):back('Home','home')}
+ ${receipt?`<p class="k">Receipt / ZP-${receipt.id}</p><h1>You’re all set.</h1><p class="notice">Demo order saved locally. No charge or fulfillment.</p><article class="box"><h3>${receipt.date}</h3>${summary(receipt.items,receipt.method)}</article>${link('Shop again','shop')}`:
+ `<h1>Receipts.</h1><p class="lead">Your simulated orders in this browser.</p>${state.receipts.map(r=>`<a class="line notice" href="#receipt/${r.id}"><span>ZP-${r.id} · ${r.date}</span><strong>$${subtotal(r.items)+fee(r.method)} →</strong></a>`).join('')||'<p class="lead">No orders yet.</p>'+link('Browse flavors','shop')}`}</section>`;
+}
+let draft,edit=-1,method=0;
+function render(focus=false){
+ const [route,id]=location.hash.slice(1).split('/');
+ const flavor=flavors.findIndex(f=>f.id===id);
+ const order=state.receipts.find(r=>String(r.id)===id);
+ document.body.removeAttribute('data-home');
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('meta[name="theme-color"]').content='#fff7e3';
+ if(route==='shop')main.innerHTML=products(true)+feature();
+ else if(route==='flavor'&&flavor>=0){
+  draft={flavor,size:6,qty:1};edit=-1;main.innerHTML=product(flavors[flavor]);
+ }else if(route==='mix'){
+  edit=state.basket[id]?.mix?+id:-1;
+  draft=edit>=0?structuredClone(state.basket[edit]):{mix:[0,0,0],qty:1};
+  main.innerHTML=mixer();
+ }else if(route==='basket'||(route==='checkout'&&!state.basket.length))main.innerHTML=basket();
+ else if(route==='checkout'){method=0;main.innerHTML=checkout()}
+ else if(route==='orders'||route==='receipt')main.innerHTML=receipts(order);
+ else{document.body.toggleAttribute('data-home',true);main.innerHTML=home()}
+ const h=$('h1');
+ document.title=(document.body.hasAttribute('data-home')?'Fruit soda':h.innerText.replaceAll('\n',' '))+' | Zestpop';
+ pause();
+ if(focus){scrollTo(0,0);h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+main.addEventListener('change',e=>{
+ if(e.target.name==='method'){method=+e.target.value;$('#summary').innerHTML=summary(state.basket,method)}
+});
+main.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b||b.disabled)return;
+ const {slide,minus,plus,size,remove}=b.dataset;
+ const route=location.hash.slice(1).split('/')[0];
+ const target=minus??plus,delta=minus!==undefined?-1:1;
+ if(b.matches('.pause')){paused=!paused;pause();return}
+ if(slide){
+   index=(index+Number(slide)+3)%3;$('.hero').innerHTML=hero();pause();
+   document.querySelector('[data-slide="'+slide+'"]').focus({preventScroll:true});return;
+ }
+ if(b.id==='add'){
+   if(draft.mix&&sum(draft.mix)!==6)return;
+   if(edit>=0)state.basket[edit]=draft;else state.basket.push(draft);
+   save();location.hash='basket';return;
+ }
+ if(b.id==='order'&&state.basket.length){
+   const receipt={id:Date.now().toString(36).toUpperCase(),date:new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),items:state.basket,method};
+   state.receipts.unshift(receipt);state.basket=[];save();location.hash='receipt/'+receipt.id;return;
+ }
+ if(route==='flavor'){
+   if(size)draft.size=+size;
+   if(target==='product')draft.qty+=delta;
+   main.innerHTML=product(flavors[draft.flavor]);
+ }else if(route==='mix'){
+   if(b.id==='pair')draft.mix=[2,2,2];
+   if(b.id==='clear')draft.mix=[0,0,0];
+   if(target!==undefined)draft.mix[target]+=delta;
+   main.innerHTML=mixer();
+ }else if(route==='basket'){
+   if(remove!==undefined)state.basket.splice(+remove,1);
+   if(target!==undefined)state.basket[target].qty+=delta;
+   save();main.innerHTML=basket();
+ }
+ const key=Object.keys(b.dataset)[0];
+ const selector=b.id?'#'+b.id:key?'[data-'+key+'="'+b.dataset[key]+'"]':null;
+ if(selector)$(selector)?.focus({preventScroll:true});
+});
+addEventListener('hashchange',()=>{
+ const update=()=>render(true);
+ if(!paused&&document.startViewTransition)document.startViewTransition(update);
+ else{update();if(!paused)main.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}
+});
+save();render();
+</script>
+</html>

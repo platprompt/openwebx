@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sprig - Plant finder demo | OpenWebX</title>
+<meta name="description" content="Interactive demo. Find plants that suit the light and space you have, then explore the options before choosing.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/sprig/">
+<meta property="og:title" content="Sprig - Plant finder demo | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/sprig/">
+<meta property="og:description" content="Interactive demo. Find plants that suit the light and space you have, then explore the options before choosing.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/sprig.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--paper:#f7f3e6;--ink:#273c2d;--muted:#505f49;--green:#284b38;--rule:#bebfac;--sage:#dce2c8;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,sans-serif}html{scroll-behavior:smooth}img,svg{display:block}.wrap{width:min(1120px,calc(100% - 72px));margin:auto}a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #9b4c2b;outline-offset:4px}.top{min-height:77px;display:flex;justify-content:space-between;align-items:center;gap:19px;border-bottom:1px solid var(--rule)}.brand{display:inline-flex;align-items:center;gap:8px;font:700 33px/.9 var(--serif);letter-spacing:-.075em}.brand svg{width:27px;height:30px}.top nav{display:flex;align-items:center;gap:26px}.top nav>a{font-size:14px}.save-link{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--green);padding:3px 0}.save-link svg{width:14px;height:16px}.top a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}.saved-count{font-size:11px;background:#e5e8d1;padding:1px 5px;min-width:18px;text-align:center}
+main{display:block}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#233528;color:#f9f3e0;min-height:clamp(375px,37vw,550px);display:grid;align-items:center;margin-top:14px}
+.hero-copy{width:min(1120px,calc(100% - 72px));margin:0 auto;position:relative;z-index:2;padding:44px 0 57px}
+.eyebrow{font:700 10px/1.35 Arial,sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#d1d7ae;margin:0 0 19px}
+.hero h1{font:400 clamp(55px,7vw,107px)/.89 var(--serif);letter-spacing:-.076em;margin:0 0 19px;max-width:10ch}
+.hero h1 em{display:block;font-weight:400;color:#e1e4b9}
+.hero-copy p:last-child{max-width:36ch;color:#f0ead6;font-size:15px;margin:0}
+.plate{position:absolute;inset:0;margin:0;z-index:0;background:#26362b}
+.plate img{position:absolute;inset:0 0 0 auto;width:75%;height:100%;object-fit:cover;object-position:center 49%}
+.plate:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#233528 17%,#233528f5 29%,#233528a6 47%,#182a1e1f 72%),linear-gradient(0deg,#17261b9c,transparent 37%);pointer-events:none}
+.plate figcaption{position:absolute;right:max(36px,calc((100vw - 1120px)/2));bottom:42px;background:#f4edda;color:#283d2e;padding:7px 11px;font:italic 13px var(--serif);z-index:1}
+.finder{position:relative;scroll-margin-top:14px;margin-top:-21px;padding:16px 20px 17px;background:#f0eddf;color:var(--ink);display:grid;grid-template-columns:.89fr 1fr 1fr auto;align-items:end;gap:17px;border:1px solid #aeb29c;box-shadow:0 4px 14px #273c2d14;z-index:3}
+.finder h2{font:400 25px/1.05 var(--serif);letter-spacing:-.037em;margin:0 0 8px}
+.finder label{display:block;font-size:11px;font-weight:700;margin-bottom:4px;letter-spacing:.04em}
+.finder select{width:100%;min-height:42px;background:#faf6eb;color:var(--ink);border:1px solid #afb39c;border-radius:0;padding:7px 25px 7px 9px}
+.finder .reset{background:transparent;color:var(--green);border:1px solid #afb39c;min-height:42px;padding:7px 12px}
+.finder .reset:hover{background:#e1e5d1}
+.results{padding:35px 0 52px}
+.result-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.result-head h2{font:400 clamp(29px,4vw,44px)/1 var(--serif);letter-spacing:-.052em;margin:0}
+.result-head p{margin:0;color:var(--muted);font-size:13px}
+.row{display:grid;grid-template-columns:116px minmax(0,1fr) minmax(185px,.8fr) 33px;align-items:center;gap:18px;padding:11px 0;border-bottom:1px solid var(--rule);transition:background .18s}
+.row:hover,.row:focus-visible{background:#eaecdb}
+.row-photo{display:block;background:#dce2cc;height:90px;overflow:hidden}
+.row-photo img{height:100%;width:100%;object-fit:cover;object-position:var(--crop,center);transition:transform .4s}
+.row:hover img,.row:focus-visible img{transform:scale(1.07)}
+.row strong{display:block;font:400 27px/1.1 var(--serif);letter-spacing:-.04em}
+.row em{display:block;font:italic 13px/1.4 var(--serif);color:var(--muted);margin-top:3px}
+.row-traits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row-meta{font-size:13px;color:var(--muted)}
+.row-meta b{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.row-open{justify-self:end;font-size:21px;transition:transform .2s}
+.row:hover .row-open,.row:focus-visible .row-open{transform:translateX(3px)}
+.empty{padding:23px 0;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;padding:18px 0 26px;color:var(--muted);font-size:13px}footer a{font-weight:700}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{width:auto;height:auto;clip-path:none;top:3px;left:5px;background:var(--paper);padding:9px;z-index:3}
+.care{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0;border-block:1px solid var(--rule);padding:10px 0}.care dt{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.12em}.care dd{margin:5px 0 0;color:var(--muted)}.primary{display:block;width:100%;text-align:center;background:var(--green);color:#fff9e9;border:0;padding:12px;font-weight:700}.primary:hover{background:#385c43}
+@media(max-width:720px){
+  .wrap,.hero-copy{width:calc(100% - 32px)}.top{min-height:62px}.top nav{gap:15px}.top nav>a{font-size:13px}
+  .top nav>a,.save-link{min-height:44px;display:inline-flex;align-items:center}
+  .hero{min-height:0;margin-top:0}.hero-copy{padding:37px 7px 68px}.hero h1{font-size:clamp(45px,12vw,79px);margin-bottom:14px}
+  .hero-copy .eyebrow{margin-bottom:12px}.plate img{width:100%;object-position:center 49%}
+  .plate:after{background:linear-gradient(90deg,#182e20f0,#1d3122bc 54%,#17271b45),linear-gradient(0deg,#17261bc0,transparent 38%)}
+  .plate figcaption{font-size:11px;right:16px;bottom:32px;padding:4px 7px}
+  .finder{grid-template-columns:1fr 1fr;gap:9px 11px;align-items:end;padding:12px;margin-top:-16px}.finder h2{grid-column:1/-1;margin:0}
+  .finder .reset{grid-column:1/-1;justify-self:start;min-height:36px;padding:5px 9px}
+  .finder select{font-size:13px;padding-right:14px}
+  .results{padding:24px 0 36px}.row{grid-template-columns:68px minmax(0,1fr) auto 14px;gap:8px}.row-photo{height:66px}
+  .row strong{font-size:21px}.row-traits{display:block}.row-meta{font-size:11px}.row-meta:nth-child(2){display:none}.row-open{font-size:15px}
+}
+@media(max-width:350px){.finder{grid-template-columns:1fr}.finder .reset,.finder h2{grid-column:auto}.row{grid-template-columns:60px minmax(0,1fr) 14px}.row-traits{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+[hidden]{display:none!important}
+.notes{background:var(--sage);padding:clamp(32px,5vw,70px) 0}
+.notes h2,.feature h2,.profile h2{font:400 clamp(32px,4vw,53px)/1 var(--serif);letter-spacing:-.05em;margin:16px 0}
+.notes .eyebrow,.feature .eyebrow,.profile .eyebrow{color:var(--muted)}
+.guide-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.guide-list img{width:100%;aspect-ratio:1.7;object-fit:cover;margin-bottom:18px}
+.guide-list strong{font:400 clamp(25px,2.3vw,36px)/1.05 var(--serif);letter-spacing:-.04em;display:block;margin-top:10px}
+.guide-list a:hover strong,.under:hover{text-decoration:underline;text-underline-offset:5px}
+.under{font-weight:700;display:inline-block;padding:12px 0;color:var(--green)}
+.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,6vw,85px);padding:clamp(32px,5vw,70px) 0}
+.feature img{width:100%;height:clamp(260px,33vw,455px);object-fit:cover;object-position:var(--crop,center)}
+.feature p{max-width:45ch}.profile{min-height:66vh;padding:24px 0 55px}
+.profile h1{font:400 clamp(45px,5vw,74px)/.99 var(--serif);letter-spacing:-.06em;margin:15px 0}
+.profile .latin{font:italic 19px var(--serif);color:var(--muted)}
+.profile .feature{padding-top:17px}.profile .feature img{height:100%;max-height:540px}
+.profile .primary{max-width:350px;margin-top:20px}
+.profile article{display:grid;grid-template-columns:1fr 1.3fr;gap:22px;border-top:1px solid var(--rule);padding:24px 0}
+.profile article h2{font-size:32px;margin:0}.profile article p{font-size:17px;margin:0;max-width:55ch}
+.profile .return{background:transparent;border:0;padding:9px 0;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.profile .links{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--rule)}
+.top nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
+
+@media(max-width:720px){
+ .guide-list,.feature,.profile article{grid-template-columns:1fr}
+ .profile .feature img{height:clamp(205px,55vw,325px)}.profile article{gap:10px}
+ .guide-list{gap:24px}.top{gap:8px}.top nav{gap:12px}footer{flex-wrap:wrap}
+}
+@media(max-width:395px){.top{flex-wrap:wrap;padding-top:12px}.top nav{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#finder">Skip to plant finder</a>
+<header class="wrap top">
+  <a class="brand" href="./index.html" aria-label="Sprig home"><svg viewBox="0 0 28 34" fill="none" aria-hidden="true"><path d="M14 33C14 21 12 15 14 5M14 23C7 24 2 20 2 12c7 0 11 4 12 11Zm0-7C14 7 19 2 26 1c0 8-4 14-12 15Zm0 13c1-7 6-10 12-10-1 7-5 11-12 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Sprig</a>
+  <nav aria-label="Main navigation"><a href="#finder">Plant finder</a><a href="#guides">Care guides</a><a class="save-link" href="#saved" data-view="saved"><svg viewBox="0 0 16 18" fill="none" aria-hidden="true"><path d="M3 2h10v14l-5-4-5 4V2Z" stroke="currentColor" stroke-width="1.5"/></svg>Saved <span class="saved-count" id="saved-count">0</span></a></nav>
+</header>
+<main>
+ <div id="home">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy"><p class="eyebrow">An indoor plant field guide</p><h1 id="title">Find a plant <em>for your space.</em></h1><p>Pick the light in your room and the care you can give. We’ll narrow the field.</p></div>
+    <figure class="plate">
+      <img src="leaf-macro.webp" srcset="leaf-macro-small.webp 540w, leaf-macro.webp 880w" sizes="(max-width:720px) 100vw, 75vw" alt="Close-up of a green monstera leaf showing its veins and natural openings" width="880" height="1320" fetchpriority="high">
+      <figcaption>Monstera · Leaf detail</figcaption>
+    </figure>
+  </section>
+  <form class="wrap finder" id="finder" aria-labelledby="finder-title">
+    <h2 id="finder-title">Match your room</h2>
+    <div><label for="light">Available light</label><select id="light"><option value="">Any light</option><option value="low">Low light</option><option value="medium">Medium indirect</option><option value="bright">Bright indirect</option></select></div>
+    <div><label for="care">Care routine</label><select id="care"><option value="">Any routine</option><option value="easy">Low maintenance</option><option value="regular">Regular attention</option></select></div>
+    <button type="reset" class="reset">Clear filters</button>
+  </form>
+  <section class="wrap results" aria-labelledby="results-title">
+    <div class="result-head"><h2 id="results-title">Your matches</h2><p id="result-count" role="status" aria-atomic="true"></p></div>
+    <div id="results"></div>
+    <noscript>Swiss Cheese Plant · Golden Pothos · Prayer Plant · ZZ Plant · Snake Plant. Enable JavaScript to filter and save plants.</noscript>
+  </section>
+  <section class="notes"><div class="wrap"><span class="eyebrow">The growing library</span><h2>Care begins with a closer look.</h2><div id="home-guides"></div></div></section>
+  <section class="feature wrap"><img src="prayer.webp" alt="Striped prayer plant leaf with water droplets" loading="lazy"><div><span class="eyebrow">Specimen 03 / At dusk</span><h2>The evening shift</h2><p>Watch a prayer plant as daylight fades. Its patterned leaves lift and fold together. Come back in the morning to see the same markings spread wide.</p><a class="under" href="#plant-prayer">Meet the prayer plant →</a></div></section>
+ </div>
+ <section class="profile wrap" id="profile" hidden></section>
+</main>
+<footer class="wrap"><span>Sprig is a portfolio demo. Saved plants stay in this browser.</span><a href="https://platprompt.github.io/work/sprig/">Project notes →</a></footer>
+<script>
+const plants = [
+  {id:'monstera', crop:'38% center', name:'Swiss Cheese Plant', latin:'Monstera deliciosa', lights:['medium','bright'], care:'regular', summary:'A climbing plant with large, split leaves and room to grow.', water:'Water when the top few centimetres of potting mix feel dry.'},
+  {id:'pothos', crop:'center 42%', name:'Golden Pothos', latin:'Epipremnum aureum', lights:['medium','bright'], care:'easy', summary:'A trailing vine with heart-shaped leaves and golden variegation.', water:'Let the top of the mix dry between waterings.'},
+  {id:'prayer', crop:'center 45%', name:'Prayer Plant', latin:'Maranta leuconeura', lights:['medium','bright'], care:'regular', summary:'Striped leaves fold upward in the evening. Keep it out of direct sun.', water:'Keep the mix lightly moist and let excess water drain freely.'},
+  {id:'zz', crop:'49% 38%', name:'ZZ Plant', latin:'Zamioculcas zamiifolia', lights:['low','medium','bright'], care:'easy', summary:'Glossy upright stems make a compact silhouette. Growth is slower in low light.', water:'Let the mix dry well before watering again.'},
+  {id:'snake', crop:'center 34%', name:'Snake Plant', latin:'Dracaena trifasciata', lights:['low','medium','bright'], care:'easy', summary:'Tall, banded leaves suit a narrow floor or shelf footprint.', water:'Allow the mix to dry out between waterings.'}
+];
+const lightLabel = {low:'Low', medium:'Medium', bright:'Bright'};
+const careLabel = {easy:'Low maintenance', regular:'Regular attention'};
+const light = document.querySelector('#light');
+const care = document.querySelector('#care');
+const profile = document.querySelector('#profile');
+const home = document.querySelector('#home');
+const tips = {
+  monstera:['Leave space beside a bright window for the largest leaves to open. Give climbing stems a sturdy support.','New leaves often start out whole. Compare the size of successive leaves before moving your plant to a brighter position.'],
+  pothos:['Set the pot near the edge of a shelf so the vines can hang freely. Turn the pot occasionally to share the light.','If new leaves are small and spaced far apart, move the plant a little closer to the window.'],
+  prayer:['Choose a bright spot behind a sheer curtain, away from hot air vents. Leave space above the leaves for their evening movement.','Check the soil if the leaf margins curl during the day. A dry surface and a light pot together are useful cues to water.'],
+  zz:['Set the pot where its arching stems can spread. It tolerates dim corners, but will grow more quickly in brighter indirect light.','A pale new shoot will darken as it matures. If an older stem yellows while the soil is wet, check the drainage hole.'],
+  snake:['Give upright leaves room above a narrow shelf or floor pot. A heavy container helps balance a tall plant.','A soft leaf base calls for a look at the roots and potting mix. Empty standing water from the saucer before the next check.']
+};
+const guides=[
+ {id:'light',image:'pothos',title:'Read the light',intro:'Walk from the window to your chosen shelf. A few steps can make a surprising difference to the light a leaf receives.',steps:[
+ ['Look for a shadow','At midday, hold your hand above a sheet of paper on the shelf. A dark, sharp shadow suggests direct sun. Move out of the beam before rating the indirect light.'],
+ ['Choose a level','A clear, soft-edged shadow suggests bright indirect light. A faint shadow suggests medium light. Almost no shadow in daylight suggests low light.'],
+ ['Return in the afternoon','Check the spot again when the sun moves. A sheer curtain can soften an afternoon beam. Even low-light plants need some daylight.']]},
+ {id:'water',image:'zz',title:'Before you water',intro:'A calendar is useful for remembering to check your plants. Let the pot tell you when to pick up the watering can.',steps:[
+ ['Check below the surface','Touch the mix a little below the top layer. Match the moisture you feel to the watering note on the plant’s care sheet.'],
+ ['Learn the weight','Lift the pot before watering and again after it drains. The difference gives you a second way to judge moisture next time.'],
+ ['Let the pot drain','Pour slowly across the surface until water reaches the drainage hole. Let the pot finish dripping, then empty the saucer.']]},
+ {id:'pot',image:'snake',title:'A little more room',intro:'Deciding whether to change pots starts with a look below the leaves. Give the roots space without surrounding them with too much damp soil.',steps:[
+ ['Look at the roots','Slide the root ball out gently. A dense mat of circling roots and a pot that dries unusually quickly are clues that the plant needs more space.'],
+ ['Go up one size','Choose a pot just a little wider than the root ball, with a drainage hole. Add fresh mix and keep the plant at its previous depth.'],
+ ['Settle back in','Return the plant to a familiar light level. Check the mix before watering again because a larger pot may dry more slowly.']]}
+];
+function guideList(){
+ return '<div class="guide-list">'+guides.map((g,i)=>`<a href="#guide-${g.id}"><img loading="lazy" src="${g.image}.webp" alt=""><span class="eyebrow">Field note 0${i+1}</span><strong>${g.title} →</strong></a>`).join('')+'</div>';
+}
+document.querySelector('#home-guides').innerHTML=guideList();
+const savedCount = document.querySelector('#saved-count');
+const savedKey = 'sprig-demo-saved-v1';
+let saved = [];
+try {
+  const f=JSON.parse(sessionStorage.getItem('sprig.filters'));
+  if(f){light.value=f.light;care.value=f.care;}
+} catch {}
+try {
+  const data = JSON.parse(localStorage.getItem(savedKey) || '[]');
+  if (Array.isArray(data)) saved = [...new Set(data.filter(id => plants.some(plant => plant.id === id)))];
+} catch {}
+function updateSaved() {
+  savedCount.textContent = saved.length;
+  try { localStorage.setItem(savedKey,JSON.stringify(saved)); } catch {}
+}
+function lightRange(plant) {
+  return lightLabel[plant.lights[0]] + ' to ' + lightLabel[plant.lights.at(-1)].toLowerCase() + ' indirect';
+}
+function row(plant, compact = false) {
+  const traits = '<span class="row-traits"><span class="row-meta"><b>Light</b>' + lightRange(plant) + '</span><span class="row-meta"><b>Care</b>' + careLabel[plant.care] + '</span></span>';
+  return '<a class="row" href="#plant-' + plant.id + '" data-view="plant-' + plant.id + '"><span class="row-photo"><img src="' + plant.id + '-thumb.webp" alt="" width="116" height="90" style="--crop:' + plant.crop + '"></span><span><strong>' + plant.name + '</strong><em>' + plant.latin + '</em></span>' + (compact ? '' : traits) + '<span class="row-open" aria-hidden="true">→</span></a>';
+}
+function updateResults() {
+  try { sessionStorage.setItem('sprig.filters',JSON.stringify({light:light.value,care:care.value})); } catch {}
+  const matches = plants.filter(plant => (!light.value || plant.lights.includes(light.value)) && (!care.value || plant.care === care.value));
+  document.querySelector('#result-count').textContent = matches.length + (matches.length === 1 ? ' plant' : ' plants');
+  document.querySelector('#results').innerHTML = matches.length ? matches.map(plant => row(plant)).join('') : '<p class="empty">No plants match both filters. Try a different light level or care routine.</p>';
+}
+const sections=items=>items.map(([title,text])=>`<article><h2>${title}</h2><p>${text}</p></article>`).join('');
+const back='<button class="return" type="button">← Back</button>';
+const links='<div class="links"><a class="under" href="#finder">Find a plant →</a><a class="under" href="#guides">All care guides →</a></div>';
+function renderRoute(focus=true){
+  const view=location.hash.slice(1);
+  const plant=plants.find(p=>view==='plant-'+p.id);
+  const guide=guides.find(g=>view==='guide-'+g.id);
+  const detail=!!(plant||guide||view==='saved'||view==='guides');
+  home.hidden=detail;
+  profile.hidden=!detail;
+  document.querySelectorAll('.top nav a').forEach(a=>{
+    if(a.hash===(guide?'#guides':location.hash))a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  if(!detail){
+    profile.innerHTML='';
+    document.title='Sprig - The indoor plant finder';
+    if(view==='finder')document.querySelector('#finder').scrollIntoView({behavior:'instant'});
+    return;
+  }
+  if(plant){
+    const [place,watch]=tips[plant.id];
+    profile.innerHTML=back+`<div class="feature"><img src="${plant.id}.webp" alt="${plant.name}" style="--crop:${plant.crop}"><div>
+      <span class="eyebrow">Specimen 0${plants.indexOf(plant)+1} / Care sheet</span><h1>${plant.name}</h1><p class="latin">${plant.latin}</p><p>${plant.summary}</p>
+      <dl class="care"><div><dt>Light</dt><dd>${lightRange(plant)}</dd></div><div><dt>Care</dt><dd>${careLabel[plant.care]}</dd></div></dl>
+      <button type="button" class="primary" id="toggle-save"></button>
+      <a class="under" href="#saved">View saved plants →</a></div></div>`
+      +sections([['Where to put it',place],['When to water',plant.water],['What to watch',watch]])+links;
+    const button=document.querySelector('#toggle-save');
+    function updateButton(){
+      const isSaved=saved.includes(plant.id);
+      button.textContent=isSaved?'Remove from saved plants':'Save plant';
+      button.setAttribute('aria-pressed',String(isSaved));
+    }
+    button.onclick=()=>{
+      saved=saved.includes(plant.id)?saved.filter(id=>id!==plant.id):[...saved,plant.id];
+      updateSaved();
+      updateButton();
+    };
+    updateButton();
+  }else if(view==='saved'){
+    profile.innerHTML=back+'<h1>Saved plants</h1><p>Your collection stays in this browser. Open a care sheet to remove a plant.</p>'+
+      (saved.length?saved.map(id=>row(plants.find(p=>p.id===id))).join(''):'<p class="empty">No plants saved yet. Choose a plant in the finder and select Save plant.</p>')+links;
+  }else if(guide){
+    profile.innerHTML=back+`<div class="feature"><img src="${guide.image}.webp" alt="${plants.find(p=>p.id===guide.image).name}"><div>
+      <span class="eyebrow">Field note 0${guides.indexOf(guide)+1}</span><h1>${guide.title}</h1><p>${guide.intro}</p>
+      <a class="under" href="#plant-${guide.image}">Open the ${plants.find(p=>p.id===guide.image).name} care sheet →</a></div></div>`+sections(guide.steps)+links;
+  }else{
+    profile.innerHTML=back+'<h1>Care guides</h1><p>Three practical notes for choosing a spot, checking moisture and moving up a pot size.</p>'+guideList()+'<a class="under" href="#finder">Browse plants →</a>';
+  }
+  profile.querySelector('.return').onclick=()=>{
+    if(history.state?.sprigView)history.back();
+    else location.hash=guide?'guides':'finder';
+  };
+  document.title=profile.querySelector('h1').textContent+' | Sprig';
+  if(focus){
+    const h=profile.querySelector('h1');
+    h.tabIndex=-1;
+    h.focus({preventScroll:true});
+  }
+  scrollTo({top:0,behavior:'instant'});
+}
+document.querySelector('#finder').addEventListener('change',updateResults);
+document.querySelector('#finder').addEventListener('reset',()=>setTimeout(updateResults,0));
+document.querySelector('#finder').addEventListener('submit',event=>event.preventDefault());
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.classList.contains('skip'))return;
+  event.preventDefault();
+  if(link.hash!==location.hash)history.pushState({sprigView:true},'',link.hash);
+  renderRoute();
+});
+window.addEventListener('hashchange',()=>renderRoute());
+updateSaved();
+updateResults();
+renderRoute(false);
+</script>
+</body>
+</html>

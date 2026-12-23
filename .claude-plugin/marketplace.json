@@ -9,8 +9,8 @@
     {
       "name": "openwebx",
       "source": "./plugins/openwebx",
-      "description": "Turn any content into a premium interactive 3D web experience in any theme, with pop-up art direction, a tested runtime kit and browser QA.",
-      "version": "0.2.0",
+      "description": "Build websites and web apps with Web Studio or create interactive 3D stories from supplied content with Create.",
+      "version": "0.3.0",
       "author": {
         "name": "BIQDADDY"
       },

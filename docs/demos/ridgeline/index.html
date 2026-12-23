@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#152e25">
+<title>Ridgeline - Trail planner demo | OpenWebX</title>
+<meta name="description" content="Interactive demo. Compare trails, reorder a weekend itinerary and save a packing checklist.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/ridgeline/">
+<meta property="og:title" content="Ridgeline - Trail planner demo | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/ridgeline/">
+<meta property="og:description" content="Interactive demo. Compare trails, reorder a weekend itinerary and save a packing checklist.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/ridgeline.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--pine:#152e25;--moss:#516149;--sand:#faf7ef;--orange:#ffad51;--red:#974213;--line:#c7cbbd;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--pine);font:16px/1.55 system-ui,sans-serif}a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}button,select,input[type=checkbox]{cursor:pointer}button{padding:0;background:none;border:none}button:disabled{cursor:default;opacity:.45}h1,h2,h3,p,figure,ol{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.055em;line-height:1.02}h1{font-size:clamp(52px,6.6vw,100px)}h2{font-size:clamp(40px,5vw,77px)}h3{font-size:clamp(27px,2.6vw,42px)}
+:focus-visible{outline:3px solid #1687c1;outline-offset:4px}.wrap{width:min(1240px,90%);margin:auto}.flex,nav,.brand,.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.flex{justify-content:space-between}header,footer{background:var(--pine);color:var(--sand)}header .wrap{min-height:86px;padding:14px 0}body:has(.hero) header{position:absolute;top:0;left:0;right:0;z-index:2;background:transparent}body:has(.hero) header .wrap{border-bottom:1px solid #ffffff52}.brand{font-size:27px;letter-spacing:-.055em;font-weight:750;gap:9px}.brand svg{width:46px;color:var(--orange)}nav{font-size:14px;gap:31px;font-weight:650}nav a:hover,nav a[aria-current],header>a:hover{color:var(--orange)}.btn{font-size:15px;font-weight:700;display:inline-flex;justify-content:center;align-items:center;gap:16px;background:var(--pine);color:white;border:1px solid var(--pine);padding:13px 23px;min-height:48px;border-radius:4px}.btn:hover:not(:disabled){background:#38513a}.btn.gold{background:var(--orange);color:var(--pine);border-color:var(--orange)}.btn.gold:hover{background:#ffca84}.btn.alt{background:transparent;color:var(--pine)}.btn.alt:hover{background:#e3e8d9}.link{font-weight:650;text-decoration:underline;text-underline-offset:5px;font-size:15px}.link:hover,.card h3 a:hover{color:var(--red)}
+.hero{min-height:clamp(660px,55vw,865px);position:relative;isolation:isolate;display:grid;align-items:center;text-align:center;color:var(--sand);background:var(--pine);padding:144px 0 160px}.hero img,.hero::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hero::after{content:"";background:linear-gradient(#0a211cbb,#11262091 42%,#081b18ac 90%);z-index:-1}.hero h1{font-size:clamp(82px,9.8vw,160px);line-height:.87;font-weight:400;margin:28px 0}.hero h1 em{color:#ffe4b9}.hero p:not(.eyebrow){max-width:435px;margin:0 auto 26px;font-size:18px;text-wrap:balance}.eyebrow,.tag,.index{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.115em;text-transform:uppercase;color:var(--red)}.eyebrow{margin-bottom:16px}.hero .eyebrow,.feature .eyebrow{color:#ffcf8c}.hero .eyebrow{letter-spacing:.2em}.waypoint{position:absolute;bottom:25px;left:0;right:0;border-top:1px solid #ffffff57;padding-top:19px;text-align:left}.waypoint svg{margin:0;width:156px;height:42px;color:var(--orange)}.waypoint .index{color:var(--sand)}.waypoint a{font-size:15px;font-weight:700}
+main{min-height:76vh}.section{padding:clamp(48px,5.5vw,90px) 0}.lead{font-size:18px;max-width:56ch;color:var(--moss);margin:19px 0 26px}.actions{gap:14px;margin-top:24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:36px}.frame{display:block;aspect-ratio:1.23;overflow:hidden}.frame img,.feature img,.detail img{display:block;width:100%;height:100%;object-fit:cover}.frame img{transition:transform .35s}.frame:hover img{transform:scale(1.05)}.card .eyebrow{margin:19px 0 9px}.metrics{display:flex;gap:13px;flex-wrap:wrap;border-block:1px solid var(--line);padding:14px 0;margin:18px 0;font-size:14px;font-weight:650}.card .flex{gap:10px}.card .link{min-height:41px;display:inline-flex;align-items:center}.feature,.detail,.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.feature{background:var(--pine);color:var(--sand);gap:0}.feature>div{padding:clamp(36px,6vw,100px)}.feature figure,.detail figure{position:relative;height:100%;min-height:450px}.feature img,.detail img{position:absolute;inset:0}.feature .lead{color:#d4dfd5}.feature .btn{margin-top:21px}.profile{display:block;width:100%;height:90px;color:var(--red);background:linear-gradient(#0000 97%,#928f7c30 97%) 0 0/100% 25%;margin:28px 0 10px}.feature .profile{color:var(--orange)}.feature .tag{color:var(--sand)}
+.split{align-items:start}.list{padding:0;list-style:none}.list li{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:58px 1fr;gap:12px}.list .index{padding-top:6px}.list p{color:var(--moss);margin-top:9px}.list h3{font-size:28px}.filters,.box{padding:24px;background:#e9ebdf;margin:28px 0}.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;align-items:end;gap:16px}label{display:block;font-size:14px;font-weight:700}select,input[type=search]{width:100%;min-width:0;background:var(--sand);padding:11px;border:1px solid #8c9887;border-radius:4px;margin-top:7px;font-size:16px;font-weight:400}.detail{margin:28px 0 55px}.narrow{max-width:820px}.box .flex{margin-top:16px}.box h3{margin-bottom:12px}
+.pack{padding:17px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;cursor:pointer;font-size:17px;font-weight:550}.pack input{width:22px;height:22px;accent-color:var(--pine)}.pack:has(:checked){text-decoration:line-through;color:var(--moss)}progress{width:100%;height:14px;accent-color:var(--pine)}footer{padding:34px 0;font-size:13px}footer a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.grid{gap:14px}.card h3{font-size:26px}.card .metrics{gap:8px;font-size:13px}.filters{grid-template-columns:1fr 1fr}nav{gap:15px}.brand{font-size:24px}.brand svg{width:37px}.detail,.split{gap:4vw}}
+@media(max-width:760px){header .wrap{gap:7px}nav{order:3;width:100%;justify-content:space-between;gap:12px;padding:7px 0}.hero{padding-top:183px}.hero h1{font-size:12.6vw}.hero p:not(.eyebrow){font-size:16px}.waypoint svg{display:none}.grid,.detail,.split,.feature{grid-template-columns:1fr;gap:32px}.frame{aspect-ratio:1.56}.feature{gap:0}.feature figure,.detail figure{min-height:0;aspect-ratio:1.42}.feature>div{padding:38px 5%}.card h3{font-size:35px}.metrics{margin:14px 0}.card .metrics{font-size:15px;gap:14px}.lead{font-size:16px}.detail{margin-bottom:35px}.list li{grid-template-columns:45px 1fr}}
+@media(max-width:530px){.filters{grid-template-columns:1fr}.hero h1{font-size:13.8vw}.waypoint{gap:8px;bottom:18px}.waypoint .index{font-size:10px}.waypoint a{font-size:14px}.box,.filters{padding:17px}header .btn{padding:8px 13px;min-height:40px}.hero{min-height:620px;padding-bottom:132px}.hero .eyebrow{font-size:11px}.brand{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap flex">
+<a href="#home" class="brand" aria-label="Ridgeline home"><svg viewBox="0 0 50 36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 31 20 4l17 27H2zm11 0 7-11 8 11m0-17 6-7 14 24H37"/></svg>Ridgeline</a>
+<nav aria-label="Main"><a href="#trails">Trails</a><a href="#saved">Saved</a><a href="#packing">Packing list</a></nav>
+<a class="btn gold" href="#trip">My trip →</a></div></header>
+<main id="app"><h1>Ridgeline</h1><p>Compare trails, reorder a weekend itinerary and save a packing checklist.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/ridgeline.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
+<footer><div class="wrap flex"><span>Fictional trails and distances. For demo use only. Do not use for navigation.</span><a href="https://platprompt.github.io/work/ridgeline/">Ridgeline project →</a></div></footer>
+<script>
+const trails=[
+ {id:'one',name:'Cedar Valley',place:'Timber Basin',level:'Moderate',km:8.4,min:180,gain:410,alt:'A mountain valley covered in evergreen forest',line:'0,66 22,60 49,63 85,45 112,53 154,32 178,37 220,9 245,30 264,25 294,51 338,56 375,68 400,66',desc:'A loop through a stand of tall cedars, with a long, open view at the high point. The forest closes in again as the trail drops back toward the water.',stops:[['0.0','Cedar bridge','A timber crossing at the start of the loop frames the river below.'],['4.6','Valley overlook','The trees give way to a broad sweep of green hills.'],['8.4','Mill pond','Still water marks the final stretch back to the bridge.']]},
+ {id:'two',name:'Granite Crown',place:'North Range',level:'Challenging',km:12.6,min:330,gain:920,alt:'Hikers crossing a rocky alpine trail',line:'0,72 31,63 45,65 80,38 121,48 140,35 187,25 204,6 231,18 243,9 260,30 290,23 342,54 374,59 400,72',desc:'An exposed ribbon of granite runs between two high bowls. The long climb opens onto a narrow crest with layers of blue ridges on the horizon.',stops:[['0.0','Quarry gate','The track begins beside a low wall of cut stone.'],['6.4','Crown saddle','Two rocky summits rise on either side of the high pass.'],['12.6','Quarry gate','The return follows the same broad basin back to the gate.']]},
+ {id:'three',name:'Stillwater Bay',place:'Lake District',level:'Easy',km:4.2,min:75,gain:65,alt:'Lakeside village and boathouses beneath the mountains',line:'0,68 25,64 50,67 86,62 100,52 122,57 168,50 190,62 218,64 270,56 298,62 343,53 375,68 400,68',desc:'A lakeside stroll past weathered boathouses and the quiet end of the harbor. A gentle rise above the village gives a wide view of the bay.',stops:[['0.0','Old wharf','Wooden boats line the shore at the village landing.'],['2.1','Orchard rise','A low knoll overlooks the lake and the roofs below.'],['4.2','Harbor walk','The path ends at the row of painted boathouses.']]}
+];
+const kit=['Day pack','Water bottle','Packed lunch','Trail notes','Rain shell','Warm layer','Sun hat','Camera'];
+const app=document.querySelector('#app'),key='ridgeline-v1';
+const trail=id=>trails.find(t=>t.id===id);
+let state={saved:[],trip:[],packed:[]};
+try{
+ const data=JSON.parse(localStorage.getItem(key));
+ if(data){
+  for(const k of ['saved','trip'])state[k]=[...new Set(data[k])].filter(trail);
+  state.packed=kit.filter(x=>data.packed.includes(x));
+ }
+}catch{}
+function store(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+const duration=n=>Math.floor(n/60)+'h'+(n%60?' '+n%60+'m':'');
+const photo=t=>`<img src="./${t.id}.webp" alt="${t.alt}">`;
+const profile=t=>`<svg class="profile" viewBox="0 0 400 80" preserveAspectRatio="none" role="img" aria-label="Illustrative elevation profile, ${t.gain} meters ascent"><polygon points="0,80 ${t.line} 400,80" fill="currentColor" opacity=".12"/><polyline points="${t.line}" stroke="currentColor" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
+const metrics=t=>`<div class="metrics"><span>${t.km} km</span><span>+${t.gain} m</span><span>${duration(t.min)}</span><span>${t.level}</span></div>`;
+const saveBtn=t=>`<button class="link" aria-pressed="${state.saved.includes(t.id)}" data-save="${t.id}">${state.saved.includes(t.id)?'Unsave':'Save trail'}</button>`;
+const addBtn=t=>state.trip.includes(t.id)?'<a class="btn" href="#trip">View in My trip →</a>':`<button class="btn" data-add="${t.id}">Add to trip +</button>`;
+const empty=msg=>`<p class="lead">${msg}</p><a class="btn" href="#trails">Browse trails →</a>`;
+function cards(list){
+ return `<div class="grid">${list.map(t=>`<article class="card"><a class="frame" href="#guide/${t.id}">${photo(t)}</a><p class="eyebrow">${t.place}</p><h3><a href="#guide/${t.id}">${t.name}</a></h3>${metrics(t)}<div class="flex"><a href="#guide/${t.id}" class="link">Route guide →</a>${saveBtn(t)}</div></article>`).join('')}</div>`;
+}
+function list(rows){
+ return `<ol class="list">${rows.map(([n,title,copy])=>`<li><span class="index">${n}</span><div><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}</ol>`;
+}
+function home(){
+ return `<section class="hero">${photo(trails[0])}<div class="wrap"><p class="eyebrow">A pocket guide to the highlands</p><h1>Out past<br><em>the ordinary.</em></h1><p>Find a trail, shape your itinerary and pack for a few days in the mountains.</p><a class="btn gold" href="#trails">Explore trails →</a></div>
+ <div class="wrap flex waypoint"><a href="#guide/one">01 / Cedar Valley →</a><span class="index">8.4 km · 410 m ascent</span>${profile(trails[0])}</div></section>
+ <section class="wrap section"><p class="eyebrow">Route collection / 01 - 03</p><div class="flex"><h2>Choose your terrain.</h2><a class="link" href="#trails">Search all trails →</a></div>${cards(trails)}</section>
+ <section class="feature"><figure>${photo(trails[1])}</figure><div><p class="eyebrow">Trail in focus / North Range</p><h2>Above the trees<br>on Granite Crown.</h2><p class="lead">${trails[1].desc}</p>${profile(trails[1])}<div class="flex tag"><span>12.6 km</span><span>+920 m</span><span>5h 30m</span></div><a class="btn gold" href="#guide/two">See the route →</a></div></section>
+ <section class="wrap section split"><div><p class="eyebrow">A weekend away</p><h2>Two days,<br>two landscapes.</h2><p class="lead">Pair a forest loop with a slower morning by the water. Add both walks to a new itinerary, then set your own order.</p><div class="actions">${state.trip.length?'<a class="btn" href="#trip">Continue my trip →</a>':'<button class="btn" data-weekend>Use this weekend plan →</button>'}<a class="link" href="#packing">Packing list</a></div></div>
+ ${list([['01','Cedar Valley','8.4 km · A morning under the canopy and an afternoon at the mill pond.'],['02','Stillwater Bay','4.2 km · An easy walk along the shore before lunch by the wharf.']])}</section>`;
+}
+function guide(t){
+ return `<a class="link" href="#trails">← Trail finder</a><div class="detail"><figure>${photo(t)}</figure><div><p class="eyebrow">${t.place}</p><h1>${t.name}</h1>${metrics(t)}<p>${t.desc}</p><div class="actions">${addBtn(t)}${saveBtn(t)}</div></div></div>
+ <div class="split"><div><p class="eyebrow">Elevation / +${t.gain} m</p><h2>Route notes</h2>${profile(t)}<p>Illustrative profile · Fictional route, not for navigation.</p></div>${list(t.stops.map(([n,t,d])=>[n+' km',t,d]))}</div>`;
+}
+function trip(){
+ const days=state.trip.map(trail);
+ const sum=key=>days.reduce((n,t)=>n+t[key],0);
+ if(!days.length)return empty('Choose one trail per day. Add a route from its guide or start with our weekend plan.')+'<div class="actions"><button class="link" data-weekend>Use the two-day plan →</button></div>';
+ return `<p class="lead">One trail per day. Changes are saved on this device.</p><div class="metrics"><span>${days.length} ${days.length===1?'day':'days'}</span><span>${sum('km').toFixed(1)} km</span><span>+${sum('gain')} m</span><span>${duration(sum('min'))}</span></div>
+ ${days.map((t,i)=>`<article class="box"><p class="eyebrow">Day 0${i+1} / ${t.place}</p><h3><a href="#guide/${t.id}">${t.name} →</a></h3>${metrics(t)}
+ <div class="flex"><div class="actions" style="margin:0">${i>0?`<button class="link" data-move="-1" data-index="${i}">Move earlier</button>`:''}${i<days.length-1?`<button class="link" data-move="1" data-index="${i}">Move later</button>`:''}</div><a class="link" href="#remove/${t.id}">Remove</a></div></article>`).join('')}
+ <div class="actions"><a class="btn" href="#packing">Packing list (${state.packed.length}/${kit.length}) →</a>${days.length<trails.length?'<a class="link" href="#trails">Add another day +</a>':''}</div>`;
+}
+let query='',level='',lengthLimit='';
+function update(){
+ const matches=trails.filter(t=>(t.name+' '+t.place).toLowerCase().includes(query.toLowerCase().trim())&&(!level||t.level===level)&&(!lengthLimit||t.km<=Number(lengthLimit)));
+ document.getElementById('count').textContent=matches.length+(matches.length===1?' trail':' trails');
+ document.getElementById('results').innerHTML=matches.length?cards(matches):'<p class="lead">No trails match. Change the distance or clear the filters.</p>';
+}
+function render(move=false){
+ const [route,id]=(location.hash.slice(1)||'home').split('/'),t=trail(id);
+ const page=(title,copy,narrow=false)=>`<section class="wrap section ${narrow?'narrow':''}"><h1>${title}</h1>${copy}</section>`;
+ const active=route==='guide'?'trails':route==='remove'?'trip':route;
+ document.querySelectorAll('header a').forEach(a=>{
+  if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  if(a.hash==='#saved')a.textContent='Saved'+(state.saved.length?' ('+state.saved.length+')':'');
+ });
+ if(route==='home')app.innerHTML=home();
+ else if(route==='trails'){
+  app.innerHTML=page('Trail finder',`<div class="filters"><label>Trail or region<input type="search" id="query" placeholder="Search trails" maxlength="50" autocomplete="off"></label><label>Difficulty<select id="level"><option value="">All levels</option><option>Easy</option><option>Moderate</option><option>Challenging</option></select></label><label>Maximum distance<select id="length"><option value="">Any distance</option><option value="5">5 km</option><option value="10">10 km</option><option value="15">15 km</option></select></label><button class="btn alt" data-reset>Clear filters</button></div><p class="eyebrow" id="count" role="status"></p><div id="results"></div>`);
+  app.querySelector('#query').value=query;app.querySelector('#level').value=level;app.querySelector('#length').value=lengthLimit;update();
+ }else if(route==='guide'&&t)app.innerHTML=`<section class="section wrap">${guide(t)}</section>`;
+ else if(route==='saved')app.innerHTML=page('Saved trails',state.saved.length?cards(state.saved.map(trail)):empty('Select Save trail on any route to keep it here.'));
+ else if(route==='trip')app.innerHTML=page('My trip',trip(),true);
+ else if(route==='remove'&&t&&state.trip.includes(id))app.innerHTML=page('Remove this day?',`<p class="lead">Remove ${t.name} from your itinerary? Your saved trails and packing list will stay as they are.</p><div class="actions"><a class="btn" href="#trip">Keep day</a><button class="link" data-remove="${t.id}">Confirm removal</button></div>`,true);
+ else if(route==='packing')app.innerHTML=page('Packing list',`<p class="lead">A sample checklist for your trip. Tick items as you pack. Your progress stays in this browser.</p>
+ <div class="box"><strong role="status" id="progress">${state.packed.length} of ${kit.length} packed</strong><progress aria-label="Packed items" value="${state.packed.length}" max="${kit.length}"></progress></div>
+ ${kit.map((item,i)=>`<label class="pack"><input type="checkbox" data-item="${i}" ${state.packed.includes(item)?'checked':''}>${item}</label>`).join('')}<div class="actions"><a class="btn" href="#trip">View my trip →</a>${state.packed.length?'<a class="link" href="#clear">Reset checklist</a>':''}</div>`,true);
+ else if(route==='clear')app.innerHTML=page('Reset checklist?',`<p class="lead">Uncheck all packed items and keep your itinerary.</p><div class="actions"><a href="#packing" class="btn">Keep progress</a><button class="link" data-clear>Reset items</button></div>`,true);
+ else app.innerHTML=page('Page unavailable','<div class="actions"><a class="btn" href="#home">Return home →</a></div>');
+ document.title='Ridgeline - '+(route==='home'?'Trail guide and trip planner':app.querySelector('h1').textContent);
+ if(move){scrollTo(0,0);const heading=app.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+app.addEventListener('input',e=>{
+ if(e.target.closest('.filters')){
+  query=app.querySelector('#query').value;level=app.querySelector('#level').value;lengthLimit=app.querySelector('#length').value;update();
+ }
+ if(e.target.matches('[data-item]')){
+  const i=e.target.dataset.item;
+  state.packed=kit.filter((_,j)=>app.querySelector(`[data-item="${j}"]`).checked);
+  store();render();app.querySelector(`[data-item="${i}"]`).focus({preventScroll:true});
+ }
+});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const {save,add,remove,move,index,weekend,reset,clear}=b.dataset;
+ if(save){
+  state.saved=state.saved.includes(save)?state.saved.filter(id=>id!==save):state.saved.concat(save);
+  store();render();(app.querySelector(`[data-save="${save}"]`)||app.querySelector('a'))?.focus({preventScroll:true});
+ }else if(add||weekend!==undefined){
+  state.trip=add?[...new Set([...state.trip,add])]:['one','three'];store();
+  if(location.hash==='#trip')render(true);else location.hash='trip';
+ }else if(remove){
+  state.trip=state.trip.filter(id=>id!==remove);store();location.replace('#trip');
+ }else if(move){
+  const i=Number(index),j=i+Number(move);
+  [state.trip[i],state.trip[j]]=[state.trip[j],state.trip[i]];
+  store();render();app.querySelectorAll('article h3 a')[j]?.focus();
+ }else if(reset!==undefined){query=level=lengthLimit='';render();app.querySelector('#query').focus()}
+ else if(clear!==undefined){state.packed=[];store();location.replace('#packing')}
+});
+addEventListener('hashchange',()=>render(true));render();
+</script>
+</body>
+</html>
