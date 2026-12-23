@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margin | AI writing workspace demo</title>
+<meta name="description" content="Turn sample notes into an editable outline, compare versions and download a draft with a local simulation.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/margin/">
+<meta property="og:type" content="website"><meta property="og:title" content="Margin | AI writing workspace demo">
+<meta property="og:description" content="Turn sample notes into an editable outline, compare versions and download a draft with a local simulation."><meta property="og:url" content="https://platprompt.github.io/openwebx/demos/margin/">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/margin.webp">
+<link rel="stylesheet" href="./style.css">
+</head><body><nav><a class="logo" href="./"><i></i>Margin</a><div><a href="#history">History</a><a href="#settings">Settings</a><a href="#help">Help</a></div></nav><main><aside><button id="new" class="primary">+ New draft</button><p><small>Saved drafts</small></p><div id="history"></div></aside>
+<section><div id="editor"><small>Writing desk / Local simulation</small><h1>What’s on <em>your mind?</em></h1><p>Organize your notes into a draft. This demo uses local text rules, with no live AI.</p>
+<label for="source">Source notes</label><textarea id="source" maxlength="5000" placeholder="Write a few sentences, or choose a sample below."></textarea>
+<div class="row"><select aria-label="Output format" id="format"><option>Outline</option><option>Short summary</option><option>Action list</option></select><button id="run" class="primary">Prepare draft →</button></div>
+<div class="grid" id="samples"><button><small>01</small><b>Product update</b></button><button><small>02</small><b>Field report</b></button><button><small>03</small><b>Team notes</b></button></div>
+<div id="result" hidden><h2>Review the draft</h2><label for="output">Edit before saving</label><textarea id="output" maxlength="6000"></textarea><div class="row"><button id="save" class="primary">Save version</button><button id="compare">Compare previous</button><button id="download">Download text ↓</button></div><pre id="previous" hidden></pre></div></div>
+<div id="settings" hidden><h2>Draft settings</h2><label for="count">Sentences in a summary</label><select id="count"><option>1</option><option selected>2</option><option>3</option></select><p>Saved on this device. Source notes stay in this browser.</p><a class="btn" href="#editor">Back to draft</a></div>
+<div id="help" hidden><h2>How Margin works</h2><p>Start with notes. The outline numbers the sentences. A summary keeps the first sentences. An action list adds checkboxes. Review every line before saving.</p><p>Choose a saved draft to restore its latest version. Compare shows the previous saved text. New draft clears unsaved changes after confirmation. No content is sent anywhere.</p><a class="btn" href="#editor">Return to writing</a></div>
+<p role="status"></p></section></main><footer>Local simulation · No model or API calls<a href="https://platprompt.github.io/work/margin/">Project notes →</a></footer><script src="app.js"></script></body></html>

@@ -39,6 +39,12 @@ Choose the applicable path and extend it to the brief.
 
 Before delivery, open deep links, use Back, refresh a result, test invalid input and check keyboard, narrow screens and each action. Distinguish sample behavior from live integrations. Match the prompt and preview to the implementation. For PlatPrompt examples use a plain hyphen in titles and interface copy.
 
+## Prove completeness
+
+Before building, record each path with its audience, entry link, prerequisite, success action, recovery, search visibility and proof. Preserve approved page counts by nesting steps in states where appropriate. Track inaccessible or excluded pages separately. For every historical defect keep a minimal failing example and a repeatable test. Change one assumption per counterexample. Test a second tab with stale stock, disabled storage, a revoked role or an occupied booking slot where applicable. A direct URL that falls back to the homepage does not prove the requested view works.
+
+Use one source for the page inventory. Reuse one content model across list, detail, confirmation and return views. For many independent briefs, pass a JSON array to scripts/scope.py --batch. Compare batch and individual results. Measure elapsed time, repeated work and file sizes against the same input before claiming savings.
+
 ## Choose the deliverable
 
 - Prompt only → return one self-contained copyable block. Include the actual design decisions and one failure case. Do not modify files.
@@ -66,6 +72,8 @@ Read [export](references/export.md). Put the content fragment in `body.html`, sc
 `python scripts/export.py SOURCE NEW_FOLDER --title "Page name" --lang th` from this skill
 directory with the page language. Open the resulting index offline and test the main action.
 Check two embeds together. Name any target that needs live import testing.
+
+For a reviewed static site with multiple files, use the [CMS handoff guide](references/cms.md). Pass --site-url with the actual approved HTTPS directory. The exported site/ folder must be hosted there for the CMS frame to work. Do not use an iframe as the primary search content. For native editing, start with cms/pages.json, add client-rendered states, map real CMS fields and test the installed template separately. Confirm whether the owner needs field-level editing before selecting a delivery. Keep both guides in the ZIP.
 
 For existing full-stack apps preserve the runnable project and provide startup steps.
 Export only independently usable sections. Keep auth, checkout, persistence and secrets on the server.

@@ -164,7 +164,16 @@ function orderPage(o){
  <p class="lead">${when(o)}</p><ol class="steps">${labels.map((s,i)=>`<li ${i===o.stage?'aria-current="step"':''}>${i+1}. ${s}</li>`).join('')}</ol>
  <p class="muted">This is a simulation. No flowers will be sent and no money was taken.</p>
  <div class="actions">${o.stage<2?`<button class="btn" data-progress="${o.ref}">Simulate next step →</button>`:'<a class="btn" href="#shop">Continue shopping →</a>'}<a class="text" href="#orders">My orders</a></div>
- <div class="two basket"><div>${lines(o.lines)}</div><aside class="box"><h3>Order summary</h3>${totals(o.lines,o)}</aside></div>`;
+ <div class="two basket"><div>${lines(o.lines)}</div><aside class="box"><h3>Order summary</h3>${totals(o.lines,o)}<div class="actions"><a class="text" href="#support/${o.ref}">${o.help?'View support request':'Get order support'} →</a></div></aside></div>`;
+}
+const issues=['Arrangement quality','Incorrect order','Pickup or delivery'];
+function support(o){
+ const open=o.help&&issues.includes(o.help.issue)&&o.lines[o.help.item];
+ return `<a class="text" href="#order/${o.ref}">← Order ${o.ref}</a><h1 style="margin-top:24px">Order support</h1>
+ <div class="box fields"><p>This practice request stays on this device. No message is sent.</p>${open?
+ `<p class="kicker">Request H-${o.ref} · Open</p><h3>${o.help.issue}</h3><p>${find(open.id).name} · ${sizes[open.size]}</p><button class="btn" data-close="${o.ref}">Close request</button>`:
+ `<form id="help" data-ref="${o.ref}"><label>Arrangement<select name="item">${o.lines.map((l,i)=>`<option value="${i}">${find(l.id).name} · ${sizes[l.size]}</option>`).join('')}</select></label>
+ <label>Topic<select name="issue">${issues.map(i=>`<option>${i}</option>`).join('')}</select></label><button class="btn">Create demo request →</button></form>`}</div>`;
 }
 function render(move=false){
  const [route,id,variant]=(location.hash.slice(1)||'home').split('/');
@@ -181,6 +190,7 @@ function render(move=false){
  else if(route==='checkout')content=checkout();
  else if(route==='orders')content=historyPage();
  else if(route==='order'&&order)content=orderPage(order);
+ else if(route==='support'&&order)content=support(order);
  else content='<h1>Page unavailable</h1>'+empty('Return to the flower collection.');
  app.innerHTML=route==='home'?content:`<section class="wrap block ${route==='orders'?'narrow':''}">${content}</section>`;
  const heading=app.querySelector('h1');
@@ -208,6 +218,8 @@ app.addEventListener('click',e=>{
   refresh(`[data-index="${d.index}"][data-qty="${d.qty}"]:not(:disabled),[data-index="${d.index}"]:only-child`);
  }else if(d.remove!==undefined){
   basket.splice(Number(d.remove),1);store();refresh('[data-remove]');
+ }else if(d.close){
+  delete orders.find(o=>o.ref===d.close).help;store();location.hash='order/'+d.close;
  }else if(d.progress){
   const o=orders.find(o=>o.ref===d.progress);
   if(o&&o.stage<2){o.stage++;store();render(true)}
@@ -223,6 +235,10 @@ app.addEventListener('change',e=>{
 });
 app.addEventListener('submit',e=>{
  e.preventDefault();
+ if(e.target.id==='help'){
+  const o=orders.find(o=>o.ref===e.target.dataset.ref),f=e.target.elements;
+  o.help={item:Number(f.namedItem('item').value),issue:f.issue.value};store();render(true);return;
+ }
  if(!basket.length||e.target.id!=='checkout')return;
  const ref='PS'+Date.now();
  orders.unshift({...draft,ref,lines:basket,stage:0});

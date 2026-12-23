@@ -1,13 +1,32 @@
 """Prepare a page inventory for the Web Studio concept interview."""
 import argparse
 import json
+import sys
+from pathlib import Path
 
 JOURNEYS = {
     "shop": ["Home", "Collection", "Product", "Basket", "Checkout", "Receipt", "Order status", "Delivery", "Care", "About", "Contact"],
     "service": ["Home", "Services", "Service detail", "Team", "Availability", "Booking", "Confirmation", "Manage visit", "Location", "FAQ"],
     "directory": ["Home", "Search", "Listing", "Shortlist", "Compare", "Enquiry", "Confirmation", "Help"],
     "app": ["Overview", "Records", "Record detail", "Editor", "Reports", "Preferences", "Help"],
+    "saas": ["Home", "Features", "Pricing", "Account access", "Onboarding", "Workspace", "Item editor", "Team and roles", "Billing", "Recovery", "Help"],
+    "news": ["Front page", "Section", "Story", "Search", "Saved stories", "Digest", "About"],
+    "marketplace": ["Home", "Search", "Listing", "Seller", "Saved", "Cart", "Checkout", "Receipt", "Orders", "Returns", "Help"],
+    "portfolio": ["Work", "Case study", "Studio", "Project enquiry", "Confirmation"],
     "site": ["Home", "Offerings", "Details", "About", "Contact", "FAQ"],
+}
+
+
+RECOVERY = {
+    "shop": "Edit the bag, restore a receipt, track an order and request a return.",
+    "marketplace": "Recheck availability across sellers and tabs. Cancel or return an order.",
+    "service": "Handle an occupied slot, reopen confirmation, reschedule and cancel.",
+    "directory": "Clear empty filters, recover a saved list and retry an enquiry.",
+    "app": "Check empty, offline, stale and read-only states. Recover pending edits.",
+    "saas": "Simulate guest and owner, revoke an invite, change plan and resume after sign-out.",
+    "portfolio": "Recover a filtered list and a draft enquiry.",
+    "news": "Verify direct article links, empty search, removed bookmarks and blocked storage.",
+    "site": "Check failed form submission, back navigation and missing content.",
 }
 
 
@@ -34,18 +53,32 @@ def scope(idea, kind="site", pages="full"):
         "Build exactly the approved templates. Fit other required steps into their states. "
         "Test one full journey, its recovery path, public SEO, keyboard, phone and desktop. "
         "Use references/prompt-template.md to fill the design and implementation brief. "
-        + json.dumps({"idea": idea, "kind": kind, "pages": names}, ensure_ascii=False)
+        + RECOVERY[kind] + " " + json.dumps({"idea": idea, "kind": kind, "pages": names}, ensure_ascii=False)
     )
     return {"status": "draft", "pages": names, "prompt": prompt}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("idea")
+    parser.add_argument("idea", nargs="?")
+    parser.add_argument("--batch", type=Path, help="JSON array of requests with idea, kind and pages")
     parser.add_argument("--kind", choices=JOURNEYS, default="site")
     parser.add_argument("--pages", default="full")
     args = parser.parse_args()
     try:
-        print(json.dumps(scope(args.idea, args.kind, args.pages), ensure_ascii=False, indent=2))
-    except ValueError as error:
+        if args.batch:
+            if args.idea is not None or args.kind != "site" or args.pages != "full":
+                parser.error("pass only --batch with the file path")
+            requests = json.loads(args.batch.read_text(encoding="utf-8-sig"))
+            if not isinstance(requests, list) or not requests:
+                parser.error("expected a nonempty list of scope requests")
+            if not all(isinstance(row, dict) and "idea" in row and
+                       set(row) <= {"idea", "kind", "pages"} and
+                       all(isinstance(value, str) for value in row.values()) for row in requests):
+                parser.error("expected idea and optional kind and pages as strings")
+            result = [scope(**row) for row in requests]
+        else:
+            result = scope(args.idea or "", args.kind, args.pages)
+        sys.stdout.buffer.write((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    except (OSError, ValueError) as error:
         parser.error(str(error))

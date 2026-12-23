@@ -33,7 +33,7 @@ const faq='<details><summary>How is the payment calculated?</summary><p>The simu
 function render(){
  const [v,id]=location.hash.slice(1).split('/')
  let title='Personal loans',body=''
- if(v==='calculator'){title='Compare terms';body='<div class="grid"><h2>Compare terms</h2><div class="split">'+calc()+'<div id="numbers"></div></div></div>'}
+ if(v==='calculator'){title='Compare terms';body='<div class="grid"><h1 style="font-size:clamp(38px,5vw,72px)">Compare terms</h1><div class="split">'+calc()+'<div id="numbers"></div></div></div>'}
  else if(v==='loans'){title='Choose a purpose';body='<div class="band"><h1>What’s next?</h1>'+loans()+'</div>'}
  else if(v==='purpose'&&/^[012]$/.test(id)){title=uses[id];body='<p>Start with this sample budget or set your own amount. Each example uses the same fictional fixed rate.</p>'+row('Sample budget',cash([12000,4500,8000][id]))+row('Sample term','36 months')+'<p><button id="choose">Use this example →</button></p><a href="#loans">See other purposes</a>'}
  else if(v==='guide'){title='How it works';body='<h3>01 / Pick a budget</h3><p>Start with a project example and adjust the amount. No name or income is needed.</p><h3>02 / Compare terms</h3><p>View the monthly estimate alongside the total cost, then inspect the month-by-month schedule.</p><h3>03 / Save a simulation</h3><p>Review the figures and save your sample in this browser tab.</p>'+link('calculator','Calculate payments')+faq}

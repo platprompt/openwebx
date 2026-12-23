@@ -1,0 +1,1 @@
+The harvest photo is a local copy of the Furrow gallery reference. [Original photograph](https://images.unsplash.com/photo-1464226184884-fa280b87c399) under the [Unsplash License](https://unsplash.com/license). No endorsement implied. The program illustrations and seal are original inline SVG.

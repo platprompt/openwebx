@@ -16,3 +16,5 @@ Use reproducible synthetic readings anchored on 28 June 2026 in studio time (UTC
 Use labeled native inputs, keyboard focus indicators, accessible current and pressed states, and a chart reading announcement. For acceptance, launch a fresh headless Playwright browser with the network offline and open the HTML file directly. Cover the four destinations, browser history, all three time ranges, room filtering, timeline inspection, CSV contents, preference persistence and page overflow on desktop and mobile. The demo must not submit data or process payments.
 
 Rank five peak intervals and let each one focus the corresponding reading on the timeline.
+
+Add empty and offline preview modes, suppress stale charts and provide a working reset to sample data.

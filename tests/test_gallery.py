@@ -16,20 +16,33 @@ class Gallery(unittest.TestCase):
         self.assertEqual(pages, {p.stem for p in (DOCS / "covers").glob("*.webp")})
         locations = {n.text for n in ElementTree.parse(DOCS / "sitemap.xml").iterfind(".//{*}loc")}
         documents = list((DOCS / "demos").rglob("index.html"))
-        self.assertEqual(locations, {BASE} | {BASE + p.parent.relative_to(DOCS).as_posix() + "/" for p in documents})
-        self.assertEqual(len(locations), len(documents) + 1)
+        public = set()
+        for p in documents:
+            source = p.read_text(encoding="utf-8")
+            private = p.parent.name in {"basket", "saved", "digest", "orders", "checkout", "search", "pulse", "fieldwork", "haven"}
+            self.assertEqual(private, 'name="robots" content="noindex' in source, p)
+            if not private:
+                public.add(BASE + p.parent.relative_to(DOCS).as_posix() + "/")
+        self.assertEqual(locations, {BASE} | public)
+        self.assertEqual(len(locations), len(ElementTree.parse(DOCS / "sitemap.xml").findall(".//{*}loc")))
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         home = (DOCS / "index.html").read_text(encoding="utf-8")
         categories = re.findall(r"<h2>([^<]+)</h2>", home)
         self.assertTrue(categories)
+        self.assertEqual(len(categories), len(set(categories)))
+        self.assertNotRegex(readme + home, r"\u2014|&mdash;|&#8212;")
         self.assertEqual(categories, re.findall(r"^### (.+)$", readme, re.MULTILINE))
         self.assertEqual(len(pages), home.count("<article>"))
         self.assertIn(f"Explore {len(pages)} live demos", readme)
         self.assertIn(f"{len(pages)} live demos across {len(categories)} categories", home)
         for slug in pages:
             with self.subTest(project=slug):
+                self.assertEqual(readme.count(f"docs/covers/{slug}.webp"), 1)
                 url = BASE + "demos/" + slug + "/"
                 self.assertIn(url, readme)
+                self.assertEqual(home.count(f'src="covers/{slug}.webp"'), 1)
+                self.assertIn(f'href="prompts/{slug}.txt"', home)
+                self.assertNotRegex((DOCS / "prompts" / (slug + ".txt")).read_text(encoding="utf-8"), r"\u2014|&mdash;")
                 self.assertIn(f'demos/{slug}/"', home)
                 self.assertIn(f'docs/prompts/{slug}.txt', readme)
                 self.assertGreater((DOCS / "prompts" / (slug + ".txt")).stat().st_size, 100)

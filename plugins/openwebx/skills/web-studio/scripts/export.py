@@ -1,5 +1,7 @@
 """Package a reviewed, self-contained page fragment for standalone and CMS delivery."""
 import argparse
+import os
+from urllib.parse import quote, urlsplit
 import html
 from html.parser import HTMLParser
 import json
@@ -67,6 +69,99 @@ def export(src, dest, title, lang):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(title)}</title><style>body{{margin:0}}</style></head>'
             f'<body>{fragment}</body></html>\n')
+    package(dest, title, fragment, page)
+
+
+class PageMap(HTMLParser):
+    """Collect static source fields. Client-side routes need a separate review."""
+
+    def __init__(self, source, url):
+        super().__init__()
+        self.page = dict(source=source, url=url, title="", h1="", description="", canonical="",
+                         robots="", images=[], forms=0, links=[], destinationTemplate=None)
+        self.field = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = {key: value or "" for key, value in attrs}
+        if tag in ("title", "h1") and not self.page[tag]:
+            self.field = tag
+        if tag == "meta" and attrs.get("name", "").lower() in ("description", "robots"):
+            self.page[attrs["name"].lower()] = attrs.get("content", "")
+        if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
+            self.page["canonical"] = attrs.get("href", "")
+        if tag == "img":
+            self.page["images"].append({"src": attrs.get("src", ""), "alt": attrs.get("alt")})
+        if tag == "a" and attrs.get("href"):
+            self.page["links"].append(attrs["href"])
+        if tag == "form":
+            self.page["forms"] += 1
+
+    def handle_data(self, data):
+        if self.field:
+            self.page[self.field] += data
+
+    def handle_endtag(self, tag):
+        if tag == self.field:
+            self.field = None
+
+
+def migration_map(assets, base):
+    pages = []
+    for name, source in sorted(assets.items()):
+        if source.suffix.lower() != ".html":
+            continue
+        route = name[:-10] if source.name == "index.html" else name
+        reader = PageMap(name, base + quote(route))
+        reader.feed(source.read_text(encoding="utf-8-sig"))
+        reader.close()
+        pages.append(reader.page)
+    return json.dumps(pages, indent=2, ensure_ascii=False) + "\n"
+
+
+def export_site(src, dest, title, lang, site_url):
+    """Package a reviewed public static tree and a separately hosted CMS view."""
+    if dest.exists() or dest.resolve() == src.resolve() or src.resolve() in dest.resolve().parents:
+        raise ValueError("choose a new destination outside the public folder")
+    if not title.strip() or not re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", lang):
+        raise ValueError("provide a title and a valid language")
+    if not re.fullmatch(r"https://[A-Za-z0-9.-]+(?:/[A-Za-z0-9_~.-]+)*/", site_url):
+        raise ValueError("use a public HTTPS site directory ending in / without credentials, query or fragment")
+    parsed = urlsplit(site_url)
+    if ".." in parsed.path.split("/") or "." in parsed.path.split("/") or not parsed.hostname:
+        raise ValueError("provide a normalized URL")
+    if any(marker in title for marker in ("{{", "{%", "<?", "-->")):
+        raise ValueError("remove template delimiters")
+    if src.is_symlink() or getattr(src, "is_junction", lambda: False)() or not (src / "index.html").is_file():
+        raise ValueError("provide a static site folder containing index.html")
+    assets = {}
+    for folder, dirs, files in os.walk(src, followlinks=False, onerror=raise_error):
+        for name in sorted(dirs + files):
+            path = Path(folder) / name
+            if (name.startswith(".") or path.is_symlink() or getattr(path, "is_junction", lambda: False)()
+                    or path.resolve() != src.resolve() and src.resolve() not in path.resolve().parents):
+                raise ValueError("remove private or linked paths: " + name)
+            if any(ch in name for ch in ("\\", ":")):
+                raise ValueError("use portable filenames")
+            if name in dirs:
+                continue
+            if name != "CREDITS.md" and path.suffix.lower() not in {
+                ".html", ".css", ".js", ".mjs", ".svg", ".webp", ".jpg", ".jpeg", ".png", ".avif",
+                ".gif", ".woff", ".woff2", ".ico", ".mp4", ".webm", ".mp3", ".glb", ".hdr"
+            }:
+                raise ValueError("review unsupported file before export: " + name)
+            assets[path.relative_to(src).as_posix()] = path
+    frame = (f'<iframe title="{html.escape(title)}" src="{site_url}" '
+             'style="display:block;width:100%;height:90vh;border:0" loading="lazy" '
+             'referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+             f'<p><a href="{site_url}" target="_blank" rel="noopener noreferrer">Open full site</a></p>')
+    package(dest, title, frame, None, assets, site_url)
+
+
+def raise_error(error):
+    raise error
+
+
+def package(dest, title, fragment, page, assets=None, site_url=None):
     widget = {"id": "bf206a1c", "elType": "widget", "widgetType": "html",
               "isInner": False, "settings": {"html": fragment}, "elements": []}
     elementor = {"title": title, "type": "page", "version": "0.4", "page_settings": [],
@@ -93,7 +188,6 @@ add_action('wp_enqueue_scripts', function () {
 </main>""" + WP_END,
     }
     files = {
-        "index.html": page,
         "wordpress/page-openwebx.php": template,
         "wordpress/custom-html.txt": "<!-- wp:html -->\n" + fragment + "\n<!-- /wp:html -->",
         "elementor/page.json": json.dumps(elementor, ensure_ascii=False, indent=2),
@@ -103,6 +197,13 @@ add_action('wp_enqueue_scripts', function () {
         "embed/fragment.html": fragment,
         "README.md": (Path(__file__).resolve().parents[1] / "references/export.md").read_text(encoding="utf-8"),
     }
+    if page is not None:
+        files["index.html"] = page
+    else:
+        files["cms/pages.json"] = migration_map(assets, site_url)
+        files["embed/site-url.txt"] = site_url + "\n"
+        files["site-files.json"] = json.dumps({"url": site_url, "files": sorted(assets)}, indent=2)
+    files["CMS.md"] = (Path(__file__).resolve().parents[1] / "references/cms.md").read_text(encoding="utf-8")
     if len(fragment.encode("utf-8")) <= 50000:
         files["webflow/code-embed.html"] = fragment
     else:
@@ -114,9 +215,16 @@ add_action('wp_enqueue_scripts', function () {
     with ZipFile(dest / "wordpress/openwebx-page.zip", "x", ZIP_DEFLATED) as archive:
         for name, content in theme.items():
             archive.writestr("openwebx-page/" + name, content)
+    if assets:
+        for name, source in assets.items():
+            target = dest / "site" / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(source.read_bytes())
     with ZipFile(dest / "delivery.zip", "x", ZIP_DEFLATED) as archive:
         for name in [*files, "wordpress/openwebx-page.zip"]:
             archive.write(dest / name, name)
+        for name in assets or {}:
+            archive.write(dest / "site" / name, "site/" + name)
 
 
 if __name__ == "__main__":
@@ -125,9 +233,13 @@ if __name__ == "__main__":
     cli.add_argument("destination", type=Path)
     cli.add_argument("--title", required=True)
     cli.add_argument("--lang", default="th")
+    cli.add_argument("--site-url", help="Package a complete static folder for hosting at this HTTPS URL")
     args = cli.parse_args()
     try:
-        export(args.source, args.destination, args.title, args.lang)
+        if args.site_url is None:
+            export(args.source, args.destination, args.title, args.lang)
+        else:
+            export_site(args.source, args.destination, args.title, args.lang, args.site_url)
     except (OSError, ValueError) as exc:
         cli.error(str(exc))
     print(args.destination / "delivery.zip")

@@ -222,11 +222,11 @@
       <a href="#reports" data-view="reports">Reports</a>
       <a href="#settings" data-view="settings">Settings</a>
     </nav>
-    <span class="demo">Simulated data</span>
+    <label class="demo">Demo data <select id="sample-state"><option>Live sample</option><option>No readings</option><option>Offline</option></select></label>
   </div>
 </header>
 <main class="wrap">
-  <section class="intro" aria-labelledby="page-title">
+  <section id="data-message" hidden style="padding:36px 0"><h2></h2><p role="status"></p><button id="retry-data" type="button">Restore sample data</button></section><section class="intro" aria-labelledby="page-title">
     <div>
       <div class="eyebrow">Studio operations</div>
       <h1 id="page-title">Energy overview</h1>
@@ -587,6 +587,9 @@
     element("chart-cursor")?.setAttribute("visibility", "hidden");
   }
 
+  const sampleState=element('sample-state')
+  sampleState.onchange=()=>showRoute()
+  element('retry-data').onclick=()=>{sampleState.selectedIndex=0;showRoute(true)}
   function showRoute(focusHeading = false) {
     const [requested, roomId] = location.hash.slice(1).split("/");
     view = Object.hasOwn(headings, requested) ? requested : "dashboard";
@@ -611,6 +614,14 @@
     element("show-comparison").checked = preferences.comparison;
     element("settings-status").textContent = "";
     render();
+    const unavailable=sampleState.selectedIndex!==0&&view!=='settings'
+    const msg=element('data-message')
+    msg.hidden=!unavailable
+    if(unavailable){
+      msg.querySelector('h2').textContent=sampleState.selectedIndex===1?'No readings yet':'Room connection offline'
+      msg.querySelector('p').textContent='No measurements are shown. Restore the local sample to continue.'
+      for(const id of ['summary','analytics','reports-view','filters'])element(id).hidden=true
+    }
     if (focusHeading) {
       window.scrollTo(0, 0);
       pageTitle.focus({ preventScroll: true });

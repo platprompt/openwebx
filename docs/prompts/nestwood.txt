@@ -3,3 +3,5 @@ Build Nestwood, an English-language furniture storefront with the restraint of a
 Let shoppers open an item, choose a finish, add it to the bag and edit quantities. Carry the selected finish, quantity, subtotal and delivery choice through checkout to a sample order summary. Support empty bags, keyboard navigation and browser Back. Keep all activity local and use a fictional order without personal details or a payment form. Ship the static demo at /openwebx/demos/nestwood/ and link back to /work/nestwood/.
 
 Give products, bag, checkout and receipt dedicated full-page routes. Add a studio story, material care and delivery details. Keep the latest fictional receipt across reload in this tab.
+
+Track the latest order with three simulated stages specific to pickup or delivery. Let visitors request a sample return for an entire line, choose a reason, review the saved request and withdraw it. Test both methods and reload the saved request.
