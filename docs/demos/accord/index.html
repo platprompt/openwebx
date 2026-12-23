@@ -21,6 +21,13 @@ main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{disp
 :root{--ink:#402125;--action:#782838;--paper:#fbf6ef;--accent:#8c3440;--line:#d9c8c5;--dim:#70545a;--wash:#f1e5df}
 h1,h2,h3,.brand{font-family:Georgia,serif;font-weight:400}.brand b{letter-spacing:-.5em;padding-right:12px;font-family:Arial,sans-serif;color:#a53932}.brand{font-size:34px}.hero{background:#782838;color:var(--paper);overflow:hidden}.hero .wrap{position:relative;padding:clamp(80px,8vw,130px) 0;isolation:isolate}.hero .tag{color:#facbb9}.hero .lead{color:#f9e8de;max-width:37ch}.hero h1{font-size:clamp(75px,8.7vw,137px);letter-spacing:-.078em;line-height:.96}.hero h1 i{color:#fec6a3}.hero .btn{background:var(--paper);color:#782838}.hero svg{position:absolute;width:58%;right:-7%;top:50%;transform:translateY(-50%);z-index:-1}.item{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:60px 1fr 1fr auto;gap:15px;align-items:center}.item p{color:var(--dim)}.item:hover .text{color:#ae4d43}.item h3{font-size:32px}.item span:first-child{font:italic 25px Georgia}.items{margin-top:34px}.studio{background:var(--wash)}.studio .split{margin-block:0;align-items:center}.studio img{display:block;width:100%;aspect-ratio:1.48;object-fit:cover}.box .actions .btn{margin:0}.list h3{font-size:28px}.role{font:italic 21px Georgia;color:#8e4a4a}.box h3{margin-bottom:14px}.text:hover{color:var(--accent)}#live p{margin-top:14px}.tag{font-size:12px}
 @media(max-width:800px){.hero .wrap{padding:42px 0 0}.hero svg{position:static;transform:none;display:block;width:92%;max-width:420px;margin:10px auto -6%}.hero h1{font-size:clamp(55px,14vw,92px)}.item{grid-template-columns:36px 1fr}.item p,.item .text{grid-column:2}.item h3{font-size:28px}.hero .lead{max-width:32ch}}
+
+@media(prefers-reduced-motion:no-preference){
+  .item .text{transition:transform .22s ease}
+  @media(hover:hover){.item .text:hover{transform:translateX(4px)}}
+  .hero svg{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateY(-50%) rotate(-6deg)}}
+}
 </style>
 </head>
 <body>
@@ -53,7 +60,7 @@ function view(route,id){
  const s=/^[0-2]$/.test(id)&&sessions[id];
  if(route==='home')return `<section class="hero"><div class="wrap"><p class="tag">Independent mediation studio</p><h1>Room for<br><i>both sides.</i></h1><p class="lead">Facilitated conversations for colleagues, business partners and communities.</p>${link('book','Arrange an introduction →')}${symbol}</div></section>
  <section class="wrap section"><p class="tag">Our services</p><h2>Where we work</h2>${items()}</section>
- <section class="studio section"><div class="wrap split"><img src="hall.webp" alt="Angular white facade facing an open courtyard"><div><p class="tag">The studio</p><h2>One host for every conversation.</h2><p class="lead">Three mediators share our studio at East Court. Explore the focus of each practice before choosing an introductory call.</p>${link('people','Meet the team →','text')}</div></div></section>
+ <section class="studio section"><div class="wrap split"><img src="hall.webp" alt="Terraces lined with trees on a modern building"><div><p class="tag">The studio</p><h2>One host for every conversation.</h2><p class="lead">Three mediators share our studio at East Court. Explore the focus of each practice before choosing an introductory call.</p>${link('people','Meet the team →','text')}</div></div></section>
  <section class="wrap section split"><h2>What to expect</h2><div>${process}</div></section>`;
  if(route==='process')return page('How sessions work',`<div class="narrow">${process}${link('book','Choose a time →')}</div>`);
  if(['services','people'].includes(route))return page(route==='services'?'Services':'Our mediators',items(route==='people'));

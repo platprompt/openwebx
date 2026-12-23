@@ -82,7 +82,7 @@ const visual=p=>`<figure><img src="${p.i}.webp" alt="${p.name}, ${p.note}"></fig
 function home(){return `<section class="campaign"><img src="0.webp" alt="Oatmeal sweater against warm timber"><img src="1.webp" alt="Detail of a stone trench coat"><article><div><span class="k">Collection 01 / Autumn</span><h1>Quiet<br><i>forms</i></h1>${link('Shop the collection')}</div></article><aside>01 / 04 &nbsp; DUNE KNIT</aside></section>
 <section class="wrap pad"><div class="line"><h2>New arrivals</h2><a class="under" href="#shop">Shop all →</a></div>${cards()}</section>${extra()}
 <section class="wrap pad split"><h2>Made to layer</h2><div><p class="lead">Start with a tee close to the skin. Add a soft knit and a coat with enough space through the shoulders. Our fit guide gives each layer a little breathing room.</p>${link('Read the fit guide','guide')}</div></section>`}
-function extra(){return `<section class="banner"><div class="wrap split pad">${visual(products[1])}<article><span class="k">A closer look / 02</span><h2>The line of a lapel</h2><p class="lead">A fold of cotton twill catches the light. The Clay trench leaves the rest of the outfit simple, from a white tee in the morning to black satin after dusk.</p>${link('Shop the Clay trench','product/clay')}</article></div></section>`}
+function extra(){return `<section class="banner"><div class="wrap split pad"><figure><svg role="img" aria-label="Lapel seam drawing" viewBox="0 0 400 380" fill="#b5a48e" stroke="#413425" stroke-width="2"><path d="M-5 105L234 15L300 389H-5Z"/><path d="M225 10L95 98L155 127L110 145L311 379Z" fill="#e9ddc9"/><path d="M205 34L109 97L170 125L123 149L282 334" stroke-dasharray="4 5" fill="none"/></svg></figure><article><span class="k">A closer look / 02</span><h2>The line of a lapel</h2><p class="lead">A fold of cotton twill catches the light. The Clay trench leaves the rest of the outfit simple, from a white tee in the morning to black satin after dusk.</p>${link('Shop the Clay trench','product/clay')}</article></div></section>`}
 function guidePage(){
  return `<section class="wrap page narrow">${back('Shop')}<h1>Fit guide</h1><p class="lead">Use these body measurements in centimeters. Hold the tape level at the fullest point of the chest and around your natural waist.</p>
  ${['Size / Chest / Waist','XS / 78 - 82 / 60 - 64','S / 83 - 87 / 65 - 69','M / 88 - 92 / 70 - 74','L / 93 - 98 / 75 - 81'].map(s=>'<p class="row">'+s+'</p>').join('')}
@@ -94,6 +94,7 @@ const key='openwebx.'+brand;
 let state={items:[],orders:[],saved:[],method:0};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key))||{})}catch{}
 const {items,orders,saved}=state;
+state.selections??={};
 function save(){
  document.querySelector('#count').textContent=items.reduce((sum,t)=>sum+t.qty,0);
  try{localStorage.setItem(key,JSON.stringify(state))}catch{document.querySelector('footer span').textContent='Storage is unavailable. Edits last for this visit.'}
@@ -101,8 +102,12 @@ function save(){
 const link=(label,url='shop')=>`<a class="primary" href="#${url}">${label} →</a>`;
 const back=(label='All pieces',url='shop')=>`<a class="back" href="#${url}">← ${label}</a>`;
 const options=(a,v)=>a.map((opt,i)=>`<option value="${i}" ${i===v?'selected':''}>${opt}</option>`).join('');
+function sketch(i){
+ const body=i===0?'<path d="M130 67L55 95L11 309L61 319L106 171L92 355H308L294 171L339 319L389 309L345 95L270 67Q200 155 130 67Z" fill="#c7b39b"/><path d="M130 67Q200 172 270 67M92 334H308M106 171L101 88M294 171L299 88M16 286L68 296M332 296L384 286"/>':'<path d="M151 43L95 72L48 274L91 285L121 168L92 418H308L279 168L309 285L352 274L305 72L249 43Z" fill="#b2a998"/><path d="M151 43L123 96L163 98L140 114L216 222L249 43L275 96L245 98L265 114L216 222V418M115 224H285V239H115M120 300L163 272M280 300L237 272"/>'
+ return '<figure><svg aria-label="Garment drawing" role="img" viewBox="0 0 400 460" style="display:block;width:100%;aspect-ratio:3/4;background:#ece7dc" fill="none" stroke="#423927" stroke-width="2">'+body+'</svg></figure>'
+}
 function cards(list=products){
- return `<div class="cards">${list.map(p=>`<a class="card" href="#product/${p.id}">${visual(p)}<div class="line"><h3>${p.name}</h3><span>$${p.cost[0]}</span></div><p>${p.note}</p></a>`).join('')}</div>`;
+ return `<div class="cards">${list.map(p=>`<a class="card" href="#product/${p.id}">${p.i<2?sketch(p.i):visual(p)}<div class="line"><h3>${p.name}</h3><span>$${p.cost[0]}</span></div><p>${p.note}</p></a>`).join('')}</div>`;
 }
 function detail(p){
  return `<section class="wrap page">${back('Shop')}<div class="split">${visual(p)}<div class="buy"><span class="k">${p.note}</span><h1>${p.name}</h1><p class="lead">${p.copy}</p><strong class="price" id="unit">$${p.cost[0]}</strong>
@@ -122,7 +127,7 @@ const amount=t=>piece(t).cost[t.option]*t.qty;
 const total=list=>list.reduce((s,t)=>s+amount(t),0);
 const fee=m=>m?6:0;
 function bag(){
- return `<section class="wrap page">${back('Shop')}<h1>Your bag</h1>${!items.length?'<p class="lead">There’s nothing here yet.</p>'+link('Browse the collection'):`<div class="shop"><div>${items.map((t,i)=>`<div class="row">${visual(piece(t))}<article><a href="#product/${t.id}"><h3>${piece(t).name}</h3></a><select aria-label="Change ${variant} for ${piece(t).name}" data-option="${i}">${options(piece(t).options,t.option)}</select><br><button class="under" data-remove="${i}">Remove</button></article><div class="qty"><button data-minus="${i}" aria-label="Decrease" ${t.qty===1?'disabled':''}>-</button>${t.qty}<button data-plus="${i}" aria-label="Increase" ${t.qty>=20?'disabled':''}>+</button></div><strong>$${amount(t)}</strong></div>`).join('')}</div>
+ return `<section class="wrap page">${back('Shop')}<h1>Your bag</h1>${!items.length?'<p class="lead">There’s nothing here yet.</p>'+link('Browse the collection'):`<div class="shop"><div>${items.map((t,i)=>`<div class="row">${visual(piece(t))}<article><a href="#product/${t.id}/${t.option}"><h3>${piece(t).name}</h3></a><select aria-label="Change ${variant} for ${piece(t).name}" data-option="${i}">${options(piece(t).options,t.option)}</select><br><button class="under" data-remove="${i}">Remove</button></article><div class="qty"><button data-minus="${i}" aria-label="Decrease" ${t.qty===1?'disabled':''}>-</button>${t.qty}<button data-plus="${i}" aria-label="Increase" ${t.qty>=20?'disabled':''}>+</button></div><strong>$${amount(t)}</strong></div>`).join('')}</div>
  <aside class="box"><h3>Order summary</h3><div class="line">Subtotal <strong>$${total(items)}</strong></div><p class="note">USD · Pickup or delivery at checkout</p>${link('Checkout','checkout')}</aside></div>`}</section>`;
 }
 function review(list,m){
@@ -143,7 +148,14 @@ function view(focus=false){
  const [route,id]=location.hash.slice(1).split('/');
  const p=products.find(x=>x.id===id),order=orders.find(o=>o.id===id);
  if(route==='shop')main.innerHTML=browse(id);
- else if(route==='product'&&p)main.innerHTML=detail(p);
+ else if(route==='product'&&p){
+  main.innerHTML=detail(p);
+  const opt=Number(location.hash.split('/')[2]??state.selections[p.id]??0);
+  if(p.options[opt]){
+   main.querySelector('#variant').value=opt;
+   main.querySelector('#unit').textContent='$'+p.cost[opt];
+  }
+ }
  else if(route==='saved')main.innerHTML='<section class="wrap page">'+back('Shop')+'<h1>Saved</h1>'+(saved.length?cards(products.filter(x=>saved.includes(x.id))):'<p class="lead">Save a piece on its product page to see it here.</p>'+link('Explore'))+'</section>';
  else if(route==='bag'||route==='checkout'&&!items.length)main.innerHTML=bag();
  else if(route==='checkout')main.innerHTML=checkout();
@@ -157,7 +169,10 @@ function view(focus=false){
 main.addEventListener('change',e=>{
  const b=e.target;
  if(b.id==='variant'){
-  const p=products.find(p=>p.id===location.hash.split('/')[1]);main.querySelector('#unit').textContent='$'+p.cost[b.value];
+  const p=products.find(p=>p.id===location.hash.split('/')[1]);
+  state.selections[p.id]=+b.value;save();
+  history.replaceState(null,'','#product/'+p.id+'/'+b.value);
+  main.querySelector('#unit').textContent='$'+p.cost[b.value];
  }else if(b.dataset.option!==undefined){items[b.dataset.option].option=+b.value;save();view()}
  else if(b.name==='method'){state.method=+b.value;save();main.querySelector('#summary').innerHTML=review(items,state.method)}
 });
@@ -167,6 +182,7 @@ main.addEventListener('click',e=>{
  const {plus,minus,remove}=b.dataset;
  const order=orders.find(o=>o.id===id);
  if(b.id==='save'){
+  state.selections[id]=+main.querySelector('#variant').value;
   if(saved.includes(id))saved.splice(saved.indexOf(id),1);else saved.push(id);
   b.textContent=saved.includes(id)?'Remove from saved':'Save for later';b.setAttribute('aria-pressed',saved.includes(id));save();
  }else if(b.id==='add'){

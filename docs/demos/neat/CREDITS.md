@@ -1,1 +1,3 @@
-Illustrative lounge photograph by Tuaans, [original source](https://unsplash.com/photos/an-armchair-and-ottoman-with-a-blanket-in-sunlight-ikyvN2DS0fA), [Unsplash License](https://unsplash.com/license). Local copy from the Nestwood catalogue. No endorsement implied.
+Illustrative cleaning and interior photos. No endorsement is implied. [Unsplash License](https://unsplash.com/license).
+- [lounge.webp](https://images.unsplash.com/photo-1600210492493-0946911123ea)
+- [space.webp](https://images.unsplash.com/photo-1581578731548-c64695cc6952)

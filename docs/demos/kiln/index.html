@@ -81,7 +81,7 @@ let saved=read('saved'),draft=read('draft')
 if(!valid(saved))saved=null
 if(!valid(draft))draft=fresh()
 
-const cards=`<div class="catalog">${tiles.map(([id,name,finish,cm])=>`<a href="#tile/${id}">${photo(id,name+' tiles')}<h3>${name} →</h3><p>${finish} · ${cm} × ${cm} cm</p></a>`).join('')}</div>`
+const cards=`<div class="catalog">${tiles.map(([id,name,finish,cm])=>`<a href="#tile/${id}">${photo(id==='blue'?'styling':id,id==='blue'?'Ceramic vases, styling inspiration':name+' tiles')}<h3>${name} →</h3><p>${finish} · ${cm} × ${cm} cm</p></a>`).join('')}</div>`
 const guide='<div class="stack"><h2>From print to glaze.</h2><p>Our collection starts with small repeats drawn on paper. The factory transfers these patterns to ceramic squares before applying one of three glaze finishes.</p><details open><summary>How do we count cartons?</summary><p>Multiply your area by the chosen allowance, divide by the coverage per carton and round up. All figures are fictional examples.</p></details><details><summary>Do I need a full carton?</summary><p>The local sample request is for one reference tile only. The project estimate is shown separately.</p></details></div>'
 function page(view,id){
  const shared=savedPage(view);if(shared)return shared
@@ -98,7 +98,7 @@ function page(view,id){
  }
  return `<div class="hero">${photo('blue','Blue and cream ceramic tiles')}<div class="stack"><p class="label">Patterned ceramics / Factory 01</p><h1>Made in<br><i>multiples.</i></h1><p class="lead">Explore repeating patterns, compare glazes and work out how many cartons fit your space.</p>${button('tiles','Explore the collection')}</div></div>
  <div class="ribbon"><div class="wrap row label"><span>01 · Gloss</span><span>02 · Satin</span><span>03 · Matt</span></div></div>
- <section class="wrap"><div class="row"><h2>Tile library.</h2>${link('plan','Plan a surface →')}</div>${cards}</section><section class="wrap split">${guide}${photo('patch','Detailed ceramic pattern','half')}</section>`
+ <section class="wrap"><div class="row"><h2>Tile library.</h2>${link('plan','Plan a surface →')}</div>${cards}</section><section class="wrap split">${guide}${photo('grout','Grout lines on a kitchen wall','half')}</section>`
 }
 function bind(){
  manage()

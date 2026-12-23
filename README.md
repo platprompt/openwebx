@@ -2,13 +2,15 @@
 
 **Build websites, web apps and interactive 3D experiences with Claude Code or Codex.**
 
-[Explore 66 live demos →](https://platprompt.github.io/openwebx/) · [Install](#install) · [Start from a brief](#start-from-a-brief) · [Export a website](#export-a-website) · [AI handoff](#cms-integration-prompt)
+[Explore 80 live demos →](https://platprompt.github.io/openwebx/) · [Install](#install) · [Start from a brief](#start-from-a-brief) · [Export a website](#export-a-website) · [AI handoff](#cms-integration-prompt)
 
 Pick an example to try its main flow, open the original English prompt or inspect the source. Each demo runs in the browser. Sample orders, bookings and accounts are fictional.
 
+[Page and interaction audit](DEMO-AUDIT.md) lists the tested journeys and limits for each demo.
+
 ## Project gallery
 
-[Motion design](#motion-design) · [Automotive](#automotive) · [Events](#events) · [Fashion](#fashion) · [AI applications](#ai-applications) · [Portfolios](#portfolios)<br>
+[Motion design](#motion-design) · [Automotive](#automotive) · [Motorsport](#motorsport) · [Water activities](#water-activities) · [Electronics](#electronics) · [Fresh food](#fresh-food) · [Events](#events) · [Fashion](#fashion) · [AI applications](#ai-applications) · [Portfolios](#portfolios)<br>
 [Editorial publishing](#editorial-publishing) · [Online stores](#online-stores) · [Agriculture](#agriculture) · [SaaS](#saas) · [Dashboards](#dashboards) · [Web utilities](#web-utilities)<br>
 [Finance](#finance) · [Home services](#home-services) · [Healthcare](#healthcare) · [Directories](#directories) · [Real estate](#real-estate) · [Travel](#travel)<br>
 [Education](#education) · [Fitness](#fitness) · [Restaurants](#restaurants) · [Beauty](#beauty) · [Architecture](#architecture) · [Construction](#construction)<br>
@@ -30,6 +32,18 @@ Pick an example to try its main flow, open the original English prompt or inspec
 <td width="50%"><a href="https://platprompt.github.io/openwebx/demos/zestpop/">Live demo →</a> · <a href="docs/prompts/zestpop.txt">Prompt</a> · <a href="docs/demos/zestpop/">Source</a></td>
 <td width="50%"><a href="https://platprompt.github.io/openwebx/demos/knotroom/">Live demo →</a> · <a href="docs/prompts/knotroom.txt">Prompt</a> · <a href="docs/demos/knotroom/">Source</a></td>
 </tr>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/facet/"><img src="docs/covers/facet.webp" width="600" alt="Facet · Phone teardown"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/rill/"><img src="docs/covers/rill.webp" width="600" alt="Rill · Mineral water studio"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Facet</strong> · Phone teardown<br>Explore a phone in layers, configure a model and try a demo checkout.</td>
+<td width="50%" valign="top"><strong>Rill</strong> · Mineral water studio<br>Make a splash, compare still and sparkling water and build a delivery crate.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/facet/">Live demo →</a> · <a href="docs/prompts/facet.txt">Prompt</a> · <a href="docs/demos/facet/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/rill/">Live demo →</a> · <a href="docs/prompts/rill.txt">Prompt</a> · <a href="docs/demos/rill/">Source</a></td>
+</tr>
 </table>
 
 ### Automotive
@@ -46,6 +60,98 @@ Pick an example to try its main flow, open the original English prompt or inspec
 <tr>
 <td width="50%"><a href="https://platprompt.github.io/openwebx/demos/volta/">Live demo →</a> · <a href="docs/prompts/volta.txt">Prompt</a> · <a href="docs/demos/volta/">Source</a></td>
 <td width="50%"><a href="https://platprompt.github.io/openwebx/demos/apex/">Live demo →</a> · <a href="docs/prompts/apex.txt">Prompt</a> · <a href="docs/demos/apex/">Source</a></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/arvell/"><img src="docs/covers/arvell.webp" width="600" alt="Arvell · Electric vehicle showroom"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/mileway/"><img src="docs/covers/mileway.webp" width="600" alt="Mileway · Car rental"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Arvell</strong> · Electric vehicle showroom<br>Compare trims, configure an electric car and plan a test drive.</td>
+<td width="50%" valign="top"><strong>Mileway</strong> · Car rental<br>Choose a car for your dates, review extras and manage a rental.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/arvell/">Live demo →</a> · <a href="docs/prompts/arvell.txt">Prompt</a> · <a href="docs/demos/arvell/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/mileway/">Live demo →</a> · <a href="docs/prompts/mileway.txt">Prompt</a> · <a href="docs/demos/mileway/">Source</a></td>
+</tr>
+</table>
+
+### Motorsport
+
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/vanta/"><img src="docs/covers/vanta.webp" width="600" alt="Vanta · Race car engineering"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/radial/"><img src="docs/covers/radial.webp" width="600" alt="Radial · Performance wheels"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Vanta</strong> · Race car engineering<br>Rotate an open-wheel racer, separate its assemblies and save a track build.</td>
+<td width="50%" valign="top"><strong>Radial</strong> · Performance wheels<br>Inspect a wheel in layers, compare finishes and request a sample fitment.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/vanta/">Live demo →</a> · <a href="docs/prompts/vanta.txt">Prompt</a> · <a href="docs/demos/vanta/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/radial/">Live demo →</a> · <a href="docs/prompts/radial.txt">Prompt</a> · <a href="docs/demos/radial/">Source</a></td>
+</tr>
+</table>
+
+### Water activities
+
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/skerry/"><img src="docs/covers/skerry.webp" width="600" alt="Skerry · Yacht charter"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/driftline/"><img src="docs/covers/driftline.webp" width="600" alt="Driftline · Fly fishing guides"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Skerry</strong> · Yacht charter<br>Tour the fleet and plan a private sailing trip with your group.</td>
+<td width="50%" valign="top"><strong>Driftline</strong> · Fly fishing guides<br>Pick a stretch of river, meet a guide and book a day on the water.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/skerry/">Live demo →</a> · <a href="docs/prompts/skerry.txt">Prompt</a> · <a href="docs/demos/skerry/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/driftline/">Live demo →</a> · <a href="docs/prompts/driftline.txt">Prompt</a> · <a href="docs/demos/driftline/">Source</a></td>
+</tr>
+</table>
+
+### Electronics
+
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/iris/"><img src="docs/covers/iris.webp" width="600" alt="Iris · Camera shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/silica/"><img src="docs/covers/silica.webp" width="600" alt="Silica · Computer hardware comparison"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Iris</strong> · Camera shop<br>Compare cameras, check lens compatibility and assemble your kit.</td>
+<td width="50%" valign="top"><strong>Silica</strong> · Computer hardware comparison<br>Compare graphics cards and processors side by side with a shareable result.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/iris/">Live demo →</a> · <a href="docs/prompts/iris.txt">Prompt</a> · <a href="docs/demos/iris/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/silica/">Live demo →</a> · <a href="docs/prompts/silica.txt">Prompt</a> · <a href="docs/demos/silica/">Source</a></td>
+</tr>
+</table>
+
+### Fresh food
+
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/cleaver/"><img src="docs/covers/cleaver.webp" width="600" alt="Cleaver · Butcher shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/rind/"><img src="docs/covers/rind.webp" width="600" alt="Rind · Artisan cheese counter"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Cleaver</strong> · Butcher shop<br>Choose a cut, adjust steak thickness and review your order.</td>
+<td width="50%" valign="top"><strong>Rind</strong> · Artisan cheese counter<br>Build a tasting box by milk and texture, then reserve a collection slot.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/cleaver/">Live demo →</a> · <a href="docs/prompts/cleaver.txt">Prompt</a> · <a href="docs/demos/cleaver/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/rind/">Live demo →</a> · <a href="docs/prompts/rind.txt">Prompt</a> · <a href="docs/demos/rind/">Source</a></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shoal/"><img src="docs/covers/shoal.webp" width="600" alt="Shoal · Fresh fish market"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/brine/"><img src="docs/covers/brine.webp" width="600" alt="Brine · Seafood delivery"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Shoal</strong> · Fresh fish market<br>Order fish by weight and choose how the fishmonger prepares it.</td>
+<td width="50%" valign="top"><strong>Brine</strong> · Seafood delivery<br>Mix a shellfish box, review delivery and manage the sample order.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/shoal/">Live demo →</a> · <a href="docs/prompts/shoal.txt">Prompt</a> · <a href="docs/demos/shoal/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/brine/">Live demo →</a> · <a href="docs/prompts/brine.txt">Prompt</a> · <a href="docs/demos/brine/">Source</a></td>
 </tr>
 </table>
 
@@ -584,6 +690,8 @@ For Codex, open the [plugin directory](plugins/openwebx/) and use the [Web Studi
 
 ## Start from a brief
 
+Web Studio 0.4.0 plans pages, product motion and recovery from the same brief. Create handles immersive scenes. For physical products, specify component groups, travel axes, order and omitted constraints. For comparison sites, separate measured values from fictional samples and explain every delta. Test the main task with motion disabled.
+
 ```text
 /openwebx:web-studio Build a flower shop with same-day delivery. --full
 ```
@@ -690,6 +798,12 @@ Open [localhost:8000](http://127.0.0.1:8000/). To check the plugin and gallery o
 python scripts/validate.py
 python -m unittest discover -s tests -v
 ```
+
+## Check demo photography
+
+Keep one source photo exclusive to one site. Give each visible placement on a page its own image. Keep the same product identifiable across list, detail and receipt states. A responsive file set is one placement.
+
+Run `python -B -m unittest discover -s tests` to check exact image hashes and shared photo references. For the visual pass install Pillow, Playwright and its Chromium browser, then run `python scripts/check_demo_photos.py`. Set BROWSER_CHANNEL to chrome to use an installed Chrome. It checks the entry state of each HTML document at 320, 390 and 1440 CSS pixels plus near-duplicate photos. Inspect crops and interactive states manually too.
 
 ## Credits
 

@@ -3,3 +3,6 @@ Create Pleat, an original English silk scarf shop. Compare original silk prints,
 Take inspiration from a printmaking workbench. Design three original geometric silk squares in SVG with crisp multicolor borders, repeating quarter circles, flowers and subtle fabric highlights. Set the featured square at an angle on ultramarine with lemon italic lettering. Let the customer flip through prints, learn three tying styles, filter a collection and choose 55 or 90 cm. Build a saved collection, editable bag, pickup and delivery review, simulated checkout, order history, cancellation, returns and repeat orders.
 
 Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to the OpenWebX gallery. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.
+
+
+Keep the selected product option in the URL on change. Restore it on reload and when returning from a saved collection or a bag line.

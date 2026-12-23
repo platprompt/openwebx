@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vanta | Race car engineering</title>
+<meta name="description" content="Rotate an open-wheel racer, separate its assemblies and save a track build.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/vanta/">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/vanta.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit;padding:10px 16px;background:none;border:1px solid;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{filter:brightness(.89);text-decoration:underline}button:focus-visible{outline:3px solid #ef6437;outline-offset:3px}button:disabled{cursor:default;opacity:.55}a{color:inherit}h1,h2,p{margin:0}h1,h2{line-height:1.03;letter-spacing:-.045em}dialog{color:inherit;padding:28px;width:min(92%,500px);border:0;border-radius:14px}dialog::backdrop{background:#1119}dialog>*+*{margin-top:18px}dialog h2{font-size:32px}dialog input,dialog textarea{width:100%}small{font-size:13px}footer{padding:30px 5%;font-size:13px} [hidden]{display:none!important}
+body{background:#f2f3f0;color:#152022;font-family:Arial,sans-serif}header,.bar,.tools,.steps,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header{padding:18px 4%;border-bottom:1px solid #cdd1cf}header strong{font-size:30px;font-weight:1000;letter-spacing:-.09em;font-style:italic}header strong:before{content:"";display:inline-block;background:repeating-linear-gradient(115deg,#ff4512 0 7px,transparent 7px 10px);width:35px;height:20px;margin-right:7px;transform:skewX(-8deg)}small,.tag,output{font:600 12px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}.bar{width:92%;margin:32px auto 0;align-items:end}h1{font-size:clamp(55px,8vw,122px);font-weight:900;line-height:.95;letter-spacing:-.09em;font-style:italic}h1 i{color:#f44412}.bar p{max-width:25em}button{border-radius:2px;border-color:#a6adaa;font-size:14px;font-weight:600}button.primary,button[aria-pressed=true]{background:#152022;color:white;border-color:#152022}button.primary:after{content:' →' / ''}button:hover{background:#fb5724;color:#130f0a}.studio{position:relative;background:radial-gradient(ellipse at 50% 65%,#d0d6d5,transparent 67%);overflow:hidden}canvas{display:block;width:100%;height:clamp(400px,39vw,630px);touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}.tools{padding:10px 4% 22px}.tools label{flex:1;min-width:180px;display:flex;align-items:center;gap:12px;font:13px monospace}.tools input{accent-color:#f44613;padding:0;flex:1;min-width:60px}#state{background:#142024;color:white;padding:32px 4%;display:grid;grid-template-columns:1fr 1.2fr;gap:26px}#state h2{font-size:clamp(26px,3vw,45px);margin-top:10px}#state output{color:#fc946c}#state p{max-width:520px;color:#c7d1cd}#settings{padding:42px 4%;display:grid;grid-template-columns:1fr 1fr;gap:34px}#settings h2{font-size:38px;margin-bottom:25px}#settings button{margin:6px 8px 6px 0}.pane{border-top:2px solid;padding:23px 0}details{border-top:1px solid #b9bfbd;padding:16px 0}summary{cursor:pointer;font-weight:600}#settings p{margin:10px 0}dialog button{margin:16px 10px 0 0}.tools>button{font-size:15px;padding:12px 17px}.actions{display:flex;gap:8px;flex-wrap:wrap}#cost{display:block;font-size:32px;letter-spacing:-.04em}footer{border-top:1px solid #cdd1cf}@media(max-width:760px){header{padding:12px 4%;gap:6px}header button{font-size:12px;padding:9px}header strong{font-size:22px}header strong:before{width:20px;height:15px}.bar{margin-top:24px}.bar p{font-size:14px}canvas{height:clamp(246px,68vw,400px)}#settings,#state{grid-template-columns:1fr}#state{gap:12px;padding:22px 5%}.tools label{order:3;min-width:90%;padding:8px 0}.tools{gap:8px}.tools>button{font-size:13px;padding:10px}.actions button{padding:10px}.tag{font-size:10px}}
+</style></head><body>
+<header><strong>VANTA</strong><div class="actions"><button onclick="spec()">Spec sheet</button><button onclick="saved()">Saved build</button></div></header>
+<main><div class="bar"><div><small>Engineering series &nbsp; / &nbsp; 01</small><h1>VX<i>•</i>01</h1></div><p>Explore an electric single-seater.<br>Drag to rotate or separate the parts.</p><button class="primary" onclick="$('#settings').scrollIntoView()">Configure</button></div>
+<div class="studio"><canvas id="vehicle" tabindex="0" aria-label="VX 01 racing car. Drag or use left and right arrow keys to rotate."></canvas></div>
+<div class="tools"><button id="split" class="primary">Explode view</button><label>Assembly <input type="range" id="slide" min="0" max="100" value="0"><output id="pct">0%</output></label><div class="actions"><button aria-label="Rotate left" id="left">←</button><button id="reset">Reset view</button><button id="right" aria-label="Rotate right">→</button></div></div>
+<section id="state"><div><output id="stage"></output><h2 id="part"></h2></div><p id="explain"></p></section>
+<section id="settings"><div class="pane"><h2>Track setup</h2><small>01 / Livery</small><p id="colors"></p><small>02 / Package</small><p id="packages"></p><b id="cost"></b><button class="primary" onclick="save()">Save build</button><button onclick="spec()">Compare</button></div>
+<div class="pane"><h2>Workshop notes</h2><details open><summary>How does it come apart?</summary><p>Scrub the rail to inspect the aero kit, wheels and upper shell. The exploded view is an illustration, not a service guide.</p></details><details><summary>Can I keep my setup?</summary><p>Save a single configuration in this browser. Reopen it from Saved build to edit or clear it.</p></details><details><summary>Can I order this car?</summary><p>VX 01 is a fictional design study. The amounts are for comparison only.</p></details></div></section></main>
+<footer>VANTA / Concept vehicle. Simulated prices in USD. No sale or booking.</footer>
+<dialog id="panel"></dialog>
+<script>
+const $=s=>document.querySelector(s), panel=$('#panel')
+const closePanel=()=>panel.close()
+function show(markup){panel.innerHTML=markup+'<button onclick="closePanel()">Close</button>';panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'Details');if(!panel.open)panel.showModal()}
+function loadData(fallback){try{return JSON.parse(localStorage.getItem('vanta-demo'))??fallback}catch{return fallback}}
+function persist(value){try{localStorage.setItem('vanta-demo',JSON.stringify(value))}catch{document.querySelector('footer').textContent='Storage unavailable. Changes last only for this session.'}}
+const surface=$('#vehicle'),ctx=surface.getContext('2d')
+const colors=['Signal orange','Lagoon','Racing red'],paints=['#fa500d','#008475','#ed2339'],packages=['Circuit','Endurance']
+const stages=[['Race trim','Rotate the complete vehicle to study the low nose, sculpted sidepods and twin wing planes.'],['Aero surfaces','The front splitter and rear wing move away from the carbon floor. Both shape airflow around the chassis.'],['Wheel assemblies','The slick tires move out along their axles. The exposed links connect the hubs to the chassis.'],['Upper body','The engine cover and cockpit surround lift above the floor, exposing the battery and drive unit.']]
+const dark='#1a232a',silver='#a3b3bc',black='#0c1115',white='#fafaf8',tau=2*Math.PI
+let yaw=.67,pitch=.39,t=0,paint=0,pack=0,frame,busy=false,drag,scale,w,h
+const ease=x=>x*x*(3-2*x)
+const ramp=(a,b)=>ease(Math.min(1,Math.max(0,(t-a)/(b-a))))
+function shade(hex,a){const n=parseInt(hex.slice(1),16);return 'rgb('+[n>>16,n>>8&255,n&255].map(v=>Math.min(255,Math.round(v*a+Math.max(0,a-1)*80))).join(',')+')'}
+function draw(){
+ const c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
+ const aero=ramp(0,.39),wheel=ramp(.22,.73),body=ramp(.56,1),color=paints[paint]
+ const polys=[]
+ function project([x,y,z]){
+  y-=.56+body*.18
+  const depth=-x*s+z*c
+  return [x*c+z*s,depth*sp-y*cp,depth*cp+y*sp]
+ }
+ function face(points,ink,lit=1){
+  const p=points.map(project)
+  polys.push([p.reduce((n,v)=>n+v[2],0)/p.length,p,lit===1?ink:shade(ink,lit)])
+ }
+ function box(x,y,z,l,b,d,col){
+  const a=x-l/2,e=x+l/2,f=y-b/2,g=y+b/2,j=z-d/2,k=z+d/2
+  const v=[[a,f,j],[e,f,j],[e,f,k],[a,f,k],[a,g,j],[e,g,j],[e,g,k],[a,g,k]]
+  const side=(arr,r)=>face(arr.map(n=>v[n]),col,r)
+  side([0,1,2,3],.48);side([4,5,6,7],1.13)
+  side([0,1,5,4],.9);side([2,3,7,6],.94);side([0,3,7,4],.69);side([1,2,6,5],.76)
+ }
+ function shell(rows,col,lift=0,z=0){
+  let last
+  for(const [x,mid,ry,rz] of rows){
+   const ring=Array.from({length:16},(_,i)=>[x,lift+mid+ry*Math.cos(tau*i/16),z+rz*Math.sin(tau*i/16)])
+   if(last)for(let i=0;i<16;i++){const j=(i+1)%16
+    face([last[i],last[j],ring[j],ring[i]],col,.8+.27*Math.cos((i+.5)*tau/16)+.13*Math.cos((i+.6)*tau/4))}
+   last=ring
+  }
+ }
+ function cylinder(x,y,z,profile){
+  let prev
+  for(const [r,d,ink] of profile){
+   const ring=Array.from({length:36},(_,i)=>[x+r*Math.cos(i*tau/36),y+r*Math.sin(i*tau/36),z+d])
+   if(prev)for(let i=0;i<36;i++){const j=(i+1)%36;face([prev[i],prev[j],ring[j],ring[i]],ink,.95+.27*Math.sin((i+.5)*tau/36))}
+   prev=ring
+  }
+ }
+ for(let i=-9;i<=9;i++)box(i*.21,.165,0,.215,.1,Math.abs(i)>6?.85:1.46,black)
+ for(let i=0;i<8;i++)box(.04+i*.16,.43,0,.142,.42,.76,i===0||i===7?color:'#46515b')
+ box(1.57,.42,0,.4,.44,.66,silver)
+ box(1.91,.39,0,.56,.23,.49,dark)
+ box(-2.14,.23,0,.56,.105,.23,dark)
+ for(let i=0;i<5;i++)box(.42+i*.26,.63,0,.27,.26-i*.025,.52-i*.04,black)
+ box(-.43,.37,0,.75,.37,.60,dark)
+ shell([[-2.58,.27,.03,.025],[-2.4,.34,.084,.12],[-1.76,.46,.13,.16],[-1.1,.55,.25,.3],[-.72,.56,.28,.38],[-.45,.57,.23,.36],[-.3,.51,.09,.21]],color,body*.45)
+ shell([[-.62,.58,.03,.04],[-.4,.61,.12,.3],[-.1,.62,.215,.34],[.23,.66,.25,.31],[.5,.66,.02,.06]],black)
+ shell([[.03,.76,.045,.07],[.19,.95,.29,.235],[.33,1,.36,.24],[.66,.9,.29,.24],[1.13,.75,.2,.24],[1.65,.59,.15,.18],[1.92,.54,.045,.08]],color,body*.94)
+ box(.64,1.06+body*.94,0,.65,.14,.04,dark)
+ for(const side of [-1,1]){
+  shell([[-.77,.41,.07,.06],[-.6,.54,.19,.22],[-.24,.53,.235,.305],[.38,.52,.22,.3],[.92,.43,.16,.24],[1.36,.355,.116,.17],[1.56,.33,.05,.07]],color,body*.59,side*(.52+body*.36))
+  box(-.59,.54+body*.59,side*(.57+body*.36),.09,.19,.36,black)
+  box(.23,.49+body*.59,side*(.818+body*.36),.14,.19,.02,white)
+  box(.43,.49+body*.59,side*(.818+body*.36),.059,.19,.02,white)
+  box(-.18,.66+body*.56,side*(.32+body*.36),.7,.11,.12,dark)
+  for(const x of [-1.68,1.7]){
+   for(const off of [-.18,.18])box(x+off,.4,side*.56,.07,.052,.86,silver)
+   box(x,.48,side*.64,.11,.095,.9,dark)
+   const z=side*(.995+.89*wheel),width=x<0?.19:.245
+   const profile=[[0,-width,black],[.39,-width,dark],[.454,-width+.04,'#24282c'],[.46,width-.04,'#24282c'],[.41,width,dark],[.37,width+.004,black],[.353,width+.01,pack?'#e9c932':'#f55c25'],[.34,width+.012,black],[.286,width+.015,dark],[.264,width+.016,silver],[.248,width+.017,black],[.11,width+.018,dark],[.085,width+.019,silver],[0,width+.02,black]]
+   cylinder(x,.46,z,profile.map(([r,d,col])=>[r,d*side,col]))
+   for(let n=0;n<10;n++){
+    const point=(a,r)=>[x+r*Math.cos(a),.46+r*Math.sin(a),z+(width+.03)*side]
+    const a=n*tau/10
+    face([point(a,.074),point(a+.33,.074),point(a+.2,.248),point(a+.06,.248)],'#52606b')
+   }
+  }
+  box(-2.49-.75*aero,.225,side*1.04,.49,.29,.042,color)
+  box(2.15+.62*aero,1.02+.23*aero,side*.805,.5,.41,.05,color)
+  box(2.01+.62*aero,.7+.23*aero,side*.17,.09,.68,.065,dark)
+ }
+ for(let k=-5;k<=5;k++){
+  box(-2.51-.75*aero,.126,k*.19,.48,.05,.195,dark)
+  box(-2.43-.75*aero,.216,k*.19,.19,.055,.194,color)
+  box(2.14+.62*aero,1.1+.23*aero,k*.147,.47,.095,.15,black)
+  box(2.26+.62*aero,1.21+.23*aero,k*.147,.15,.045,.15,color)
+ }
+ ctx.clearRect(0,0,w,h)
+ const extent=[0,0]
+ for(const [,points] of polys)for(const pt of points)for(let i=0;i<2;i++)extent[i]=Math.max(extent[i],Math.abs(pt[i]))
+ scale=Math.min(w*.465/extent[0],h*.45/extent[1],w*.16,h*.55)
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(scale,scale)
+ ctx.save();ctx.translate(0,.53);ctx.rotate(-Math.atan2(s*sp,c));ctx.scale(2.96,.8)
+ const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#121e27aa');g.addColorStop(1,'#14232300')
+ ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()
+ ctx.lineWidth=.44/scale;ctx.lineJoin='round'
+ for(const [,p,ink] of polys.sort((a,b)=>a[0]-b[0])){
+  ctx.fillStyle=ctx.strokeStyle=ink;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1])
+  for(let n=1;n<p.length;n++)ctx.lineTo(p[n][0],p[n][1])
+  ctx.closePath();ctx.fill();ctx.stroke()
+ }
+ ctx.restore()
+ const n=t<.02?0:t<.37?1:t<.72?2:3
+ $('#part').textContent=stages[n][0];$('#explain').textContent=stages[n][1];$('#stage').textContent='0'+(n+1)+' / 04'
+ $('#slide').value=t*100;$('#pct').textContent=Math.round(t*100)+'%'
+ $('#split').textContent=(busy?target===1:t>.5)?'Reassemble':'Explode view'
+}
+let target=0
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+function stop(){cancelAnimationFrame(frame);busy=false}
+function play(to){
+ stop();target=to
+ if(reduce.matches){t=to;draw();return}
+ const start=performance.now(),from=t,ms=Math.max(300,Math.abs(to-t)*2100)
+ busy=true
+ function step(now){const p=Math.min(1,(now-start)/ms);t=from+(to-from)*ease(p);if(p===1)busy=false;draw();if(busy)frame=requestAnimationFrame(step)}
+ frame=requestAnimationFrame(step)
+}
+$('#slide').oninput=e=>{stop();t=+e.target.value/100;draw()}
+$('#split').onclick=()=>play(busy?1-target:(t>.5?0:1))
+$('#left').onclick=()=>{yaw-=.32;draw()}
+$('#right').onclick=()=>{yaw+=.32;draw()}
+$('#reset').onclick=()=>{stop();t=0;yaw=.67;draw()}
+surface.onpointerdown=e=>{surface.setPointerCapture(e.pointerId);drag=e.clientX}
+surface.onpointermove=e=>{if(drag!=null){yaw+=(e.clientX-drag)*.012;drag=e.clientX;draw()}}
+surface.onlostpointercapture=()=>drag=null
+surface.onkeydown=e=>{if(e.key==='ArrowLeft')$('#left').click();if(e.key==='ArrowRight')$('#right').click()}
+function update(){
+ for(const [el,labels,n] of [['#colors',colors,paint],['#packages',packages,pack]]){
+  $(el).innerHTML=labels.map((label,i)=>'<button aria-pressed="'+(i===n)+'">'+label+'</button>').join(' ')
+  Array.from($(el).children).forEach((b,i)=>b.onclick=()=>{if(el==='#colors')paint=i;else pack=i;update();$(el).children[i].focus()})
+ }
+ $('#cost').textContent=pack?'$198,000':'$180,000'
+ draw()
+}
+function spec(){show('<h2>Two tracks</h2><p>Circuit · $180,000<br>460 kW / 61 kWh / orange slicks</p><p>Endurance · $198,000<br>460 kW / 83 kWh / yellow slicks</p><p>Both include an adjustable aero kit.</p>')}
+function save(){persist([paint,pack]);saved()}
+function saved(){const data=loadData(null);show('<h2>Saved build</h2>'+(data?'<p>'+colors[data[0]]+' / '+packages[data[1]]+'</p><button onclick="edit()">Edit build</button><button onclick="clearBuild()">Remove</button>':'<p>No saved build.</p>'))}
+function edit(){[paint,pack]=loadData([0,0]);closePanel();update();$('#settings').scrollIntoView()}
+function clearBuild(){persist(null);saved()}
+new ResizeObserver(()=>{w=surface.clientWidth;h=surface.clientHeight;const r=Math.min(2,devicePixelRatio);surface.width=w*r;surface.height=h*r;ctx.setTransform(r,0,0,r,0,0);draw()}).observe(surface)
+w=surface.clientWidth;h=surface.clientHeight;update()
+</script></body></html>

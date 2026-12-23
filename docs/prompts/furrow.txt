@@ -1,1 +1,3 @@
 Create Furrow, a working farm-share storefront with full-width fields at sunset, warm paper, a hand-drawn field mark and oversized serif headlines. Include the weekly harvest, individual box contents, a farm journal, pickup windows and FAQ. Let people edit quantities, reserve a fictional pickup, change its time or cancel after reloading. Give an empty basket a way back to the shop. Keep photos local, labels in English, and payments and identities out of the demo.
+
+Require a separate confirmation showing the pickup time and items before cancelling. Provide an option to keep the reservation.

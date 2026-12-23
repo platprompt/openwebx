@@ -7,3 +7,5 @@ Serve compressed images from the demo folder and include the original photo page
 Extend the homepage with a visit length comparison, a first appointment walkthrough and a studio arrival section. Give each service a direct detail link with duration, clinician, agenda and a matching booking action. Add a Plan a visit page covering fictional location, hours, access, companions and appointment changes. Keep durations consistent in the appointment summary.
 
 Let visitors manage a confirmed demo reservation separately from a draft. Keep it after reload, support changing the booking, and require a second step before cancellation. Show an empty state after cancellation and collect no personal data.
+
+Offer both fictional dentists for consultations and first visits. Route cleaning visits to the hygienist. Show the selected clinician in review, confirmation and saved visit details, keeping sample slots shared between providers.

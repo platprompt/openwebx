@@ -39,6 +39,8 @@ h2{font-size:clamp(41px,5vw,83px)}h3{font-size:clamp(29px,3.2vw,52px)}
 .hero .stamp{position:absolute;right:8%;bottom:15%;border-radius:50%;width:clamp(117px,11vw,172px);aspect-ratio:1;background:var(--acid);color:var(--ink);transform:rotate(11deg);display:grid;place-content:center;text-align:center;font-size:17px;line-height:1.2}
 .stamp strong{font:italic 45px/1.03 Georgia,serif}
 .bar{background:var(--acid);color:var(--ink);font:600 clamp(16px,2vw,31px)/1.3 Arial;letter-spacing:-.04em;padding:18px 0;text-align:center}
+.motion-toggle{font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:42px;display:block;color:var(--acid)}
+[data-still] .ribbon{animation-play-state:paused}
 .ribbon{transform-origin:center;animation:spin 80s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 main{overflow:hidden}
@@ -195,6 +197,17 @@ function view(focus=false){
     box.querySelector('#yes').onclick=()=>{r.cancelled=true;save();view(true)};
    }
  }else main.innerHTML=home();
+ const motionTarget=main.querySelector('.hero article, .art + div');
+ if(motionTarget&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const control=document.createElement('button');
+  control.className='motion-toggle';
+  const displayMotion=()=>{
+   document.documentElement.toggleAttribute('data-still',!!state.still);
+   control.textContent=state.still?'Resume artwork':'Pause artwork';
+  };
+  control.onclick=()=>{state.still=!state.still;save();displayMotion()};
+  displayMotion();motionTarget.append(control);
+ }
  const h=main.querySelector('h1');document.title='Reverie | '+h.innerText;
  if(focus){scrollTo(0,0);h.tabIndex=-1;h.focus({preventScroll:true})}
 }

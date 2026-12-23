@@ -25,6 +25,13 @@ body{font-family:Arial,sans-serif}header{border-bottom:1px solid var(--line)}.br
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px;padding:30px 0 43px}.hero h1{font-size:clamp(62px,14vw,102px)}.hero figure{max-width:540px;margin:auto;width:94%}.hero img{aspect-ratio:1.35}.hero .lead{font-size:17px;margin:18px 0}.ribbon .row{gap:10px}.ribbon{padding:17px 0}.ribbon span{font-size:15px}nav{gap:10px;font-size:13px}.brand{font-size:33px}nav a:last-child{padding:7px 11px}}
 @media(max-width:400px){nav{font-size:12px;gap:7px}nav a:last-child{padding-inline:9px}.ribbon span{font-size:13px}}
 .band .wrap.split,.feature .wrap.split{margin-inline:auto}
+
+@media(prefers-reduced-motion:no-preference){
+  .program{transition:transform .22s ease}
+  @media(hover:hover){.program:hover{transform:translateY(-3px)}}
+  .activity{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateX(-8px)}}
+}
 </style>
 </head>
 <body>
