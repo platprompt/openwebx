@@ -1,6 +1,20 @@
-Build Pulse, a fictional energy analytics workspace for the operations team at Northline Studio. The team should be able to tell which production room used the most electricity, when usage peaked, and how the selected period compares with the preceding one.
+01 / Product
+Build Pulse, a fictional energy analytics workspace for the operations team at Northline Studio.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Create the design, icons, data and implementation from scratch. Put the complete app in demos/pulse/index.html. It must open directly from disk with the network offline. Inline the HTML, CSS, JavaScript and SVG. Use system fonts, with no libraries, external assets, APIs or backend. Use English throughout the interface.
+02 / Visual composition
+Use identical units and time boundaries in the headline, room view, timeline and CSV. Keep the comparison line distinct without relying solely on color.
+
+Start with "Helvetica Neue" at weight 750 for the main heading. Aim for 60px at 1440px and 39px at 390px. Set body copy in "Helvetica Neue" around 16px. Allow for font fallback and zoom. Use #FFFFFF for the headline.
+
+03 / Screen map
+Energy reports, detail, settings and recovery.
+Implement these navigation targets with safe fallbacks when required data is missing: #dashboard, #rooms, #reports, #settings. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+The team should be able to tell which production room used the most electricity, when usage peaked, and how the selected period compares with the preceding one.
+
+Create the design, icons, data and implementation from scratch. Put the complete app in demos/pulse/index.html. It must open directly from disk with the network offline. Inline the HTML, CSS, JavaScript and SVG. Use system fonts, with no libraries, remote assets, APIs or backend. Use English throughout the interface.
 
 Use a Swiss information design approach with crisp alignment, generous spacing, fine rules, ink typography and a pale blue surface. Reserve electric blue for the Pulse waveform mark, current-period data and selected controls. On the primary KPI, draw fine electric field contours with SVG. Use tabular numerals and keep supporting copy short. Design for a 1440 by 960 desktop viewport and reflow for phone widths down to 320 pixels.
 
@@ -11,7 +25,7 @@ Provide four destinations in the header. Use hash routing with browser Back and 
 3. Reports at #reports. Use the active time range and show every room's selected and previous totals, percentage change, and share of studio electricity. Link each row to its room. Download the report as a CSV generated locally in the browser.
 4. Settings at #settings. Let users select an opening time range and toggle the previous-period overlay on the timeline. Save preferences locally when storage is available and keep them for the session when it is unavailable.
 
-Use reproducible synthetic readings anchored on 28 June 2026 in studio time (UTC+07). Build daily readings for each room and distribute each day across hours so the 24-hour sum agrees with the corresponding day in the longer ranges. Compare equal-length periods. Derive the chart, metric cards, room shares and CSV from those readings. Label the dataset as simulated in the header and fictional in the footer. Link the footer back to /work/pulse/.
+Use reproducible synthetic readings anchored on 28 June 2026 in studio time (UTC+07). Build daily readings for each room and distribute each day across hours so the 24-hour sum agrees with the corresponding day in the longer ranges. Compare equal-length periods. Derive the chart, metric cards, room shares and CSV from those readings. Label the dataset as simulated in the header and fictional in the footer.
 
 Use labeled native inputs, keyboard focus indicators, accessible current and pressed states, and a chart reading announcement. For acceptance, launch a fresh headless Playwright browser with the network offline and open the HTML file directly. Cover the four destinations, browser history, all three time ranges, room filtering, timeline inspection, CSV contents, preference persistence and page overflow on desktop and mobile. The demo must not submit data or process payments.
 
@@ -19,4 +33,18 @@ Rank five peak intervals and let each one focus the corresponding reading on the
 
 Add empty and offline preview modes, suppress stale charts and provide a working reset to sample data.
 
-Use a unique, locally credited editorial photograph that shows turbines at sunset. Keep the primary task visible and usable at phone width.
+Use a locally credited photograph of turbines at sunset.
+
+05 / Interaction and recovery
+Interaction cues: chart updates.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: Synthetic meter readings.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Change settings, check an empty state and restore data.
+- Select one room, change period and export. Reconcile the exported values with the visible range. Switch to empty data and ensure no stale peak remains.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

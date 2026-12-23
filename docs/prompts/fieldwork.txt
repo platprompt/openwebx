@@ -1,4 +1,18 @@
-Build Fieldwork, an original fictional independent design school. Deliver an English-language HTML file with inline CSS, JavaScript and vector artwork alongside the local photographic asset. Make every page work when opened from disk with the network unavailable.
+01 / Product
+Build Fieldwork, an original fictional independent design school.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Use a specimen large enough to judge line breaks. Keep type controls adjacent to the exercise and show lesson progress separately from the saved design.
+
+Start with Arial at weight 900 for the main heading. Aim for 119px at 1440px and 65px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Course catalog, typography course, preview, Type Lab, lessons, progress studio and review.
+Implement these navigation targets with safe fallbacks when required data is missing: #courses, #school, #type-lab, #studio. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Deliver an English-language HTML file with inline CSS, JavaScript and vector artwork alongside the local photographic asset. Make every page work when opened from disk with the network unavailable.
 
 Use the visual language of a small experimental print studio. Create a full-width electric-blue opening led by oversized, tightly set sans lettering that reads “Make good work.” Place an original layered print on the other half of the hero: a black radial form made from one repeated petal, a rotated acid-yellow sheet, a pink registration sheet and visible construction lines. Build the illustration in SVG. Use black rules, square corners, monospaced annotations and a credible off-white paper background for the rest of the site. Give the course illustrations different original graphic studies in pink, yellow and periwinkle.
 
@@ -6,8 +20,22 @@ Show a filterable catalog for Type in Motion, Systems of Identity and The Editor
 
 Build an interactive Type Lab linked from the homepage and the first typography lesson. Display a short fixed phrase on a print proof. Provide a sans/serif switch, sliders for type size, letter spacing and line height, and a reset control. Changes should appear immediately and survive reload. Respect reduced motion, and keep the sliders and face controls usable with the keyboard and on narrow screens. Back the proof with a real close-up photograph of letterpress type. Verify its original source and license, save a local WebP, and document the photographer, source and license in CREDITS.md.
 
-Use hash navigation for the catalog, course details, lessons and My Studio. Support deep links, Back, reload and a clear route for enrolling when an unopened lesson is requested. Add keyboard focus states and make the poster, catalog and lessons read well on mobile. Put a fictional demo label and a link to /work/fieldwork/ in the footer. Verify the preview, enrollment, lesson completion and resume flow in a 1440×960 headless browser and on a mobile viewport.
+Use hash navigation for the catalog, course details, lessons and My Studio. Support deep links, Back, reload and a clear route for enrolling when an unopened lesson is requested. Add keyboard focus states and make the poster, catalog and lessons read well on mobile. Put a fictional demo label in the footer. Verify the preview, enrollment, lesson completion and resume flow in a 1440×960 headless browser and on a mobile viewport.
 
 Extend the homepage below the catalog with a full-width photographic Type Lab feature, a practice archive and an invitation to meet the tutors. Give the school a page with three fictional tutors, preparation and study questions. Give every course its own linked project brief with a local, persistent self-critique checklist. Make briefs reachable from the homepage, catalog, course, school and studio. Use only standard hyphens and horizontal arrows.
 
-Use a unique, locally credited editorial photograph that shows a designer checking print colors. Keep the primary task visible and usable at phone width.
+Use a locally credited photograph of a designer checking print colors.
+
+05 / Interaction and recovery
+Interaction cues: type size, spacing and leading transition during adjustments.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No assignment submissions, tutor feedback or cross-device progress.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Save a type exercise, enroll, resume lessons two and three after reload, finish and review lesson one.
+- Save a type exercise, resume lesson two after reload and complete lesson three. Reopening lesson one for review must preserve completion.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

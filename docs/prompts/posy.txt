@@ -1,4 +1,18 @@
-Create Posy, a fictional luxury flower studio and complete English storefront in one standalone HTML file with inline CSS and JavaScript. Use a modern fashion editorial concept with oxblood ink, a warm ivory page, and a blush hero that blends seamlessly into a local photograph of hands holding colorful flowers. Center a serif wordmark between navigation groups. Pair oversized italic type with compact labels, delicate dividers and generous spacing. Use local photos stems.webp, bouquet.webp and roses.webp with source credits in CREDITS.md. Continue the homepage with three arrangements, a red rose feature and practical studio questions.
+01 / Product
+Create Posy, a fictional luxury flower studio and complete English storefront in one standalone HTML file with inline CSS and JavaScript.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Frame the arrangement at bouquet scale. Place size choices beside the price, with delivery rules and availability visible before checkout. Repeat the exact composition on the receipt.
+
+Start with "Times New Roman" at weight 400 for the main heading. Aim for 150px at 1440px and 66px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #540D25 for the headline and #FFFAF4 for the page ground.
+
+03 / Screen map
+Product sizes, basket, checkout, order receipt, support and pre-fulfillment cancellation.
+Implement these navigation targets with safe fallbacks when required data is missing: #shop, #care, #delivery, #home, #orders, #basket. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use a modern fashion editorial concept with oxblood ink, a warm ivory page, and a blush hero that blends seamlessly into a local photograph of hands holding colorful flowers. Center a serif wordmark between navigation groups. Pair oversized italic type with compact labels, delicate dividers and generous spacing. Use local photos stems.webp, bouquet.webp and roses.webp with source credits in CREDITS.md. Continue the homepage with three arrangements, a red rose feature and practical studio questions.
 
 Build a shop with occasion and starting price filters, an empty state and reset. Create a product page for every arrangement with three selectable sizes, stem counts, updated prices and individual vase advice. Include dedicated flower care and pickup and delivery guides. Support basket quantities, removal and running totals in USD. Combine identical selections and preserve distinct sizes.
 
@@ -6,6 +20,20 @@ Offer a simulated checkout with free studio pickup or two fictional delivery dis
 
 From an order, let visitors choose an arrangement and a preset support topic, create a local request, reload it and close it. Never send a message.
 
-Make every page accessible through hash routes with browser history. Include keyboard focus, touch-friendly controls, reduced motion, ordinary hyphens, horizontal arrows, a demo notice and a link to /openwebx/. Request no names, addresses, account details or payment. Do not make external runtime requests. Test desktop and mobile filtering, sizing, basket changes, pickup, delivery fees, confirmation, status changes, browser Back and reload.
+Make every page accessible through hash routes with browser history. Include keyboard focus, touch-friendly controls, reduced motion, ordinary hyphens, horizontal arrows, a demo notice. Request no names, addresses, account details or payment. Do not make external runtime requests. Test desktop and mobile filtering, sizing, basket changes, pickup, delivery fees, confirmation, status changes, browser Back and reload.
 
 Before fulfillment starts, include an order cancellation review with options to keep or remove the sample order and its support request. Hide cancellation once the order has advanced.
+
+05 / Interaction and recovery
+Interaction cues: photographs zoom on hover. The active fulfillment step slides into place.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No stock or florist dispatch, customer addresses, real payments or live support.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Placed a delivery order, kept it, advanced status, opened and closed support, then cancelled a second order.
+- Retain an order through the cancellation dialog, then cancel a different order before fulfillment. Check that opening support leaves the first order unchanged.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

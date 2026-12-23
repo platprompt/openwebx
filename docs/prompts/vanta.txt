@@ -1,3 +1,33 @@
-Design Vanta VX 01, an offline motorsport engineering showroom. Procedurally model a low single-seat electric car from a tapered nose, open cockpit, carbon floor, side pods, four slick tires, suspension links and two aero wings. Use adjustable yaw and a reversible exploded view with a manual slider and labelled stages. Keep signal orange on cool grey, crisp technical labels and strong italic lettering. Support keyboard, touch and reduced motion. Compare two packages, apply a paint color, save, revisit and remove the build. No real vehicle claims or transactions.
+01 / Product
+Design Vanta VX 01, an offline motorsport engineering showroom.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Lead with an original or licensed photograph of a bright orange single-seater racing at speed on a circuit. Use a local asset, credit the photographer and test the crop on a narrow screen. Keep interactive illustrations for exploring the design below the opening photograph. Distinguish the fictional product from any real reference equipment.
+02 / Visual composition
+Frame the orange car in motion with room ahead of the nose. Below the photo keep the carbon floor fixed as the splitter and rear wing clear the body, the wheel units travel along their axles and the upper shell lifts. Keep signal orange against cool grey with italic lettering and compact technical labels. Use the same camera and phase value in both directions. Separate the schematic from the photograph with a technical caption.
+
+Start with Arial at weight 900 for the main heading. Aim for 173px at 1440px and 90px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Car viewer, parts explorer, options and saved build.
+Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Open with an original or licensed trackside photograph of a bright orange single-seater at speed. Place VX 01 and the track series above the fold. On a phone preserve the cockpit and front wing in the crop. Keep the interactive study below the photo and identify the real vehicle as a visual reference.
+
+Construct a low electric single-seater with a tapered nose, open cockpit, shaped sidepods, carbon floor, suspension links, four slick tires, battery, drive unit and two wing planes. Use a shared origin and depth-sorted projection. Name four stops in order: Race trim, Aero surfaces, Wheel assemblies, Upper body. Map the slider to a normalized phase from zero to one. Overlap the three moves only while parts have clearance. Label the schematic and avoid repair instructions or real vehicle claims.
+
+Offer adjustable yaw, a reversible scrubber and a text explanation for the selected stage. Keep the explanation usable when drawing fails. Compare Circuit and Endurance, then select Signal orange, Lagoon or Racing red. Paint changes must redraw the body in place. Support saving, reopening, revising and removing the local configuration.
+
+05 / Interaction and recovery
+Interaction cues: interactive 3D, manual and reduced motion.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: Schematic chassis and aerodynamic groups, no CAD or performance simulation.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Separate and reassemble, rotate with keys, save, edit and remove.
+- Stop halfway through Wheel assemblies, rotate and reverse. All four slicks must meet their hubs without a jump. Switch Circuit to Endurance and Lagoon to Racing red. Reopen the saved build and verify both labels and paint.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

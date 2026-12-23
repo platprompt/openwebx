@@ -1,4 +1,18 @@
-Build Haven, an original fictional real estate website for a small collection of homes on the Northern California coast. Deliver an English-language HTML file with inline CSS and JavaScript and locally stored photographs. The site must run directly from disk and from a static host, with no runtime dependencies.
+01 / Product
+Build Haven, an original fictional real estate website for a small collection of homes on the Northern California coast.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Separate property exploration from scheduling. Keep a recognizable exterior thumbnail, the property name and tour time together when editing a visit.
+
+Start with Georgia at weight 400 for the main heading. Aim for 125px at 1440px and 55px at 390px. Set body copy in system-ui around 15px. Allow for font fallback and zoom. Set the heading in #FAF7ED against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Area profiles, property page, favorites, home search and tour itinerary.
+Implement these navigation targets with safe fallbacks when required data is missing: #homes, #areas, #tours, #saved. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Deliver an English-language HTML file with inline CSS and JavaScript and locally stored photographs. The site must run directly from disk and from a static host, with no runtime dependencies.
 
 Design it as an architectural property journal. Open with a full-width, dimly lit editorial spread featuring the headline “Find your kind of quiet.” and a woodland cabin photographed in natural light. Put the type over the darkest part of the spread and maintain readable contrast on small screens. Use an eggshell background, dark green ink, thin dividers and generous margins for the collection. Set headings in large serif type with a comfortable system sans for controls. Present the listings with large exterior photos and lightly animated crops on hover, with transitions disabled for reduced motion.
 
@@ -10,4 +24,18 @@ Let visitors choose a predefined sample tour time, confirm it, revisit the confi
 
 Extend the homepage with a large photographic area journal and a weekend tour introduction. Provide an area index and three linked neighborhood portraits with viewing notes and matching homes. Add a chronological My tours itinerary, block overlapping tour times and support confirmation, rescheduling and cancellation. Use horizontal arrows and plain hyphens.
 
-Use hash navigation for the collection, listing, saved, scheduling and confirmation views. Make deep links, browser Back and reload work. Include visible keyboard focus, accessible controls and responsive layouts with readable single-column property cards on narrow screens. Label the project as a fictional demo in the footer and link to /work/haven/. Test a budget filter, a save, a tour confirmation and a changed time at 1440×960 and on mobile.
+Use hash navigation for the collection, listing, saved, scheduling and confirmation views. Make deep links, browser Back and reload work. Include visible keyboard focus, accessible controls and responsive layouts with readable single-column property cards on narrow screens. Label the project as a fictional demo in the footer. Test a budget filter, a save, a tour confirmation and a changed time at 1440×960 and on mobile.
+
+05 / Interaction and recovery
+Interaction cues: photos and favorite buttons scale. Tour entries slide in.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No live listings, map search, agent availability or broker messaging.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Saved a property, booked and moved a tour, cancelled it, then verified an empty search.
+- Shortlist a property and move a tour. Cancel it, filter to no matches and reset. The property must still be saved and the appointment cleared.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

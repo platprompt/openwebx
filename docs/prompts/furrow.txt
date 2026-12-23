@@ -1,3 +1,31 @@
-Create Furrow, a working farm-share storefront with full-width fields at sunset, warm paper, a hand-drawn field mark and oversized serif headlines. Include the weekly harvest, individual box contents, a farm journal, pickup windows and FAQ. Let people edit quantities, reserve a fictional pickup, change its time or cancel after reloading. Give an empty basket a way back to the shop. Keep photos local, labels in English, and payments and identities out of the demo.
+01 / Product
+Create Furrow, a working farm-share storefront with full-width fields at sunset, warm paper, a hand-drawn field mark and oversized serif headlines.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Make seasonal contents and collection timing visible together. Repeat the selected farm pickup window alongside the box quantities in review.
+
+Start with Georgia at weight 400 for the main heading. Aim for 115px at 1440px and 53px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFF9DD against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Farm overview, box detail, basket, pickup, reservation changes and cancellation review.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #shop, #farm, #pickup, #orders, #basket, #help. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Include the weekly harvest, individual box contents, a farm journal, pickup windows and FAQ. Let people edit quantities, reserve a fictional pickup, change its time or cancel after reloading. Give an empty basket a way back to the shop. Keep photos local, labels in English, and payments and identities out of the demo.
 
 Require a separate confirmation showing the pickup time and items before cancelling. Provide an option to keep the reservation.
+
+05 / Interaction and recovery
+Interaction cues: box images contract on hover. Pickup headings rise into view.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: One local reservation. No live harvest inventory, payment or actual pickup coordination.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Changed quantities and pickup time, reviewed cancellation, kept the reservation and then cancelled.
+- Edit the number of boxes and the collection time, then abandon cancellation. Both fields must survive. Confirm a second cancellation to clear the reservation.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

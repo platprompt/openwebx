@@ -1,3 +1,29 @@
-Design Neat, a crisp cobalt and powder blue home cleaning service. Use a sunny chair photograph in an asymmetric rounded frame with a citron sparkle, an oversized playful headline, a three-color service menu, a visit checklist and frequently asked questions. Create three cleaning packages with different task lists and price estimates. Calculate the amount and minutes as bedrooms and appliance extras change. Carry the quote into a weekday appointment, display the running summary, offer a review screen and confirm a sample visit. Let visitors reschedule, change extras and cancel. Never ask for a home address.
+01 / Product
+Design Neat, a crisp cobalt and powder blue home cleaning service.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Use standalone English HTML with local assets, accessible keyboard controls, responsive desktop and mobile layouts, browser history and hash routes. Save only demo selections locally. No external runtime dependencies, personal details or real transactions. Include a clear fictional demo notice, gallery link and descriptive page metadata. Verify the primary flow, empty states, browser Back, reload and removal at 390 and 1440 pixels.
+02 / Visual composition
+Present room counts and appliance extras as separate estimate rows. Keep the running price beside the checklist and restate the selected scope before booking.
+
+Start with Arial at weight 700 for the main heading. Aim for 114px at 1440px and 59px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #09287F for the headline and #FBFCF9 for the page ground.
+
+03 / Screen map
+Cleaning checklists, room and appliance estimates, booking review and visit management.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #services, #checklist, #visits. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use a sunny chair photograph in an asymmetric rounded frame with a citron sparkle, an oversized playful headline, a three-color service menu, a visit checklist and frequently asked questions. Create three cleaning packages with different task lists and price estimates. Calculate the amount and minutes as bedrooms and appliance extras change. Carry the quote into a weekday appointment, display the running summary, offer a review screen and confirm a sample visit. Let visitors reschedule, change extras and cancel. Never ask for a home address.
+
+05 / Interaction and recovery
+Interaction cues: service cards lift and checklist rows slide into place.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No home address, cleaning crew availability, recurring service or real charges.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Verified the $195 estimate, scheduled a clean, changed its time, reloaded and cancelled.
+- Add an appliance, remove it and compare the starting quote. Change the time after booking without losing the chosen rooms.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

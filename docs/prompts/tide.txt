@@ -1,7 +1,35 @@
-Build Tide, a fictional three-suite island retreat on Koh Lanta. Open on full-bleed aerial photography where palms meet the sand. Layer ivory type over a soft shade and a slow push in, still under reduced motion. Use three distinct views of the cove, garden and pool, with photo credits kept alongside the files. Pair a generous serif headline with small practical labels. Let visitors discover the island, compare suites and swap rooms without losing dates. Calculate nights and totals in baht. Reject past arrival and invalid departure. Let a guest choose an arrival window before seeing a local demo confirmation. Clearly distinguish this experience from a real reservation and take no payment. Never persist guest identity. Verify browser Back, editing dates, reload, keyboard and touch. Deliver static HTML that works without a network.
+01 / Product
+Build Tide, a fictional three-suite island retreat on Koh Lanta.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Lead from the island setting to the individual suite. Show room capacity, dates and arrival details in the same reading order on every booking step.
+
+Start with Georgia at weight 400 for the main heading. Aim for 144px at 1440px and 60px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Set the heading in #FFFDF3 against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Three suites, island itinerary, arrival guide, date picker, review and stay management.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #rooms, #island, #visit, #dates, #manage. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Open on full-bleed aerial photography where palms meet the sand. Layer ivory type over a soft shade and a slow push in, still under reduced motion. Use three distinct views of the cove, garden and pool, with photo credits kept alongside the files. Pair a generous serif headline with small practical labels. Let visitors discover the island, compare suites and swap rooms without losing dates. Calculate nights and totals in baht. Reject past arrival and invalid departure. Let a guest choose an arrival window before seeing a local demo confirmation. Clearly distinguish this experience from a real reservation and take no payment. Never persist guest identity. Verify browser Back, editing dates, reload, keyboard and touch. Deliver static HTML that works without a network.
 
 Continue below the hero with three suite previews, an island itinerary feature and expandable questions. Provide separate detail links for Cove, Canopy and Horizon including access, amenities, rates and the correct booking action. Include a day on the island, an arrival guide with launch times and a way to reset the sample stay.
 
 Let visitors manage a confirmed demo reservation separately from a draft. Keep it after reload, support changing the booking, and require a second step before cancellation. Show an empty state after cancellation and collect no personal data.
 
 Let guests pause the shore photo movement and keep their arrival window when returning to edit a saved stay.
+
+05 / Interaction and recovery
+Interaction cues: slow shoreline zoom with pause and resume. Reduced motion disables the zoom.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: Tab-only booking. No live occupancy, cancellation policy enforcement, deposits or guest confirmations.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Booked Canopy, retained a late arrival while changing party size, reconfirmed and cancelled after reload.
+- Choose Canopy with a late arrival. Change the party size and ensure the arrival selection survives review, confirmation and reload.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

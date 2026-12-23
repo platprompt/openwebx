@@ -1,5 +1,33 @@
-Create Ridgeline, a fictional trail guide and local trip planner in English, as one static HTML file with inline CSS and JavaScript. Use three licensed local landscape photos of a forest valley, a rocky mountain path and a lakeside village. Document their credits. Set the masthead over a panoramic valley with an original mountain mark, a large centered serif headline, an amber accent and an inset route profile. Add three illustrated route cards, a dark green alpine feature and a ready-to-use weekend itinerary.
+01 / Product
+Create Ridgeline, a fictional trail guide and local trip planner in English, as one static HTML file with inline CSS and JavaScript.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Pair the landscape with a legible trail profile and difficulty information. Distinguish a saved guide from an itinerary day with its own checklist.
+
+Start with Georgia at weight 400 for the main heading. Aim for 141px at 1440px and 54px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Set the heading in #FAF7EF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Trail filters, three route guides, saved trails, itinerary and packing checklist.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #trails, #saved, #packing, #trip. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use three licensed local landscape photos of a forest valley, a rocky mountain path and a lakeside village. Document their credits. Set the masthead over a panoramic valley with an original mountain mark, a large centered serif headline, an amber accent and an inset route profile. Add three illustrated route cards, a dark green alpine feature and a ready-to-use weekend itinerary.
 
 Provide a trail finder with text search, difficulty and distance filters, an empty state and a reset. Give each route a separate guide with distance, ascent, walking time, a custom illustrative SVG elevation profile and three stops. Label all routes as fictional and unsuitable for navigation.
 
-Let visitors save trails, add one route per day, start with the weekend plan, rearrange or remove days and review automatic trip totals. Prevent duplicate routes. Add a packing checklist with a progress indicator and a reset confirmation. Store only sample selections locally. Use hash routing, keyboard-accessible controls, visible focus, reduced motion support, plain hyphens and horizontal arrows. Include a footer link to the local OpenWebX gallery at ../../. Test the complete trip and packing flows, browser history and reload on desktop and mobile. Make no external runtime requests.
+Let visitors save trails, add one route per day, start with the weekend plan, rearrange or remove days and review automatic trip totals. Prevent duplicate routes. Add a packing checklist with a progress indicator and a reset confirmation. Store only sample selections locally. Use hash routing, keyboard-accessible controls, visible focus, reduced motion support, plain hyphens and horizontal arrows. Include a footer link to a supplied parent gallery if available. Test the complete trip and packing flows, browser history and reload on desktop and mobile. Make no external runtime requests.
+
+05 / Interaction and recovery
+Interaction cues: trail photographs zoom slightly on hover. Elevation profiles are static.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No live conditions, geolocation or navigation. Routes and profiles are illustrative.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Reset an empty search, saved a trail, added a day, reloaded the checklist, reset it and removed the day.
+- Add a saved trail to a day, mark supplies and reload. Reset the checklist and remove that day without losing the saved trail.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

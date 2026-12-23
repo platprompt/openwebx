@@ -1,3 +1,31 @@
-Build Lowlight, a photography journal for people who read slowly. Use an ivory page, a ruled masthead with a striped setting sun, oversized mixed roman and italic serif titles and small monospaced captions. Lead with a wide, atmospheric photograph of a foggy hillside. Let the page breathe on mobile. Credit each photograph locally.
+01 / Product
+Build Lowlight, a photography journal for people who read slowly.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Carry issue number and story credit from the cover to article pages. Give photographs generous vertical space and keep article measure shorter than the image width.
+
+Start with Georgia at weight 400 for the main heading. Aim for 111px at 1440px and 52px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Magazine, story, archive and reading list.
+Use real paths relative to the site root for about/, archive/, field/, mist/, saved/, surf/. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use an ivory page, a ruled masthead with a striped setting sun, oversized mixed roman and italic serif titles and small monospaced captions. Lead with a wide, atmospheric photograph of a foggy hillside. Let the page breathe on mobile. Credit each photograph locally.
 
 Publish a complete first issue with three original short field essays, a searchable archive, an About page and a reading list. Each essay needs a separate static URL with its own title, summary, canonical URL, photo, caption, byline and next essay. Save and remove stories across pages with local storage. Show useful empty, no-match and storage-disabled states. Do not collect personal data. Check the whole journey with a keyboard at desktop and phone widths.
+
+05 / Interaction and recovery
+Interaction cues: reading layout.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No editorial CMS or account sync.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Browse issue, open a story and save it.
+- Bookmark a story from an issue and reopen it from the reading list. Remove the bookmark and make the empty list offer a path back to the archive.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

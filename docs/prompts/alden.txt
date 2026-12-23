@@ -1,3 +1,31 @@
-Design Alden & Rowe, a fictional law firm. Give it a full-width photographic opening with a bronze Justice sculpture fading into midnight teal, muted brass details and editorial book typography. Add a separate law library photograph to the firm introduction. Carry the theme from a long homepage through the firm's story, three practice pages, a team directory and corresponding individual partner profiles. Cross-link each specialty with the matching partner and preselect the correct practice when booking. Allow one local introductory meeting with weekday, time and format choices, rescheduling, a cancellation confirmation and a useful empty state. Provide no legal advice or representation. Do not collect case details.
+01 / Product
+Design Alden & Rowe, a fictional law firm.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Use unique licensed local photographs with a credits file. Avoid repeating images on a page. Use standalone English HTML with local assets, accessible keyboard controls, responsive desktop and mobile layouts, browser history and hash routes. Save only demo selections locally. No external runtime dependencies, personal details or real transactions. Include a clear fictional demo notice, gallery link and descriptive page metadata. Verify the primary flow, empty states, browser Back, reload and removal at 390 and 1440 pixels.
+02 / Visual composition
+Associate each practice area with a named partner and an available appointment window. Keep firm information separate from the simulated appointment editor.
+
+Start with Georgia at weight 400 for the main heading. Aim for 104px at 1440px and 54px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Set the heading in #FCF6E8 against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Firm FAQ, practice and partner profiles, appointment editor, saved visit and cancellation.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #practice, #people, #firm, #visits. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Give it a full-width photographic opening with a bronze Justice sculpture fading into midnight teal, muted brass details and editorial book typography. Add a separate law library photograph to the firm introduction. Carry the theme from a long homepage through the firm's story, three practice pages, a team directory and corresponding individual partner profiles. Cross-link each specialty with the matching partner and preselect the correct practice when booking. Allow one local introductory meeting with weekday, time and format choices, rescheduling, a cancellation confirmation and a useful empty state. Provide no legal advice or representation. Do not collect case details.
+
+Use unique licensed local photographs with a credits file. Avoid repeating images on a page.
+
+05 / Interaction and recovery
+Interaction cues: practice and enquiry transitions.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No staff calendar sync, secure intake, conflict check or live meetings.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Selected a partner, changed the weekday and slot, reloaded, used Back and cancelled.
+- Switch partner or weekday, then use Back and reload. Prevent an old slot being attached to a new partner. Collect no case details.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

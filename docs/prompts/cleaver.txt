@@ -1,7 +1,35 @@
-Build Cleaver as a responsive, interactive English shop with a single index.html. Make the counter feel like an independent butcher shop with near-black surfaces, warm ivory type, strong orange-red accents, oversized compressed headlines and a bold cleaver mark beside a board of steaks. Use local credited food photography and original SVG artwork. No external scripts, fonts, APIs or payment forms.
+01 / Product
+Build Cleaver as a responsive, interactive English shop with a single index.html.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Show the grain of the cut at counter scale. Align cut, weight, thickness, trim and unit price with the running cost. Carry those choices into each basket line.
+
+Start with Impact at weight 400 for the main heading. Aim for 148px at 1440px and 82px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #FFF1D4 for the headline and #181915 for the page ground.
+
+03 / Screen map
+Cut counter, bone-in filter, saved steaks, thickness and trim, bag, checkout, receipts and cut guide.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #shop, #guide, #orders, #cart. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Make the counter feel like an independent butcher shop with near-black surfaces, warm ivory type, strong orange-red accents, oversized compressed headlines and a bold cleaver mark beside a board of steaks. Use local credited food photography and original SVG artwork. No external scripts, fonts, APIs or payment forms.
 
 Start with a substantial homepage, then let visitors filter the selection and save favourites. Provide a useful buying guide and practical answers about collection and delivery. Offer a bone-in rib steak, New York strip and centre fillet. Show the weight and price for each thickness from 25 to 45 mm. Let the shopper choose a trim, and move a ruler marker as the thickness changes.
 
 Show a separate product page for each choice. Preserve unfinished selections across refreshes and let the shopper change quantities, edit options or remove a line from the bag. Offer free collection at Union Market • Stall 4, or simulated chilled delivery for $8 per order. Show six time windows, explicit fees and a final total. Store a receipt and an order history in this browser only. Let the customer change the time, keep or cancel an order, preview fulfilment progress and reorder without losing any existing items.
 
-Include direct hash links, browser Back, keyboard focus, clear empty states and recovery from missing pages. Honour reduced motion and keep every control usable at phone widths. Test the complete journey on desktop and mobile. This fictional demonstration must never request private data or take real payment. Link to ../../ from the footer.
+Include direct hash links, browser Back, keyboard focus, clear empty states and recovery from missing pages. Honour reduced motion and keep every control usable at phone widths. Test the complete journey on desktop and mobile. This fictional demonstration must never request private data or take real payment.
+
+05 / Interaction and recovery
+Interaction cues: A ruler marker follows thickness. Product photos zoom on hover and a stamp settles on entry. Reduced motion disables transitions.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: Weights are illustrative. No butcher inventory, actual weighing, payment or courier connection.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Select a 45 mm rib steak, change trim, reload, edit quantity and verify $64 delivered. Move the time, cancel, reorder and simulate delivery.
+- Select two preparations of one cut and edit one. The second must retain its thickness and trim. Verify the final total uses the selected weights.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

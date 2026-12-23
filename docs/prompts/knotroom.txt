@@ -1,6 +1,20 @@
-Build KNOTROOM, a small interactive museum exhibition for three kinetic sculptures. Design the exhibition, write the copy and generate the geometry from scratch. Work in a cleanroom without outside references or copied artwork, code, or prompts.
+01 / Product
+Build KNOTROOM, a small interactive museum exhibition for three kinetic sculptures.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Deliver the demo as platprompt.github.io/openwebx/demos/knotroom/index.html. Keep the knotroom slug and link to /work/knotroom/ in the footer. Write the entire demo in one HTML file with inline CSS and JavaScript. It must run directly from file:// while offline. Use no external fonts, images, models, libraries, or network services. Use English throughout the interface.
+02 / Visual composition
+Reserve the brightest highlight for the surface crossing nearest the viewer. Keep silhouette and depth readable at thumbnail scale. Tie each guided angle to a stable sculpture identifier.
+
+Start with Georgia at weight 400 for the main heading. Aim for 107px at 1440px and 53px at 390px. Set body copy in "Segoe UI" around 15px. Allow for font fallback and zoom. Use #EFEBE2 for the headline and #121311 for the page ground.
+
+03 / Screen map
+Exhibition, curatorial guide, sculpture viewer, view presets and guided angles.
+Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Design the exhibition, write the copy and generate the geometry from scratch. Work in a cleanroom without outside references or copied artwork, code, or prompts.
+
+Deliver the demo as index.html. Keep the knotroom slug. Write the entire demo in one HTML file with inline CSS and JavaScript. It must run directly from file:// while offline. Use no external fonts, images, models, libraries, or network services. Use English throughout the interface.
 
 Generate three closed meshes from parametric curves and rounded cross-sections.
 - Helix uses a broad satin-bronze ribbon that weaves through three open lobes.
@@ -12,6 +26,20 @@ Compose a dark contemporary museum gallery. Use warm charcoal, ivory type, coppe
 
 Make each collection item open an addressable detail view such as #/works/helix. Include the title, material, short curatorial description, and controls for Exhibit, Front, Side and Top camera views. Allow the visitor to return to the gallery with a link or browser Back. Support pointer and touch drags on both axes, arrow keys, Home to reset, and a pause/play button for auto-rotation. Honor reduced-motion preferences. Expose the current work and camera state to assistive technology. Keep normal scrolling available around the touch target.
 
-Use a separate headless Playwright session to test the gallery on desktop and mobile. Capture the opening gallery at 1440 x 960. Check the collection-to-detail flow, deep links and Back, all camera presets, mouse and touch rotation, the pause control and arrow keys, the footer destination, and that the file makes no HTTP(S) requests.
+Use a separate headless Playwright session to test the gallery on desktop and mobile. Capture the opening gallery at 1440 x 960. Check the collection-to-detail flow, deep links and Back, all camera presets, mouse and touch rotation, the pause control and arrow keys, and that the file makes no HTTP(S) requests.
 
 Continue the homepage with an exhibition essay, a contour drawing derived from the geometry, a guided tour and visitor information. Give the curator’s guide and visit information their own routes. Provide one still line study per work. Let each tour stop link to a paused camera preset that survives refresh and links to the following stop. Keep the guide readable without WebGL. Use only standard hyphens and horizontal arrows.
+
+05 / Interaction and recovery
+Interaction cues: real-time WebGL rotation, drag, keyboard controls and optional auto-spin with reduced motion.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No audio interpretation or full alternative object viewer on devices without WebGL.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Embed all artwork and keep rendering local. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Change viewpoints, rotate by keyboard, reset, toggle spin, reopen a guided angle and go back.
+- Open a guided detail directly, orbit, reset and use Back. Confirm that the guided stop is still paused and that the next stop opens the intended work.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.
