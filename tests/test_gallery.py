@@ -62,10 +62,10 @@ class Gallery(unittest.TestCase):
         self.assertEqual(len(categories), len(blocks))
         self.assertEqual(len(categories), len(tables))
         for category, block, table in zip(categories, blocks, tables):
-            slugs = re.findall(r'src="covers/([a-z0-9-]+)\.webp"', block)
+            slugs = re.findall(r'src="previews/([a-z0-9-]+)-[a-f0-9]{12}\.jpg"', block)
             self.assertGreaterEqual(len(slugs), 2, category)
             self.assertEqual(len(slugs) % 2, 0, category)
-            self.assertEqual(slugs, re.findall(r'src="docs/covers/([a-z0-9-]+)\.webp"', table))
+            self.assertEqual(slugs, re.findall(r'src="docs/previews/([a-z0-9-]+)-[a-f0-9]{12}\.jpg"', table))
             rows = re.findall(r"<tr>(.*?)</tr>", table, re.S)
             self.assertEqual(len(rows), 3 * len(slugs) // 2)
             for i, row in enumerate(rows):
@@ -81,10 +81,15 @@ class Gallery(unittest.TestCase):
         self.assertIn(f"{len(pages)} live demos across {len(categories)} categories", home)
         for slug in pages:
             with self.subTest(project=slug):
-                self.assertEqual(readme.count(f"docs/covers/{slug}.webp"), 1)
+                digest = hashlib.sha256((DOCS / "covers" / f"{slug}.webp").read_bytes()).hexdigest()[:12]
+                preview = f"previews/{slug}-{digest}.jpg"
+                self.assertEqual(readme.count(f'docs/{preview}"'), 1)
+                photo = (DOCS / preview).read_bytes()
+                self.assertTrue(photo.startswith(b"\xff\xd8") and photo.endswith(b"\xff\xd9"))
+                self.assertLess(len(photo), 140000)
                 url = BASE + "demos/" + slug + "/"
                 self.assertIn(url, readme)
-                self.assertEqual(home.count(f'src="covers/{slug}.webp"'), 1)
+                self.assertEqual(home.count(f'src="{preview}"'), 1)
                 self.assertIn(f'href="prompts/{slug}.txt"', home)
                 self.assertNotRegex((DOCS / "prompts" / (slug + ".txt")).read_text(encoding="utf-8"), r"\u2014|&mdash;")
                 self.assertIn(f'demos/{slug}/"', home)

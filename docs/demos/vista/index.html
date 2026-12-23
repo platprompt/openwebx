@@ -29,7 +29,10 @@ body{font-family:Arial,sans-serif}.brand{font-size:46px;letter-spacing:-.08em;li
   @keyframes arrive{from{opacity:.65;transform:translateY(6px)}}
 }
 </style>
-</head>
+<style>
+.hero{background:#ffcdac}.hero .wrap{width:100%;max-width:1800px}.hero .copy{padding-left:5%}.hero figure{margin:0;right:0;top:0;transform:none;width:56%;height:100%}.hero figure img{width:100%;height:100%;object-fit:cover}.hero .featured{right:4%;background:#fff6ec;padding:12px 20px;border-radius:32px}.hero .featured a{color:#251808}
+@media(max-width:850px){.hero .copy{padding:32px 5%}.hero figure{width:100%;height:70vw;transform:none;margin:0}.hero .featured{padding:16px 5%;border-radius:0;right:auto}}
+</style></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="#home">vista<span>°</span></a><nav aria-label="Main"><a href="#frames">Frames</a><a href="#saved">Favorites</a><a href="#studio">Studio</a><a href="#visits">My visit</a></nav></div></header>
 <main id="app"><h1>Vista</h1><p>Browse eyewear, save favorite frames and schedule a visit with an optician.</p><noscript>Enable JavaScript to explore this local demo.</noscript></main>
@@ -76,7 +79,7 @@ function cards(list){
 }
 const studio=`<div class="split"><div><p class="tag">In person / Weekdays</p><h2>Meet your optician.</h2><p class="lead">Bring a favorite frame to a one-to-one session at our fictional studio. Each sample visit takes 25 minutes.</p>${link('book','Plan your visit →')}</div><div><ul class="list"><li><h3>Frame styling</h3><p>Explore colors and silhouettes with studio host Ada Lane.</p></li><li><h3>Frame fitting</h3><p>Try a frame in the studio with optician Jules Park.</p></li><li><h3>Adjustment visit</h3><p>Return with a Vista frame for a follow-up appointment.</p></li></ul></div></div>`;
 function view(route,id){
- if(route==='home')return `<section class="hero"><div class="wrap"><div class="copy"><p class="tag">Vista optical / Collection 01</p><h1>A new<br><i>angle.</i></h1><p class="lead">Expressive frames in amber, ink and olive. Try them on with a studio optician.</p>${link('frames','Explore frames →')}</div><figure>${glasses(0)}</figure><div class="featured">${link('frame/0','01 / Elio in Amber →','text')}</div></div></section>
+ if(route==='home')return `<section class="hero"><div class="wrap"><div class="copy"><p class="tag">Vista optical / Collection 01</p><h1>A new<br><i>angle.</i></h1><p class="lead">Expressive frames in amber, ink and olive. Try them on with a studio optician.</p>${link('frames','Explore frames →')}</div><figure><img src="reference.webp" alt="Tortoiseshell glasses on a wood table"></figure><div class="featured">${link('frame/0','01 / Elio in Amber →','text')}</div></div></section>
  <section class="wrap section"><h2>Three distinct silhouettes.</h2>${cards([0,1,2])}</section>
  <section class="notes section"><div class="wrap">${studio}</div></section>
  <section class="wrap section"><p class="tag">Visiting Vista</p><h2>Studio hours</h2><p class="lead">Monday to Friday, 09:00 - 17:00 at Unit 12, Arbor Lane. Select a frame and a sample time to explore the appointment experience.</p>${link('visits','Manage a visit →','text')}</section>`;
@@ -142,5 +145,5 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
-</body>
+<aside style="font:12px/1.6 system-ui;padding:14px 5%;background:#121514;color:#eee">Reference photography · <a style="color:inherit;text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Stylish_purple_tortoiseshell_glasses_resting_on_a_wooden_table_surrounded_by_blurred_objects_in_a_cozy_setting.jpg">Shixart1985</a> · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · WebP, responsive crop. Product designs are illustrative.</aside></body>
 </html>
