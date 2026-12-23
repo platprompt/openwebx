@@ -107,6 +107,9 @@ class Gallery(unittest.TestCase):
                 url = BASE + "demos/" + slug + "/"
                 self.assertIn(url, readme)
                 self.assertEqual(home.count(f'src="{preview}"'), 1)
+                for surface in (home, readme):
+                    target = f'https://platprompt.github.io/work/{slug}/#prompt'
+                    self.assertEqual(surface.count(f'href="{target}">Read prompt</a>'), 1)
                 self.assertIn(f'href="prompts/{slug}.txt"', home)
                 self.assertNotRegex((DOCS / "prompts" / (slug + ".txt")).read_text(encoding="utf-8"), r"\u2014|&mdash;")
                 self.assertIn(f'demos/{slug}/"', home)
