@@ -18,3 +18,5 @@ Use labeled native inputs, keyboard focus indicators, accessible current and pre
 Rank five peak intervals and let each one focus the corresponding reading on the timeline.
 
 Add empty and offline preview modes, suppress stale charts and provide a working reset to sample data.
+
+Use a unique, locally credited editorial photograph that shows turbines at sunset. Keep the primary task visible and usable at phone width.

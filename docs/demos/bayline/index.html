@@ -111,6 +111,7 @@ footer a{font-weight:650}.notice{font-weight:600;color:var(--teal);margin:12px 0
  .ring{width:117px}.ringrow{padding:23px 0}.plot .day{font-size:11px}
  .top .actions{width:100%}.top .actions>*{flex:auto}
 }
+.line.top.freight{padding:40px 4%;min-height:285px;align-items:flex-start;flex-direction:column;justify-content:flex-end;gap:20px;background:linear-gradient(90deg,#092032f5 0%,#132b3abe 44%,transparent 100%),url(context.webp) center/cover;border-radius:4px}.freight h1{color:white;font-size:clamp(32px,4.7vw,76px);line-height:1.03;letter-spacing:-.05em}.freight p,.freight a.textlink{color:#f6faf8}.freight .actions{align-items:center}.freight .actions button{background:#5befcf;color:#092032}@media(max-width:600px){.line.top.freight{background-position:38% center;padding:22px;min-height:307px}.freight h1{max-width:10ch}}
 </style>
 <header><div class="wrap bar"><a class="brand" href="#overview"><svg viewBox="0 0 36 33" aria-hidden="true"><path d="M0 27 12 4h8L8 27zm12 0L24 4h9L21 27z" fill="#61e1cb"/><path d="M25 27 35 9v18z" fill="#ff905a"/></svg>Bayline</a>
 <nav><a href="#overview">Overview</a><a href="#orders">Orders</a><a href="#inventory">Inventory</a></nav><span class="k"><i></i>Pier 04 / Demo depot</span></div></header>
@@ -148,7 +149,7 @@ const amount=list=>list.reduce((n,o)=>n+total(o),0);
 const pill=(s,c='')=>`<span class="badge ${c}">${s}</span>`;
 const stagePill=i=>pill(statuses[i],['warn','','good'][i]);
 const stockPill=p=>low(p)?pill('Low stock','warn'):pill('Healthy','good');
-const pageHeading=(title,copy,tools='')=>`<div class="line top"><div><h1>${title}</h1><p>${copy}</p></div><div class="actions">${tools}</div></div>`;
+const pageHeading=(title,copy,tools='')=>`<div class="line top ${title==='Fulfillment overview'?'freight':''}"><div><h1>${title}</h1><p>${copy}</p></div><div class="actions">${tools}</div></div>`;
 const exportBtn='<button class="primary" id="csv">Export CSV ↓</button>';
 function table(list,stock=false,title='',link=''){
  const labels=stock?['Product','SKU','On hand','Held','Free','Health']:['Order','Product','Channel','Placed','Total','Status'];

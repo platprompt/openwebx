@@ -88,6 +88,7 @@ progress{width:100%;height:10px;accent-color:var(--blue)}
 }
 @media(max-width:540px){.board{grid-template-columns:1fr}header nav{width:100%;justify-content:space-between}header .cta{padding:9px 12px}.toolbar select{width:100%}}
 header.wrap,header nav{flex-wrap:wrap;gap:14px}#controls{display:grid;gap:12px;justify-items:start;margin:16px 0}#controls br{display:none}@media(max-width:780px){header.wrap{height:auto;padding:14px 0}header nav a[href="#account"]{display:inline-flex}}
+.hero img{width:100%;height:clamp(338px,37vw,660px);object-fit:cover;border-radius:20px 20px 20px 0}.hero figure{position:relative;margin:0}.hero figcaption{position:absolute;inset:auto auto 0 0;background:#36309f;color:white;padding:16px 22px;font-weight:650}@media(max-width:700px){.hero img{height:270px}}
 </style>
 <header class="wrap">
 <a class="brand" href="#home"><svg viewBox="0 0 35 32" aria-hidden="true"><path d="M3 1h32l-3 7H0zm5 10h8L8 31H0zm10 0h8l8 20h-8z"/></svg>Trestle</a>
@@ -109,23 +110,7 @@ try{const a=JSON.parse(localStorage.getItem(key));if(Array.isArray(a))tasks=a}ca
 function save(){try{localStorage.setItem(key,JSON.stringify(tasks))}catch{document.querySelector('footer span').textContent='Storage unavailable. Changes last for this visit.'}}
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const cta=(text,to='board',light=false)=>`<a class="cta${light?' light':''}" href="#${to}">${text} →</a>`;
-const artwork=`<svg viewBox="0 0 600 550" role="img" aria-label="Arc Festival print proof, layered task cards and review stamps">
-<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#fff" opacity=".34"/></pattern></defs>
-<rect width="600" height="550" fill="#4936c2"/><rect width="600" height="550" fill="url(#dots)"/>
-<path d="M55 325C-55 125 264 90 471 194S520 532 290 499" stroke="#c6beff" stroke-width="2" stroke-dasharray="8 7" fill="none"/>
-<g transform="rotate(-12 280 280)"><rect x="123" y="71" width="339" height="423" rx="6" fill="#201933"/><rect x="117" y="61" width="339" height="423" rx="6" fill="#ffac8b"/>
-<text x="136" y="165" font-weight="900" font-size="117" letter-spacing="-11" fill="#211f36">Arc.</text>
-<path d="M138 190H433" stroke="#211f36" stroke-width="2"/>
-<g transform="translate(288 324)" fill="#211f36">${Array.from({length:24},(_,i)=>`<ellipse rx="13" ry="74" cy="-55" transform="rotate(${i*15})"/>`).join('')}</g>
-<circle cx="288" cy="324" r="52" fill="#ffac8b"/><circle cx="288" cy="324" r="34" fill="#4936c2"/>
-<text x="137" y="461" font-size="15" font-weight="bold" letter-spacing="2">FESTIVAL   /   APRIL 27</text></g>
-<g transform="translate(316 58) rotate(7)"><rect width="242" height="135" rx="14" y="6" fill="#211f36"/><rect width="242" height="135" rx="14" fill="#fff"/>
-<circle cx="31" cy="31" r="6" fill="#4936c2"/><text x="45" y="36" font-size="14" font-weight="bold" fill="#4936c2">In review</text>
-<text x="21" y="71" font-size="21" font-weight="bold" letter-spacing="-.7">Test the mono mark</text>
-<circle cx="37" cy="104" r="16" fill="#d8d1ff"/><text x="28" y="109" font-size="13" font-weight="bold">BE</text><text x="164" y="109" font-size="15">Apr 14</text></g>
-<g transform="translate(32 385) rotate(-4)"><rect width="190" height="65" rx="32" y="5" fill="#211f36"/><rect width="190" height="65" rx="32" fill="#d8d1ff"/><circle cx="34" cy="33" r="17" fill="#4936c2"/><path d="m26 33 6 6 11-13" fill="none" stroke="white" stroke-width="3"/><text x="61" y="40" font-size="20" font-weight="bold">Delivered</text></g>
-<path d="m449 333 88 38-39 9-17 37z" fill="#fff" stroke="#211f36" stroke-width="5"/>
-</svg>`;
+const artwork=`<figure><img src="context.webp" alt="A creative team reviewing a project"><figcaption>Studio Alder / Project room</figcaption></figure>`;
 const features=[
  ['Brief together','Collect the idea, delivery date and creative owner in a task. Keep production notes next to the work they describe.','Write a brief','new','<rect x="55" y="18" width="130" height="88" rx="10" fill="#ffac8b" transform="rotate(-10 120 62)"/><path d="M81 49h78M81 62h78M81 75h47" stroke="#211f36" stroke-width="6"/>'],
  ['Track the handoff','Follow each task through four production stages. Drag cards on desktop or choose a stage in the task editor.','Try the board','board','<path d="M15 68H213" stroke="#211f36" stroke-dasharray="5 5" stroke-width="3"/><rect x="32" y="32" width="55" height="76" rx="8" fill="#d8d1ff"/><rect x="145" y="16" width="55" height="76" rx="8" fill="#4936c2"/><path d="m157 53 11 10 20-23" fill="none" stroke="white" stroke-width="4"/>'],
