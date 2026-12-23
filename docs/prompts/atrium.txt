@@ -1,1 +1,29 @@
-Build Atrium, an editorial architecture practice site with enormous lightweight lettering, cool white materials, generous space and four local architectural photographs. Include a project archive filtered by typology, practice statement, individual case notes and a shortlist. Let visitors add unique references, remove choices, choose a building type, review a project brief and save, reopen or delete it. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+01 / Product
+Build Atrium, an editorial architecture practice site with enormous lightweight lettering, cool white materials, generous space and four local architectural photographs.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Use the building silhouette to anchor each study and keep scale, typology and practice details consistent. Separate inspiration saved from a study from the intended use of a new brief.
+
+Start with Arial at weight 400 for the main heading. Aim for 230px at 1440px and 90px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #262724 for the headline and #F8F9F7 for the page ground.
+
+03 / Screen map
+Architecture archive, typology filters, four project studies, studio profile and brief builder.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #work, #studio, #saved, #brief. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Include a project archive filtered by typology, practice statement, individual case notes and a shortlist. Let visitors add unique references, remove choices, choose a building type, review a project brief and save, reopen or delete it. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+
+05 / Interaction and recovery
+Interaction cues: static gallery with an immediate contrast change on hover.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No client upload, consultation scheduling, brief delivery or collaborative review.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Filtered homes, shortlisted a project, chose a cultural brief, saved, reloaded, edited and removed it.
+- Save a residential reference and start a cultural brief. Edit the brief after reload. Its project type must stay independent of the reference category.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

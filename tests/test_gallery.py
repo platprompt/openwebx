@@ -11,6 +11,23 @@ BASE = "https://platprompt.github.io/openwebx/"
 
 
 class Gallery(unittest.TestCase):
+    def test_portable_build_specs(self):
+        titles = ["Product", "Visual composition", "Screen map", "Product requirements",
+                  "Interaction and recovery", "Delivery", "Acceptance checks"]
+        cases = set()
+        for path in (DOCS / "prompts").glob("*.txt"):
+            with self.subTest(demo=path.stem):
+                text = path.read_text(encoding="utf-8")
+                sections = re.split(r"(?m)^([0-9]{2} / .+)\n", text)
+                self.assertEqual(sections[0], "")
+                self.assertEqual(sections[1::2], [f"{n:02} / {t}" for n, t in enumerate(titles, 1)])
+                self.assertTrue(all(v.strip() for v in sections[2::2]))
+                self.assertNotRegex(text, r"(?i)GPT-\d|suggested settings|the same prompt|แม้ใช้พรอมป์|\$web-studio|/openwebx:web-studio")
+                checks = re.findall(r"(?m)^- (.+)$", sections[-1])
+                self.assertGreaterEqual(len(checks), 3)
+                self.assertNotIn(checks[1], cases)
+                cases.add(checks[1])
+
     def test_photo_ownership(self):
         owners = {}
         root = DOCS / "demos"

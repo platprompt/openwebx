@@ -1,3 +1,31 @@
-Build Echo, a dark desktop for reviewing a fictional studio call. Draw a lavender waveform with a pale yellow selection and four time jumps. Synchronize the selected speaker and transcript. Filter decisions without hiding the recap. Let the editor change a simulated summary, restore it after reload, reject blank exports and download plain text. Label the offline simulation. Stack the columns on phones, keep timestamps keyboard accessible and avoid network calls.
+01 / Product
+Build Echo, a dark desktop for reviewing a fictional studio call.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Use a unique, locally credited editorial photograph that shows a recording microphone. Keep the primary task visible and usable at phone width.
+02 / Visual composition
+Anchor decisions to transcript context and visually distinguish the editable recap. Keep the active filter and recap control in reach on mobile.
+
+Start with system-ui at weight 480 for the main heading. Aim for 94px at 1440px and 45px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #F4F2ED for the headline and #121417 for the page ground.
+
+03 / Screen map
+Transcript, decisions, notes and export.
+Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Draw a lavender waveform with a pale yellow selection and four time jumps. Synchronize the selected speaker and transcript. Filter decisions without hiding the recap. Let the editor change a simulated summary, restore it after reload, reject blank exports and download plain text. Label the offline simulation. Stack the columns on phones, keep timestamps keyboard accessible and avoid network calls.
+
+Use a locally credited photograph of a recording microphone.
+
+05 / Interaction and recovery
+Interaction cues: static reading surface.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: Prepared transcript without audio processing.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Filter, reject blank notes, reload and download recap.
+- Reject a note containing only spaces. Save a valid note, change the transcript filter and check that the downloaded recap retains the note once.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

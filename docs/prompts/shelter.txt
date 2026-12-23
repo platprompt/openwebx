@@ -1,3 +1,31 @@
-Create Shelter as a fictional home insurance simulator. Pair a sunny photograph of a real suburban house with an inviting sage panel and navy typography. Introduce claims with a second, distinct photograph of a lived-in interior. Use warm neutral stock, clearly aligned pricing and a bold action for comparing plans. Build a long home page with an introduction, three itemized pricing examples, a claims introduction and interactive FAQs. Create a plan directory and monthly versus annual comparison, individual plan details and a saved example. Allow changing and removing the selection. Build an incident picker using preset fictional items, room and weekday. Include review, edit, sample submission, three simulated stages and a withdrawal or reset confirmation. Preserve a recorded example when switching plans. Never provide financial advice, eligibility, coverage or payment decisions.
+01 / Product
+Create Shelter as a fictional home insurance simulator.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Use unique licensed local photographs with a credits file. Avoid repeating images on a page. Use standalone English HTML with local assets, accessible keyboard controls, responsive desktop and mobile layouts, browser history and hash routes. Save only demo selections locally. No external runtime dependencies, personal details or real transactions. Include a clear fictional demo notice, gallery link and descriptive page metadata. Verify the primary flow, empty states, browser Back, reload and removal at 390 and 1440 pixels.
+02 / Visual composition
+Use comparable plan columns and state the billing period with every price. Distinguish plan selection from the illustrative claim timeline.
+
+Start with system-ui at weight 680 for the main heading. Aim for 90px at 1440px and 50px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #192E44 for the headline and #FFFCF5 for the page ground.
+
+03 / Screen map
+Monthly and annual plans, plan detail, account selection, sample claim review and status.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #plans, #compare, #claims, #account. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Pair a sunny photograph of a real suburban house with an inviting sage panel and navy typography. Introduce claims with a second, distinct photograph of a lived-in interior. Use warm neutral stock, clearly aligned pricing and a bold action for comparing plans. Build a long home page with an introduction, three itemized pricing examples, a claims introduction and interactive FAQs. Create a plan directory and monthly versus annual comparison, individual plan details and a saved example. Allow changing and removing the selection. Build an incident picker using preset fictional items, room and weekday. Include review, edit, sample submission, three simulated stages and a withdrawal or reset confirmation. Preserve a recorded example when switching plans. Never provide financial advice, eligibility, coverage or payment decisions.
+
+Use unique licensed local photographs with a credits file. Avoid repeating images on a page.
+
+05 / Interaction and recovery
+Interaction cues: coverage choice feedback.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No underwriting, issued policy, document upload, adjudication or payment.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Compared totals, saved a plan, edited an incident, advanced its review and cleared the example.
+- Switch monthly to annual and back. Edit a sample incident and check its status without changing the plan. Clearing the example should remove incident data.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

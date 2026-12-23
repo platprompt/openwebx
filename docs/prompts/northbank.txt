@@ -1,3 +1,31 @@
-Build Northbank Hospital, a fictional outpatient visitor guide with a clear blue and white identity, custom cross and river symbol, two-level navigation and a wide local hospital reception photo. Use mint for the primary hero action. Continue with accessible quick links, four department previews, an introduction to the doctor directory, directions, opening hours and visitor FAQs.
+01 / Product
+Build Northbank Hospital, a fictional outpatient visitor guide with a clear blue and white identity, custom cross and river symbol, two-level navigation and a wide local hospital reception photo.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Give each department its own page with the reception desk, floor, route and linked staff. Provide a searchable directory of six fictional doctors with department filters, language matching, profiles, clinic schedules and empty results recovery. Preserve search state when returning from a profile. Include facilities and visit pages. Let users choose an available date within three weeks, review and confirm a sample 30-minute appointment, reload, change or cancel it. Keep only the doctor ID and date in browser storage. Use hash navigation, keyboard and touch support, and responsive layouts. Collect no personal, health or contact information. Do not give medical advice or make treatment claims. Use local files only, include photo credits and link to the local OpenWebX gallery at ../../.
+02 / Visual composition
+Keep department, language and consultation availability adjacent in physician search. Separate visit logistics from booking. Show the chosen physician and slot above the confirmation action.
+
+Start with "Segoe UI" at weight 590 for the main heading. Aim for 96px at 1440px and 46px at 390px. Set body copy in "Segoe UI" around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Four departments, six physician profiles, language search, facilities, visiting hours and appointment management.
+Implement these navigation targets with safe fallbacks when required data is missing: #visit, #manage, #home, #departments, #doctors, #facilities, #book. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use mint for the primary hero action. Continue with accessible quick links, four department previews, an introduction to the doctor directory, directions, opening hours and visitor FAQs.
+
+Give each department its own page with the reception desk, floor, route and linked staff. Provide a searchable directory of six fictional doctors with department filters, language matching, profiles, clinic schedules and empty results recovery. Preserve search state when returning from a profile. Include facilities and visit pages. Let users choose an available date within three weeks, review and confirm a sample 30-minute appointment, reload, change or cancel it. Keep only the doctor ID and date in browser storage. Use hash navigation, keyboard and touch support, and responsive layouts. Collect no personal, health or contact information. Do not give medical advice or make treatment claims. Use local files only, include photo credits and link to a supplied parent gallery if available.
+
+05 / Interaction and recovery
+Interaction cues: short colour transitions on controls and directory links.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No live hospital schedules, referrals, patient portal, medical information or emergency services.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Found a Hindi-speaking physician, picked a date, confirmed, reloaded, switched slots and cancelled.
+- Find a Hindi-speaking physician, change the time and revisit the booking. Verify language and physician remain paired. Never request medical history or give a diagnosis.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

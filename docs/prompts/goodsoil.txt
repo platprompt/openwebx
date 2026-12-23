@@ -1,5 +1,31 @@
-Design Goodsoil, a fictional neighborhood food nonprofit. Combine a produce-market photograph with an original scalloped seal, custom vegetable illustrations, bold green headline type and a warm paper background. Include a substantial homepage, three program profiles, a volunteer invitation and an illustrative impact report with a transparent counting method.
+01 / Product
+Design Goodsoil, a fictional neighborhood food nonprofit.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Use the program photograph to introduce a concrete activity. Keep recurring gift frequency and volunteer shift time visible in separate review panels.
+
+Start with Arial at weight 900 for the main heading. Aim for 125px at 1440px and 62px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #163E26 for the headline and #FFF9E9 for the page ground.
+
+03 / Screen map
+Program profiles, impact report, giving, shift selection, activity history and removal.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #programs, #impact, #volunteer, #mine, #donate. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Combine a produce-market photograph with an original scalloped seal, custom vegetable illustrations, bold green headline type and a warm paper background. Include a substantial homepage, three program profiles, a volunteer invitation and an illustrative impact report with a transparent counting method.
 
 Let visitors choose a project, sample donation amount and frequency or reserve a preset volunteer shift. Show the matching project description and times as the selection changes. Support review and editing, a local confirmation reference and an activity page to revisit gifts, remove them or cancel shifts. Prevent repeated bookings for the same shift. Never create charges, charitable receipts or actual registrations.
 
-Use standalone English HTML with local assets, accessible keyboard controls, responsive desktop and mobile layouts, browser history and hash routes. Save only demo selections locally. No external runtime dependencies, personal details or real transactions. Include a clear fictional demo notice, gallery link and descriptive page metadata. Verify the primary flow, empty states, browser Back, reload and removal at 390 and 1440 pixels.
+05 / Interaction and recovery
+Interaction cues: project artwork rotates slightly on hover. Activity entries slide into place.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No payment processor, donation receipts, volunteer roster or capacity sync.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Recorded a sample monthly gift and a shift, checked duplicate protection, then removed both.
+- Record a monthly sample gift and reserve a shift. Block a duplicate shift. Remove the gift and verify the shift survives until removed separately.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

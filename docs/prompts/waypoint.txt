@@ -1,1 +1,29 @@
-Build Waypoint as a public-facing parcel delivery brand. Use an angled full-height photograph of a highway truck alongside a deep violet and yellow headline. Keep tracking visible in a dedicated horizontal panel with three sample code chips. Use a different local warehouse image near the FAQ. Offer shipment timelines and an unknown-code path, individual service pages, a calculator for four fictional hubs, weight validation, three delivery speeds and itemized rates. Support local review, shipment WP9000, tracking, editing, reload and confirmed deletion. Advance the simulated shipment through four checkpoints with a moving vehicle and a restart control. Credit photographs. Support mobile, keyboard and reduced motion. No real shipments, personal data or payments.
+01 / Product
+Build Waypoint as a public-facing parcel delivery brand.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Keep the tracking field and sample codes together. Separate scan history from a prospective price estimate, with the current hub and delivery state visible before older events.
+
+Start with Arial at weight 700 for the main heading. Aim for 92px at 1440px and 48px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Tracking, three sample codes, three services, rate calculator, estimate review and saved shipment.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #track, #services, #saved, #quote, #help. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use an angled full-height photograph of a highway truck alongside a deep violet and yellow headline. Keep tracking visible in a dedicated horizontal panel with three sample code chips. Use a different local warehouse image near the FAQ. Offer shipment timelines and an unknown-code path, individual service pages, a calculator for four fictional hubs, weight validation, three delivery speeds and itemized rates. Support local review, shipment WP9000, tracking, editing, reload and confirmed deletion. Advance the simulated shipment through four checkpoints with a moving vehicle and a restart control. Credit photographs. Support mobile, keyboard and reduced motion. No real shipments, personal data or payments.
+
+05 / Interaction and recovery
+Interaction cues: shipment progress and route selection.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No carrier connection, address validation, dispatch, printable postage or live scans.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Recovered from an unknown code and identical hubs. Saved a label, advanced through delivery, reloaded, restarted, edited and deleted it.
+- Submit an unknown code after a valid one. Remove the previous result and show how to recover. A new label with identical hubs must not be saved.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

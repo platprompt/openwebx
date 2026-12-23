@@ -1,11 +1,39 @@
-Build Kindred, a fictional neighborhood dental studio, as a responsive English-language site. Set an ivory canvas and deep olive type around warm architectural photography. Choose a real, licensed sunlit interior with natural wood, calm seating and no recognizable people or business branding. Frame the photograph on the left in a generous, softly arched shape with a short title and appointment actions to its right. On mobile put the title and actions first. Give the lower navigation its own pale green rail. Use a second licensed photo of an empty dental room alongside text profiles for the fictional team. Label the photographs as interior references.
+01 / Product
+Build Kindred, a fictional neighborhood dental studio, as a responsive English-language site.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Bind the provider list to the selected service before exposing times. Use a concise arrival guide and keep the dentist name above the appointment details.
+
+Start with Georgia at weight 400 for the main heading. Aim for 102px at 1440px and 52px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #20342B for the headline and #F6F4EE for the page ground.
+
+03 / Screen map
+Three services, team profiles, arrival guide, clinician selector and appointment planner.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #services, #team, #visit, #book, #manage. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Set an ivory canvas and deep olive type around warm architectural photography. Choose a real, licensed sunlit interior with natural wood, calm seating and no recognizable people or business branding. Frame the photograph on the left in a generous, softly arched shape with a short title and appointment actions to its right. On mobile put the title and actions first. Give the lower navigation its own pale green rail. Use a second licensed photo of an empty dental room alongside text profiles for the fictional team. Label the photographs as interior references.
 
 Build separate service and team views plus a complete appointment demo. List new patient visits, dental cleaning and smile consultations with short descriptions. A service link should preselect the visit type. Show weekday dates over three weeks, sample time choices, review, edit and confirmation actions, and a clear way to start again. Use hash navigation and browser-only storage for the visit type, date, time and confirmation. Recover from invalid saved data and incomplete confirmation links.
 
-Serve compressed images from the demo folder and include the original photo pages, photographer names and license links in CREDITS.md. Keep the entire site usable offline. Allow keyboard navigation and honor reduced motion. Include a fictional-demo footer and link to the OpenWebX gallery at ../../. Collect no personal or health information, offer no medical advice and take no payments. Test the complete flow, image loading, responsive crop, history and persistence at 1440 × 960 and on mobile.
+Serve compressed images from the demo folder and include the original photo pages, photographer names and license links in CREDITS.md. Keep the entire site usable offline. Allow keyboard navigation and honor reduced motion. Include a fictional-demo footer and link to a supplied parent gallery if available. Collect no personal or health information, offer no medical advice and take no payments. Test the complete flow, image loading, responsive crop, history and persistence at 1440 × 960 and on mobile.
 
 Extend the homepage with a visit length comparison, a first appointment walkthrough and a studio arrival section. Give each service a direct detail link with duration, clinician, agenda and a matching booking action. Add a Plan a visit page covering fictional location, hours, access, companions and appointment changes. Keep durations consistent in the appointment summary.
 
 Let visitors manage a confirmed demo reservation separately from a draft. Keep it after reload, support changing the booking, and require a second step before cancellation. Show an empty state after cancellation and collect no personal data.
 
 Offer both fictional dentists for consultations and first visits. Route cleaning visits to the hygienist. Show the selected clinician in review, confirmation and saved visit details, keeping sample slots shared between providers.
+
+05 / Interaction and recovery
+Interaction cues: button feedback and short navigation arrow shifts, disabled under reduced motion.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: Sample slots are shared across clinicians. No live provider calendars, patient accounts or records.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Checked the single cleaning provider, selected a dentist for a first visit, verified the name after reload, changed time and cancelled.
+- Choose the single-provider cleaning, switch to a first visit and choose another dentist. Verify review, reload and reschedule all show the correct name.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

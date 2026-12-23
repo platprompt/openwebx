@@ -1,3 +1,31 @@
-Design Claro, an English personal lending simulator. Use a generous cobalt and white layout over warm architectural photography. Make the calculator the first useful action. Let a visitor choose a fictional purpose, compare 12 to 60 monthly payments at a sample 7.2% annual rate with no fees, see an amortization table, and explicitly acknowledge a simulation before saving a sample plan. Include a guide, privacy FAQ, edit and reset. Keep state in this tab, never ask for identity or submit an application. Test the balance, totals, navigation, small screens and reload.
+01 / Product
+Design Claro, an English personal lending simulator.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Make the repayment figure and total cost visually distinct. Put the duration and sample assumptions directly above the payment table. Use aligned currency values.
+
+Start with "Segoe UI" at weight 500 for the main heading. Aim for 94px at 1440px and 48px at 390px. Set body copy in "Segoe UI" around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Loan purpose, calculator, schedule, review, saved scenario and reset.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #loans, #calculator, #guide, #help, #plan, #schedule. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use a generous cobalt and white layout over warm architectural photography. Make the calculator the first useful action. Let a visitor choose a fictional purpose, compare 12 to 60 monthly payments at a sample 7.2% annual rate with no fees, see an amortization table, and explicitly acknowledge a simulation before saving a sample plan. Include a guide, privacy FAQ, edit and reset. Keep state in this tab, never ask for identity or submit an application. Test the balance, totals, navigation, small screens and reload.
 
 Protect the saved scenario with a review screen before reset. Let the visitor keep the example or confirm removal.
+
+05 / Interaction and recovery
+Interaction cues: purpose cards lift. The principal bar expands when terms change.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No eligibility checks, live offers, loan application or credit decisions.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Changed to a 24-month example, checked schedule length, saved, kept and then reset the scenario.
+- Switch to 24 months. Confirm the number of rows, reconcile the final balance to rounding precision and keep a saved scenario when reset is dismissed.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

@@ -1,1 +1,29 @@
-Design a peer marketplace for secondhand objects with six unique items sold by three independent shops. Use a warm off-white canvas, a split lime hero with a camera photograph, forest buttons, serif display type, original interlocking mark and an airy product grid. Use local imagery with credits. Provide static item and seller pages, a pickup guide, category filters, search, reset and saved finds. Allow one of each item in a combined bag, editable checkout, seller-level receipt details, time changes, cancellation, collection and a simulated return. Keep state only on this device. Reject stale updates. Check empty states, navigation, reload and stock release on mobile and desktop. Never collect customer data or real payment.
+01 / Product
+Design a peer marketplace for secondhand objects with six unique items sold by three independent shops.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Give each listing a clear condition, pickup area and price. Preserve the selected item identity when moving from saved listings to checkout.
+
+Start with Georgia at weight 500 for the main heading. Aim for 96px at 1440px and 50px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #182718 for the headline and #FBFAF5 for the page ground.
+
+03 / Screen map
+Listings, filters, saved items, bag, checkout and orders.
+Use real paths relative to the site root for basket/, bike/, browse/, camera/, chair/, checkout/, guide/, lamp/, north-loop/, orders/, player/, record/, saved/, studio-willow/, track-nine/. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use a warm off-white canvas, a split lime hero with a camera photograph, forest buttons, serif display type, original interlocking mark and an airy product grid. Use local imagery with credits. Provide static item and seller pages, a pickup guide, category filters, search, reset and saved finds. Allow one of each item in a combined bag, editable checkout, seller-level receipt details, time changes, cancellation, collection and a simulated return. Keep state only on this device. Reject stale updates. Check empty states, navigation, reload and stock release on mobile and desktop. Never collect customer data or real payment.
+
+05 / Interaction and recovery
+Interaction cues: page navigation.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No marketplace accounts, charges or messages.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Recover from empty search, save, edit pickup and cancel.
+- Recover from empty search, reserve an item and change its pickup. Cancel and verify that the correct listing becomes available again.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.
