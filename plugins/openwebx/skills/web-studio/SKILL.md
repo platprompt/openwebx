@@ -52,6 +52,10 @@ Every demo owns its source photographs. Check source IDs, file hashes and visual
 
 Use a reference only to identify the visitor's goal. Derive navigation, section names, interaction rules, examples and wording independently from the brief and verified product data. Reject borrowed prompts, visual assets without permission, proprietary ranking formulas and copied page structures. For each source distinguish owner data, licensed media, public specifications and original design decisions.
 
+### Dashboards
+
+Design the first screen around the next decision. For operations, put the location, role, backlog and exceptions beside a selectable representation of the work. Link each object to its record, offer an equivalent text list and recalculate quantities after a change. Check a repeated submission and a read-only attempt. For analytics, keep scope, units, period and comparison visible with the trend. Derive summaries, tooltips, drilldowns and downloads from the same readings. Label any wider context. Check that missing or offline data clears every derived panel and reappears after recovery. At narrow widths preserve keyboard access, readable labels and a useful first action. Review the real opening screen as a small cover before publishing.
+
 ## Prove completeness
 
 Before building, record each path with its audience, entry link, prerequisite, success action, recovery, search visibility and proof. Preserve approved page counts by nesting steps in states where appropriate. Track inaccessible or excluded pages separately. For every historical defect keep a minimal failing example and a repeatable test. Change one assumption per counterexample. Test a second tab with stale stock, disabled storage, a revoked role or an occupied booking slot where applicable. A direct URL that falls back to the homepage does not prove the requested view works.
