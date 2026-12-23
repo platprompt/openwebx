@@ -38,7 +38,9 @@ canvas{width:min(96%,1100px);height:clamp(240px,34vw,510px);display:block;margin
 .choice{padding:18px;text-align:left;border:1px solid var(--rule);width:100%;border-radius:10px}.choice[aria-pressed=true]{background:#e1ebe8;border-color:#1c3332}
 @media(max-width:600px){.logo{font-size:17px}.studio{padding:25px 0}.specs .row{gap:15px;font-size:13px}canvas{height:225px}.controls{gap:8px}}
 
-</style>
+.controls{flex-wrap:wrap;padding:0 12px}.controls button{min-height:44px}#orbit{background:var(--ink);color:white}
+@media(max-width:470px){.controls{font-size:14px;gap:6px}.controls button{padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){#orbit{display:none}}</style>
 <header><div class="wrap"><a class="logo" href="#home">VOLTA</a><nav><a href="#compare">Compare trims</a><a href="#saved">My build</a><a href="#guide">Guide</a></nav><a class="btn" href="#build">Configure →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Volta One - Electric car configurator</h1><p>Turn a 3D electric car, compare two trims and save a paint and price combination in this local Volta demo.</p><a class="link" href="../../prompts/volta.txt">Read the prompt</a></section></main>
 <footer><div class="wrap"><span>Volta · Fictional interactive demo</span><a href="#saved">My build</a><a href="../../">OpenWebX gallery →</a></div></footer>
@@ -148,17 +150,37 @@ function draw(){
  top(-side);top(side)
  end(si<=0)
 }
+let orbitFrame=0
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+function stopOrbit(){
+ cancelAnimationFrame(orbitFrame);orbitFrame=0
+ if($('orbit')){$('orbit').textContent='360° tour';$('orbit').setAttribute('aria-pressed','false')}
+}
+reduceMotion.addEventListener('change',stopOrbit)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopOrbit()})
 function setupCar(){
  const cv=$('car')
  if(!cv)return
  let drag
  function spin(amount){angle=(angle+amount+360)%360;draw();$('angle').textContent=Math.round(angle)+'°'}
- cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)}
+ $('orbit').onclick=()=>{
+  if(orbitFrame||reduceMotion.matches){stopOrbit();return}
+  const begin=performance.now(),origin=angle
+  $('orbit').textContent='Stop tour';$('orbit').setAttribute('aria-pressed','true')
+  const turn=now=>{
+   const t=Math.min(1,Math.max(0,(now-begin)/8500))
+   angle=origin+360*(t*t*(3-2*t));spin(0)
+   if(t<1)orbitFrame=requestAnimationFrame(turn)
+   else stopOrbit()
+  }
+  orbitFrame=requestAnimationFrame(turn)
+ }
+ cv.onpointerdown=e=>{stopOrbit();drag=e.clientX;cv.setPointerCapture(e.pointerId)}
  cv.onpointermove=e=>{if(drag!=null){spin((drag-e.clientX)*.6);drag=e.clientX}}
  cv.onlostpointercapture=()=>drag=null
- cv.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();spin(e.key==='ArrowRight'?15:-15)}}
- $('left').onclick=()=>spin(-30);$('right').onclick=()=>spin(30)
- $('front').onclick=()=>{angle=328;spin(0)}
+ cv.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stopOrbit();spin(e.key==='ArrowRight'?15:-15)}}
+ $('left').onclick=()=>{stopOrbit();spin(-30)};$('right').onclick=()=>{stopOrbit();spin(30)}
+ $('front').onclick=()=>{stopOrbit();angle=328;spin(0)}
  spin(0)
 }
 window.addEventListener('resize',draw)
@@ -171,14 +193,14 @@ if(!valid(saved))saved=null
 function specs(s){return `<div class="specs"><div class="wrap row"><div><b>${s.trim?505:460} km</b>Model range</div><div><b>${s.trim?315:190} kW</b>Output</div><div><b>${s.trim?'AWD':'RWD'}</b>Drive</div>${button('build','Configure yours')}</div></div>`}
 function car(s){return `<div class="studio"><p class="label">Electric fastback · 01</p><h1>Volta One</h1><p>${models[s.trim]} · ${paint[s.paint]} · ${money(price[s.trim]+cost[s.paint])}</p>
 <canvas id="car" tabindex="0" aria-label="3D Volta. Drag or press left and right arrow keys to turn the car."></canvas>
-<div class="controls"><button id="left" aria-label="Rotate left">←</button><span class="label" id="angle"></span><button id="right" aria-label="Rotate right">→</button><button id="front">Reset view</button></div></div>`}
+<div class="controls"><button id="left" aria-label="Rotate left">←</button><span class="label" id="angle"></span><button id="right" aria-label="Rotate right">→</button><button id="front">Reset view</button><button id="orbit" aria-pressed="false">360° tour</button></div></div>`}
 function controls(){return `<section class="wrap split"><div class="stack"><p class="label">01 / Drivetrain</p><h2>Choose a trim</h2>${models.map((m,i)=>`<button class="choice" data-trim="${i}" aria-pressed="${state.trim===i}"><b>${m} · ${money(price[i])}</b><br>${i?'Twin motors · 505 km · 315 kW':'Single motor · 460 km · 190 kW'}</button>`).join('')}</div>
 <div class="stack"><p class="label">02 / Exterior</p><h2>${paint[state.paint]}</h2><div class="swatches">${['#dedcd4','#518486','#c84b31','#414759'].map((c,i)=>`<button aria-label="${paint[i]}" aria-pressed="${state.paint===i}" data-paint="${i}" style="background:${c}"></button>`).join('')}</div>
 <p>Trim ${money(price[state.trim])} + paint ${money(cost[state.paint])}</p><h3>Estimate ${money(price[state.trim]+cost[state.paint])}</h3><button id="save" class="btn">Save this build</button></div></section>`}
 function page(view){
  if(view==='saved')return `<section class="wrap stack"><p class="label">My garage</p><h1>${saved?'Volta '+models[saved.trim]:'No saved build.'}</h1>${saved?`<p class="lead">${paint[saved.paint]} · ${money(price[saved.trim]+cost[saved.paint])} USD<br>Saved in this browser. No order placed.</p><div class="actions"><button id="edit" class="btn">Open in studio</button>${link('remove','Remove build')}</div>`:button('build','Create a build')}</section>`
  if(view==='remove'&&saved)return '<section class="wrap stack"><h1>Remove saved build?</h1><button class="btn" id="clear">Remove</button> '+link('saved','Keep it')+'</section>'
- if(view==='guide')return '<section class="wrap stack"><h1>Studio guide.</h1><details open><summary>How do I rotate the car?</summary><p>Drag horizontally over the vehicle, tap the direction controls, or focus the 3D view and use your keyboard arrows.</p></details><details><summary>What does the price include?</summary><p>One drivetrain and the selected paint. All prices in USD and vehicle figures are fictional. No tax, delivery, orders or real vehicles.</p></details><details><summary>Where is my configuration?</summary><p>My build keeps the last version you saved. Draft edits stay separate until you save again.</p></details>'+button('build','Start configuring')+'</section>'
+ if(view==='guide')return '<section class="wrap stack"><h1>Studio guide.</h1><details open><summary>How do I rotate the car?</summary><p>Drag horizontally over the vehicle, tap the direction controls, or focus the 3D view and use your keyboard arrows. When motion is enabled, the optional 360° tour completes one turn. Stop it at any angle.</p></details><details><summary>What does the price include?</summary><p>One drivetrain and the selected paint. All prices in USD and vehicle figures are fictional. No tax, delivery, orders or real vehicles.</p></details><details><summary>Where is my configuration?</summary><p>My build keeps the last version you saved. Draft edits stay separate until you save again.</p></details>'+button('build','Start configuring')+'</section>'
  if(view==='compare')return '<section class="wrap stack"><h1>Two ways to drive.</h1><p>All figures are illustrative.</p></section>'+controls()
  return car(state)+(view==='build'?controls():specs(state)+`<section class="wrap split"><h2>One shape.<br>Two drivetrains.</h2><div class="stack"><p class="lead">Pick the single motor for the lighter entry price. The Dual adds all-wheel drive, 125 kW and 45 km of model range.</p>${button('compare','Compare trims')}</div></section>`)
 }
@@ -196,6 +218,7 @@ function bind(){
 }
 
 function render(focus=true){
+ stopOrbit()
  const [view,id]=location.hash.slice(1).split('/')
  main.innerHTML=page(view,id)
  for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}

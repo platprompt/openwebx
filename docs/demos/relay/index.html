@@ -77,6 +77,13 @@ details{border-top:1px solid var(--line)}summary{padding:18px 0;font-weight:700;
 .scope svg{width:50px;height:50px;color:var(--rust)}.scope .btn{margin-top:14px}.inline{font-size:14px;text-decoration:underline;text-underline-offset:4px;font-weight:700}
 @media(max-width:960px){.scope.service-grid{grid-template-columns:1fr}}@media(max-width:740px){.spread{grid-template-columns:1fr}.nav{gap:15px}header{flex-wrap:wrap;padding-block:11px}.heading-row{flex-wrap:wrap}.steps-guide li{padding-left:50px}}
 @media(max-width:530px){.nav{width:100%;justify-content:space-between;gap:6px}.nav a{padding-block:10px}.nav .btn{padding:0 7px}.nav .arrow{display:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  .service-card{transition:transform .22s ease}
+  @media(hover:hover){.service-card:hover{transform:translateY(-3px)}}
+  .dates,.slots{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateY(5px)}}
+}
 </style>
 </head>
 <body>
@@ -124,7 +131,7 @@ const guides={
 const answers=[
  ['What does the estimate cover?', 'One standard visit and typical labor for the selected job. The district fee is added when you choose an area. Replacement parts are priced separately.'],
  ['How long will the repair take?', 'The two-hour window is for arrival. The time on site depends on the condition of the fitting and whether parts are on hand.'],
- ['Can I change my visit?', 'Open My visits, select your appointment, then cancel and book again with a new time. A cancelled window becomes available immediately.'],
+ ['Can I change my visit?', 'Open My visits, select your appointment, then choose Reschedule. The original window stays reserved until you confirm your change.'],
  ['Can I request more than one repair?', 'Book a separate arrival window for each job. Each visit has its own estimate, area fee and reference.'],
  ['Where can I find my confirmation?', 'Use My visits in the same browser. Clearing local site data removes your sample references. No messages are sent.'],
  ['Does Relay handle emergencies?', 'Relay is a fictional booking demo for routine repairs. It cannot dispatch help or take urgent requests.']
@@ -215,7 +222,18 @@ function render(focus=false){
     app.innerHTML=layout('Review your visit','Check the repair, estimate and arrival window before confirming.',`<div class="panel"><h2>${services[draft.service].job}</h2><p class="note">Confirming saves a sample appointment in this browser.</p><div class="controls"><a class="btn secondary" href="#visit">Change area or time</a><button class="btn" data-action="confirm">Confirm appointment →</button></div></div>`,draft,3);
   }else if(route==='appointment'&&visits.some(visit=>visit.id===id)){
     const visit=visits.find(visit=>visit.id===id);
-    app.innerHTML=layout('Visit confirmed','Your sample appointment is saved in this browser.',`<div class="panel"><p class="tag">Appointment ${visit.id}</p><h2>${services[visit.service].job}</h2><div class="controls"><a class="btn" href="#visits">View my visits →</a><a class="btn secondary" href="#home">Back to Relay</a><a class="btn secondary" href="#cancel/${visit.id}">Cancel visit</a></div></div>`,visit);
+    app.innerHTML=layout('Visit confirmed','Your sample appointment is saved in this browser.',`<div class="panel"><p class="tag">Appointment ${visit.id}</p><h2>${services[visit.service].job}</h2><div class="controls"><a class="btn" href="#visits">View my visits →</a><a class="btn secondary" href="#home">Back to Relay</a><a class="btn secondary" href="#reschedule/${visit.id}">Reschedule</a><a class="btn secondary" href="#cancel/${visit.id}">Cancel visit</a></div></div>`,visit);
+  }else if(route==='reschedule'&&visits.some(visit=>visit.id===id)){
+    const visit=visits.find(visit=>visit.id===id);
+    const available=nextDays().flatMap(day=>slots.filter(slot=>!taken({...visit,day},slot)).map(slot=>({day,slot})));
+    const options=available.map((a,i)=>`<label class="choice"><input type="radio" name="window" value="${i}" ${i===0?'checked':''} required>${dateLabel(a.day)} · ${a.slot}</label>`).join('');
+    app.innerHTML=layout('Reschedule your visit','The summary shows your current appointment. Choose a replacement window in the same district.',`<form class="panel" id="move"><h3>Available windows</h3><div class="options note">${options||'No other arrivals are available yet.'}</div><div class="controls"><a href="#appointment/${id}" class="btn secondary">Keep original</a>${options?'<button class="btn">Confirm new time</button>':''}</div></form>`,visit);
+    app.querySelector('#move').onsubmit=event=>{
+      event.preventDefault();
+      const replacement=available[new FormData(event.target).get('window')];
+      if(!replacement||taken({...visit,...replacement},replacement.slot))return;
+      Object.assign(visit,replacement);save();location.replace('#appointment/'+id);
+    };
   }else if(route==='cancel'&&visits.some(visit=>visit.id===id)){
     const visit=visits.find(visit=>visit.id===id);
     app.innerHTML=layout('Cancel this visit?','Cancelling removes this sample appointment and releases its arrival window.',`<div class="controls"><a href="#appointment/${id}" class="btn">Keep my visit</a><button class="btn secondary" data-action="cancel" data-id="${id}">Confirm cancellation</button></div>`,visit);

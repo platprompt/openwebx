@@ -97,7 +97,7 @@ const entries=[
 ].map(([name,meta,copy,detail],i)=>({i,name,meta,copy,detail,slots:['10:00','11:30','13:30','15:00','16:30'],meet:'Willow Arcade · Street level · Choose a color at the chair.'}));
 const questions=[['Can I try colors first?','Use the swatches on the homepage to preview a palette. The colors are digital illustrations. Choose the final shade at the studio.'],['Can I bring an idea?','Bring a sketch to a Flower study appointment. Each booking includes time to discuss color and shape.'],['How do I change a visit?','Go to Visits, open the appointment and choose Change booking or Cancel booking.']];
 const palette=[['Rose jam','#b9304e','#f58a98','#681b38'],['Fig syrup','#702849','#bc5e87','#421334'],['Apricot','#ea754c','#ffb78f','#ab4932']];
-let tone=0;
+let tone=Number(state.tone)||0;
 function art(e){
  const [name,mid,light,dark]=palette[e.i],n='n'+e.i;
  return `<figure><svg viewBox="0 0 560 506" role="img" aria-label="${name} nail palette">
@@ -120,7 +120,7 @@ function home(){return `<section class="hero"><div class="wrap split"><article><
  <section class="band"><div class="wrap split pad"><h2>Two chairs on Willow Arcade.</h2><div><p class="lead">Find the studio, see our opening hours and make a little room in your day.</p>${link('Visit the studio','visit')}</div></div></section>${faq()}`}
 main.addEventListener('click',e=>{
  if(e.target.dataset.tone===undefined)return;
- tone=+e.target.dataset.tone;main.querySelector('#sample').innerHTML=art(entries[tone]);
+ tone=+e.target.dataset.tone;state.tone=tone;save();main.querySelector('#sample').innerHTML=art(entries[tone]);
  main.querySelector('#shade').textContent=palette[tone][0];
  main.querySelectorAll('.color').forEach(b=>b.setAttribute('aria-pressed',b===e.target));
 });
@@ -130,7 +130,7 @@ function booking(current,n){
  const pick=current?.pick??n??0;
  main.innerHTML=`<section class="wrap page">${current?back('Details','ticket/'+current.id):back(title,'list')}<h1>${current?'Change booking':action}</h1>
  <div class="split"><form><label>${category}<select name="pick">${options(entries.map(x=>x.name),pick)}</select></label>
- <label>${dateLabel}<select name="day">${options(days,current?.day??0)}</select></label>
+ <label>Preferred palette<select name="shade">${options(palette.map(p=>p[0]),current?.shade??tone)}</select></label><label>${dateLabel}<select name="day">${options(days,current?.day??0)}</select></label>
  <label>${timeLabel}<select name="slot"></select></label><p role="status"></p>
  <div class="actions"><button class="btn">Review →</button></div></form>
  <aside class="panel"><div id="info"></div><p class="lead">Local simulation only. No payment, messages or real reservations.</p></aside></div>
@@ -150,7 +150,7 @@ function booking(current,n){
  f.onsubmit=event=>{
   event.preventDefault();
   if(booked(+day.value,+slot.value,current?.id)){update();return}
-  const draft={id:current?.id||Date.now().toString(36).toUpperCase(),pick:+choice.value,day:+day.value,slot:+slot.value};
+  const draft={id:current?.id||Date.now().toString(36).toUpperCase(),pick:+choice.value,shade:+f.elements.shade.value,day:+day.value,slot:+slot.value};
   const review=main.querySelector('#review');
   f.parentElement.hidden=true;
   review.hidden=false;
@@ -165,7 +165,7 @@ function booking(current,n){
 }
 function receipt(r){
  const e=entries[r.pick];
- return `<div class="panel"><span class="k">${e.meta}</span><h3>${e.name}</h3><p class="lead">${days[r.day]} · ${e.slots[r.slot]}</p><p>${e.meet}</p></div>`;
+ return `<div class="panel"><span class="k">${e.meta}</span><h3>${e.name}</h3><p class="lead">${days[r.day]} · ${e.slots[r.slot]}</p><p>${e.meet}</p><p class="lead">Palette · ${palette[r.shade??0][0]}</p></div>`;
 }
 function wallet(r){
  if(!r){

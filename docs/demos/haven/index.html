@@ -41,6 +41,13 @@
 .appointment h2{margin:6px 0 12px}.appointment a.text-link{display:inline-block;margin:12px 16px 0 0}
 .nav a:hover,.foot a:hover,.card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:660px){.journal,.tour-note,.appointment{grid-template-columns:1fr}.journal figure{min-height:265px}.tour-note,.appointment{gap:12px}.nav{height:auto;flex-wrap:wrap;padding-top:15px}.nav nav{width:100%;justify-content:space-between}.foot .wrap{flex-wrap:wrap}}
+
+@media(prefers-reduced-motion:no-preference){
+  .save{transition:transform .22s ease}
+  @media(hover:hover){.save:hover{transform:scale(1.05)}}
+  .appointment{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateX(-7px)}}
+}
 </style>
 <header class="top"><div class="wrap nav">
 <a href="#" class="brand" aria-label="Haven home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 25h26M6 25V14l10-8 10 8v11M13 25v-8h6v8M3 16 16 5l13 11"/></svg>haven</a>
@@ -55,6 +62,7 @@ const homes = [
  {id:'stone',name:'Stone & Laurel',area:'Olema',price:1180000,beds:4,baths:3,size:'2,360',photo:'Stone house with tall windows and a landscaped garden',position:'49% 52%',description:'A stone and cedar retreat on an open hillside. The central courtyard connects the main house and guest wing and catches the morning light.'}
 ];
 function photo(home,mode){
+ if(home.id==='alder'&&mode==='card')return '<img src="images/room.webp" alt="Illustrative sitting room" loading="lazy">'
  const hero=mode==='hero';
  const card=mode==='card';
  const responsive=home.id==='alder'&&!card
@@ -87,7 +95,7 @@ const notes={
  stone:['Above the valley','Open hills frame a quieter kind of gathering place. The courtyard brings everyone together at breakfast while the guest wing keeps its own rhythm.','Follow the courtyard from the kitchen to the guest wing. Compare the sheltered morning seats with the open views at the far end.']
 };
 function journal(){
- return `<section class="journal"><figure>${photo(homes[1],'card')}</figure><div><p class="eyebrow">Field notes / Northern California</p><h2>Between bay<br>and hillside.</h2><p>Three ways to live along the coast. Start in the woods, follow the water or head for higher ground.</p>${homes.map(h=>`<a href="#area/${h.id}">${h.area}<span aria-hidden="true">→</span></a>`).join('')}</div></section>
+ return `<section class="journal"><figure><img src="images/shore.webp" loading="lazy" alt="Rocky coast and headlands"></figure><div><p class="eyebrow">Field notes / Northern California</p><h2>Between bay<br>and hillside.</h2><p>Three ways to live along the coast. Start in the woods, follow the water or head for higher ground.</p>${homes.map(h=>`<a href="#area/${h.id}">${h.area}<span aria-hidden="true">→</span></a>`).join('')}</div></section>
  <section class="wrap tour-note"><div><p class="eyebrow">Open house / Weekends</p><h2>Make a day of it.</h2></div><div><p>Save the homes you want to see, then choose a Saturday or Sunday tour on each listing. Keep your times together in My tours. This sample itinerary stays on this device.</p><a class="btn" href="#saved">Saved homes →</a><a class="btn alt" href="#tours">My tours →</a></div></section>`;
 }
 function areaGuide(h){

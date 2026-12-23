@@ -39,6 +39,17 @@ Choose the applicable path and extend it to the brief.
 
 Before delivery, open deep links, use Back, refresh a result, test invalid input and check keyboard, narrow screens and each action. Distinguish sample behavior from live integrations. Match the prompt and preview to the implementation. For PlatPrompt examples use a plain hyphen in titles and interface copy.
 
+## Design for the product
+
+Derive the concept from a decision the visitor actually faces. Select a visual that demonstrates that decision. Establish the crop, typography, contrast and deliberate whitespace at phone and desktop sizes before repeating the layout. Inspect a contact sheet across projects. Replace recycled hero imagery, accidental lookalikes, broken crops and ornamental motion that competes with an action. Every demo owns its source photographs. Check source IDs, file hashes and visual similarity across the collection. Never disguise reuse with a crop, recolor or conversion. On a page, give the hero and cards different views. A responsive source set is one placement. Preserve item identity on detail and order views. Keep licensed asset credits.
+
+- Product assemblies need a parts list, shared origin, mating faces, constrained axes and clearance order. Group connected parts. Trace attached cables and fasteners or disclose omissions. Inspect both directions at rest, halfway, fully separated and after reversing mid-step. A seated tire stays with its rim. A cartridge must clear its latch before moving out. If no drawing or physical measurement backs the model, label it schematic, omit tolerances and never teach repairs from it.
+- For liquids, trigger a brief splash at a meaningful event such as changing flavor. Give droplets momentum, gravity and a landing. Keep labels and totals readable. Pause offscreen, provide replay or manual steps and a reduced-motion still with the same information. Never block browsing or checkout on a renderer.
+- For comparisons, record source, date, precise variant, units and test conditions for each field. Keep fixtures separate. Show the denominator for percentages. Ties, zero baselines, missing values and incomparable measurements must survive a swap. Do not infer benchmarks or a universal winner from specs. Exercise deep links and sharing.
+- For reservations and weighted goods, cover unavailable dates or options, party and stock limits, price per unit, subtotal, changes and cancellation. Show whether a quote, hold or purchase occurs. Demo state must never initiate a real charge or submission.
+
+Use a reference only to identify the visitor's goal. Derive navigation, section names, interaction rules, examples and wording independently from the brief and verified product data. Reject borrowed prompts, visual assets without permission, proprietary ranking formulas and copied page structures. For each source distinguish owner data, licensed media, public specifications and original design decisions.
+
 ## Prove completeness
 
 Before building, record each path with its audience, entry link, prerequisite, success action, recovery, search visibility and proof. Preserve approved page counts by nesting steps in states where appropriate. Track inaccessible or excluded pages separately. For every historical defect keep a minimal failing example and a repeatable test. Change one assumption per counterexample. Test a second tab with stale stock, disabled storage, a revoked role or an occupied booking slot where applicable. A direct URL that falls back to the homepage does not prove the requested view works.

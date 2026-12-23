@@ -72,6 +72,13 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:15px;bo
 .panel .trail{display:flex;justify-content:space-between;margin-bottom:26px}
 .panel .note{margin:16px 0}.panel .primary{margin:15px 0}.choices label:has(:checked){border-color:var(--rust)}
 @media(max-width:800px){.top{grid-template-columns:1fr auto;padding-block:14px;gap:12px}.top nav{grid-column:1/-1;grid-row:2;justify-content:space-between}.spread,.product-page{grid-template-columns:1fr;gap:14px}.reverse img{order:0}.spread img,.product-page .product-media{height:340px}.spread div{padding:0}.panel h1{font-size:43px}.services{font-size:14px}.cart-row{grid-template-columns:1fr}.panel .trail{font-size:13px}}
+
+@media(prefers-reduced-motion:no-preference){
+  .bag{transition:transform .22s ease}
+  @media(hover:hover){.bag:hover{transform:translateY(-2px)}}
+  .panel h1{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateY(7px)}}
+}
 </style>
 </head>
 <body>
@@ -97,11 +104,11 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:15px;bo
     <noscript>Field Chair · $840 / Mesa Table · $620 / Husk Lamp · $295. Enable JavaScript to choose a finish and use the demo bag.</noscript>
   </section>
   <section class="spread">
-    <img src="mesa-table.webp" alt="Two low timber tables styled together" loading="lazy">
+    <img src="pairing.webp" alt="White side table and a neighboring chair" loading="lazy">
     <div><span class="micro">Studio notes / 01</span><h2>A table within reach.</h2><p>Start with the seat. Pull the table close enough to set down a cup, then walk around it. A rounded edge leaves space for the turn.</p><a href="#studio">Visit the studio →</a></div>
   </section>
   <section class="spread reverse">
-    <img src="husk-lamp.webp" alt="Light passing through a pleated shade" loading="lazy">
+    <img src="light.webp" alt="A hanging shade against a teal wall" loading="lazy">
     <div><span class="micro">Living with objects</span><h2>Small rituals of care.</h2><p>A soft brush for a pleat. A dry cloth for the grain. Learn how to look after the surfaces you live with.</p><a href="#care">See the care guide →</a></div>
   </section></div>
   <section id="page" hidden></section>
@@ -134,7 +141,7 @@ try {
   if (Array.isArray(cached)) cart = cached.filter(row => row && products.some(product => product.id === row.id && product.finishes.includes(row.finish)) && Number.isInteger(row.quantity) && row.quantity > 0 && row.quantity <= 99);
 } catch {}
 function art(product, inDetail = false) {
-  return '<span class="product-media" style="--crop:' + product.crop + '"><img class="art" src="' + product.photo + '" alt="' + (inDetail ? product.name + ' reference photograph' : '') + '" width="' + product.width + '" height="' + product.height + '"></span>';
+  return '<span class="product-media" style="--crop:' + product.crop + '"><img class="art" src="' + (!inDetail&&product.photo==='field-chair-small.webp'?'chair-study.svg':product.photo) + '" alt="' + (inDetail ? product.name + ' reference photograph' : '') + '" width="' + product.width + '" height="' + product.height + '"></span>';
 }
 function save() {
   count.textContent = cart.reduce((sum,row) => sum + row.quantity,0);

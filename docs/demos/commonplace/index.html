@@ -30,6 +30,13 @@ label{display:block;font-size:13px;font-weight:bold}select,input{width:100%;min-
 @media(max-width:650px){.wrap{width:90%}.hero{display:flex;flex-direction:column-reverse}.hero figure{position:relative;inset:auto;aspect-ratio:1.59;z-index:auto}.hero figcaption{display:block;bottom:14px;font-size:12px}.hero .wrap{padding:36px 0 26px}.hero h1{font-size:clamp(53px,14vw,82px);margin:18px 0}.hero p:not(.kicker){max-width:35ch}.finder{grid-template-columns:1fr 1fr;gap:12px;padding:13px;margin-top:20px}.finder label+label{padding-left:10px}.finder .btn{grid-column:1/-1;min-height:44px}.finder label{min-width:0}.finder input,.finder select{font-size:14px}.grid,.filters{grid-template-columns:1fr}.logo{font-size:23px;gap:4px}.logo svg{width:27px;height:27px}header .btn{font-size:13px;padding:8px 13px;min-height:40px}nav{font-size:14px;gap:8px}.story>div{padding:36px 5%}.panel{padding:17px}.frame{aspect-ratio:1.54}.lead{font-size:16px}.detail h1{font-size:43px}}
 @media(max-width:370px){nav{font-size:12px}.logo{font-size:21px}header .btn{padding-inline:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(prefers-reduced-motion:no-preference){
+  .save{transition:transform .22s ease}
+  @media(hover:hover){.save:hover{transform:scale(1.06)}}
+  .card .facts{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateY(6px)}}
+}
 </style>
 </head>
 <body>
@@ -96,11 +103,11 @@ const questions=[
 ];
 const help=()=>`<div class="help"><div><p class="kicker">Before your visit</p><h2>Day pass basics.</h2></div><div>${questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div>`;
 function home(){
- return `<section class="hero"><figure>${photo(spaces[0])}<figcaption><a href="#space/one">The Foundry · West End →</a></figcaption></figure><div class="wrap">
+ return `<section class="hero"><figure><img src="desks.webp" alt="Shared table in a meeting room"><figcaption><a href="#space/one">The Foundry · West End →</a></figcaption></figure><div class="wrap">
  <p class="kicker">Coworking by the day</p><h1>Find your<br><em>work spot.</em></h1><p>Quiet desks, shared tables and coffee corners. Pick a place for your next workday.</p>
  <form class="finder" id="finder">${search()}${areaSelect()}<button class="btn">Find spaces →</button></form></div></section>
  <section class="wrap block"><div class="row"><div><p class="kicker">The directory / 03 spaces</p><h2>A desk for every day.</h2></div><a class="link" href="#spaces">Browse all spaces →</a></div>${cards(spaces)}</section>
- <section class="story"><figure>${photo(spaces[2])}</figure><div><p class="kicker">Spotlight / Riverside</p><h2>A slower start at Birch Social.</h2><p class="lead">Order a coffee, take a seat and sketch out the day. This riverside lounge trades rows of desks for a mix of soft seats and informal work tables.</p><a class="btn" href="#space/three">See inside Birch Social →</a></div></section>
+ <section class="story"><figure><img src="coffee.webp" alt="Coffee with coworkers"></figure><div><p class="kicker">Spotlight / Riverside</p><h2>A slower start at Birch Social.</h2><p class="lead">Order a coffee, take a seat and sketch out the day. This riverside lounge trades rows of desks for a mix of soft seats and informal work tables.</p><a class="btn" href="#space/three">See inside Birch Social →</a></div></section>
  <section class="wrap block">${help()}<a class="link" href="#guide">Read the full guide →</a></section>`;
 }
 function detail(s){

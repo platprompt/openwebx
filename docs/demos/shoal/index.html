@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoal | Fish by weight</title>
+<meta name="description" content="Browse the fish counter, weigh a salmon fillet or tuna loin, and choose a preparation before booking a collection or delivery.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/shoal/">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/shoal.webp">
+<meta property="og:title" content="Shoal | Fish by weight">
+<link rel="preload" as="image" href="side.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 Arial,sans-serif;--edge:max(5vw,calc((100vw - 1390px)/2));--line:color-mix(in srgb,var(--ink) 24%,transparent);--soft:color-mix(in srgb,var(--ink) 6%,transparent)}a,button{color:inherit;text-decoration:none}a,button,summary{cursor:pointer}button{font:inherit;padding:0;background:none;border:0}button:disabled{opacity:.42;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}a,button{-webkit-tap-highlight-color:transparent}main:focus{outline:none}img,svg{display:block;max-width:100%}figure{overflow:hidden;position:relative;margin:0}figure img{width:100%;height:100%;object-fit:cover;display:block}
+header,footer,.inline,.choices,.filters,.step,.brand,header nav,.cart-link{display:flex;align-items:center;gap:16px}.inline,header,footer{justify-content:space-between}header,footer{padding:0 var(--edge);border-bottom:1px solid var(--line);min-height:90px}footer{min-height:120px;margin-top:56px;border-top:1px solid var(--line);border-bottom:0;flex-wrap:wrap;font-size:14px}footer a{text-decoration:underline;text-underline-offset:5px}footer .brand{text-decoration:none}header nav{gap:clamp(20px,3.5vw,66px);font-weight:bold;font-size:15px}header nav a{padding:14px 0}.cart-link{gap:10px;font-weight:700;font-size:15px}.cart-link b{display:grid;place-items:center;min-width:27px;height:27px;padding:0 6px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:14px}.brand{gap:9px;font:var(--logo);letter-spacing:var(--tracking,-.055em)}.brand svg{width:45px;height:41px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+section{margin:0 var(--edge);padding:70px 0}h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-family:var(--display);font-weight:var(--bold,700);line-height:.98;letter-spacing:var(--tracking,-.055em);text-wrap:balance}h1{font-size:clamp(52px,6.4vw,105px)}h2{font-size:clamp(43px,5.3vw,87px)}h3{font-size:clamp(25px,2.1vw,35px);line-height:1.1}h4{font-size:17px;margin:22px 0 10px}p{font-size:18px;line-height:1.5;max-width:52ch;margin:18px 0 24px}small{display:flex;align-items:center;gap:9px;font:700 12px/1.35 'Courier New',monospace;text-transform:uppercase;letter-spacing:.105em;color:var(--accent);margin-bottom:17px}small:before{content:"";background:currentColor;display:block;width:7px;height:7px;border-radius:50%;flex:none}
+.btn,.cta,.text{font-weight:bold;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:45px;padding:10px 18px;border:1px solid var(--line);border-radius:var(--radius,3px)}.cta{min-height:58px;padding:0 28px;background:var(--accent);color:var(--button);border-color:transparent;font-size:17px;gap:34px}.cta span{font-size:25px}.btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}.text{padding:8px 0;margin:0 8px;border:0;text-decoration:underline;text-underline-offset:5px}.text:first-child{margin-left:0}.choices,.filters{gap:10px;flex-wrap:wrap;margin:10px 0 24px}
+.hero,.story,.detail{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.hero{min-height:clamp(540px,46vw,740px);padding:0;position:relative}.hero article{position:relative;z-index:1}.hero h1{font-size:clamp(72px,8vw,146px);line-height:.94}.hero p{max-width:37ch;font-size:clamp(17px,1.36vw,22px);margin:26px 0 34px}.hero figure{overflow:visible}.hero img{height:clamp(440px,39vw,620px)}.seal{position:absolute;background:var(--accent);color:var(--button);width:clamp(95px,9vw,142px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;font:bold clamp(16px,1.35vw,22px)/1.06 'Courier New',monospace;outline:1px dashed currentColor;outline-offset:-8px;transform:rotate(12deg);bottom:7%;right:-4%}.listing{border-top:1px solid var(--line)}.listing .inline{align-items:end}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,36px);margin-top:36px}.card figure{aspect-ratio:1.16;background:var(--soft);border-radius:var(--corner,0)}.card small{margin:20px 0 8px}.card .inline{margin-top:15px;padding-top:13px;border-top:1px solid var(--line);font-size:15px}.story{background:var(--soft);padding:0;border-radius:var(--corner,0);overflow:hidden}.story figure{height:100%;min-height:420px;max-height:580px}.story article{padding:55px 5vw 55px 0}.story h2{font-size:clamp(40px,4.5vw,80px)}.faq{display:grid;grid-template-columns:1fr 1.18fr;gap:0 6vw}.faq h2{grid-row:1/6}.faq details{border-top:1px solid var(--line);grid-column:2}.faq summary{padding:22px 0;font-weight:bold;font-size:18px;display:flex;justify-content:space-between;gap:20px}.faq summary:after{content:'+'}.faq details[open] summary:after{content:'-'}.faq p{margin-top:0;font-size:16px}
+.head{margin:20px 0 32px}.detail{align-items:start}.detail article{max-width:610px;width:100%}.detail figure{position:sticky;top:22px;aspect-ratio:.9;border-radius:var(--corner,0);background:var(--soft)}.detail .head h1{font-size:clamp(40px,4.65vw,80px)}.detail .head{margin-bottom:12px}.detail .btn{padding:10px 15px}.detail .pack{padding:4px 0 8px;border-bottom:1px solid var(--line);font-size:15px}#options .inline h4{margin:14px 0}.step{gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;flex:none}.step>*{display:grid;place-items:center;height:42px;width:41px}.step button{font-size:22px}.buy{margin:28px 0}.buy>strong{font-size:31px;letter-spacing:-.05em}.note,footer p{font-size:14px;opacity:.8}.narrow{max-width:855px;width:90%;margin:auto;min-height:67vh}.empty,aside{background:var(--soft);padding:28px;margin:30px 0}.row{display:grid;grid-template-columns:132px 1fr;gap:26px;padding:22px 0;border-top:1px solid var(--line);margin-bottom:14px}.row>img{width:100%;height:128px;object-fit:cover;border-radius:var(--corner,0)}.row p{font-size:16px;margin:10px 0}.row .choices{margin:12px 0 0}.totals{border-top:1px solid var(--line);padding-top:20px;margin:28px 0}.totals .inline{padding:6px 0}.totals strong{font-size:24px}.order{display:block;padding:30px 0;border-top:1px solid var(--line)}.order small{margin-bottom:8px}
+@media (hover:hover){.text:hover,.card:hover strong,header nav a:hover,.order:hover{color:var(--accent)}.btn:not(.active):hover,.step button:enabled:hover{background:var(--soft)}.cta:enabled:hover,a.cta:hover{background:var(--ink);color:var(--paper)}.card:hover img{transform:scale(1.055)}}
+@media(prefers-reduced-motion:no-preference){
+ .card img,.btn,.cta,.ruler i,.scale i{transition:transform .48s cubic-bezier(.2,.75,.25,1),background .24s,color .24s}
+ main.intro>section:first-child{animation:arrive .42s both}.seal{animation:stamp .55s .22s both}.meter img{animation:arrive .25s}
+ @keyframes arrive{from{opacity:0;transform:translateY(8px)}}@keyframes stamp{from{opacity:0;transform:rotate(-15deg) scale(1.35)}}
+}
+@media(max-width:990px){.hero{gap:3vw}.story,.detail{gap:4vw}.detail figure{aspect-ratio:.76}.card .inline{font-size:14px}.step>*{width:36px}.brand{font-size:35px}}
+@media(max-width:760px){
+ header{flex-wrap:wrap;padding-top:15px;row-gap:0}header nav{order:3;width:100%;justify-content:space-between;gap:7px;font-size:14px}.brand{font-size:34px}.brand svg{width:36px;height:34px}.cart-link{font-size:14px}footer{margin-top:18px;padding-block:24px;display:grid;grid-template-columns:1fr 1fr}footer .brand,footer p{grid-column:1/-1}footer p{margin:0}
+ section{padding:42px 0}h1{font-size:48px}h2{font-size:40px}small{font-size:11px;margin-bottom:11px}.hero,.detail,.story,.grid,.faq{display:block}.hero{padding:32px 0;min-height:0}.hero h1{font-size:clamp(65px,16vw,103px)}p{font-size:16px}.hero p{margin:16px 0 22px;font-size:16px}.hero figure{margin-top:24px}.hero img{height:clamp(245px,66vw,390px)}.seal{right:2%;bottom:5%}.listing>.inline{flex-wrap:wrap}.listing>.inline .text{display:none}.grid{margin-top:25px}.card{display:block;margin-bottom:36px}.card figure{aspect-ratio:1.38}.card small{margin:15px 0 8px}.card h3{font-size:30px}.card .inline{margin-top:12px;padding-top:11px}.story figure{min-height:0;height:245px}.story article{padding:28px}.story article p{margin-bottom:10px}.faq h2{margin-bottom:24px}.faq summary{font-size:16px}.cta{min-height:52px;font-size:16px;padding:0 21px}.choices,.filters{gap:7px}.btn,.detail .btn{font-size:14px;padding:9px 12px}.detail{padding-top:20px}.detail figure{position:static;aspect-ratio:1.48;margin-bottom:16px}.head,.detail .head{margin:12px 0 22px}.detail h1{font-size:43px}.text{font-size:14px}.narrow{padding-top:26px}.row{grid-template-columns:71px 1fr;gap:12px}.row>img{height:87px}.row .inline{align-items:start;gap:10px}.row .inline h3{font-size:23px}.row p{font-size:14px}.row .text{margin:0 3px}.row .choices{gap:8px}.step>*{width:35px}.inline{gap:8px}.order h3{font-size:22px}.order b{white-space:nowrap}.empty,aside{padding:20px}
+}
+body{--paper:#f4f7f0;--ink:#07384c;--accent:#08605f;--button:white;--display:Georgia,'Times New Roman',serif;--logo:bold 43px/1 Georgia,serif;--bold:400;--radius:100px;--corner:12px}
+header{background:#d5eae7}.brand svg{width:56px}.hero{margin:0;background:#d5eae7;padding:52px var(--edge) 88px;grid-template-columns:.85fr 1.15fr;gap:4vw;isolation:isolate;overflow:hidden}.hero:after{content:"";position:absolute;left:0;bottom:0;right:0;height:4vw;background:var(--paper);clip-path:polygon(0% 70%,5% 57%,12% 50%,20% 55%,33% 81%,40% 73%,49% 42%,60% 18%,67% 15%,74% 22%,89% 54%,96% 55%,100% 47%,100% 100%,0 100%)}.hero h1{font-size:clamp(78px,8.65vw,152px);line-height:.89}.hero em{color:var(--accent)}.hero img{border-radius:51% 49% 46% 54% / 49% 57% 43% 51%;object-position:28% 50%}.hero figure:before{content:'';position:absolute;inset:3% -1% -2% -1%;border:1px solid var(--accent);border-radius:50%;transform:rotate(-12deg);z-index:-1}.hero .seal{right:auto;left:0;bottom:2%;transform:rotate(-11deg);background:var(--paper);color:var(--ink);font:italic bold clamp(18px,1.8vw,28px)/.92 Georgia;text-transform:lowercase}.hero .seal:before{content:'≈';font-size:30px;margin-bottom:7px}.listing{border:0;padding-top:42px}.card h3{font-size:clamp(32px,3vw,50px)}.card figure{aspect-ratio:1.32}.card strong,.text{color:var(--accent)}.scale{height:60px;width:124px;margin:8px auto 4px;background:repeating-conic-gradient(from 269deg at 50% 100%,var(--ink) 0deg 1.4deg,transparent 1.4deg 12deg);position:relative;border-radius:100px 100px 0 0;overflow:hidden;border:1px solid var(--line)}.scale:after{content:'';position:absolute;inset:10px;background:var(--paper);bottom:0;border-radius:100px 100px 0 0}.scale i{position:absolute;bottom:0;left:49%;width:3px;z-index:1;height:53px;transform-origin:bottom;transform:rotate(calc(-60deg + var(--size)*40deg));background:#ce481e}.detail .head h1{font-size:clamp(46px,5vw,78px)}.buy{margin-block:15px}
+@media(max-width:760px){.hero{padding:34px var(--edge) 46px}.hero h1{font-size:clamp(57px,15.8vw,94px)}.hero h1 br:nth-of-type(2){display:inline}.hero img{height:66vw}.hero .seal{left:2%;bottom:0}.listing{padding-top:34px}}
+</style>
+</head>
+<body>
+<header><a href="#home" class="brand"><svg aria-hidden="true" viewBox="0 0 58 46"><path d="M2 23Q25 -3 44 22L55 12L53 23L55 34L44 24Q24 48 2 23Z M17 14Q11 23 19 32 M23 19Q32 15 39 22 M23 25Q32 22 36 26 M5 41Q14 37 23 41T41 41T55 41"/><circle cx="10" cy="22" r="1"/></svg>Shoal</a><nav aria-label="Main"><a href="#shop">Fish counter</a><a href="#guide">Prep guide</a><a href="#orders">Orders</a></nav><a href="#cart" class="cart-link">Basket <b id="count">0</b></a></header>
+<p id="warning" hidden>Browser storage unavailable. Orders will last only until you reload.</p>
+<main tabindex="-1"></main>
+<footer><a href="#home" class="brand"><svg aria-hidden="true" viewBox="0 0 58 46"><path d="M2 23Q25 -3 44 22L55 12L53 23L55 34L44 24Q24 48 2 23Z M17 14Q11 23 19 32 M23 19Q32 15 39 22 M23 25Q32 22 36 26 M5 41Q14 37 23 41T41 41T55 41"/><circle cx="10" cy="22" r="1"/></svg>Shoal</a><p>Fictional shop · Demo orders on this device only</p><a href="CREDITS.md">Photography</a><a href="../../">OpenWebX</a></footer>
+<script>
+'use strict';
+const slug='shoal';
+const D={
+ "title": "Shoal | Fish by weight",
+ "desc": "Browse the fish counter, weigh a salmon fillet or tuna loin, and choose a preparation before booking a collection or delivery.",
+ "shop": "Fish counter",
+ "bag": "Basket",
+ "guide": "Prep guide",
+ "micro": "Fishmonger   /   North Quay",
+ "hero": "From the<br><em>morning</em><br>boats.",
+ "sub": "Small landings, cut to order. Choose the weight and tell us how you’d like your fish prepared.",
+ "cover": "side",
+ "small": "Today’s landing",
+ "list": "At the counter",
+ "story": "How should we cut it?",
+ "pic": "market",
+ "storybody": "An intact piece leaves you free to carve at the table. Equal portions are cut across the fillet. Our chunky dice is a good fit for a fish pie or a skewered supper.",
+ "more": "We weigh after trimming. The price shown is for the selected packed weight and includes your chosen preparation. Each pack contains fish.",
+ "button": "See the catch",
+ "options": [
+  "One piece",
+  "Two portions",
+  "Diced"
+ ],
+ "label": "Preparation",
+ "sizes": [
+  "250 g",
+  "500 g",
+  "750 g",
+  "1 kg"
+ ],
+ "priceLabel": "Packed weight",
+ "filters": [
+  "Salmon",
+  "Tuna"
+ ],
+ "products": [
+  [
+   "salmon",
+   "Salmon fillet",
+   "Salmon",
+   "A cross-cut piece from the thick centre of the fish. Rich orange flesh with a fine white grain.",
+   [
+    9,
+    18,
+    27,
+    36
+   ],
+   [
+    "Skin on",
+    "Skin on",
+    "Skin on",
+    "Skin on"
+   ]
+  ],
+  [
+   "tuna",
+   "Tuna loin",
+   "Tuna",
+   "A clean, deep-red loin with a firm bite. Ask us to split it into two even steaks.",
+   [
+    13,
+    26,
+    39,
+    52
+   ],
+   [
+    "Skin off",
+    "Skin off",
+    "Skin off",
+    "Skin off"
+   ]
+  ],
+  [
+   "side",
+   "Salmon tail",
+   "Salmon",
+   "A thinner, tapered cut with a softer texture. Larger packs may contain more than one tail.",
+   [
+    7,
+    14,
+    21,
+    28
+   ],
+   [
+    "Skin off",
+    "Skin off",
+    "Skin off",
+    "Skin off"
+   ]
+  ]
+ ],
+ "motion": "A mechanical scale needle follows packed weight, with a short fade between views.",
+ "help": "Can you prep different cuts?",
+ "a": "Add each cut separately. We label every pack with its weight and preparation before putting them together for collection.",
+ "address": "North Quay • Fish hall",
+ "fee": 6
+};
+
+ const $=s=>document.querySelector(s),app=$('main'),products=D.products,box=slug==='brine',fish=slug==='shoal';
+ const storeKey='openwebx_'+slug+'_1';
+ let state={cart:[],orders:[],drafts:{},favorites:[],ship:0,slot:0};
+ try{Object.assign(state,JSON.parse(localStorage.getItem(storeKey))||{})}catch{}
+ const money=n=>'$'+n, sum=list=>list.reduce((a,b)=>a+b,0);
+ const subtotal=list=>sum(list.map(x=>price(x)*x.qty));
+ const price=x=>box?sum(D.packs.map((p,i)=>p[1]*x.mix[i])):products[x.id][4][x.size];
+ const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(state))}catch{$('#warning').hidden=false}$('#count').textContent=sum(state.cart.map(x=>x.qty))};
+ const unit=id=>({id,size:fish?1:0,prep:0,qty:1,mix:products[id][4].slice()});
+ const detail=x=>(box?x.mix.map((n,i)=>n?n+' x '+D.packs[i][0]:'').filter(Boolean).join(', '):D.sizes[x.size]+' / '+products[x.id][5][x.size])+' / '+D.options[x.prep];
+ const image=(name,title='',eager=false)=>`<img src="${name}.webp" alt="${title}" ${eager?'':'loading="lazy"'}>`;
+ const link=(href,label,cls='cta')=>`<a class="${cls}" href="#${href}">${label}</a>`;
+ const btn=(act,label,n='',cls='btn',disabled=false)=>`<button data-action="${act}" data-n="${n}" class="${cls}" ${disabled?'disabled':''}>${label}</button>`;
+ const kicker=text=>`<small>${text}</small>`;
+ const cards=ids=>`<div class="grid">${ids.map(i=>{
+  const [photo,title,kind]=products[i];
+  return `<a class="card" href="#item/${i}"><figure>${image(photo==='side'?'plate':photo,photo==='side'?'Salmon serving suggestion':title)}</figure>${kicker(box?'Four packs / '+kind:fish?kind+' / '+products[i][5][0]:kind+' / No. 0'+(i+1))}<h3>${title}</h3><div class="inline"><span>${box?'Starting mix '+money(price(unit(i))):fish?money(products[i][4][3])+' / kg':'From '+money(price(unit(i)))}</span><strong>${box?'Mix box':fish?'Weigh':'Select'} +</strong></div></a>`
+ }).join('')}</div>`;
+ function guide(){
+  return `<section class="story"><figure>${image(D.pic)}</figure><article>${kicker(D.guide)}<h2>${D.story}</h2><p>${D.storybody}</p>${link('guide','Read the guide','text')}</article></section>`
+ }
+ function faq(){
+  return `<section class="faq"><h2>Counter notes</h2>${[[D.help,D.a],['Where can I collect?',D.address+'. Select a collection window during checkout. Our local delivery option costs '+money(D.fee)+' per order.'],['How can I change my order?','Open Orders to move a confirmed time or cancel before packing starts. Reorder a previous selection to edit the items in your '+D.bag.toLowerCase()+'.'],['Is this a real shop?','This is a fictional shop. Orders, times and status updates are simulated in this browser. No payments or personal information are collected.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
+ }
+ const indices=products.map((_,i)=>i);
+ function front(){
+  return `<section class="hero"><article>${kicker(D.micro)}<h1>${D.hero}</h1><p>${D.sub}</p>${link('shop',D.button+' <span>→</span>')}</article><figure>${image(D.cover,box?'Lobsters on ice':fish?'A detail of fresh salmon':'Steaks, salt and a butcher knife',true)}<div class="seal">${box?'4 PACKS<br>YOUR MIX':fish?'NORTH<br>QUAY':'HAND<br>CUT'}</div></figure></section>
+  <section class="listing">${kicker(D.small)}<div class="inline"><h2>${D.list}</h2>${link('shop',D.shop+' →','text')}</div>${cards(indices)}</section>${guide()}${faq()}`
+ }
+ const head=(caption,title)=>`<div class="head">${kicker(caption)}<h1>${title}</h1></div>`;
+ const empty=(text,go='shop',label=D.shop)=>`<section class="empty"><p>${text}</p>${link(go,label)}</section>`;
+ function shop(filter){
+  const narrowed=D.filters.includes(filter)?filter:'All';
+  const ids=filter==='Saved'?state.favorites:indices.filter(i=>narrowed==='All'||products[i][2]===filter);
+  return `<section>${head(D.small,D.list)}<nav class="filters">${['All',...D.filters,'Saved'].map(x=>link('shop/'+encodeURIComponent(x),x,'btn '+(x===(filter==='Saved'?filter:narrowed)?'active':''))).join('')}</nav>${ids.length?cards(ids):empty('Save an item at the counter to find it here.')}</section>${guide()}`
+ }
+ function choices(key,list,v){return `<div class="choices">${list.map((title,i)=>`<button data-action="${key}" data-n="${i}" aria-pressed="${i===v}" class="btn ${v===i?'active':''}">${title}</button>`).join('')}</div>`}
+ function counter(kind,v,n,label,lo,hi){
+  return `<div class="step"><button data-action="${kind}down" data-n="${n}" aria-label="Remove one ${label}" ${v<=lo?'disabled':''}>-</button><strong>${v}</strong><button data-action="${kind}up" data-n="${n}" aria-label="Add one ${label}" ${v>=hi?'disabled':''}>+</button></div>`
+ }
+ let draft,key,editing;
+ function item(id,uid){
+  if(!products[id])return missing();
+  const original=state.cart.find(x=>x.uid===uid&&x.id===id);
+  if(uid&&!original)return missing();
+  editing=uid;key=uid||'sku'+id;
+  draft=structuredClone(state.drafts[key]||original||unit(id));
+  const [photo,title,kind,blurb]=products[id];
+  return `<section class="detail"><figure>${image(photo,title,true)}</figure><article>${link('shop','← '+D.shop,'text')}${head(kind,title)}<p>${blurb}</p>
+  <div id="config"></div>
+  <p class="note">${D.more}</p></article></section><section><h2>Also at the counter</h2>${cards(indices.filter(i=>i!==id))}</section>`
+ }
+ function config(){
+  const x=draft,p=products[x.id],filled=sum(x.mix),full=!box||filled===4,fav=state.favorites.includes(x.id);
+  const meter=box?`<div class="meter" aria-hidden="true">${[...x.mix.flatMap((v,i)=>Array(v).fill(products[i][0])),...Array(4-filled).fill('')].map(s=>s?image(s,'',true):'<i>+</i>').join('')}</div>`:fish?`<div class="scale" aria-hidden="true"><i></i></div>`:`<div class="ruler" aria-hidden="true"><i></i></div>`;
+  if(!$('#meter'))$('#config').innerHTML='<div id="meter"></div><div id="options"></div>';
+  const focus=document.activeElement;
+  if(!$('#meter').innerHTML||box)$('#meter').innerHTML=meter;
+  $('#meter').style.setProperty('--size',x.size);
+  $('#options').innerHTML=`<div class="inline"><h4>${D.priceLabel}</h4><b>${box?filled+' / 4 packs':fish?money(p[4][3])+' / kg':'Approx. '+p[5][x.size]}</b></div>`+
+  (box?D.packs.map(([name,cost],i)=>`<div class="inline pack"><span>${name} · ${money(cost)}</span>${counter('mix',x.mix[i],i,name,0,filled>=4?x.mix[i]:4)}</div>`).join(''):choices('size',D.sizes,x.size))+
+  `<h4>${D.label}</h4>${choices('prep',D.options,x.prep)}
+  <div class="inline buy">${counter('qty',x.qty,'','unit',1,12)}<strong aria-live="polite">${money(price(x)*x.qty)}</strong></div>
+  ${btn('add',full?(editing?'Update ':'Add to ')+D.bag.toLowerCase():'Choose '+(4-filled)+' more',0,'cta',!full)} ${btn('fav',fav?'Saved ✓':'Save',0,'text')}
+  ${editing?link('cart','Cancel edit','text'):''}`;
+  if(focus?.dataset.action)$(`[data-action="${focus.dataset.action}"][data-n="${focus.dataset.n}"]`)?.focus({preventScroll:true});
+ }
+ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(-5);
+ function lines(list,edit=false){
+  return list.map(x=>{
+   const [photo,name]=products[x.id];
+   return `<div class="row">${image(photo)}<article><div class="inline"><h3>${name}</h3><b>${money(x.qty*price(x))}</b></div><p>${detail(x)}</p>${edit?`<div class="choices">${counter('line',x.qty,x.uid,'unit',1,12)}${link('item/'+x.id+'/'+x.uid,'Edit','text')}${btn('remove','Remove',x.uid,'text')}</div>`:`${x.qty} × ${money(price(x))}`}</article></div>`
+  }).join('')
+ }
+ const delivery=['Collect at '+D.address,'Local delivery • Sample address 18, Market Row'];
+ const fee=ship=>ship?D.fee:0;
+ const clock=['10 am - noon','2 pm - 4 pm','5 pm - 7 pm'];
+ function windowName(i){
+  const date=new Date();date.setDate(date.getDate()+1+Math.floor(i/3));
+  return date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' · '+clock[i%3]
+ }
+ const slots=Array.from({length:6},(_,i)=>windowName(i));
+ const totals=(list,ship)=>`<div class="totals"><div class="inline"><span>Items</span>${money(subtotal(list))}</div><div class="inline"><span>${ship?'Chilled delivery':'Collection'}</span>${money(fee(ship))}</div><div class="inline"><strong>Total</strong><strong>${money(subtotal(list)+fee(ship))}</strong></div></div>`;
+ const notice='<p class="note">Demo only. No payment, address or contact details needed.</p>';
+ function basket(mode){
+  let list=state.cart;
+  return `<section class="narrow">${head('01 / '+D.bag+'   +   02 / Checkout',mode?'Checkout':'Your '+D.bag.toLowerCase())}
+  ${list.length?lines(list,!mode)+(mode?`<h3>How will it arrive?</h3>${choices('ship',['Collect free','Delivery +'+money(D.fee)],state.ship)}<p>${delivery[state.ship]}</p><h3>Select a time</h3>${choices('slot',slots,state.slot)}${totals(list,state.ship)}${notice}${btn('place','Place demo order',0,'cta')} ${link('cart','Edit '+D.bag,'text')}`:`<div class="inline buy"><h3>Subtotal</h3><h3>${money(subtotal(list))}</h3></div><p>Collect free or add chilled delivery at checkout.</p>${link('checkout','Checkout →')} ${link('shop','Shop more','text')}`):empty('There’s nothing in here yet.')}
+  </section>`
+ }
+ const statuses=['Confirmed','Packing','Ready for collection','Collected','Cancelled'];
+ const status=o=>o.ship&&o.status===2?'Out for delivery':o.ship&&o.status===3?'Delivered':statuses[o.status];
+ function orders(){
+  return `<section class="narrow">${head('Saved in this browser','Orders')}${state.orders.length?state.orders.map(o=>`<a href="#receipt/${o.id}" class="order">${kicker(o.id+' / '+status(o))}<div class="inline"><h3>${o.time}</h3><b>${money(subtotal(o.list)+fee(o.ship))} →</b></div></a>`).join(''):empty('Your first order will appear here.')}</section>`
+ }
+ let newslot=0;
+ function receipt(id,action){
+  const o=state.orders.find(o=>o.id===id);
+  if(!o)return missing();
+  const can=o.status===0;
+  return `<section class="narrow">${link('orders','← All orders','text')}${head('Order '+id,status(o))}
+  <h3>${o.time}</h3><p>${delivery[o.ship]}</p>
+  ${can&&action==='cancel'?`<aside><h3>Cancel this order?</h3><p>Its time will be released. No money has changed hands.</p>${btn('cancel','Confirm cancellation',0,'cta')} ${link('receipt/'+id,'Keep order','text')}</aside>`:
+    can&&action==='move'?`<aside><h3>Choose another time</h3>${choices('newslot',slots,newslot)}${btn('apply','Save new time',0,'cta',slots[newslot]===o.time)} ${link('receipt/'+id,'Keep time','text')}</aside>`:
+   `<div class="choices">${can?link('receipt/'+id+'/move','Change time','btn')+link('receipt/'+id+'/cancel','Cancel order','text'):''}${o.status<3?btn('advance','Simulate '+status({...o,status:o.status+1}).toLowerCase()):''}</div>`}
+   ${lines(o.list)}${totals(o.list,o.ship)}${notice}${btn('repeat','Add items again',0,'cta')}</section>`
+ }
+ function missing(){return `<section>${head('Unavailable','Page not found')}${empty('This link has expired. Return to the counter.')}</section>`}
+ let route,a,b;
+ function render(keep=false){
+  [route,a,b]=location.hash.slice(1).split('/');
+  if(!keep&&b==='move')newslot=slots.findIndex(slot=>slot!==state.orders.find(o=>o.id===a)?.time);
+  app.classList.toggle('intro',!keep);
+  app.innerHTML=route==='shop'?shop(a):route==='item'?item(+a,b):route==='cart'?basket(false):route==='checkout'?basket(true):route==='orders'?orders():route==='receipt'?receipt(a,b):route==='guide'?`<section>${head(D.micro,D.guide)}<p>${D.more}</p></section>${guide().replace(/<a class="text"[^>]+>.*?<\/a>/,link('shop',D.button))}${faq()}`:!route||route==='home'?front():missing();
+  if($('#config'))config();
+  if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}
+  save()
+ }
+ function go(url){save();location.hash=url}
+ app.onclick=e=>{
+  const t=e.target.closest('[data-action]');if(!t){
+   if(route==='item'&&editing&&e.target.closest('a[href="#cart"]')){delete state.drafts[key];save()}
+   return
+  }
+  const act=t.dataset.action,id=t.dataset.n,n=+id,up=act.endsWith('up')?1:-1;
+  if(route==='item'){
+   let x=draft;
+   if(act==='fav'){let f=state.favorites;state.favorites=f.includes(x.id)?f.filter(i=>i!==x.id):[...f,x.id]}
+   if(act==='prep'||act==='size')x[act]=n;
+   if(act.startsWith('qty'))x.qty+=up;
+   if(act.startsWith('mix'))x.mix[n]+=up;
+   if(act==='add'){
+    const line={...structuredClone(x),uid:editing||uid()};
+    if(editing)state.cart=state.cart.map(y=>y.uid===editing?line:y);
+    else state.cart.push(line);
+    delete state.drafts[key];go('cart');return
+   }
+   state.drafts[key]=x;save();config();return
+  }
+  if(act==='remove'){state.cart=state.cart.filter(x=>x.uid!==id);delete state.drafts[id]}
+  if(act.startsWith('line')){state.cart.find(x=>x.uid===id).qty+=up;delete state.drafts[id]}
+  if(act==='ship'||act==='slot')state[act]=n;
+  if(act==='place'&&state.cart.length){
+   const ref=slug.slice(0,2).toUpperCase()+'-'+(1001+state.orders.length);
+   state.orders.unshift({id:ref,time:slots[state.slot],ship:state.ship,status:0,list:state.cart});state.cart.forEach(x=>delete state.drafts[x.uid]);state.cart=[];go('receipt/'+ref);return
+  }
+  if(route==='receipt'){
+   const o=state.orders.find(o=>o.id===a);
+   if(act==='advance'&&o.status<3)o.status++;
+   if(act==='newslot')newslot=n;
+   if(act==='repeat'){state.cart.push(...o.list.map(x=>({...structuredClone(x),uid:uid()})));go('cart');return}
+   if(act==='cancel'||act==='apply'){
+    if(o.status===0){if(act==='cancel')o.status=4;else o.time=slots[newslot]}
+    go('receipt/'+a);return
+   }
+  }
+  render(true);
+  const back=$(`[data-action="${act}"][data-n="${id}"]`);if(back)back.focus({preventScroll:true})
+ };
+ addEventListener('hashchange',()=>render());
+ render()
+
+</script>
+</body>
+</html>

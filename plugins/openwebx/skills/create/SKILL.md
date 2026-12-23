@@ -83,6 +83,8 @@ existing one). The content is now in the page verbatim, and the runtime kit
 sound, adaptive quality, reduced motion, no-JS fallback) is in place.
 
 ## 6. Build
+
+For product animation, apply the [product constraints](../web-studio/SKILL.md#design-for-the-product). Sketch the axis and clearance of each moving group before implementing the scene. One progress value must reproduce the same transforms when scrubbing back. Compare the reassembled frame to the initial pose and test the static alternative.
 Launch **openwebx-builder** (`openwebx:openwebx-builder`) with the site path
 and skill path. It:
 - fetches the brief's CC0 assets (`fetch_cc0.py get <site> --from-brief`);

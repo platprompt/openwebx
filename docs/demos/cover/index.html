@@ -21,6 +21,13 @@ main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{disp
 :root{--paper:#fcfaf1;--ink:#15287a;--action:#182d8e;--accent:#2639a8;--dim:#374975;--line:#c6cce2;--wash:#e9edf9;--round:6px}
 body{font-family:Arial,sans-serif}header{background:#ffdf56}.brand{font-size:36px;letter-spacing:-.07em;line-height:1}.brand span{font-size:31px}.hero{background:#ffdf56;overflow:hidden}.hero .wrap{display:grid;grid-template-columns:1fr .95fr;gap:2vw;align-items:center;padding:56px 0 84px}.hero h1{font-size:clamp(71px,8.1vw,126px);letter-spacing:-.088em;line-height:.91}.hero .lead{max-width:36ch;color:var(--ink)}.flight{width:108%;display:block}.hero .tag{color:var(--ink)}.box{padding:30px}.cost{font-size:42px;line-height:1.1;letter-spacing:-.07em;font-weight:800;margin-block:12px}.box ul{padding:0;list-style:none}.box li{padding:11px 0;border-top:1px solid var(--line)}.box .actions .btn{margin:0}.ticket{background:white;max-width:680px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin-top:30px}.ticket .row{border-bottom:2px dashed var(--line);padding:25px}.ticket .row:first-child{background:var(--action);color:white}.ticket .inside{padding:25px}.ticket .actions{margin-top:18px}.barcode{height:48px;background:repeating-linear-gradient(90deg,#15287a 0 3px,transparent 3px 8px,#15287a 8px 10px,transparent 10px 14px,#15287a 14px 23px,transparent 23px 31px)}.blue{background:var(--ink);color:white}.blue .split{margin-top:0}.blue .tag{color:#ffdf56}.blue .btn{background:#ffdf56;color:var(--ink)}.blue p{max-width:42ch}.text:hover{opacity:.8}.ticket h3{font-size:25px}.ticket .inside p{margin-bottom:20px}.box:nth-child(2){background:#ffea9c}.box select{border-color:#9ba6cb}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding:38px 0;gap:22px}.hero h1{font-size:15vw}.flight{max-width:500px;margin:auto;width:100%}.box{padding:21px}.ticket .row,.ticket .inside{padding:19px}}
+
+@media(prefers-reduced-motion:no-preference){
+  .box .btn{transition:transform .22s ease}
+  @media(hover:hover){.box .btn:hover{transform:translateY(-2px)}}
+  .ticket{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateY(12px) rotate(-1deg)}}
+}
 </style>
 </head>
 <body>

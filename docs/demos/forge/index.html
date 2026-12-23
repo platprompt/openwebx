@@ -35,8 +35,32 @@ details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}
 .filters button{padding:10px 18px;border:1px solid var(--ink)}.filters [aria-pressed=true]{background:#15191b;color:white}#qty,.amount{width:95px}
 @media(max-width:840px){.grid{grid-template-columns:1fr}.hero{min-height:480px;background-position:40% center}.brand{font-size:26px}.rail .label{font-size:11px}.filters button{padding:9px 10px}}
 
+
+.hero{background:linear-gradient(90deg,#0f1517f2,#111719ed),url(plant.webp) center/cover;min-height:610px}
+.hero .intro{width:min(92%,1470px);margin:auto;display:grid;align-items:center;grid-template-columns:.8fr 1.2fr;gap:3vw}
+.hero h1{font-size:clamp(44px,5vw,85px);letter-spacing:-.055em}
+.hero .lead{max-width:33ch}
+.machine{min-width:0;position:relative;color:#f1f4ed;border:1px solid #627373;background-color:#172226;background-image:radial-gradient(ellipse at 50% 42%,#30404488,transparent 76%),linear-gradient(#bacac60d 1px,transparent 1px),linear-gradient(90deg,#bacac60d 1px,transparent 1px);background-size:auto,28px 28px,28px 28px}
+.model-top{padding:16px 20px;font:700 12px/1.3 Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+.parts-key{display:none}@media(max-width:710px){.parts-key{display:block;font-size:13px;padding:16px;color:#bec9c7}}#percent{color:#ffa584}#motor{display:block;width:100%;height:auto}#motor #labels{font-size:20px}.compact #motor #labels{font-size:22px}
+.transport{padding:14px 20px;background:#101719dd;border-block:1px solid #576265;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px}
+.transport button,.stage-keys button{font-size:14px;font-weight:bold;min-height:46px;padding:12px 18px}
+#return{border:1px solid #879693}#return:disabled{opacity:.48;cursor:default}
+.transport label{line-height:1.1}.transport .label{font-size:10px;color:#bdcbc9}.transport input{display:block;width:100%;height:26px;min-width:0;accent-color:#ff713d;margin:0;cursor:ew-resize}
+.stage-keys{display:grid;grid-template-columns:repeat(5,1fr)}
+.stage-keys button{display:grid;text-align:left;gap:5px;background:#182225;border:1px solid #384549;align-content:start}
+.stage-keys button span{color:#ff9a71;font:700 12px/1.2 Consolas,monospace}
+.stage-keys [aria-pressed=true]{background:#42291f;border-color:#ff7b4d}
+.stage-keys button:hover,#return:not(:disabled):hover{background:#374549}
+.stage-desc{display:grid;grid-template-columns:1fr 2fr;padding:22px 24px;gap:14px;align-items:center;background:#1f2b2f}
+.stage-desc b{font-size:clamp(21px,2vw,32px);line-height:1.13;letter-spacing:-.03em}.stage-desc p{color:#d5deda;max-width:63ch}
+.more-model{display:block;padding:13px 20px;color:#ffb395;font-size:14px;font-weight:bold;background:#172124}
+.assembly{padding:38px 0 54px}.assembly h1{font-size:clamp(38px,4vw,64px)}.assembly .machine{margin-block:24px}
+.assembly #motor{max-width:1010px;margin:auto}
+@media(max-width:980px){.hero .intro{grid-template-columns:1fr}.hero h1{font-size:clamp(47px,8vw,88px)}.hero h1 br{display:none}.hero .lead{max-width:50ch}.machine{margin-top:14px}.transport{gap:12px}}
+@media(max-width:710px){.hero{padding:34px 0}.transport{grid-template-columns:1fr 1fr;padding:12px 14px;gap:6px 12px}.transport label{grid-column:1/-1;grid-row:1}.transport button{padding:10px 6px}.model-top{padding:13px;font-size:10px;gap:8px}.stage-keys{grid-template-columns:1fr 1fr}.stage-keys button{padding:12px;font-size:13px}.stage-keys button:last-child{grid-column:1/3}.stage-desc{grid-template-columns:1fr;padding:18px}.stage-desc p{font-size:14px}#motor #labels{display:none}.hero .stack>*+*{margin-top:14px}.hero h1{font-size:11vw}.hero .label{font-size:11px}.hero .intro{width:90%}nav{font-size:13px}.assembly{padding-top:24px}.assembly.wrap{width:94%}.more-model{padding:13px}.machine #motor{padding:12px 0}.stage-keys button span{font-size:11px}}
 </style>
-<header><div class="wrap"><a class="brand" href="#home"><span>///</span> FORGE</a><nav><a href="#catalogue">Equipment</a><a href="#support">Support</a><a href="#saved">Requests</a></nav><a class="btn" href="#rfq">RFQ <span id="count"></span></a></div></header>
+<header><div class="wrap"><a class="brand" href="#home"><span>///</span> FORGE</a><nav><a href="#catalogue">Equipment</a><a href="#assembly">Assembly</a><a href="#support">Support</a><a href="#saved">Requests</a></nav><a class="btn" href="#rfq">RFQ <span id="count"></span></a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Forge Supply - Industrial equipment catalogue</h1><p>Explore a fictional plant equipment catalogue, compare machine specifications and assemble a local request for quotation.</p><a class="link" href="../../prompts/forge.txt">Read the prompt</a></section></main>
 <footer><div class="wrap"><span>Forge · Fictional interactive demo</span><a href="#support">Buyer guide</a><a href="../../">OpenWebX gallery →</a></div></footer>
 <script>
@@ -66,10 +90,166 @@ const art=p=>`<svg class="diagram" viewBox="0 0 360 224" role="img" aria-label="
  </g><text x="16" y="24" font-family="monospace" font-size="12">F / ${p.code}</text></svg>`
 const cards=list=>`<div class="grid">${list.map(p=>`<a class="card" href="#equipment/${p.id}">${art(p)}<span class="label">${p.code} · ${p.type}</span><h3>${p.title} →</h3><p>${p.capacity} · ${p.size}</p></a>`).join('')}</div>`
 const faq=`<div><details open><summary>What is an RFQ?</summary><p>A request for quotation is a list of models and quantities for a supplier to price. This demo keeps a local copy and never contacts a supplier.</p></details><details><summary>How do I revise a request?</summary><p>Open Requests, copy the saved list to your draft and edit quantities. Confirming a new list replaces the previous copy.</p></details><details><summary>Are these engineering specifications?</summary><p>No. Every model, drawing and value is fictional and for interface demonstration only.</p></details></div>`
+// MX 18. Axial dimensions here are drawing units for a conceptual illustration.
+const stages=[
+ ['Assembled','A finned enclosure supports the drive, with the output shaft extending through the orange end shield.'],
+ ['Fasteners','Four socket bolts hold the end shield against the mounting face.'],
+ ['End shield','The orange casting closes the drive end around the shaft and the bearing seat.'],
+ ['Bearing and cover','The rolling bearing centres the shaft. The rear shroud encloses the cooling fan.'],
+ ['Rotor and stator','The rotor turns inside the fixed stator winding. The shaft transfers that motion to the load.']
+]
+function motorArt(){
+ const fill=name=>name.startsWith('#')?name:'url(#mx-'+name+')'
+ const gradient=(name,colours,axis='y')=>`<linearGradient id="mx-${name}" x2="${axis==='y'?0:1}" y2="${axis==='y'?1:0}">${colours.split(' ').map((c,i,all)=>`<stop offset="${i/(all.length-1)}" stop-color="#${c}"/>`).join('')}</linearGradient>`
+ const ring=(x,r,colour,edge='#0b1317',y=0)=>`<ellipse cx="${x}" cy="${y}" rx="${r*.39}" ry="${r}" fill="${fill(colour)}" stroke="${edge}" stroke-width="1.4"/>`
+ const cylinder=(x,x2,r,coat='steel',face='face',y=0)=>`<g transform="translate(0 ${y})"><path d="M${x} ${-r}H${x2}a${r*.39} ${r} 0 0 1 0 ${2*r}H${x}a${r*.39} ${r} 0 0 1 0 ${-2*r}" fill="${fill(coat)}" stroke="#0d171b" stroke-width="1.4"/>${ring(x2,r,face,'#b7cbcf')}</g>`
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i,i/n*2*Math.PI)).join('')
+ const orbit=(x,r,n,fn)=>repeat(n,(k,t)=>fn(x+.39*r*Math.cos(t),r*Math.sin(t),k))
+ const shade=(x,w)=>`<ellipse cx="${x}" cy="141" rx="${w}" ry="10" fill="#0007" filter="url(#mx-blur)"/>`
+ const cap=(x,y)=>`<g transform="translate(${x} ${y})">${cylinder(0,28,5,'steel','face')}${cylinder(25,38,10,'steel','face')}${ring(38,5,'#111b1c')}</g>`
+ return `<svg id="motor" role="img" aria-labelledby="machine-label" viewBox="0 0 1220 525"><title id="machine-label">MX 18 motor, six component groups aligned along one axis</title>
+ <defs><clipPath id="shaft-window"><rect id="reveal" x="44" y="-110" width="555" height="220"/></clipPath>
+ ${gradient('iron','394f5d 9eafb6 708895 365361 253a43 111f26 385261')}
+ ${gradient('steel','7e949e f1f5f4 b5cbd0 819aa2 36525d 0d1d24 90a2a4')}
+ ${gradient('face','bdced2 788f97 354853','x')}
+ ${gradient('copper','984226 ffbc7c e97a37 b5441a 71301b c76131')}
+ ${gradient('orange','ffad67 ff813d f45217 a52f0c 6d210e')}
+ ${gradient('casting','ffd097 ff7c3e e04813','x')}
+ <filter id="mx-blur" x="-60%" width="220%" y="-300%" height="700%"><feGaussianBlur stdDeviation="10"/></filter>
+ </defs>
+ <g transform="translate(610 265) rotate(9)">
+ <path d="M-595 0H595" stroke="#e7a17b" stroke-dasharray="12 8" opacity=".6"/>
+ <g id="rig">
+ <g id="shroud">${shade(-204,58)}${cylinder(-232,-170,97,'iron','face')}${ring(-170,88,'#13232a')}${ring(-170,73,'#283940')}
+ ${repeat(13,k=>`<path d="M${-214-.39*Math.sqrt(9409-(-76+k*12)**2)} ${-76+k*12}h23" stroke="#102128" stroke-width="6" stroke-linecap="round"/>`)}
+ ${orbit(-167,52,10,(x,y)=>ring(x,11,'#11232a','#455a64',y))}${ring(-167,27,'steel')}</g>
+ <g id="housing">${shade(-74,144)}
+ <path d="M-175 72h65l5 37H-7l-6-38h39l4 41 12 7v13H-185v-14l12-8Z" fill="url(#mx-iron)" stroke="#0c161a" stroke-width="2"/>
+ <path d="M-182 118H42M-167 126h190" stroke="#9fb1b5" stroke-width="2"/>
+ ${cylinder(-170,41,103,'iron','face')}
+ ${repeat(15,k=>{const y=(k-7)*13,l=-.39*Math.sqrt(103*103-y*y);return `<path d="M${-150+l} ${y}h185" stroke="#162831" stroke-width="7"/><path d="M${-150+l} ${y-2}h185" stroke="${k<7?'#96b6c3':'#57717c'}" stroke-width="2"/>`})}
+ <path d="M-154 -104a41 104 0 0 0 0 208" fill="none" stroke="url(#mx-steel)" stroke-width="11"/>
+ <path d="M-117-92v-45h96v43l-9 7h-88Z" fill="url(#mx-iron)" stroke="#18252a" stroke-width="2"/>
+ <path d="M-117-137l17-12h91l-12 12Z" fill="#afc3cb"/><path d="M-21-137l12-12v46l-12 9Z" fill="#40545d"/>
+ <rect x="-104" y="-126" width="62" height="22" rx="2" fill="#16262f"/><text x="-98" y="-111" fill="#d7e0dd" font-size="13" font-family="monospace">MX / 18</text>
+ ${cylinder(26,45,108,'steel','face')}${ring(45,91,'#101d24')}${ring(45,87,'copper')}${ring(45,69,'#0b161b')}
+ ${orbit(45,78,24,(x,y)=>ring(x,7,'copper','#712909',y))}
+ ${orbit(45,98,4,(x,y)=>ring(x,6,'#263c44','#a5bac0',y))}
+ </g>
+ <g id="rotor" clip-path="url(#shaft-window)">${shade(0,106)}${cylinder(-128,174,17)}
+ ${cylinder(-106,20,59,'iron','face')}
+ ${repeat(25,k=>`<path d="M${-104+k*4.7} -57a23 59 0 0 0 0 114" stroke="#acbec4" fill="none" opacity=".47" stroke-width="1.25"/>`)}
+ ${cylinder(6,27,61,'copper','copper')}${ring(27,48,'face')}${orbit(27,37,8,(x,y)=>ring(x,5,'#1b2e36','#c7d4d5',y))}${cylinder(27,41,27)}
+ </g>
+ <g id="bearing">${cylinder(46,66,46)}${ring(66,38,'#111d21')}${orbit(66,29,12,(x,y)=>ring(x,7,'steel','#445965',y))}${ring(66,21,'steel')}${ring(66,16,'#12242a')}</g>
+ <g id="shield">${shade(88,67)}${cylinder(47,61,108,'orange','casting')}${ring(61,94,'orange','#ffa678')}
+ ${cylinder(59,82,83,'orange','casting')}${ring(82,69,'orange','#ffb16d')}
+ ${orbit(82,63,8,(x,y)=>`<path d="M82 0L${x} ${y}" stroke="#ff955b" stroke-width="6"/>`)}
+ ${cylinder(81,99,43,'orange','casting')}${ring(99,31,'steel')}${ring(99,19,'#18212b')}
+ ${orbit(61,98,4,(x,y)=>ring(x,7,'#351b11','#ffa373',y))}
+ </g>
+ <g id="extension">${cylinder(98,175,17)}<path d="M119 -10h46" stroke="#152b34" stroke-width="5"/>${ring(175,5,'#223139')}</g>
+ <g id="bolts">${orbit(34,98,4,(x,y)=>cap(x,y))}</g>
+ </g>
+ </g>
+ <g id="labels" stroke="#ff9067" stroke-width="1.5" font-size="19" font-family="monospace" fill="#f3ece5">
+ ${[[128,327,145,185,'01 Shroud'],[300,43,298,100,'02 Stator'],[528,410,582,330,'03 Rotor'],[876,85,881,247,'04 Bearing'],[961,488,947,427,'05 Shield'],[1121,157,1136,237,'06 Bolts']].map(([x,y,u,v,name])=>`<path d="M${x} ${y+(v>y?12:-25)}L${u} ${v}"/><circle cx="${u}" cy="${v}" r="3" fill="#ff8d57"/><text x="${x}" y="${y}" stroke="none" text-anchor="middle">${name}</text>`).join('')}
+ </g></svg>`
+}
+
+const wind=matchMedia('(prefers-reduced-motion: reduce)')
+function rigPanel(full){
+ return `<div class="machine ${full?'full':'compact'}">
+ <div class="model-top row"><span>MX 18 / Compact drive</span><span id="percent">0%</span></div>
+ ${motorArt()}
+ <div class="transport">
+ <button class="btn" id="explode" type="button">Explode</button>
+ <label><span class="label">Separation</span><input type="range" min="0" max="100" step="1" id="scrub" value="0" aria-label="Assembly separation"></label>
+ <button id="return" type="button">Reassemble</button>
+ </div>
+ ${full?`<div class="stage-keys" role="group" aria-label="Assembly stages">${stages.map(([name],i)=>`<button data-stage="${i}" aria-pressed="false"><span>0${i+1}</span>${name}</button>`).join('')}</div>
+ <div class="parts-key">Left to right when open: shroud, stator, rotor, bearing, end shield and bolts.</div><div class="stage-desc" aria-live="polite"><b id="stage-name"></b><p id="stage-copy"></p></div>`:'<a class="more-model" href="#assembly">Explore all five stages →</a>'}
+ </div>`
+}
+let position=0,frame=0,goal=100,paused=false
+function stopMotor(){
+ cancelAnimationFrame(frame)
+ frame=0
+ wind.removeEventListener('change',respectMotion)
+}
+function respectMotion(){
+ if(wind.matches&&frame){stopMotor();setMotor(goal);wind.addEventListener('change',respectMotion)}
+}
+function setMotor(pct){
+ position=Math.max(0,Math.min(100,pct))
+ const t=position/100
+ const part=(name,x)=>$(name).setAttribute('transform','translate('+x+' 0)')
+ // Linear stages make any movement reversible from the current slider value.
+ const lerp=values=>{
+  const step=Math.min(3,Math.floor(t*4))
+  return values[step]+(values[step+1]-values[step])*(t*4-step)
+ }
+ const housing=lerp([0,-26,-64,-105,-192])
+ const rotor=lerp([0,-26,-64,-105,82])
+ part('housing',housing)
+ part('shroud',lerp([0,-26,-64,-249,-293]))
+ part('shield',lerp([0,-26,129,193,312]))
+ part('bolts',lerp([0,186,277,349,460]))
+ part('bearing',lerp([0,-26,-64,71,232]))
+ part('rotor',rotor)
+ part('extension',rotor)
+ $('reveal').setAttribute('x',44+housing-rotor)
+ $('extension').setAttribute('opacity',Math.max(0,Math.min(1,(.42-t)*11)))
+ $('labels').setAttribute('opacity',Math.max(0,(t-.91)/.09))
+ $('rig').setAttribute('transform','translate('+(1-t)*28+' 0) scale('+lerp([1.41,1.32,1.20,1.08,1])+')')
+ $('scrub').value=Math.round(position)
+ $('percent').textContent=Math.round(position)+'% open'
+ $('explode').textContent=frame?'Pause':paused?'Resume':position>=100?(wind.matches?'Reset':'Replay'):position>0?'Continue':'Explode'
+ $('return').disabled=position===0
+ const n=Math.round(t*4)
+ if($('stage-name')&&$('stage-name').textContent!==stages[n][0]){
+  $('stage-name').textContent=stages[n][0]
+  $('stage-copy').textContent=stages[n][1]
+  main.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stage===n)))
+ }
+}
+function moveMotor(end){
+ cancelAnimationFrame(frame);frame=0;paused=false;goal=end
+ if(wind.matches||Math.abs(end-position)<.01){setMotor(end);return}
+ const start=position,begin=performance.now(),duration=Math.max(350,Math.abs(end-start)*36)
+ function tick(now){
+  const t=Math.min(1,Math.max(0,(now-begin)/duration))
+  frame=t<1?requestAnimationFrame(tick):0
+  setMotor(start+(end-start)*(t*t*(3-2*t)))
+ }
+ frame=requestAnimationFrame(tick)
+}
+function bindMotor(){
+ if(!$('motor'))return
+ wind.addEventListener('change',respectMotion)
+ setMotor(position)
+ $('scrub').oninput=e=>{cancelAnimationFrame(frame);frame=0;paused=false;setMotor(+e.target.value)}
+ $('explode').onclick=()=>{
+  if(frame){cancelAnimationFrame(frame);frame=0;paused=true;setMotor(position);return}
+  if(paused){moveMotor(goal);return}
+  if(position>=100){
+   if(wind.matches){setMotor(0);return}
+   setMotor(0)
+  }
+  moveMotor(100)
+ }
+ $('return').onclick=()=>moveMotor(0)
+ main.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>moveMotor(+b.dataset.stage*25))
+}
 function page(view,id){
+ if(view==='assembly')return `<section class="wrap assembly">
+ <div class="row"><h1>Inside the MX 18.</h1>${button('equipment/mx18','View motor')}</div>
+ ${rigPanel(true)}
+ <div class="row"><p>Move the slider or select a stage. With the slider focused, use arrow keys to adjust the separation.</p><p>Illustrative motion study only. Fictional model for exploring component relationships.</p></div></section>`
+
  const p=product(id)
  if(view==='catalogue'||view==='equipment'&&!p)return `<section class="wrap stack"><p class="label">06 models / 03 families</p><h1>Equipment</h1><div class="filters actions">${['All','Motor','Pump','Fan'].map(c=>`<button data-filter="${c}" aria-pressed="${category===c}">${c}</button>`).join('')}</div>${cards(products.filter(p=>category==='All'||p.type===category))}</section>`
- if(view==='equipment')return `<section class="wrap split"><div>${art(p)}${link('catalogue','← All equipment')}</div><div class="stack"><p class="label">${p.code} / ${p.type}</p><h1>${p.title}</h1><p class="strip">Model rating · ${p.capacity}<br>Nominal specification · ${p.size}<br>Shipping weight · ${p.weight}</p><form id="add" class="stack"><label>Units · up to 99<input id="qty" type="number" required min="1" max="99" value="${cart[p.id]||1}"></label><button class="btn">${cart[p.id]?'Update':'Add to'} RFQ →</button></form></div></section><section class="wrap"><h2>Same family</h2>${cards(products.filter(o=>o.type===p.type&&o!==p))}</section>`
+ if(view==='equipment')return `<section class="wrap split"><div>${art(p)}<div class="actions">${link('catalogue','← All equipment')}${id==='mx18'?button('assembly','Explore assembly'):''}</div></div><div class="stack"><p class="label">${p.code} / ${p.type}</p><h1>${p.title}</h1><p class="strip">Model rating · ${p.capacity}<br>Nominal specification · ${p.size}<br>Shipping weight · ${p.weight}</p><form id="add" class="stack"><label>Units · up to 99<input id="qty" type="number" required min="1" max="99" value="${cart[p.id]||1}"></label><button class="btn">${cart[p.id]?'Update':'Add to'} RFQ →</button></form></div></section><section class="wrap"><h2>Same family</h2>${cards(products.filter(o=>o.type===p.type&&o!==p))}</section>`
  if(view==='support')return '<section class="wrap split"><div class="stack"><h1>Buyer guide.</h1>'+button('catalogue','Browse catalogue')+'</div>'+faq+'</section>'
  if(view==='remove'&&saved)return '<section class="wrap stack"><h1>Delete RFQ 004?</h1><button class="btn" id="delete">Yes, delete</button> '+link('saved','Keep request')+'</section>'
  if(['rfq','review','saved'].includes(view)){
@@ -79,12 +259,13 @@ function page(view,id){
   ${Object.entries(list).map(([id,n])=>`<div class="strip row"><h3>${link('equipment/'+id,product(id).code+' · '+product(id).title)}</h3>${draft?`<label>Units <input type="number" class="amount" required min="1" max="99" data-qty="${id}" value="${n}"></label><button type="button" class="link" data-remove="${id}">Remove</button>`:n+' units'}</div>`).join('')}
   <p>Saving replaces your last request. No messages or orders are sent.</p><div class="actions">${draft?'<button class="btn">Review RFQ →</button>'+link('catalogue','Add equipment'):view==='saved'?'<button type="button" id="copy" class="btn">Edit request</button>'+link('remove','Delete'):'<button class="btn">Save demo RFQ</button>'+link('rfq','Edit list')}</div></form></section>`
  }
- return `<section class="hero"><div class="wrap stack"><p class="label">Industrial equipment / Series 06</p><h1>Power the<br>plant floor.</h1><p class="lead">Compare motors, pumps and fans. Assemble a single request for your next equipment order.</p>${button('catalogue','Explore equipment')}</div></section>
+ return `<section class="hero"><div class="intro"><div class="stack"><p class="label">Industrial equipment / Series 06</p><h1>Power the <br>plant floor.</h1><p class="lead">Compare motors, pumps and fans. Assemble a single request for your next equipment order.</p>${button('catalogue','Explore equipment')}</div>${rigPanel(false)}</div></section>
  <div class="rail"><div class="wrap row label"><span>01 / Motors</span><span>02 / Pumps</span><span>03 / Fans</span></div></div>
  <section class="wrap"><div class="row"><h2>Field selection</h2>${link('catalogue','All six models →')}</div>${cards(products.filter((_,i)=>i%2===0))}</section>
  <section class="dark"><div class="wrap split"><img src="team.webp" alt="Industrial workshop with a technician at a computer"><div class="stack"><p class="label">Purchasing desk</p><h2>One request for the whole line.</h2><p>Open a model, check its rating and add the quantity you need. Save the full bill of equipment for later review.</p>${button('rfq','View RFQ')}</div></div></section><section class="wrap split"><h2>Buyer guide.</h2>${faq}</section>`
 }
 function bind(view,id){
+ bindMotor()
  $('count').textContent=' ('+Object.keys(cart).length+')'
  main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{category=b.dataset.filter;render(false);main.querySelector('[aria-pressed=true]').focus()})
  if($('add'))$('add').onsubmit=e=>{e.preventDefault();cart[id]=+$('qty').value;write('cart',cart);location.hash='rfq'}
@@ -96,6 +277,7 @@ function bind(view,id){
 }
 
 function render(focus=true){
+ stopMotor()
  const [view,id]=location.hash.slice(1).split('/')
  main.innerHTML=page(view,id)
  for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}

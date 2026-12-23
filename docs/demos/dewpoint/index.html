@@ -131,6 +131,7 @@ const key='openwebx.'+brand;
 let state={items:[],orders:[],saved:[],method:0};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key))||{})}catch{}
 const {items,orders,saved}=state;
+state.selections??={};
 function save(){
  document.querySelector('#count').textContent=items.reduce((sum,t)=>sum+t.qty,0);
  try{localStorage.setItem(key,JSON.stringify(state))}catch{document.querySelector('footer span').textContent='Storage is unavailable. Edits last for this visit.'}
@@ -139,7 +140,7 @@ const link=(label,url='shop')=>`<a class="primary" href="#${url}">${label} →</
 const back=(label='All pieces',url='shop')=>`<a class="back" href="#${url}">← ${label}</a>`;
 const options=(a,v)=>a.map((opt,i)=>`<option value="${i}" ${i===v?'selected':''}>${opt}</option>`).join('');
 function cards(list=products){
- return `<div class="cards">${list.map(p=>`<a class="card" href="#product/${p.id}">${visual(p)}<div class="line"><h3>${p.name}</h3><span>$${p.cost[0]}</span></div><p>${p.note}</p></a>`).join('')}</div>`;
+ return `<div class="cards">${list.map(p=>`<a class="card" href="#product/${p.id}">${visual(p,state.selections[p.id]??0)}<div class="line"><h3>${p.name}</h3><span>$${p.cost[0]}</span></div><p>${p.note}</p></a>`).join('')}</div>`;
 }
 function detail(p){
  return `<section class="wrap page">${back('Shop')}<div class="split">${visual(p)}<div class="buy"><span class="k">${p.note}</span><h1>${p.name}</h1><p class="lead">${p.copy}</p><strong class="price" id="unit">$${p.cost[0]}</strong>
@@ -159,7 +160,7 @@ const amount=t=>piece(t).cost[t.option]*t.qty;
 const total=list=>list.reduce((s,t)=>s+amount(t),0);
 const fee=m=>m?6:0;
 function bag(){
- return `<section class="wrap page">${back('Shop')}<h1>Your bag</h1>${!items.length?'<p class="lead">There’s nothing here yet.</p>'+link('Browse the collection'):`<div class="shop"><div>${items.map((t,i)=>`<div class="row">${visual(piece(t),t.option)}<article><a href="#product/${t.id}"><h3>${piece(t).name}</h3></a><select aria-label="Change ${variant} for ${piece(t).name}" data-option="${i}">${options(piece(t).options,t.option)}</select><br><button class="under" data-remove="${i}">Remove</button></article><div class="qty"><button data-minus="${i}" aria-label="Decrease" ${t.qty===1?'disabled':''}>-</button>${t.qty}<button data-plus="${i}" aria-label="Increase" ${t.qty>=20?'disabled':''}>+</button></div><strong>$${amount(t)}</strong></div>`).join('')}</div>
+ return `<section class="wrap page">${back('Shop')}<h1>Your bag</h1>${!items.length?'<p class="lead">There’s nothing here yet.</p>'+link('Browse the collection'):`<div class="shop"><div>${items.map((t,i)=>`<div class="row">${visual(piece(t),t.option)}<article><a href="#product/${t.id}/${t.option}"><h3>${piece(t).name}</h3></a><select aria-label="Change ${variant} for ${piece(t).name}" data-option="${i}">${options(piece(t).options,t.option)}</select><br><button class="under" data-remove="${i}">Remove</button></article><div class="qty"><button data-minus="${i}" aria-label="Decrease" ${t.qty===1?'disabled':''}>-</button>${t.qty}<button data-plus="${i}" aria-label="Increase" ${t.qty>=20?'disabled':''}>+</button></div><strong>$${amount(t)}</strong></div>`).join('')}</div>
  <aside class="box"><h3>Order summary</h3><div class="line">Subtotal <strong>$${total(items)}</strong></div><p class="note">USD · Pickup or delivery at checkout</p>${link('Checkout','checkout')}</aside></div>`}</section>`;
 }
 function review(list,m){
@@ -180,7 +181,14 @@ function view(focus=false){
  const [route,id]=location.hash.slice(1).split('/');
  const p=products.find(x=>x.id===id),order=orders.find(o=>o.id===id);
  if(route==='shop')main.innerHTML=browse(id);
- else if(route==='product'&&p)main.innerHTML=detail(p);
+ else if(route==='product'&&p){
+  main.innerHTML=detail(p);
+  const opt=Number(location.hash.split('/')[2]??state.selections[p.id]??0);
+  if(p.options[opt]){
+   main.querySelector('#variant').value=opt;
+   main.querySelector('#unit').textContent='$'+p.cost[opt];
+  }
+ }
  else if(route==='saved')main.innerHTML='<section class="wrap page">'+back('Shop')+'<h1>Saved</h1>'+(saved.length?cards(products.filter(x=>saved.includes(x.id))):'<p class="lead">Save a piece on its product page to see it here.</p>'+link('Explore'))+'</section>';
  else if(route==='bag'||route==='checkout'&&!items.length)main.innerHTML=bag();
  else if(route==='checkout')main.innerHTML=checkout();
@@ -188,7 +196,7 @@ function view(focus=false){
  else if(route==='guide')main.innerHTML=guidePage();
  else main.innerHTML=home();
  if(route==='product'&&p){
- const i=Number(location.hash.split('/')[2]);
+ const i=Number(location.hash.split('/')[2]??state.selections[p.id]);
  if(p.options[i])main.querySelector('#variant').value=i;
  showShade();
 }
@@ -199,7 +207,10 @@ const h=main.querySelector('h1');
 main.addEventListener('change',e=>{
  const b=e.target;
  if(b.id==='variant'){
-  const p=products.find(p=>p.id===location.hash.split('/')[1]);main.querySelector('#unit').textContent='$'+p.cost[b.value];
+  const p=products.find(p=>p.id===location.hash.split('/')[1]);
+  state.selections[p.id]=+b.value;save();
+  history.replaceState(null,'','#product/'+p.id+'/'+b.value);
+  main.querySelector('#unit').textContent='$'+p.cost[b.value];
  }else if(b.dataset.option!==undefined){items[b.dataset.option].option=+b.value;save();view()}
  else if(b.name==='method'){state.method=+b.value;save();main.querySelector('#summary').innerHTML=review(items,state.method)}
 });
@@ -209,6 +220,7 @@ main.addEventListener('click',e=>{
  const {plus,minus,remove}=b.dataset;
  const order=orders.find(o=>o.id===id);
  if(b.id==='save'){
+  state.selections[id]=+main.querySelector('#variant').value;
   if(saved.includes(id))saved.splice(saved.indexOf(id),1);else saved.push(id);
   b.textContent=saved.includes(id)?'Remove from saved':'Save for later';b.setAttribute('aria-pressed',saved.includes(id));save();
  }else if(b.id==='add'){

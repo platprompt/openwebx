@@ -21,6 +21,13 @@ main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{disp
 :root{--paper:#141e1c;--ink:#edf9f2;--wash:#202e2b;--line:#43534c;--dim:#b7cabe;--action:#a5f7bb;--accent:#a5f7bb;--button:#12231d;--round:12px}
 header{border-bottom:1px solid var(--line)}.hero{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:7vw 0}.hero h1{font-size:clamp(66px,7.25vw,112px);line-height:.96;letter-spacing:-.085em}.hero em{font-style:normal;color:var(--accent)}.graph{padding:32px;border-radius:24px;background:var(--wash);border:1px solid var(--line)}.graph h3{font-size:43px}.ring{width:min(240px,81%);aspect-ratio:1;border-radius:100%;margin:26px auto;display:grid;place-items:center}.ring b{background:var(--wash);width:70%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:28px}.ring small{font-size:13px;color:var(--dim)}.key{display:grid;grid-template-columns:1fr 1fr;gap:13px;font-size:14px}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.money{font-variant-numeric:tabular-nums}.box .money{font-size:36px;letter-spacing:-.06em;font-weight:750}.strip{background:#d8f2e3;color:#162822}.strip .box{background:#fff}.strip .box p{color:#47574e}.strip .tag{color:#316444}.strip .btn{background:#132e25;color:white}.barline{height:15px;display:flex;overflow:hidden;border-radius:15px;margin:20px 0}.fine{font-size:14px;color:var(--dim)}input[type=range]{display:block;width:100%;accent-color:var(--accent);margin-top:12px}label+label{margin-top:25px}output{float:right}details p{max-width:68ch}.negative{color:#ffb8ad}.text:hover{color:var(--accent)}.box .actions .btn{margin:0}nav a{font-weight:550}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:48px 0 30px;gap:34px}.graph{padding:23px}.ring{max-width:175px}.hero h1{font-size:clamp(52px,13vw,80px)}.key{font-size:13px}nav{font-size:12px}.box .money{font-size:31px}}
+
+@media(prefers-reduced-motion:no-preference){
+  .box .btn{transition:transform .22s ease}
+  @media(hover:hover){.box .btn:hover{transform:translateY(-3px)}}
+  .barline{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:scaleX(.65);transform-origin:left}}
+}
 </style>
 </head>
 <body>
