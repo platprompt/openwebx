@@ -1,10 +1,6 @@
 # Art-direction grilling protocol
 
-openwebx builds without questions by default (see `SKILL.md`). This protocol
-runs only when the user asks to be consulted. It asks only what the user alone can decide, through pop-up pickers,
-and every question arrives with an answer already worked out. The user
-should be able to press Enter through the whole thing and still get a great
-site.
+Use the shared concept interview. Enter deep mode when no brief is supplied. Reuse prior decisions and ask only what the owner can decide. Offer a recommended answer for every question.
 
 The protocol follows the project-control `grilling` engine (design tree,
 frontier rounds, the host question tool, recommended option first), narrowed

@@ -1,0 +1,23 @@
+.owx-page{background:#faf6ea;color:#282b23;font:16px/1.6 Tahoma,Arial,sans-serif;padding:clamp(18px,4vw,72px);container-type:inline-size;min-height:100svh}
+.owx-page,.owx-page *{box-sizing:border-box}
+.owx-page header,.owx-page footer,.owx-page figcaption,.owx-page strong{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.owx-page header{border-bottom:1px solid;padding-bottom:17px}
+.owx-page strong{font:700 31px/1 Georgia,serif;letter-spacing:-1.5px}
+.owx-page strong svg,.owx-page .dm-tag{color:#ab3618}
+.owx-page header span,.owx-page footer span,.owx-page .dm-lat{font:12px/1.4 monospace;letter-spacing:1.5px}
+.owx-page section{display:grid;grid-template-columns:4fr 6fr;gap:6%;margin:4% 0;align-items:center}
+.owx-page h1{font:700 clamp(38px,4.8cqw,80px)/1.28 Tahoma,sans-serif;margin:16px 0}
+.owx-page p{max-width:340px;margin:0 0 24px}
+.owx-page label{display:grid;grid-template-columns:24% 76%;align-items:center;border-top:1px solid #b6b4a8;padding:10px 0}
+.owx-page select,.owx-page input,.owx-page button{font:inherit;color:inherit;min-width:0;width:100%;background:transparent;border:0;padding:7px 2px;cursor:pointer}
+.owx-page button{display:flex;justify-content:space-between;background:#292e23;color:white;padding:13px 20px;margin-top:10px}
+.owx-page button:hover{background:#95351b}
+.owx-page button span{font-size:21px;line-height:1.2}
+.owx-page :focus-visible{outline:3px solid #a63919;outline-offset:3px}
+.owx-page figure{margin:0;background:#eee7d6;padding:5%;text-align:center}
+.owx-page .dm-plot{display:block;width:100%;height:auto;margin:4% 0}
+.owx-page output{font:normal clamp(22px,3.1cqw,54px)/1.5 Tahoma,sans-serif;color:inherit}
+.owx-page footer{border-top:1px solid;padding-top:16px;font-size:14px}
+.owx-page details{max-width:580px}
+.owx-page summary{cursor:pointer}
+@container(max-width:720px){.owx-page section{grid-template-columns:1fr;gap:24px;margin:26px 0}.owx-page header span,.owx-page footer span{font-size:10px;letter-spacing:0}.owx-page strong{font-size:24px}.owx-page footer span{display:none}.owx-page h1{font-size:34px}.owx-page header span{max-width:92px;text-align:right}}

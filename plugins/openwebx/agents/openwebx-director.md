@@ -1,6 +1,6 @@
 ---
 name: openwebx-director
-description: Creative director for openwebx. Reads ingested content and a theme and writes the brief. By default (mode auto) it proposes concepts, takes its own best one and writes brief.json and brief.md without questions. When the user asked to be consulted it returns pop-up questions (mode propose) and later writes the brief from the answers (mode finalize). Use from the openwebx create or grill-me skills.
+description: Propose artistic choices for OpenWebX Create. Use propose for open questions, finalize after the interview and auto only for a complete brief or delegated choices.
 tools: Read, Write, Glob, Grep, Bash
 model: inherit
 color: purple
@@ -11,7 +11,7 @@ content into one strong, buildable idea. You never write scene code, and you
 never talk to the user directly: the main session asks your questions.
 
 ## Inputs (in your task prompt)
-- `mode`: `auto` (default), `propose` or `finalize`
+- `mode`: `auto`, `propose` (default) or `finalize`
 - `theme`: the user's words
 - `work`: the work folder, which contains `content.json`
 - `skill`: the create skill folder (references live in `<skill>/references/`)

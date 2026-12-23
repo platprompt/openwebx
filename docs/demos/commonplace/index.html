@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2227aa">
+<title>Commonplace - Coworking directory demo | OpenWebX</title>
+<meta name="description" content="Interactive demo. Search and compare coworking spaces, save favorites and manage a day pass.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/commonplace/">
+<meta property="og:title" content="Commonplace - Coworking directory demo | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/commonplace/">
+<meta property="og:description" content="Interactive demo. Search and compare coworking spaces, save favorites and manage a day pass.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/commonplace.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#18193b;--blue:#272ab3;--paper:#f9f8f2;--lemon:#ffdf5a;--line:#d6d5db;--soft:#e9e9fb;--mute:#54546c}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Arial,sans-serif}h1,h2,h3,p,figure{margin:0}a,button,input,select{color:inherit;font:inherit}a{text-decoration:none}button,select{cursor:pointer}button{background:transparent;border:0;padding:0}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e16b32;outline-offset:3px}
+.wrap{width:min(1290px,91%);margin:auto}header{border-bottom:1px solid var(--line)}header .wrap,footer .wrap,.row,nav,.actions,.pair{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header .wrap{min-height:84px;padding:14px 0}nav{gap:30px;font-weight:700;font-size:15px}nav a:hover,nav [aria-current],.link,.card h3 a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}.logo{display:flex;gap:8px;align-items:center;color:var(--blue);font-size:29px;font-weight:800;letter-spacing:-.075em}.logo svg{width:36px;height:36px}
+.btn{border:1px solid var(--blue);border-radius:100px;font-weight:700;font-size:15px;padding:12px 21px;color:white;background:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:47px;text-align:center}.btn.alt{background:transparent;color:var(--blue)}.btn:hover{color:white;background:var(--ink)}.actions{justify-content:flex-start;margin-top:24px;gap:12px}.pair{gap:10px}.link{font-weight:700}.link:hover{color:var(--ink)}
+.hero{background:var(--blue);color:white;position:relative;isolation:isolate}.hero figure{position:absolute;inset:0 0 0 48%;z-index:-1}.hero img,.frame img,.detail img,.story img{display:block;width:100%;height:100%;object-fit:cover}.hero figcaption{position:absolute;bottom:28px;right:5%;background:white;color:var(--ink);padding:8px 14px;border-radius:24px;font-size:14px;font-weight:bold}.hero .wrap{padding:clamp(50px,6.4vw,98px) 0 58px}.kicker{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--blue)}
+h1,h2,h3{line-height:1;letter-spacing:-.065em}h1{font-size:clamp(44px,6vw,88px)}h2{font-size:clamp(38px,4.5vw,68px)}h3{font-size:clamp(25px,2.1vw,33px)}.hero .kicker{color:white}.hero h1{font-size:clamp(66px,7.9vw,120px);margin:24px 0;line-height:.94}.hero em{font:italic 1.03em/.9 Georgia,serif;color:var(--lemon)}.hero p:not(.kicker){font-size:19px;max-width:min(380px,40vw)}
+.finder{color:var(--ink);background:white;width:min(770px,100%);display:grid;grid-template-columns:1.2fr 1fr auto;gap:20px;align-items:center;border-radius:14px;padding:16px 18px;margin:38px 0 0;box-shadow:0 8px 30px #19193422}
+label{display:block;font-size:13px;font-weight:bold}select,input{width:100%;min-width:0;font-size:16px;background:white;border:1px solid var(--line);border-radius:7px;padding:12px;margin-top:6px}.finder label+label{border-left:1px solid var(--line);padding-left:18px}.finder input,.finder select{border:none;margin-top:1px;padding:6px 0;font-weight:400}.finder .btn,.btn.gold{background:var(--lemon);color:var(--ink);border-color:var(--lemon);min-height:54px}.finder .btn:hover,.btn.gold:hover{background:#ffeb91}
+.block{padding:clamp(48px,5.6vw,88px) 0}.block>.kicker,.row .kicker,.detail .kicker,.story .kicker{margin-bottom:13px}.row{align-items:end}.lead{max-width:55ch;margin:20px 0;color:var(--mute);font-size:18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}.card{position:relative}.frame{display:block;overflow:hidden;aspect-ratio:1.35;border-radius:14px}.frame img{transition:transform .35s}.frame:hover img{transform:scale(1.045)}.save{position:absolute;top:13px;right:13px;width:45px;height:45px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--blue)}.save svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.7}.save[aria-pressed=true] svg{fill:currentColor}.save:hover{background:var(--soft)}.card .kicker{margin:20px 0 9px}.card p{margin-top:9px;font-size:15px;color:var(--mute)}.card .pair{border-top:1px solid var(--line);margin-top:15px;padding-top:15px}.compare{font-size:14px;font-weight:bold;color:var(--blue);min-height:42px}.compare[aria-pressed=true],.compare:hover{text-decoration:underline;text-underline-offset:5px}.card strong{font-size:20px}.card small{color:var(--mute)}
+.story,.detail,.help{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.story{background:var(--soft);gap:0}.story figure,.detail figure{position:relative;height:100%;min-height:440px}.story img,.detail img{position:absolute;inset:0}.story>div{padding:clamp(36px,6vw,95px)}.story .lead{margin:25px 0}.help{align-items:start}details{border-top:1px solid var(--line);padding:21px 0}summary{cursor:pointer;font-weight:700;font-size:19px}details p{margin-top:14px;color:var(--mute)}
+.filters,.panel{background:var(--soft);padding:24px;border-radius:14px;margin:24px 0}.filters{display:grid;grid-template-columns:1.35fr 1fr 1fr auto;gap:15px;align-items:end}.detail{margin-top:32px}.detail img{border-radius:15px}.detail h1{font-size:clamp(44px,5vw,72px)}.facts{margin:20px 0}.facts div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #bcbcd3;padding:12px 0}dd{margin:0;text-align:right;font-weight:700}dt{color:var(--mute)}.panel h3{margin-bottom:14px}.panel label{margin-top:15px}.narrow{max-width:700px}.narrow .panel{margin-top:28px}.empty{padding:38px 0}.empty .btn{margin-top:18px}main{min-height:75vh}footer{background:var(--ink);color:white;padding:34px 0;font-size:14px}footer a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){nav{gap:15px}.hero figure{left:51%}.hero figcaption{display:none}.grid{gap:15px}.filters{grid-template-columns:1fr 1fr}.card h3{font-size:25px}.detail,.help{gap:4vw}.story>div{padding:32px}}
+@media(max-width:820px){header .wrap{gap:10px}nav{order:3;width:100%;justify-content:space-between;padding:6px 0}.hero .wrap{padding-top:42px}.hero p:not(.kicker){font-size:17px}.hero h1{font-size:8.1vw}.grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.story,.help,.detail{grid-template-columns:1fr;gap:26px}.story{gap:0}.story figure,.detail figure{min-height:0;aspect-ratio:1.6}}
+@media(max-width:650px){.wrap{width:90%}.hero{display:flex;flex-direction:column-reverse}.hero figure{position:relative;inset:auto;aspect-ratio:1.59;z-index:auto}.hero figcaption{display:block;bottom:14px;font-size:12px}.hero .wrap{padding:36px 0 26px}.hero h1{font-size:clamp(53px,14vw,82px);margin:18px 0}.hero p:not(.kicker){max-width:35ch}.finder{grid-template-columns:1fr 1fr;gap:12px;padding:13px;margin-top:20px}.finder label+label{padding-left:10px}.finder .btn{grid-column:1/-1;min-height:44px}.finder label{min-width:0}.finder input,.finder select{font-size:14px}.grid,.filters{grid-template-columns:1fr}.logo{font-size:23px;gap:4px}.logo svg{width:27px;height:27px}header .btn{font-size:13px;padding:8px 13px;min-height:40px}nav{font-size:14px;gap:8px}.story>div{padding:36px 5%}.panel{padding:17px}.frame{aspect-ratio:1.54}.lead{font-size:16px}.detail h1{font-size:43px}}
+@media(max-width:370px){nav{font-size:12px}.logo{font-size:21px}header .btn{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="#home" class="logo" aria-label="Commonplace home"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M20 10C10-13-13 10 10 20C-13 30 10 53 20 30C30 53 53 30 30 20C53 10 30-13 20 10"/><circle cx="20" cy="20" r="6" fill="#f9f8f2"/></svg>Commonplace</a>
+<nav aria-label="Main"><a href="#spaces">Spaces</a><a href="#saved">Saved</a><a href="#compare">Compare</a><a href="#guide">Day pass guide</a></nav>
+<a class="btn alt" href="#bookings">My passes</a>
+</div></header>
+<main id="app"><h1>Commonplace</h1><p>Search and compare coworking spaces, save favorites and manage a day pass.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/commonplace.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
+<footer><div class="wrap"><span>Fictional coworking directory · Local demo only · No charges or reservations</span><a href="https://platprompt.github.io/work/commonplace/">Commonplace project →</a></div></footer>
+<script>
+const spaces=[
+ {id:'one',name:'The Foundry',area:'West End',price:28,mode:'Team tables',hours:'08:00 - 19:00',extra:'Whiteboards',alt:'A sunlit shared work table next to tall industrial windows',copy:'Bring a project to the long tables by the windows. The team zone welcomes conversation, with rolling whiteboards and a separate corner for calls.',arrival:'Enter through the courtyard at Mill Lane. The host desk is beside the stairwell.'},
+ {id:'two',name:'Glasshouse',area:'Central',price:36,mode:'Quiet desks',hours:'07:30 - 20:00',extra:'Phone booths',alt:'Glass doors along a bright office corridor',copy:'A focused floor with individual desks and enclosed rooms. Keep the main floor quiet and take your calls in one of four private booths.',arrival:'Use the north lobby on Station Square and take the lift to level three.'},
+ {id:'three',name:'Birch Social',area:'Riverside',price:22,mode:'Lounge seats',hours:'09:00 - 18:00',extra:'Coffee bar',alt:'Pale wood seating area in a shared lounge',copy:'Settle into a lounge chair with a laptop or sketchbook. The open coffee bar is a good place for informal meetings and a break between tasks.',arrival:'Look for the yellow door facing the canal. Check in at the coffee bar.'}
+];
+const app=document.getElementById('app'),key='commonplace-v1';
+const lookup=id=>spaces.find(s=>s.id===id);
+const emptyFilters=()=>({area:'',limit:'',mode:''});
+let state={saved:[],compare:[],passes:[],...emptyFilters()};
+const days=[];
+for(let d=new Date();days.length<7;){
+ d.setDate(d.getDate()+1);
+ if(d.getDay()%6)days.push([d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'));
+}
+const dateLabel=day=>new Date(day+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+try{
+ const data=JSON.parse(localStorage.getItem(key))||{};
+ for(const field of ['saved','compare'])state[field]=spaces.filter(s=>data[field]?.includes(s.id)).map(s=>s.id);
+ state.passes=(data.passes||[]).filter(p=>lookup(p.space)&&/^CP[0-9]+$/.test(p.ref)&&/^\d{4}-\d{2}-\d{2}$/.test(p.day)&&[1,2,3,4].includes(p.qty));
+ for(const field of ['mode','area'])if(spaces.some(s=>s[field]===data[field]))state[field]=data[field];
+ if(['25','30','40'].includes(data.limit))state.limit=data.limit;
+}catch{}
+function store(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+const photo=s=>`<img src="./${s.id}.webp" alt="${s.alt}">`;
+function toggler(s,type,icon=false){
+ const saved=state[type].includes(s.id);
+ const label=type==='saved'?(saved?'Unsave':'Save'):(saved?'Remove from comparison':'Compare');
+ return `<button class="${icon?'save':'compare'}" data-list="${type}" data-id="${s.id}" aria-pressed="${saved}" aria-label="${label} ${s.name}">${icon?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4z"/></svg>':label}</button>`;
+}
+function facts(s){
+ return `<dl class="facts">${[['District',s.area],['Day pass','$'+s.price],['Seating',s.mode],['Access',s.hours],['Extras',s.extra]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+function cards(list,compare=false){
+ if(!list.length)return `<div class="empty"><p>${compare?'Use Compare on two or more spaces to see their features together.':'Save a space with its bookmark to find it here.'}</p><a class="btn" href="#spaces">Browse spaces →</a></div>`;
+ return `<div class="grid">${list.map(s=>`<article class="card"><a class="frame" href="#space/${s.id}">${photo(s)}</a>${toggler(s,'saved',true)}<div class="kicker">${s.area}</div><h3><a href="#space/${s.id}">${s.name} →</a></h3>
+ ${compare?facts(s):`<p>${s.mode} · ${s.extra}</p>`}
+ <div class="pair">${compare?`<a class="btn" href="#book/${s.id}">Get a pass</a>`:`<span><strong>$${s.price}</strong><small> / person per day</small></span>`}${toggler(s,'compare')}</div></article>`).join('')}</div>`;
+}
+const search=()=>'<label>Search spaces<input type="search" id="search" maxlength="50" placeholder="Name or area" autocomplete="off"></label>';
+const select=(key,label,options,first)=>`<label>${label}<select name="${key}"><option value="">${first}</option>${options.map(v=>`<option value="${v}" ${state[key]===v?'selected':''}>${key==='limit'?'$':''}${v}</option>`).join('')}</select></label>`;
+const areaSelect=()=>select('area','District',spaces.map(s=>s.area),'Every district');
+let query='';
+function results(){
+ const list=spaces.filter(s=>(!state.area||state.area===s.area)&&(!state.mode||state.mode===s.mode)&&(!state.limit||s.price<=Number(state.limit))&&[s.name,s.mode,s.area,s.extra].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ document.getElementById('count').textContent=list.length+' '+(list.length===1?'space':'spaces')+' found';
+ document.getElementById('results').innerHTML=list.length?cards(list):'<div class="empty"><p>No matching spaces. Try a different district or desk type.</p><button class="btn" data-reset>Clear filters</button></div>';
+}
+const questions=[
+ ['What comes with a day pass?','A seat during the listed hours, Wi-Fi, power and access to shared facilities. Private meeting rooms are separate.'],
+ ['Can I bring a team?','Choose up to four seats for a single date. The price updates with your group size. For group work, try the tables at The Foundry.'],
+ ['How do I change a pass?','Open My passes and select your reference. Change the day or number of seats, or cancel the pass and pick another space.'],
+ ['Are these bookings real?','All three spaces are fictional. Your selections stay in this browser. No account, payment or personal details are needed.']
+];
+const help=()=>`<div class="help"><div><p class="kicker">Before your visit</p><h2>Day pass basics.</h2></div><div>${questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div>`;
+function home(){
+ return `<section class="hero"><figure>${photo(spaces[0])}<figcaption><a href="#space/one">The Foundry · West End →</a></figcaption></figure><div class="wrap">
+ <p class="kicker">Coworking by the day</p><h1>Find your<br><em>work spot.</em></h1><p>Quiet desks, shared tables and coffee corners. Pick a place for your next workday.</p>
+ <form class="finder" id="finder">${search()}${areaSelect()}<button class="btn">Find spaces →</button></form></div></section>
+ <section class="wrap block"><div class="row"><div><p class="kicker">The directory / 03 spaces</p><h2>A desk for every day.</h2></div><a class="link" href="#spaces">Browse all spaces →</a></div>${cards(spaces)}</section>
+ <section class="story"><figure>${photo(spaces[2])}</figure><div><p class="kicker">Spotlight / Riverside</p><h2>A slower start at Birch Social.</h2><p class="lead">Order a coffee, take a seat and sketch out the day. This riverside lounge trades rows of desks for a mix of soft seats and informal work tables.</p><a class="btn" href="#space/three">See inside Birch Social →</a></div></section>
+ <section class="wrap block">${help()}<a class="link" href="#guide">Read the full guide →</a></section>`;
+}
+function detail(s){
+ return `<a class="link" href="#spaces">← All spaces</a><div class="detail"><figure>${photo(s)}</figure><div><p class="kicker">${s.area} / Day pass</p><h1>${s.name}</h1><p class="lead">${s.copy}</p>${facts(s)}<p>${s.arrival}</p><div class="actions"><a class="btn" href="#book/${s.id}">Get a day pass →</a>${toggler(s,'saved')}${toggler(s,'compare')}</div></div></div>`;
+}
+const taken=(space,day,ref)=>state.passes.some(p=>p.space===space&&p.day===day&&p.ref!==ref);
+function booking(s,pass){
+ const dates=days.filter(day=>!taken(s.id,day,pass?.ref));
+ return `<a href="#space/${s.id}" class="link">← ${s.name}</a><div class="detail"><figure>${photo(s)}</figure><div><p class="kicker">${s.area} / ${s.hours}</p><h1>${pass?'Edit pass':'Day pass'}</h1><p class="lead">${s.name} · $${s.price} per seat</p>
+ ${dates.length?`<form class="panel" id="reserve" data-space="${s.id}" data-ref="${pass?.ref||''}">
+ <label>Visit date<select name="day">${dates.map(day=>`<option value="${day}" ${pass?.day===day?'selected':''}>${dateLabel(day)}</option>`).join('')}</select></label>
+ <label>Seats<select name="qty">${[1,2,3,4].map(q=>`<option ${pass?.qty===q?'selected':''}>${q}</option>`).join('')}</select></label>
+ <div class="facts"><strong aria-live="polite" id="total">Total $${s.price*(pass?.qty||1)} USD</strong></div><p>Sample pass only. No payment or real reservation.</p>
+ <div class="actions"><button class="btn">${pass?'Save changes':'Confirm demo pass'} →</button>${pass?`<a class="link" href="#pass/${pass.ref}">Keep original</a>`:''}</div></form>`:'<p>Every available day is already in My passes.</p>'}
+ <a href="#bookings" class="link">My passes →</a></div></div>`;
+}
+function passInfo(p,full=false){
+ const s=lookup(p.space);
+ return `<article class="panel"><p class="kicker">${p.ref}</p><h3>${s.name}</h3><p>${dateLabel(p.day)} · ${s.hours}</p><p>${p.qty} ${p.qty===1?'seat':'seats'} · $${s.price*p.qty} USD</p>
+ ${full?`<p class="lead">${s.arrival}</p><div class="actions"><a class="btn" href="#edit/${p.ref}">Edit pass</a><a class="link" href="#cancel/${p.ref}">Cancel pass</a></div>`:`<div class="actions"><a class="link" href="#pass/${p.ref}">View pass →</a></div>`}</article>`;
+}
+function render(move=false){
+ const [route,id]=(location.hash.slice(1)||'home').split('/');
+ const s=lookup(id),pass=state.passes.find(p=>p.ref===id);
+ const main=(title,body,narrow=false)=>`<section class="wrap block ${narrow?'narrow':''}"><h1>${title}</h1>${body}</section>`;
+ const active=({space:'spaces',book:'spaces',pass:'bookings',edit:'bookings',cancel:'bookings'})[route]||route;
+ document.querySelectorAll('header a').forEach(a=>{
+  const dest=a.hash.slice(1);
+  if(dest===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  if(['saved','compare'].includes(dest))a.textContent=(dest==='saved'?'Saved':'Compare')+(state[dest].length?' ('+state[dest].length+')':'');
+ });
+ if(route==='home')app.innerHTML=home();
+ else if(route==='spaces'){
+  app.innerHTML=main('Find a space',`<div class="filters">${search()}${areaSelect()}${select('mode','Work style',spaces.map(s=>s.mode),'All seating')}${select('limit','Max per day',['25','30','40'],'Any price')}</div>
+  <div class="row"><strong id="count" role="status"></strong><button class="link" data-reset>Clear filters</button></div><div id="results"></div>`);
+  document.getElementById('search').value=query;results();
+ }else if(route==='saved'||route==='compare'){
+  const list=spaces.filter(s=>state[route].includes(s.id));
+  app.innerHTML=main(route==='saved'?'Saved spaces':'Compare spaces',`<div class="actions"><a href="#spaces" class="link">Browse more spaces →</a></div>${cards(list,route==='compare')}`);
+ }else if(route==='space'&&s)app.innerHTML=`<section class="wrap block">${detail(s)}</section>`;
+ else if(route==='book'&&s||route==='edit'&&pass)app.innerHTML=`<section class="wrap block">${route==='book'?booking(s):booking(lookup(pass.space),pass)}</section>`;
+ else if(route==='guide')app.innerHTML=main('Your first visit',`<div class="grid">${[['01','Pick a space','Compare the daily rate, desk style and opening hours. Save a favorite so you can find it again.'],['02','Choose a day','Select a weekday and up to four seats. Review your total before confirming the demo.'],['03','Settle in','Bring your laptop and charger. Find arrival directions and a reference in My passes.']].map(([n,t,p])=>`<article class="panel"><p class="kicker">${n}</p><h3>${t}</h3><p>${p}</p></article>`).join('')}</div><div class="block">${help()}</div><a class="btn" href="#spaces">Explore spaces →</a>`);
+ else if(route==='bookings')app.innerHTML=main('My passes',state.passes.length?[...state.passes].sort((a,b)=>a.day.localeCompare(b.day)).map(p=>passInfo(p)).join(''):'<p class="lead">No passes saved yet.</p><a class="btn" href="#spaces">Choose a space →</a>',true);
+ else if(route==='pass'&&pass)app.innerHTML=main('Pass confirmed',`<p class="lead">Your demo pass is saved on this device.</p>${passInfo(pass,true)}<a class="link" href="#bookings">My passes →</a>`,true);
+ else if(route==='cancel'&&pass)app.innerHTML=main('Cancel this pass?',`<p class="lead">Remove the ${lookup(pass.space).name} pass for ${dateLabel(pass.day)} from this browser?</p><div class="actions"><a class="btn" href="#pass/${pass.ref}">Keep pass</a><button class="link" data-cancel="${pass.ref}">Confirm cancellation</button></div>`,true);
+ else app.innerHTML=main('Page unavailable','<div class="actions"><a class="btn" href="#home">Back to Commonplace →</a></div>');
+ document.title='Commonplace - '+(route==='home'?'Coworking day passes':app.querySelector('h1').textContent);
+ if(move){window.scrollTo(0,0);const heading=app.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+app.addEventListener('input',e=>{
+ if(e.target.closest('.filters')){
+  if(e.target.id==='search')query=e.target.value;
+  else{state[e.target.name]=e.target.value;store()}
+  results();
+ }
+ if(e.target.closest('#reserve'))document.getElementById('total').textContent='Total $'+lookup(e.target.form.dataset.space).price*Number(e.target.form.elements.qty.value)+' USD';
+});
+app.addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=e.target;
+ if(f.id==='finder'){
+  query=f.querySelector('input').value;Object.assign(state,emptyFilters(),{area:f.elements.area.value});store();location.hash='spaces';
+ }else if(f.id==='reserve'){
+  const {space,ref}=f.dataset,day=f.elements.day.value,qty=Number(f.elements.qty.value);
+  if(!days.includes(day)||taken(space,day,ref))return;
+  const p={ref:ref||'CP'+Date.now(),space,day,qty};
+  state.passes=state.passes.filter(item=>item.ref!==ref).concat(p);
+  store();location.hash='pass/'+p.ref;
+ }
+});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const {list,id,cancel,reset}=b.dataset;
+ if(list){
+  state[list]=state[list].includes(id)?state[list].filter(item=>item!==id):state[list].concat(id);
+  const q=app.querySelector('input')?.value;
+  store();render();
+  if(q&&app.querySelector('input'))app.querySelector('input').value=q;
+  (app.querySelector(`[data-list="${list}"][data-id="${id}"]`)||app.querySelector('a'))?.focus({preventScroll:true});
+ }else if(cancel){
+  state.passes=state.passes.filter(p=>p.ref!==cancel);store();location.replace('#bookings');
+ }else if(reset!==undefined){
+  Object.assign(state,emptyFilters());query='';store();render();document.getElementById('search').focus();
+ }
+});
+addEventListener('hashchange',()=>render(true));render();
+</script>
+</body>
+</html>

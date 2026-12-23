@@ -1,0 +1,24 @@
+<header><strong><svg width="36" height="33" viewBox="0 0 36 33" aria-hidden="true"><path d="M1 19a17 17 0 0 1 34 0Z" fill="currentColor"/><path d="M1 23h34m-30 4h26m-20 4h14" stroke="currentColor" stroke-width="2"/></svg>Daymark</strong><span>SOLAR ALMANAC &nbsp; / &nbsp; 01</span></header>
+<section>
+  <div class="dm-copy">
+    <span class="dm-tag">แผนที่แสง &nbsp; / &nbsp; ประเทศไทย</span>
+    <h1>วันหนึ่งมีแสง<br>นานแค่ไหน</h1>
+    <p>เลือกเมืองและวัน เพื่อดูว่าดวงอาทิตย์อยู่เหนือขอบฟ้านานเท่าไร</p>
+    <label>เมือง<select><option value="13.756">กรุงเทพมหานคร</option><option value="18.788">เชียงใหม่</option><option value="7.88">ภูเก็ต</option><option value="16.44">ขอนแก่น</option></select></label>
+    <label>วันที่<input type="date" value="2026-06-21" min="1900-01-01" max="2100-12-31"></label>
+    <button type="button">กลับมาวันนี้ <span aria-hidden="true">↺</span></button>
+  </div>
+  <figure>
+    <figcaption><span>ระยะเวลากลางวัน</span><span class="dm-lat"></span></figcaption>
+    <svg class="dm-plot" viewBox="0 0 540 330" role="img" aria-label="ภาพจำลองดวงอาทิตย์และแนวขอบฟ้า">
+      <circle cx="270" cy="277" r="242" fill="none" stroke="currentColor" stroke-dasharray="1 5" stroke-width="6"/>
+      <g class="dm-rays" stroke="currentColor" fill="none"></g>
+      <circle cx="270" cy="179" r="99" fill="#da4a27" class="dm-sun"/>
+      <path d="M0 264 Q90 245 193 261T365 256T540 261V330H0Z" fill="#eee7d6"/>
+      <g class="dm-water" stroke="currentColor" fill="none"></g>
+    </svg>
+    <output aria-live="polite">กำลังคำนวณ</output>
+    <noscript>เปิด JavaScript เพื่อคำนวณตามเมืองและวันที่</noscript>
+  </figure>
+</section>
+<footer><details><summary>คำนวณอย่างไร</summary>ประมาณช่วงที่ศูนย์กลางดวงอาทิตย์อยู่เหนือขอบฟ้าจากละติจูดและลำดับวันในปี โดยไม่รวมภูมิประเทศและการหักเหของแสง ตัวเลขจึงต่างจากเวลาพระอาทิตย์ขึ้นและตกที่สังเกตจริง</details><span>DAYMARK &nbsp; / &nbsp; TH</span></footer>

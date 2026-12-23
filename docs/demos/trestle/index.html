@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f8f3">
+<title>Trestle - Project management SaaS demo | OpenWebX</title>
+<meta name="description" content="Interactive demo. Compare plans and open a creative studio workspace to assign and move tasks.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/trestle/">
+<meta property="og:title" content="Trestle - Project management SaaS demo | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/trestle/">
+<meta property="og:description" content="Interactive demo. Compare plans and open a creative studio workspace to assign and move tasks.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/trestle.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#211f36;--blue:#4936c2;--peach:#ffac8b;--paper:#f9f8f3;--lilac:#d8d1ff;--line:#d3d1d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+a:hover,summary:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #aaa7bb;border-radius:7px;padding:10px 14px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid #c94819;outline-offset:4px}
+.wrap{width:min(1256px,91%);margin-inline:auto}
+header,.line,nav,footer,.brand,.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header,.line,footer{justify-content:space-between}
+header{padding:19px 0}nav{font-size:15px;font-weight:bold;gap:clamp(14px,3vw,46px)}
+.brand{font-size:32px;font-weight:800;letter-spacing:-.07em;gap:7px}
+.brand svg{width:35px;height:33px;fill:var(--blue)}
+nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:18px;font-weight:bold;color:white;background:var(--blue);padding:13px 20px;border-radius:8px;border:1px solid transparent}
+.cta:hover{background:#302195;color:white;text-decoration:none}
+.cta.light{background:var(--paper);color:var(--ink)}.cta.light:hover{background:var(--peach)}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.063em;line-height:1.02}
+h1{font-size:clamp(48px,6.6vw,98px)}h2{font-size:clamp(38px,4.9vw,74px)}h3{font-size:27px;letter-spacing:-.04em}
+.hero{display:grid;grid-template-columns:1fr 1.07fr;gap:4vw;align-items:center;padding:40px 0 65px}
+.hero h1{line-height:.96;margin:24px 0}
+em{font-family:Georgia,serif;font-weight:400;color:var(--blue);letter-spacing:-.065em}
+.intro{font-size:clamp(17px,1.5vw,21px);max-width:40ch;color:#575368;line-height:1.45;margin:20px 0 28px}
+.k{font:700 12px/1.45 Consolas,monospace;text-transform:uppercase;letter-spacing:.085em}
+.k i{display:inline-block;width:10px;height:10px;background:var(--peach);border-radius:100%;margin-right:8px}
+.hero svg{width:100%;display:block;border-radius:24px}
+.actions{font-weight:bold;gap:24px}
+.how{padding:76px 0;background:#e8e4f8}
+.grid,.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;margin-top:35px}
+.step{background:var(--paper);border-radius:15px;padding:clamp(20px,2.4vw,38px)}
+.step p{margin:15px 0 23px;color:#575368}.step a:not(.cta){font-weight:bold}
+.step svg{display:block;margin-bottom:30px;width:100%;height:125px}
+section.pad{padding:68px 0}.pad h1{margin-top:15px}
+details{border-top:1px solid var(--line);padding:20px 0}
+summary{font-size:22px;font-weight:bold;letter-spacing:-.03em}details p{margin-top:12px;max-width:65ch}
+.end{background:var(--blue);color:white;padding:75px 0}
+footer{font-size:14px;padding:30px 0}footer a{font-weight:bold}
+main{min-height:75vh}
+.plans{background:#e8e4f8}.plans strong{font-size:54px;letter-spacing:-.06em}
+.plans .step:nth-child(2){background:var(--blue);color:white}.plans .step:nth-child(2) p{color:white}
+ul{padding:0;list-style:none;margin:24px 0}li{border-top:1px solid #9891b7;padding:10px 0}
+[aria-pressed="true"]{background:var(--ink);color:white}
+.workspace{border-top:1px solid var(--line);padding:35px 0 70px;min-height:75vh}
+.workspace h1{font-size:clamp(42px,5vw,72px);margin:13px 0 6px}.workspace h2{font-size:21px;letter-spacing:-.04em}
+.toolbar{padding:28px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.toolbar a{padding:8px 12px;border-bottom:2px solid transparent;font-weight:bold}
+.toolbar [aria-current]{border-color:var(--blue);color:var(--blue)}
+.toolbar select:first-of-type{margin-left:auto}
+.board{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:20px}
+.lane{padding:13px;border-radius:14px;background:#ebeae7;min-width:0}
+.lane:nth-child(2){background:#e5e0fa}.lane:nth-child(3){background:#fae2d6}.lane:nth-child(4){background:#e0ecdd}
+.lane.drop{outline:2px dashed var(--blue)}.lane h2{padding:5px 2px 14px;justify-content:start;gap:9px}
+.ticket{display:block;overflow-wrap:anywhere;margin-bottom:12px;padding:16px;border-radius:10px;background:white;box-shadow:0 2px 4px #221e360b}
+.ticket:hover{box-shadow:0 2px 8px #221e3628;text-decoration:none}
+.ticket strong{display:block;font-size:19px;line-height:1.2;letter-spacing:-.035em;margin:9px 0 19px}
+.ticket .line{font-size:13px;color:#615d73;gap:5px}.ticket .k{color:var(--blue);font-size:11px}
+.avatar{display:inline-grid;place-items:center;font-weight:bold;background:var(--lilac);width:31px;height:31px;border-radius:50%;color:var(--ink)}
+.lane>a:last-child{display:block;text-align:center;padding:10px;font-size:14px;font-weight:bold}
+progress{width:100%;height:10px;accent-color:var(--blue)}
+.metric{background:#ebe8fd;padding:25px;border-radius:15px}.metric p{margin:10px 0}
+.form{max-width:710px;margin:0 auto}.form label{display:grid;font-weight:bold;gap:6px;margin-bottom:18px}
+.form label>*{width:100%;font-weight:400}.form .grid{margin:10px 0;gap:13px;grid-template-columns:1fr 1fr}
+.form h1{margin:25px 0}.form textarea{resize:vertical}.danger{color:#962312}.muted{color:#615d73}
+@media(max-width:970px){.board{grid-template-columns:1fr 1fr}.toolbar select:first-of-type{margin:0}.step{padding:18px}}
+@media(max-width:760px){
+ .hero,.grid{grid-template-columns:1fr}.hero{padding:22px 0 35px;gap:35px}.hero h1{font-size:clamp(54px,12vw,83px);margin:14px 0}
+ .hero .intro{font-size:17px}.hero svg{max-width:520px;margin:auto}
+ header{gap:10px;padding:13px 0}.brand{font-size:27px}.brand svg{width:27px}nav{gap:15px;font-size:14px}
+ .cta{padding:12px 14px}.actions{gap:15px;font-size:15px}
+ .how,.end,section.pad{padding:44px 0}.step{padding:24px}.toolbar{gap:6px}.toolbar select{font-size:14px;padding:10px 7px}
+ .form .grid{grid-template-columns:1fr;gap:0}footer{gap:12px}
+}
+@media(max-width:540px){.board{grid-template-columns:1fr}header nav{width:100%;justify-content:space-between}header .cta{padding:9px 12px}.toolbar select{width:100%}}
+</style>
+<header class="wrap">
+<a class="brand" href="#home"><svg viewBox="0 0 35 32" aria-hidden="true"><path d="M3 1h32l-3 7H0zm5 10h8L8 31H0zm10 0h8l8 20h-8z"/></svg>Trestle</a>
+<nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a class="cta" href="#board">Open workspace →</a></nav>
+</header>
+<main><h1>Trestle</h1><p>Compare plans and open a creative studio workspace to assign and move tasks.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/trestle.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
+<footer class="wrap"><a href="#home">Trestle</a><span>Fictional studio demo · Changes stay in this browser</span><a href="https://platprompt.github.io/work/trestle/">Project notes →</a></footer>
+<script>
+const main=document.querySelector('main');
+const statusNames=['Brief','In progress','In review','Delivered'];
+const people=['Rae','Sol','Bea','Kit'];
+const projects=['Arc Festival','Pico Press','Dune Radio'];
+const key='trestle-board-v1';
+function seed(){
+ return ['Write the stage brief','Build a color study','Test the mono mark','Approve final masters','Collect cover references','Set chapter headings','Proof the cover','Send the press files','Sketch launch tiles','Cut station IDs','Review the mix'].map((title,i)=>({id:i+1,title,stage:i%4,project:Math.floor(i/4),owner:(i+Math.floor(i/4))%4,due:'2027-04-'+(12+i),notes:['Plan a two-color system for posters and motion.','Use the spring edition grid and check the spine.','Keep the station name readable at small sizes.'][Math.floor(i/4)]}));
+}
+let tasks=seed(),annual=false,project='',owner='';
+try{const a=JSON.parse(localStorage.getItem(key));if(Array.isArray(a))tasks=a}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(tasks))}catch{document.querySelector('footer span').textContent='Storage unavailable. Changes last for this visit.'}}
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const cta=(text,to='board',light=false)=>`<a class="cta${light?' light':''}" href="#${to}">${text} →</a>`;
+const artwork=`<svg viewBox="0 0 600 550" role="img" aria-label="Arc Festival print proof, layered task cards and review stamps">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#fff" opacity=".34"/></pattern></defs>
+<rect width="600" height="550" fill="#4936c2"/><rect width="600" height="550" fill="url(#dots)"/>
+<path d="M55 325C-55 125 264 90 471 194S520 532 290 499" stroke="#c6beff" stroke-width="2" stroke-dasharray="8 7" fill="none"/>
+<g transform="rotate(-12 280 280)"><rect x="123" y="71" width="339" height="423" rx="6" fill="#201933"/><rect x="117" y="61" width="339" height="423" rx="6" fill="#ffac8b"/>
+<text x="136" y="165" font-weight="900" font-size="117" letter-spacing="-11" fill="#211f36">Arc.</text>
+<path d="M138 190H433" stroke="#211f36" stroke-width="2"/>
+<g transform="translate(288 324)" fill="#211f36">${Array.from({length:24},(_,i)=>`<ellipse rx="13" ry="74" cy="-55" transform="rotate(${i*15})"/>`).join('')}</g>
+<circle cx="288" cy="324" r="52" fill="#ffac8b"/><circle cx="288" cy="324" r="34" fill="#4936c2"/>
+<text x="137" y="461" font-size="15" font-weight="bold" letter-spacing="2">FESTIVAL   /   APRIL 27</text></g>
+<g transform="translate(316 58) rotate(7)"><rect width="242" height="135" rx="14" y="6" fill="#211f36"/><rect width="242" height="135" rx="14" fill="#fff"/>
+<circle cx="31" cy="31" r="6" fill="#4936c2"/><text x="45" y="36" font-size="14" font-weight="bold" fill="#4936c2">In review</text>
+<text x="21" y="71" font-size="21" font-weight="bold" letter-spacing="-.7">Test the mono mark</text>
+<circle cx="37" cy="104" r="16" fill="#d8d1ff"/><text x="28" y="109" font-size="13" font-weight="bold">BE</text><text x="164" y="109" font-size="15">Apr 14</text></g>
+<g transform="translate(32 385) rotate(-4)"><rect width="190" height="65" rx="32" y="5" fill="#211f36"/><rect width="190" height="65" rx="32" fill="#d8d1ff"/><circle cx="34" cy="33" r="17" fill="#4936c2"/><path d="m26 33 6 6 11-13" fill="none" stroke="white" stroke-width="3"/><text x="61" y="40" font-size="20" font-weight="bold">Delivered</text></g>
+<path d="m449 333 88 38-39 9-17 37z" fill="#fff" stroke="#211f36" stroke-width="5"/>
+</svg>`;
+const features=[
+ ['Brief together','Collect the idea, delivery date and creative owner in a task. Keep production notes next to the work they describe.','Write a brief','new','<rect x="55" y="18" width="130" height="88" rx="10" fill="#ffac8b" transform="rotate(-10 120 62)"/><path d="M81 49h78M81 62h78M81 75h47" stroke="#211f36" stroke-width="6"/>'],
+ ['Track the handoff','Follow each task through four production stages. Drag cards on desktop or choose a stage in the task editor.','Try the board','board','<path d="M15 68H213" stroke="#211f36" stroke-dasharray="5 5" stroke-width="3"/><rect x="32" y="32" width="55" height="76" rx="8" fill="#d8d1ff"/><rect x="145" y="16" width="55" height="76" rx="8" fill="#4936c2"/><path d="m157 53 11 10 20-23" fill="none" stroke="white" stroke-width="4"/>'],
+ ['See what’s left','Count open assignments by creative and check delivery progress across three studio projects. Select a person to see their cards.','Check workload','workload','<path d="M35 95h165" stroke="#211f36" stroke-width="3"/><path d="M59 92V51M118 92V20M177 92V64" stroke="#4936c2" stroke-width="36"/><circle cx="177" cy="38" r="17" fill="#ffac8b"/>']
+];
+function tour(){return `<section class="how"><div class="wrap"><h2>From brief to delivery.</h2><div class="grid">${features.map(([title,copy,action,url,graphic])=>`<article class="step"><svg viewBox="0 0 240 125" aria-hidden="true">${graphic}</svg><h3>${title}</h3><p>${copy}</p><a href="#${url}">${action} →</a></article>`).join('')}</div></div></section>`}
+function faq(){return `<section class="wrap pad"><h2>Studio questions</h2><br><details open><summary>What’s in the demo?</summary><p>Step into the fictional Studio Alder. Four creatives are making a festival identity, a book and a radio campaign. Try editing any of their tasks.</p></details><details><summary>Can I share my board?</summary><p>This demo saves edits on this device. There are no live invites, shared accounts or subscriptions. Use fictional details only.</p></details><details><summary>How do I move a card on my phone?</summary><p>Open the card, change the Stage selection and save. Your new totals will appear on the board and workload page.</p></details></section>`}
+const end=`<section class="end"><div class="wrap line"><h2>Pull up a chair.</h2>${cta('Open workspace','board',true)}</div></section>`;
+function home(){return `<section class="hero wrap"><div><span class="k"><i></i>Project management for creatives</span><h1>Make room<br>for <em>the work.</em></h1><p class="intro">Keep briefs, assignments and approvals together on one shared studio board.</p><div class="actions">${cta('Try the demo')}<a href="#features">Explore features →</a></div></div>${artwork}</section>${tour()}
+<section class="pad wrap"><div class="line"><div><span class="k">Live demo / Studio Alder</span><h2>On the desk</h2></div>${cta('See all projects')}</div>${metrics()}</section>
+<section class="end"><div class="line wrap"><div><span class="k">Plans for independent studios</span><h2>Start solo for free.</h2></div>${cta('Compare plans','pricing',true)}</div></section>${faq()}`}
+function pricing(){return `<section class="plans pad"><div class="wrap"><span class="k">Example plans / USD</span><h1>Size up your studio.</h1><p class="intro">Compare monthly rates. Every plan opens the same free local demo. No charges or sign-up.</p>
+<div><button data-cycle="month" aria-pressed="${!annual}">Monthly</button> <button data-cycle="year" aria-pressed="${annual}">Annual</button></div>
+<div class="grid">${['Solo','Studio','Collective'].map((p,i)=>{
+ const price=(annual?[0,12,24]:[0,15,30])[i];
+ return `<article class="step"><h3>${p}</h3><p><strong>$${price}</strong> / seat per month</p><span>${price?(annual?'$'+price*12+' per seat each year':'Billed monthly'):'Always free'}</span><ul><li>${['1 creative','Up to 10 creatives','Unlimited creatives'][i]}</li><li>${['3 projects','Unlimited projects','Unlimited projects'][i]}</li><li>${['Task boards','Boards and workload','Workload and client review'][i]}</li></ul>${cta('Try demo','board',i===1)}</article>`
+}).join('')}</div></div></section>${faq()}`}
+const options=(list,selected)=>list.map((s,i)=>`<option value="${i}"${String(i)===String(selected)?' selected':''}>${s}</option>`).join('');
+function metrics(team=false){
+ return `<div class="grid">${(team?people:projects).map((name,i)=>{
+ const group=tasks.filter(t=>t[team?'owner':'project']===i);
+ const done=group.filter(t=>t.stage===3).length;
+ return `<a class="metric" href="#board/${team?'owner':'project'}/${i}"><h3>${name}</h3><p>${group.length-done} open · ${done} delivered</p><progress aria-label="${name} delivered" value="${done}" max="${group.length||1}"></progress></a>`
+ }).join('')}</div>`;
+}
+function ticket(t){
+ return `<a class="ticket" draggable="true" data-id="${t.id}" href="#task/${t.id}"><span class="k">${projects[t.project]}</span><strong>${esc(t.title)}</strong><span class="line"><span><span class="avatar">${people[t.owner].slice(0,2).toUpperCase()}</span> ${people[t.owner]}</span><span>${t.due?new Date(t.due+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'No date'}</span></span></a>`;
+}
+function lanes(){
+ const filtered=tasks.filter(t=>(project===''||String(t.project)===project)&&(owner===''||String(t.owner)===owner));
+ return `${!filtered.length?'<p class="intro">No tasks here yet. Change the filters or add a task.</p>':''}<div class="board">${statusNames.map((s,i)=>{
+ const list=filtered.filter(t=>t.stage===i);
+ return `<div class="lane" data-stage="${i}"><h2 class="line">${s} <span class="k">${list.length}</span></h2>${list.map(ticket).join('')}<a href="#new/${i}">+ Add task</a></div>`
+ }).join('')}</div>`;
+}
+function workspace(workload){
+ return `<section class="wrap workspace"><div class="line"><div><span class="k"><i></i>Studio Alder / Local demo</span><h1>${workload?'Workload':'Project board'}</h1></div>${cta('Add task','new')}</div>
+ <div class="toolbar"><a href="#board" ${!workload?'aria-current="page"':''}>Board</a><a href="#workload" ${workload?'aria-current="page"':''}>Workload</a>
+ ${workload?'':`<select aria-label="Filter by project" id="project"><option value="">All projects</option>${options(projects,project)}</select><select aria-label="Filter by owner" id="owner"><option value="">Everyone</option>${options(people,owner)}</select><button id="clear">Clear</button>`}</div>
+ ${workload?`<p class="intro">Choose a creative or project to open their tasks.</p>${metrics(true)}<br><h2>Delivery by project</h2>${metrics()}`:'<div id="lanes">'+lanes()+'</div>'}</section>`;
+}
+function editor(task,stage){
+ const data=task||{title:'',project:Number(project),owner:Number(owner),stage:Number(stage)||0,due:'',notes:''};
+ return `<section class="wrap workspace"><form class="form" id="editor"><a href="#board">← Back to board</a><h1>${task?'Edit task':'New task'}</h1>
+ <p class="muted">Local demo · Use fictional details only.</p><br>
+ <label>Task title<input name="title" maxlength="95" required pattern=".*\\S.*" value="${esc(data.title)}"></label>
+ <div class="grid">${[['Project','project',projects],['Owner','owner',people],['Stage','stage',statusNames]].map(([label,name,list])=>`<label>${label}<select name="${name}">${options(list,data[name])}</select></label>`).join('')}
+ <label>Due date<input type="date" name="due" value="${data.due}"></label></div>
+ <label>Production notes<textarea name="notes" maxlength="1500" rows="4">${esc(data.notes)}</textarea></label>
+ <div class="line"><button class="cta" type="submit">Save task</button>${task?'<button class="danger" type="button" id="remove">Delete task</button>':''}</div>
+ <div id="confirm" hidden><p class="intro">Delete this local task permanently?</p><button type="button" class="danger" id="yes">Confirm delete</button> <button type="button" id="no">Keep task</button></div>
+ </form></section>`;
+}
+function view(focus=false){
+ const [route,id,index]=location.hash.slice(1).split('/');
+ const task=tasks.find(t=>String(t.id)===id);
+ if(route==='board'&&index!==undefined){
+   project=id==='project'?index:'';
+   owner=id==='owner'?index:'';
+   history.replaceState(null,'','#board');
+ }
+ if(route==='pricing')main.innerHTML=pricing();
+ else if(route==='features')main.innerHTML='<section class="pad wrap"><span class="k">Product tour</span><h1>How a studio runs.</h1><p class="intro">Open the demo to try each step with Studio Alder’s sample projects.</p></section>'+tour()+faq()+end;
+ else if(route==='board'||route==='workload')main.innerHTML=workspace(route==='workload');
+ else if(route==='new'||route==='task'){
+   if(route==='task'&&!task){main.innerHTML='<section class="wrap pad"><h1>Task unavailable</h1><br>'+cta('Back to board')+'</section>'}
+   else{
+    const current=route==='task'?task:null;
+    main.innerHTML=editor(current,id);
+    const form=document.querySelector('form');
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const data=Object.fromEntries(new FormData(form));
+      const updated={...data,stage:+data.stage,project:+data.project,owner:+data.owner,id:current?.id||Date.now()};
+      if(current)Object.assign(current,updated);else tasks.push(updated);
+      project=owner='';save();location.hash='board';
+    };
+    if(current){
+      const box=document.querySelector('#confirm');
+      form.querySelector('#remove').onclick=()=>{box.hidden=false;box.querySelector('#no').focus()};
+      form.querySelector('#no').onclick=()=>{box.hidden=true;form.querySelector('#remove').focus()};
+      form.querySelector('#yes').onclick=()=>{tasks=tasks.filter(t=>t!==current);save();location.hash='board'};
+    }
+   }
+ }else main.innerHTML=home();
+ document.querySelectorAll('nav a').forEach(a=>a.hash===location.hash?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=(main.querySelector('h1')?.innerText.replaceAll('\n',' ')||'Creative projects')+' | Trestle';
+ if(focus){const h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)}
+}
+main.addEventListener('click',e=>{
+ const cycle=e.target.dataset.cycle;
+ if(cycle){annual=cycle==='year';view();main.querySelector('[data-cycle="'+cycle+'"]').focus({preventScroll:true})}
+ if(e.target.id==='clear'){owner=project='';view()}
+});
+main.addEventListener('change',e=>{
+ if(!e.target.closest('.toolbar'))return;
+ project=main.querySelector('#project').value;
+ owner=main.querySelector('#owner').value;
+ main.querySelector('#lanes').innerHTML=lanes();
+});
+main.addEventListener('dragstart',e=>{
+ const card=e.target.closest('.ticket');
+ if(card)e.dataTransfer.setData('application/x-trestle-task',card.dataset.id);
+});
+main.addEventListener('dragover',e=>{
+ const lane=e.target.closest('.lane');
+ if(!lane)return;
+ e.preventDefault();lane.classList.add('drop');
+});
+main.addEventListener('dragleave',e=>e.target.closest('.lane')?.classList.remove('drop'));
+main.addEventListener('drop',e=>{
+ const lane=e.target.closest('.lane');
+ if(!lane)return;
+ e.preventDefault();
+ const t=tasks.find(t=>String(t.id)===e.dataTransfer.getData('application/x-trestle-task'));
+ if(t){t.stage=+lane.dataset.stage;save();main.querySelector('#lanes').innerHTML=lanes()}
+});
+addEventListener('hashchange',()=>view(true));
+view();
+</script>
+</html>

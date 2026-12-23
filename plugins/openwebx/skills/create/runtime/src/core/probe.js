@@ -8,7 +8,7 @@
 //   probe.light[chapter]  = { mean, p05, p95 }   relative luminance, 32x18 downsample
 //                           or { covered: true } when the world was never drawn there
 
-export const RUNTIME_VERSION = '0.2.0';
+export const RUNTIME_VERSION = '0.3.0';
 
 export const QA = typeof location !== 'undefined' && /[?&]ox-qa(?:[=&]|$)/.test(location.search || '');
 

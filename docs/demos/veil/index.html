@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#efeaf5"><title>Veil - Aesthetic clinic demo | OpenWebX</title>
+<meta name="description" content="Interactive demo. Explore a fictional aesthetic clinic, meet its providers and change an introductory visit.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/veil/">
+<meta property="og:title" content="Veil - Aesthetic clinic demo | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/veil/">
+<meta property="og:description" content="Interactive demo. Explore a fictional aesthetic clinic, meet its providers and change an introductory visit.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/veil.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#241833;--paper:#fcf8f5;--lilac:#e7e1f4;--line:#24183342;--serif:"Times New Roman",Georgia,serif}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.58 Arial,sans-serif}
+a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button{border:none;background:none;padding:0}
+a:hover,nav a[aria-current],summary:hover{text-decoration:underline;text-underline-offset:6px}
+:focus-visible{outline:3px solid #874aa1;outline-offset:5px}main:focus{outline:none}
+.wrap{width:min(88%,1380px);margin:auto}header{background:#f9f6fc;border-bottom:1px solid var(--line)}
+header .wrap,nav,.actions,footer,.between,.step-nav{display:flex;align-items:center;justify-content:space-between;gap:clamp(15px,2.6vw,44px);flex-wrap:wrap}
+header .wrap{padding-block:17px}.wordmark{font:normal 43px/.96 var(--serif);letter-spacing:.15em}.wordmark:hover{text-decoration:none}nav{font-size:14px}
+.actions{justify-content:start;gap:18px}.btn{display:inline-flex;min-height:48px;align-items:center;justify-content:center;line-height:1.36;border:1px solid var(--ink);padding:13px 25px;background:var(--ink);color:white;font-size:14px;letter-spacing:.02em;text-align:center}
+.btn:hover{background:#584464;text-decoration:none}.link{font-weight:500;text-decoration:underline;text-underline-offset:6px}.link:hover{color:#724673}
+.tags{font:600 11px/1.5 Arial;letter-spacing:.21em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.98;letter-spacing:-.056em;text-wrap:balance}
+h1{font-size:clamp(58px,7vw,112px)}h2{font-size:clamp(48px,5.6vw,95px)}h3{font-size:clamp(31px,3vw,49px)}
+p{max-width:45ch}.lead{font-size:clamp(17px,1.5vw,22px);line-height:1.45;max-width:38ch}
+.stack>*+*{margin-top:24px}img{width:100%;display:block;object-fit:cover}
+.hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(615px,52vw,860px);background:#e3dff1;overflow:hidden;padding:60px 0}
+.hero img{position:absolute;right:0;top:0;height:100%;width:58%;object-position:50% 36%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#e3dff1 36%,#e3dff1 42%,transparent 65%)}
+.hero h1{font-size:clamp(88px,10vw,155px);line-height:.85;letter-spacing:-.075em;margin:34px 0}
+.hero h1 i{font-weight:400;letter-spacing:-.06em}.hero p{max-width:35ch}.hero .actions{margin-top:30px}
+.hero .caption{position:absolute;right:4vw;bottom:34px;color:white;letter-spacing:.18em;font-size:11px;text-transform:uppercase}
+.index{padding:23px 0;border-bottom:1px solid var(--line)}.index a{font:normal clamp(20px,2vw,33px)/1.2 var(--serif);letter-spacing:-.04em}.index small{font:12px Arial;letter-spacing:.1em;margin-right:15px}
+section{padding-block:clamp(64px,7.5vw,125px)}.inner{min-height:73vh}
+.split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8vw;align-items:center}
+.consultations{margin-top:42px;border-top:1px solid var(--line)}.consult{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:36px;border-bottom:1px solid var(--line);padding:30px 0}.consult .tags{margin-top:12px}.consult:hover{text-decoration:none;background:#ede8f240}.consult:hover h3{font-style:italic}
+.steps{background:var(--lilac)}.step-nav{justify-content:start;gap:8px 24px}.step-nav button{font-size:15px;padding:12px 0;border-bottom:2px solid transparent}.step-nav button[aria-pressed=true]{border-color:currentColor;font-weight:bold}
+#stage-info{border-left:1px solid var(--line);padding:22px 0 22px 7%}
+.editorial img{aspect-ratio:1.02;object-position:45% center}
+.night{background:var(--ink);color:var(--paper)}.night .link:hover{color:#f4ccee}.night details{border-color:#ffffff70}
+details{border-top:1px solid var(--line)}summary{padding:18px 0;font:24px/1.25 var(--serif);cursor:pointer}details p{padding-bottom:22px}
+footer{font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.slots a{border:1px solid var(--line);padding:15px 18px}.slots a:hover{background:var(--lilac);text-decoration:none}
+.receipt{background:var(--lilac);padding:clamp(24px,4vw,62px)}.profiles article{border-top:1px solid var(--line);padding:22px 0}.profiles h3{margin-bottom:7px}
+@media(max-width:950px){.wrap{width:90%}header .wrap{gap:12px}nav{gap:16px}.hero h1{font-size:10vw}.hero{min-height:560px}.hero p{max-width:32ch}.hero .actions{gap:13px}.hero .btn{padding-inline:15px}.split{gap:5vw}.consult{gap:20px}.index{gap:15px}.hero .link{font-size:14px}}
+@media(max-width:810px){nav{order:3;width:100%;justify-content:space-between}header .wrap{padding:13px 0;gap:14px}.split{grid-template-columns:1fr;gap:38px}.editorial img{aspect-ratio:1.5}.hero img{width:55%}.hero:after{background:linear-gradient(90deg,#e3dff1 45%,transparent 66%)}.hero .actions{flex-direction:column;align-items:start}.hero p{max-width:26ch}.consult{grid-template-columns:1fr auto;gap:12px}.consult p{grid-column:1/3}.consult .link{grid-area:1/2}.index small{margin-right:7px}}
+@media(max-width:650px){.hero{display:flex;flex-direction:column;padding:0 0 34px;min-height:auto}.hero img{position:relative;width:100%;height:clamp(270px,83vw,420px);object-position:50% 37%}.hero:after{height:clamp(270px,83vw,420px);background:linear-gradient(0deg,#e3dff1,transparent 26%)}.hero .wrap{margin-top:-16px}.hero .caption{display:none}.hero .actions{flex-direction:row;align-items:center;margin-top:22px;gap:16px}.hero h1{font-size:clamp(64px,15.6vw,83px);margin:16px 0 20px}.hero p{max-width:36ch}.hero .link{font-size:13px}.wordmark{font-size:32px}.btn{padding:12px 16px}.index{display:grid;gap:0;padding:8px 0}.index a{padding:9px 0}.index small{margin-right:18px}nav{gap:8px;font-size:13px}section{padding-block:50px}.stack>*+*{margin-top:18px}.consult .link{font-size:14px}.tags{letter-spacing:.16em}.slots a{padding:12px}.step-nav{gap:10px 19px}.hero .tags{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background-color .3s ease}}
+.inner h1,.receipt h2{overflow-wrap:anywhere}
+@media(max-width:480px){.inner h1{font-size:clamp(42px,11.5vw,54px)}.receipt h2{font-size:clamp(34px,9.7vw,43px)}}
+</style>
+<header><div class="wrap">
+<a href="#home" class="wordmark" aria-label="Veil home">VEIL</a>
+<nav><a href="#services">Services</a><a href="#providers">Providers</a><a href="#schedule">Schedule</a><a href="#visit">Visit & FAQ</a></nav>
+<a class="btn" href="#book">Book a visit</a>
+</div></header>
+<main tabindex="-1"><h1>Veil</h1><p>Explore a fictional aesthetic clinic, meet its providers and change an introductory visit.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/veil.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
+<footer class="wrap"><span>Veil · A fictional aesthetic clinic</span><a class="link" href="#manage">My appointment</a><a href="https://platprompt.github.io/work/veil/">Back to PlatPrompt →</a></footer>
+<script>
+const brand='Veil Aesthetic Clinic',storageKey='veil-clinic-v1',visitType='In-person consultation',noun='visit'
+const items=[
+ {id:'intro',title:'First visit',fee:55,duration:30,provider:'Dr. Mae Westley',role:'Aesthetic physician',time:'10:30 am',days:[2,4,6],when:'Tue, Thu & Sat',intro:'Meet a clinician in person, see the consultation room and ask how appointments work.',story:'Mae welcomes you at reception and shows you around the clinic. Sit down together to talk through the kinds of consultations available, the fees and how to plan another visit. This appointment is for conversation only.',bio:'Mae hosts first visits and designed the clinic tour. She sets aside the final ten minutes of each introduction for questions.'},
+ {id:'skin',title:'Skin consultation',fee:120,duration:45,provider:'Dr. Rin Ellis',role:'Skin consultation lead',time:'2:00 pm',days:[3,5,6],when:'Wed, Fri & Sat',intro:'Set aside time with a clinician to discuss your skin care goals and explore the clinic’s services.',story:'In a private room, Rin walks you through the clinic’s skin care services. Use the time to discuss what matters to you, compare appointment lengths and ask about costs. The visit ends with a written service overview.',bio:'Rin leads the skin consultation team. Her sessions leave space to compare the clinic’s services side by side, with written information to take home.'},
+ {id:'follow-up',title:'Follow-up visit',fee:75,duration:30,provider:'Iris Vale',role:'Aesthetic nurse',time:'4:00 pm',days:[2,3,5],when:'Tue, Wed & Fri',intro:'Return after a consultation to revisit your notes and talk through questions with the nursing team.',story:'Iris meets you in the private consultation room. Go over the information from your last visit together, ask any remaining questions and decide whether you want to arrange another appointment.',bio:'Iris coordinates return visits between the nursing team and the clinic’s physicians. She helps visitors organise their questions and keep track of the next appointment.'}
+]
+const layout=html=>`<section class="wrap split inner">${html}</section>`
+const slotInfo=i=>i.provider+' · '+i.duration+' minutes · $'+i.fee+' USD'
+const studio='<img src="studio.webp" alt="A facial appointment in a softly lit consultation room">'
+const list=(mode='service')=>`<div class="consultations">${items.map(i=>`<a class="consult" href="#${mode}/${i.id}"><div><h3>${i.title}</h3><div class="tags">${i.duration} min · $${i.fee} USD</div></div><p>${mode==='book'?i.when+' · '+i.time+' with '+i.provider:i.intro}</p><span class="link">${mode==='book'?'Dates':'Explore'} →</span></a>`).join('')}</div>`
+const bookingIndex=()=>`<section class="wrap stack inner"><p class="tags">At Veil Aesthetic Clinic · In person</p><h1>Book a visit.</h1><p class="lead">Select a service for available sample dates.</p>${list('book')}${link('manage','Manage an appointment')}</section>`
+const questions=`<div>
+ <details open><summary>What should I bring?</summary><p>Bring a list of questions if you like. This fictional booking form never asks for health information, names or contact details.</p></details>
+ <details><summary>Can I bring a friend?</summary><p>One companion is welcome to sit with you in the private consultation room.</p></details>
+ <details><summary>Does a visit include a procedure?</summary><p>No. All listed fees cover in-person consultations only. You can leave after the discussion without booking anything else.</p></details>
+ <details><summary>Can I move or cancel a visit?</summary><p>Use <a class="link" href="#manage">My appointment</a> to change your selection or cancel it. Demo appointments live only in your browser.</p></details>
+</div>`
+const stages=[
+ {name:'Arrival',title:'A quiet welcome.',copy:'Allow ten minutes before your appointment. Meet our coordinator at the lilac door and take a seat in the lounge.',minutes:'10 min',note:'Before your slot'},
+ {name:'Meeting',title:'Time with Mae.',copy:'Tour the clinic, then take a seat in a private room. Mae introduces the team and explains the types of consultation available.',minutes:'20 min',note:'Inside the clinic'},
+ {name:'Questions',title:'Your questions.',copy:'Review the visit fees and schedule with Mae. You can take the service guide home and decide in your own time.',minutes:'10 min',note:'Before you leave'}
+]
+function stageInfo(n){
+ const s=stages[n]
+ return `<div class="stack"><p class="tags">${s.note} · ${s.minutes}</p><h3>${s.title}</h3><p class="lead">${s.copy}</p></div>`
+}
+document.addEventListener('click',event=>{
+ const tab=event.target.closest('[data-stage]')
+ if(!tab)return
+ document.querySelectorAll('[data-stage]').forEach(el=>el.setAttribute('aria-pressed',String(el===tab)))
+ document.querySelector('#stage-info').innerHTML=stageInfo(Number(tab.dataset.stage))
+})
+function page(view,i){
+ if(view==='services'||view==='service'&&!i)return `<section class="wrap inner stack"><p class="tags">Veil Aesthetic Clinic</p><h1>Consultations.</h1><p class="lead">Choose a first visit, a dedicated skin consultation or a return appointment. Visits take place in a private room at the clinic.</p>${list()}${link('schedule','Weekly schedule →')}</section>`
+ if(view==='service')return layout(`<div class="stack">${link('services','← All consultations')}<h1>${i.title}</h1><p class="tags">${slotInfo(i)}</p><p class="lead">${i.story}</p><p>${i.when} · ${i.time}</p><div class="actions">${action('book/'+i.id,'Choose a date')}${link('providers','Meet the providers')}</div></div><div class="editorial">${studio}</div>`)
+ if(view==='schedule')return `<section class="wrap inner stack"><p class="tags">Tuesday to Saturday · Clinic local time</p><h1>Weekly schedule.</h1><p class="lead">See visit times by provider. Select a row for individual dates over the next three weeks.</p>${list('book')}${link('visit','Getting here →')}</section>`
+ if(view==='providers')return layout(`<div class="stack editorial"><h1>Our providers.</h1>${studio}</div><div class="profiles">${items.map(i=>`<article><p class="tags">${i.role}</p><h3>${i.provider}</h3><p>${i.bio}</p><br>${link('service/'+i.id,i.title+' →')}</article>`).join('')}</div>`)
+ if(view==='visit')return layout(`<div class="stack"><p class="tags">Visit Veil</p><h1>By the canal.</h1><h3>22 Wisteria Lane</h3><p>Our fictional clinic is a five-minute walk from Willow Bridge tram stop. Take the towpath to the lilac door opposite the flower stall. The courtyard entrance is step-free.</p><p>Tuesday to Saturday · 10 am - 6 pm<br>Closed Sunday and Monday</p>${action('book','Find an appointment')}</div>${questions}`)
+ return `<section class="hero">
+ <img src="portrait.webp" fetchpriority="high" alt="Beauty portrait lit with blue and violet light">
+ <div class="wrap"><p class="tags">Veil · Aesthetic & skin clinic</p><h1>Skin care,<br><i>in person.</i></h1><p class="lead">Meet our clinicians for a private consultation. Start with a 30-minute introduction at Veil Aesthetic Clinic.</p><div class="actions">${action('service/intro','Your first visit')}${link('providers','Meet the providers')}</div></div><span class="caption">Veil &nbsp; / &nbsp; Aesthetic clinic</span></section>
+ <div class="wrap index between">${items.map((i,n)=>`<a href="#service/${i.id}"><small>0${n+1}</small>${i.title} →</a>`).join('')}</div>
+ <section class="wrap split editorial">${studio}<div class="stack"><p class="tags">At Veil Aesthetic Clinic</p><h2>Meet your<br><i>clinician.</i></h2><p class="lead">Dr. Mae Westley hosts our in-person introductions. She’ll show you the rooms and talk through the clinic’s services with you.</p><p>Each first visit lasts 30 minutes. The appointment is for conversation only, with no procedures or further bookings required.</p>${link('providers','Meet the clinic team →')}</div></section>
+ <section class="steps"><div class="wrap split"><div class="stack"><p class="tags">First visit guide</p><h2>What to expect.</h2>
+ <div class="step-nav" role="group" aria-label="First visit stages">${stages.map((s,n)=>`<button data-stage="${n}" aria-pressed="${n===0}">${s.name}</button>`).join('')}</div>
+ ${action('service/intro','Explore the first visit')}</div><div id="stage-info" aria-live="polite">${stageInfo(0)}</div></div></section>
+ <section class="wrap"><div class="between"><h2>Consultations.</h2>${link('schedule','Weekly schedule →')}</div>${list()}</section>
+ <section class="night"><div class="wrap split"><div class="stack"><p class="tags">Before your visit</p><h2>Visit Veil.</h2><p>22 Wisteria Lane · By the canal<br>Tuesday to Saturday · 10 am - 6 pm</p>${link('visit','Directions and access →')}</div>${questions}</div></section>`
+}
+const main=document.querySelector('main')
+const today=new Date()
+today.setHours(12,0,0,0)
+const dates=Array.from({length:21},(_,i)=>{
+ const d=new Date(today)
+ d.setDate(d.getDate()+i+1)
+ return {key:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),
+         day:d.getDay(),label:d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
+})
+const find=id=>items.find(item=>item.id===id)
+const slots=item=>dates.filter(date=>item.days.includes(date.day))
+const match=(id,key)=>find(id)&&slots(find(id)).find(date=>date.key===key)
+let saved=null
+try{
+ const value=JSON.parse(localStorage.getItem(storageKey))
+ if(value&&match(value.id,value.key))saved={id:value.id,key:value.key}
+}catch{}
+function update(value){
+ saved=value
+ try{if(saved)localStorage.setItem(storageKey,JSON.stringify(value));else localStorage.removeItem(storageKey)}catch{}
+}
+const action=(url,text,style='')=>`<a class="btn ${style}" href="#${url}">${text} →</a>`
+const link=(url,text)=>`<a class="link" href="#${url}">${text}</a>`
+function booking(view,item,date){
+ if(view==='book'&&!item)return bookingIndex()
+ if(view==='book')return layout(`<div class="stack"><p class="tags">${visitType}</p><h1>${item.title}</h1><p class="lead">${slotInfo(item)}</p>${link('book','Choose another '+noun)}</div>
+ <div class="stack"><h3>Choose a date</h3><p>Sample openings for the next three weeks in local time.</p><div class="slots">${slots(item).map(d=>`<a href="#review/${item.id}/${d.key}"><strong>${d.label}</strong><br>${item.time}</a>`).join('')}</div></div>`)
+ if(view==='review'&&(!item||!date))return bookingIndex()
+ if(view!=='review'){
+   if(!saved)return layout(`<div class="stack"><p class="tags">${visitType}</p><h1>${view==='cancelled'?'Booking cancelled.':'No booking yet.'}</h1></div><div class="stack"><p class="lead">This browser has no upcoming sample booking.</p>${action('book','Start a booking')}</div>`)
+   item=find(saved.id)
+   date=match(saved.id,saved.key)
+ }
+ const review=view==='review',cancel=view==='cancel'
+ const heading=review?'Review your booking.':cancel?'Cancel this booking?':view==='confirmed'?'You’re booked.':'Your booking.'
+ const controls=review?`<button class="btn" data-confirm>Confirm demo booking</button>${link('book/'+item.id,'Edit selection')}`:cancel?`<button class="btn" data-remove>Yes, cancel</button>${link('manage','Keep booking')}`:`${action('book/'+item.id,'Change date')}${link('cancel','Cancel booking')}`
+ return layout(`<div class="stack"><p class="tags">${visitType} · Demo</p><h1>${heading}</h1><p class="lead">${review&&saved?'Confirming replaces your existing sample booking. ':''}No payment, messages or real bookings. This demo keeps one selection in this browser.</p>${link('visit','Directions and FAQ')}</div>
+ <div class="receipt stack"><span class="tags">${date.label} · ${item.time}</span><h2>${item.title}</h2><p>${slotInfo(item)}</p><div class="actions">${controls}</div></div>`)
+}
+function route(focus=true){
+ let [view,id,key]=location.hash.slice(1).split('/')
+ if(view==='confirmed'&&!saved){view='manage';history.replaceState(null,'','#manage')}
+ const item=find(id),date=match(id,key)
+ const isBooking=['book','review','confirmed','manage','cancel','cancelled'].includes(view)
+ main.innerHTML=isBooking?booking(view,item,date):page(view,item)
+ const confirm=main.querySelector('[data-confirm]'),cancel=main.querySelector('[data-remove]')
+ if(confirm)confirm.onclick=()=>{update({id:item.id,key:date.key});location.hash='confirmed'}
+ if(cancel)cancel.onclick=()=>{update(null);location.hash='cancelled'}
+ for(const a of document.querySelectorAll('nav a')){
+  if(a.hash==='#'+view)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ document.title=main.querySelector('h1').innerText.replace(/\n/g,' ')+' - '+brand
+ if(focus){main.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+window.addEventListener('hashchange',()=>route())
+route(false)
+</script>
+</html>

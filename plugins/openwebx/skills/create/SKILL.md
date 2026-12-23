@@ -5,17 +5,21 @@ description: >
   md/txt/html/json/csv) into a premium interactive 3D web experience (Three.js, shaders, scroll-driven
   story, interactions on the objects themselves, optional sound, SEO-complete) in any theme the user names.
   The user gives only a theme and a content path; the AI picks the strongest concept, directs, builds and
-  browser-QAs the site without questions. Pop-up art-direction questions only when the user asks.
+  browser-QAs the site. Start with a concept interview, using existing decisions first.
+  Use the full design tree for missing decisions, also on an existing site.
   Use when the user asks for a showcase, creative web experience, 3D/WebGL site, immersive landing page or
   "เว็บสไตล์ <theme>" / "ทำ showcase ธีม X จากไฟล์/โฟลเดอร์นี้", or to refine a site in ./openwebx-out/.
-argument-hint: "<theme> <content file or folder> [--ask]"
+  For a store, booking flow or dashboard with an optional 3D view, use web-studio as lead.
+argument-hint: "<theme> <content file or folder> [--ask | --deep] | openwebx-out/<slug> --deep"
 ---
 
 # openwebx: create
 
-Two inputs: **theme** and **content**. The plugin decides everything else and
-builds straight away. The user can ask to be consulted: `--ask`, "ask me
-first", or `/openwebx:grill-me`. Then steps 3 and 4 run as questions.
+If invoked for one component of a Web Studio site, keep the scene inside its agreed
+mount point. Supply a still or semantic fallback. Leave routes, forms and saved state
+to the host application.
+
+Use the [shared concept interview](../web-studio/references/concept.md) and [SEO checklist](../web-studio/references/seo.md). For a missing brief default to the complete design tree. Treat --ask and --deep as explicit invitations to consult. Respect previously resolved decisions. If an owner provides only a business idea, route the brief to Web Studio before requesting a source file.
 
 `<skill>` below means this skill's base directory, which the host prints when
 the skill loads. Scripts need Python 3.9+ (standard library only). Node is
@@ -43,23 +47,26 @@ sections, word counts, FAQ, images) is the fact base for every later step.
 ## 2. Direct
 Launch the **openwebx-director** agent (`subagent_type: openwebx:openwebx-director`)
 with the theme, the work folder path and the skill path, and:
-- `mode: auto` (default). It reads `content.json` and the references, writes
+- `mode: auto` only for a complete brief or delegated choices. It reads `content.json` and the references, writes
   `proposal.md`, takes its own top-ranked concept, palette and intensity,
   writes `brief.json` + `brief.md`, and validates them with a dry scaffold.
-- `mode: propose` only when the user asked to be consulted. It returns the
+- `mode: propose` whenever decisions remain open. It returns the
   round-1 question JSON (see `references/grilling-protocol.md`).
 If agents are unavailable (e.g. Codex), do this step inline following
 `agents/openwebx-director.md` at the plugin root.
 
 Show the user the brief headline in ≤ 6 lines: concept, where and when it
 happens, palette, type, chapter count and the signature moment. Then carry on
-to step 5 without waiting, unless they asked to be consulted.
+to step 5 only when all decisions are settled. Otherwise continue with step 3.
 
-## 3. Consult (only when asked)
+## 3. Consult on open decisions
 Ask round 1 with `AskUserQuestion`, using the director's questions verbatim:
 Concept · Palette · Intensity (+ one optional). Ask round 2 only on the
 triggers listed in the protocol. Between rounds, summarise what is decided in
 1–2 sentences. Never ask for facts.
+
+By default when there is no brief, or with `--deep`, step 3 walks the whole design tree instead of stopping after
+round 1 or 2: see **Deep mode** below.
 
 ## 4. Direct: finalise (only after step 3)
 Resume the director (SendMessage to the same agent, or a new run with
@@ -146,6 +153,22 @@ The user describes changes in plain words. Route them:
 - Always finish with `qa.py`, plus a short critic pass on the affected
   chapters.
 
+## Deep mode (`--deep`)
+The user wants to be grilled on the art direction. Run the deep mode of
+`references/grilling-protocol.md`. When the host has a global `grilling`
+skill, it is the engine (design tree, frontier rounds, recommended option
+first); the protocol adds the openwebx specifics.
+- **New site** (theme + content given): run steps 0–2 with the director in
+  `mode: propose`, then grill in deep mode instead of the standard rounds.
+  Continue from step 4 when the frontier is empty.
+- **Existing site** (`openwebx-out/<slug> --deep`): load
+  `_openwebx/brief.json` and `brief.md`, then grill only the branches the
+  user wants to revisit. Apply the results as a brief-level refine (edit the
+  brief, `scaffold.py --site`); scene-level changes go to the builder.
+- Facts come from `content.json` and the files, never from questions. Stop
+  only when every branch in the deep-mode list is settled, then write
+  `brief.json` / `brief.md` exactly as agreed and show the summary.
+
 ## Non-negotiables
 - Content stays verbatim, complete and in order. Scaffold and QA enforce it.
 - Themes are **inspired-by**: no franchise names, marks, fonts or quotes in
@@ -157,7 +180,7 @@ The user describes changes in plain words. Route them:
 ## References (load only what the step needs)
 | File | Used by |
 |---|---|
-| `references/grilling-protocol.md` | main session and director, only when the user asks to be consulted |
+| `references/grilling-protocol.md` | main session and director, for all open decisions |
 | `references/forms.md` | director |
 | `references/theme-translation.md` | director |
 | `references/content-mapping.md` | director |
