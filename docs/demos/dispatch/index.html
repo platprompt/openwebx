@@ -11,6 +11,7 @@
 <meta property="og:description" content="Follow transit reports by line and build a personalized briefing.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/dispatch.webp">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="night.webp">
 <style>
 *{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;padding:0;background:none}button:disabled{cursor:default;opacity:.45}img,svg{display:block;width:100%}main{min-height:74vh}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cd5222;outline-offset:4px}
 .wrap{width:min(90%,1350px);margin:auto}.line,nav,header,footer,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.line,header,footer{justify-content:space-between}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.pad{padding:clamp(38px,6vw,92px) 0}
@@ -56,7 +57,7 @@ header{border-bottom:5px solid;padding:26px 0}
 .headline h1{font-size:clamp(49px,5.3vw,86px);letter-spacing:-.065em}
 .alert{background:#ffe353;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .alert a{margin-left:auto;font-weight:700}
-.banner{padding:11px 0;border-bottom:1px solid var(--ink)}
+.banner{display:flex;padding:11px 0;border-bottom:1px solid var(--ink)}
 .by{color:#475c6c}.k{letter-spacing:.07em}
 .grid h3{font-size:clamp(25px,2.1vw,32px);font-weight:bold}
 .reading{max-width:900px}.reading h1{font-size:clamp(44px,5.8vw,89px)}
@@ -67,10 +68,21 @@ header{border-bottom:5px solid;padding:26px 0}
 .panel .line{padding:18px 0;border-bottom:1px solid var(--line)}
 @media(max-width:730px){.headline{grid-template-columns:1fr;padding:22px 0;gap:22px}.headline h1{font-size:clamp(44px,10vw,66px)}.brand{font-size:48px}.alert{gap:8px;font-size:14px}.banner{font-size:11px;gap:8px}.headline .lead{margin:12px 0 18px}.alert a{margin-left:0}.copy{font-size:19px}nav{font-size:13px}}
 
+
+:root{--ink:#0b2236;--button:#084597;--bg:#fcfbf8}
+.brand{letter-spacing:-.08em}.brand b{width:.78em;height:.9em;display:block;background:repeating-linear-gradient(0deg,#084597 0 18%,transparent 18% 32%);transform:skew(-11deg);margin:0 .1em}
+header{padding:24px 0 22px;border-bottom:4px solid}nav{font-weight:bold}.headline{grid-template-columns:1.43fr 1fr;gap:3.4vw;padding:32px 0}
+.headline h1,.reading h1{font:600 clamp(50px,5.15vw,85px)/.97 Georgia,serif;letter-spacing:-.055em}
+.headline .lead{line-height:1.45;font-size:clamp(17px,1.32vw,21px);margin:21px 0 16px}.dateline{font:600 12px/1.4 Arial;text-transform:uppercase;letter-spacing:.09em;margin:0 0 26px;color:#466171}
+.headline figure{height:clamp(425px,35vw,579px)}figure img{height:100%;width:100%;object-fit:cover}.headline img{object-position:50% 55%}.reading figure{aspect-ratio:1.6}
+.headline .k{border-top:3px solid #004ea6;padding-top:10px;display:inline-block;color:#004ea6}.headline .btn{padding-inline:24px}
+.grid figure{aspect-ratio:1.55}.grid img{transition:transform .5s ease}.grid a:hover img{transform:scale(1.045)}.morning .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid h3{font:600 clamp(26px,2.4vw,41px)/1.08 Georgia,serif;letter-spacing:-.035em}.alert{border-left:0;background:#f3d956}
+@media(max-width:730px){header{padding:15px 0 11px;gap:12px}.brand{font-size:44px}.headline figure{height:clamp(212px,61vw,390px)}.headline{grid-template-columns:1fr;gap:21px;padding:19px 0 23px}.headline h1,.reading h1{font-size:clamp(42px,11.7vw,65px)}.headline .lead{font-size:16px;margin:13px 0}.headline .k{padding-top:7px;font-size:11px}.dateline{margin-bottom:15px;font-size:11px}.headline .btn{padding:10px 18px;min-height:44px}.morning .grid{grid-template-columns:1fr}.banner{font-size:10px}.headline .k+h1{margin-top:11px}.alert{padding:13px;font-size:13px}}
+
 </style>
-<header class="wrap"><a href="#home" class="brand"><b>≡</b> Dispatch</a><nav><a href="#archive">News</a><a href="#about">My lines</a><a href="#saved">Saved</a></nav></header>
+<header class="wrap"><a href="#home" class="brand"><b aria-hidden="true"></b>Dispatch</a><nav><a href="#archive">News</a><a href="#about">My lines</a><a href="#saved">Saved</a></nav></header>
 <main></main>
-<footer class="wrap"><a href="#home">Dispatch</a><span>Fictional demo · Saved on this device</span><a href="../../">OpenWebX gallery →</a></footer>
+<footer class="wrap"><a href="CREDITS.md">Photography</a><a href="#home">Dispatch</a><span>Fictional demo · Saved on this device</span><a href="../../">OpenWebX gallery →</a></footer>
 <script>
 const main=document.querySelector('main');
 const project='Dispatch';
@@ -122,47 +134,29 @@ const stories=[
  'The same signs are due at Park and North End next month. Printed station maps are available at the ticket counter.']]
 ].map(([title,line,date,by,deck,text],i)=>({i,title,line,section:lines[line],date,by,deck,text}));
 const tag=i=>`<span class="tag" style="--badge:${colors[i]}"><b>${lines[i][0]}</b>${lines[i]} Line</span>`;
+
+const filePhotos=[
+ ['night','A commuter train crosses the city after dark'],
+ ['metro','A station entrance and its canopy'],
+ ['tracks','A train crossing an elevated bridge'],
+ ['cycles','A bicycle parked beside a building'],
+ ['morning','A silver train waiting beside the platform'],
+ ['signs','Platform numbers and route signage over the tracks']
+];
 function art(p){
- const color=colors[p.line],night=p.i===0,sky=night?'#172953':['#8cd3f3','#ffccb1','#c1dcd6'][p.line];
- return `<figure><svg role="img" aria-label="${['Train crossing the river at night','Market Hall sign and platform','Replacement shuttle bus','Bicycle by the water','Blue sky over a morning train','New platform sign at Orchard'][p.i]} on the ${p.section} Line" viewBox="0 0 720 490">
- <rect width="720" height="490" fill="${sky}"/>
- <circle cx="${night?480:148+p.i*56}" cy="127" r="82" fill="#ffe377"/>
- ${repeat(18,j=>`<g transform="translate(${j*43-14} ${110+60*Math.sin(j*3.5+p.i)})"><rect width="40" height="280" fill="${night?'#294375':'#6692ac'}"/>${repeat(10,k=>`<path d="M6 ${k*17+9}h27" stroke="${k%3?'#fff6ac':'#85b1c7'}" stroke-width="5" stroke-dasharray="6 4"/>`)}</g>`)}
- <path d="M0 288H720V490H0Z" fill="#1e7299"/>${repeat(32,j=>`<path d="M${Math.sin(j*2.3)*334+350} ${325+5*j}h${16+j*2}" stroke="${j%2?'#87c3ca':'#eeb269'}" stroke-width="3"/>`)}
- ${p.i===1||p.i===5?`<g><path d="M0 290H720V490H0Z" fill="#efe3c8"/>
- <path d="M12 173H708V216H12Z" fill="${color}"/><path d="M90 216V433M630 216V433" stroke="#1e3447" stroke-width="19"/>
- <rect x="149" y="239" width="422" height="125" fill="#112c45"/>
- <text x="180" y="308" font-size="40" font-weight="bold" fill="white">${p.i===1?'Market Hall':'Orchard'}</text><path d="M458 299h78l-24-24m24 24-24 24" fill="none" stroke="#ffc948" stroke-width="8"/>
- ${repeat(4,k=>`<path d="M${120-k*16} ${385+k*27}H${600+k*16}" stroke="#ab9e88" stroke-width="15"/>`)}</g>`:
- p.i===2?`<g transform="translate(68 170)"><rect x="-68" y="131" width="720" height="250" fill="#25344b"/>
- <rect x="0" y="0" width="584" height="211" rx="30" fill="${color}"/><rect x="23" y="20" width="532" height="32" rx="5" fill="#173149"/>
- <text x="293" y="45" font-size="22" fill="#ffdf56" font-weight="bold" text-anchor="middle">SHUTTLE / ORCHARD</text>
- ${repeat(6,i=>`<rect x="${23+i*90}" y="65" width="81" height="75" rx="5" fill="#b9e8f5"/>`)}
- <path d="M0 156H584" stroke="#ffe455" stroke-width="12"/><circle cx="96" cy="207" r="36" fill="#111d30" stroke="#fafafa" stroke-width="7"/><circle cx="478" cy="207" r="36" fill="#111d30" stroke="#fafafa" stroke-width="7"/>
- <path d="M-70 282H650" stroke="white" stroke-dasharray="85 54" stroke-width="8"/></g>`:
- p.i===3?`<g stroke="#152c3e" stroke-width="15"><rect x="0" y="351" width="720" height="180" fill="#d9e3e8" stroke="none"/>
- <circle cx="178" cy="317" r="110" fill="none"/><circle cx="541" cy="317" r="110" fill="none"/>
- <path d="M541 317 436 104H488M178 317 293 178H241 293L353 317H178M353 317 470 181H293" stroke="#ffdd46" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
- <path d="M225 176h95M430 104H515" stroke-linecap="round"/></g>`:
- `<g transform="translate(${p.i%2?720:0} 0) scale(${p.i%2?-1:1} 1) rotate(-7 360 260)">
- <path d="M-30 345H745M90 345V550M510 345V550" stroke="#132945" stroke-width="38"/>
- <path d="M-30 329H745" stroke="#9cb5cd" stroke-width="9"/>
- <path d="M-46 198H506Q550 198 575 230L628 293Q642 318 593 318H-46Z" fill="#fbf7e9"/>
- <path d="M-46 205H501Q541 205 561 229L318 229H-46ZM-46 289H623L632 305H-46Z" fill="${color}"/>
- ${repeat(7,j=>`<rect x="${j*80-54}" y="237" width="66" height="40" rx="6" fill="#112b43"/><path d="M${j*80-31} 241v32" stroke="#91ccde" stroke-width="3"/>`)}
- <path d="M528 237H580L612 277H544Z" fill="#112b43"/><path d="M599 284h19" stroke="#fee057" stroke-width="6"/>
- </g>`}<rect x="29" y="24" width="92" height="26" fill="${color}"/><text x="75" y="42" text-anchor="middle" fill="white" font-size="13" font-weight="bold">LINE ${p.section[0]}</text>
- </svg></figure>`;
+ const [src,alt]=filePhotos[p.i];
+ return '<figure><img src="'+src+'.webp" alt="'+alt+'"></figure>'
 }
+
 function list(items){return '<div class="grid">'+items.map(p=>`<a href="#story/${p.i}">${art(p)}<span class="k">${p.section} Line / ${p.date} ${state.picks.includes(p.i)?'· Read':''}</span><h3>${p.title}</h3><p>${p.deck}</p></a>`).join('')+'</div>'}
 function home(){
  const p=stories[0];
  return `<section class="wrap"><div class="line k banner"><span>Metro desk / Fictional city</span><span>Edition · May 12, 2027</span></div>
- <div class="headline">${art(p)}<article><span class="k">Blue Line / Evening edition</span><h1>${p.title}</h1><p class="lead">${p.deck}</p>${link('Read the report','story/0')}</article></div>
+ <div class="headline">${art(p)}<article><span class="k">Blue Line / Evening edition</span><h1>${p.title}</h1><p class="lead">${p.deck}</p><p class="dateline">By ${p.by} &nbsp; / &nbsp; ${p.date}</p>${link('Read the report','story/0')}</article></div>
  <div class="alert"><strong>Weekend works</strong> Green Line shuttles from Park to Orchard <a href="#story/2">See the changes →</a></div>
  <section class="pad"><div class="line"><h2>Latest reports</h2><a class="under" href="#archive">All news →</a></div>${list(stories.slice(1,4))}</section></section>
  <section class="band"><div class="wrap split pad"><h2>Follow your commute.</h2><div><p class="lead">Choose the lines you ride and keep a personal briefing in this browser.</p>${link('Choose lines','about')}</div></div></section>
- <section class="wrap pad"><h2>Morning edition</h2>${list(stories.slice(4))}</section>`
+ <section class="wrap pad morning"><h2>Morning edition</h2>${list(stories.slice(4))}</section>`
 }
 function about(){
  state.lines??=[];

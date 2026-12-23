@@ -29,13 +29,13 @@ details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}
 :root{--bg:#fff;--ink:#171635;--action:#ffcc39;--fg:#191630;--rule:#c7c8d5}header{border-bottom:1px solid #eee}
 .logo{font-size:30px;font-weight:900;letter-spacing:-.07em}.logo b{display:inline-block;transform:skew(-18deg);margin-right:9px;color:#553ae2}
 .btn,input,select{border-radius:9px}.hero{background:#3928b2;color:white;overflow:hidden}.hero h1{font-size:clamp(55px,6vw,96px);letter-spacing:-.07em}.hero .label{color:#ffe278}
-.hero svg{width:112%;margin-left:-3%}.track{display:flex;gap:8px;padding:7px;background:white;border-radius:14px;max-width:590px}.track input[type=text]{margin:0;flex:1;border:none}
+.track{display:flex;gap:8px;padding:7px;background:white;border-radius:14px;max-width:590px}.track input[type=text]{margin:0;flex:1;border:none}
 .chip{padding:8px 14px;border-radius:20px;border:1px solid #ffffff96;font-size:14px}.chip:hover{background:white;color:var(--ink)}
 .soft{background:#f2f0ff}.box{border:1px solid var(--rule);border-radius:18px;padding:clamp(19px,3vw,48px)}
 .line{border-bottom:1px solid var(--rule);padding:17px 0}.line span{color:#4430c9;font-weight:bold}.line:last-of-type{border:none}
 .steps{list-style:none;padding:0}.steps li{padding:13px 0;color:#686780}.steps li:before{content:"○";margin-right:12px}.steps .done{color:#291e83}.steps .done:before{content:"●";color:#553ae2}
 .photo{aspect-ratio:1.27;border-radius:22px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:840px){.hero svg{max-height:300px;width:100%;margin:0}.logo{font-size:24px}.track .btn{padding-inline:13px}.chip{font-size:13px;padding:8px 11px}.fields{grid-template-columns:1fr}}
+@media(max-width:840px){.logo{font-size:24px}.track .btn{padding-inline:13px}.chip{font-size:13px;padding:8px 11px}.fields{grid-template-columns:1fr}}
 
 
 .progress-map{display:block;width:100%;height:auto;margin-top:12px}
@@ -44,6 +44,11 @@ details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}
  .progress-map .truck{transition:transform .65s cubic-bezier(.17,.72,.32,1)}
  .progress-map .trail{transition:stroke-dasharray .65s}
 }
+
+:root{--ink:#171635;--action:#ffcf35}.logo b{font-size:.9em;letter-spacing:-.12em;color:#4523ba;transform:skew(-18deg)}nav{gap:36px}header .wrap{padding-block:17px}.hero{background:#241462}.road{background:#28156a;color:white;min-height:clamp(520px,44vw,730px);position:relative;overflow:hidden;display:grid;align-items:center}.road img{position:absolute;inset:0 0 0 auto;width:57%;height:100%;object-position:47% 64%;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}.road .wrap{position:relative}.road .lead{max-width:34ch}.road h1{font-size:clamp(57px,6.4vw,110px);line-height:.99;letter-spacing:-.06em}.road h1 span{color:var(--action)}.road .label{font:600 12px Arial;letter-spacing:.12em}.road .label:before{content:'';display:inline-block;width:36px;height:3px;vertical-align:middle;background:var(--action);margin-right:12px}.road .actions{gap:26px;margin-top:30px}.road .btn{padding-inline:25px}.bar{padding:32px 0;border-bottom:1px solid var(--rule);background:#f3f2fb}.bar .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:3vw;align-items:center}.bar .track{max-width:none;border:1px solid #c8c4d8}.bar .actions{gap:7px}.bar .chip{border-color:#9b96b8;padding:7px 10px}.bar .chip:hover{background:#251460;color:white}.bar h2{font-size:clamp(26px,2.55vw,42px)}.bar .label{font:600 11px Arial;margin-bottom:7px}.bar input{width:100px}
+@media(max-width:1050px){.bar .wrap{grid-template-columns:auto 1fr}.bar .wrap>div{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}.bar .label{margin:0}.road .lead{max-width:27ch}}
+@media(max-width:840px){nav{gap:11px}.road{display:flex;flex-direction:column-reverse;padding:0}.road .wrap{padding:36px 0 22px}.road img{position:static;width:100%;height:clamp(205px,50vw,340px);clip-path:polygon(0 16%,100% 0,100% 100%,0 100%);object-position:center 68%}.road h1{margin-top:15px;font-size:clamp(48px,12vw,75px)}.road .lead{max-width:37ch;margin-top:15px}.road .actions{margin-top:20px}.bar .wrap{display:block}.bar .track{margin-block:16px}.bar .wrap>div{gap:10px}.bar{padding:24px 0}.road .actions{gap:20px}.bar .chip{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.road img{animation:drive 1.5s ease-out}@keyframes drive{from{object-position:40% 64%}}}
 </style>
 <header><div class="wrap"><a href="#home" class="logo"><b>///</b>Waypoint</a><nav><a href="#track">Track</a><a href="#services">Services</a><a href="#saved">Shipments</a></nav><a href="#quote" class="btn">Get a rate →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Waypoint - Parcel tracking and shipping rates</h1><p>Track a sample shipment through a delivery timeline or compare parcel rates and save a local shipment in Waypoint.</p><a class="link" href="../../prompts/waypoint.txt">Read the prompt</a></section></main>
@@ -87,16 +92,6 @@ const samples={'WP2048':{from:0,to:2,step:2,tier:1},'WP8031':{from:3,to:1,step:3
 const amount=(d,i=d.tier)=>Math.round((6+Math.abs(d.from-d.to)*3.25+Math.ceil(d.kg*2)*.95)*services[i][1]*100)/100
 const badges=()=>'<div class="actions">'+Object.keys(samples).map(id=>'<a class="chip" href="#track/'+id+'">'+id+'</a>').join('')+'</div>'
 const field='<form class="track" id="find"><input type="text" required aria-label="Tracking code" maxlength="12" placeholder="Tracking code" autocomplete="off"><button class="btn">Track →</button></form>'
-const graphic=`<svg viewBox="0 0 590 485" role="img" aria-label="Illustration of a parcel following a dotted route between two hubs">
-<defs><pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#a297ff" opacity=".66"/></pattern></defs>
-<rect width="590" height="485" fill="url(#dots)"/>
-<path d="M89 294C-37 164 141 22 292 67S611 87 526 257Q455 414 202 421Q98 420 89 294" fill="none" stroke="#e9e6ff" stroke-width="3" stroke-dasharray="7 10"/>
-<path d="M130 358 347 294 516 357 293 455Z" fill="#271886"/>
-<path d="m136 165 165-70 172 69-171 75Z" fill="#ffeb9d"/><path d="m136 165 166 74v177l-166-74Z" fill="#f7ad2c"/><path d="m302 239 171-75v175l-171 77Z" fill="#ffcf44"/>
-<path d="m203 136 160 77 41-19-164-73Z" fill="#fff8d9"/><path d="m363 213 41-19v54l-41 18Z" fill="white"/>
-<g transform="matrix(1 .44 0 1 163 213)"><rect width="101" height="65" rx="4" fill="white"/><path d="M12 13h40M12 22h65M12 34v17m7-17v17m4-17v17m8-17v17m6-17v17m3-17v17m6-17v17m7-17v17m4-17v17m6-17v17m7-17v17m4-17v17" fill="none" stroke="#201942" stroke-width="2.6"/></g>
-<path d="M336 326l48-21m-48 33 30-13" stroke="#2e226c" stroke-width="6"/>
-<g transform="translate(488 93)"><path d="M0 58Q-47 11-47-10a47 47 0 1 1 94 0Q47 11 0 58" fill="#8bf0cf"/><circle cy="-10" r="18" fill="#241861"/></g><circle cx="94" cy="313" r="14" fill="#86efc5" stroke="white" stroke-width="5"/></svg>`
 const serviceList=()=>services.map(([name,,days,desc],n)=>`<a class="row line" href="#service/${n}"><h3>${name}</h3><span>${days} →</span></a>`).join('')
 const help=`<div><details open><summary>Which codes can I try?</summary><p>WP2048 is in transit. WP8031 is delivered. WP1072 is awaiting pickup. A saved estimate creates WP9000. Open its timeline and choose Next sample checkpoint to simulate progress.</p></details>
 <details><summary>What is included in the estimate?</summary><p>The base route rate, each started half kilogram and the service multiplier. All figures are fictional USD. No address or payment is needed.</p></details>
@@ -116,7 +111,8 @@ function page(view,id){
  }
  if(view==='remove'&&shipment)return '<section class="wrap stack"><h1>Delete WP9000?</h1><button id="remove" class="btn">Delete shipment</button> '+link('saved','Keep it')+'</section>'
  if(view==='help')return '<section class="wrap split"><h1>Shipping FAQ</h1>'+help+'</section>'
- return `<section class="hero"><div class="wrap split"><div class="stack"><p class="label">Waypoint / Parcel network</p><h1>Where’s my parcel?</h1><p class="lead">Follow your shipment from pickup to delivery. Try one of the sample codes below.</p>${field}${badges()}</div>${graphic}</div></section>
+ return `<section class="road"><img src="linehaul.webp" alt="Truck on a rural highway at sunset"><div class="wrap stack"><p class="label">Parcel delivery network</p><h1>Your parcel,<br><span>on its way.</span></h1><p class="lead">From a next-day deadline to a flexible delivery window, find the right rate for your shipment.</p><div class="actions">${button('quote','Get a rate')}${link('track','Track a parcel')}</div></div></section>
+ <section class="bar"><div class="wrap"><h2>Track a parcel</h2>${field}<div><p class="label">Try a sample</p>${badges()}</div></div></section>
  <section class="wrap split"><div class="stack"><h2>Choose your speed.</h2><p>Compare three delivery windows for one parcel, up to 30 kg.</p>${button('quote','Get a rate')}</div><div>${serviceList()}</div></section>
  <section class="soft"><div class="wrap split"><img class="photo" src="warehouse.webp" alt="Parcel sorting warehouse"><div class="stack"><h2>Inside the network.</h2>${help}</div></div></section>`
 }

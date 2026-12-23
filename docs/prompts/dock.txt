@@ -1,1 +1,3 @@
 Design Dock, a local sprint board for a small studio. Give it a paper grey workspace, print-inspired art on selected cards and three clearly named columns. Show completed versus total work. Add a task, move it through statuses with keyboard-accessible controls, archive and restore it, and recover changes on reload. Handle empty columns and keep long titles inside cards. Present a single column on phones and clearly mark local storage.
+
+Use a unique, locally credited editorial photograph that shows the tools of the design studio. Keep the primary task visible and usable at phone width.
