@@ -35,7 +35,10 @@ h1,h2,h3{font-weight:550;line-height:1.02;letter-spacing:-.065em}h1{font-size:cl
 @media(max-width:425px){nav{gap:7px;font-size:12px}nav a:last-child{padding:7px 11px}.chips{justify-content:space-between;gap:3px}.chips button{font-size:11px;padding-inline:8px}.controls button{padding-inline:11px}.intro h1{font-size:clamp(35px,10.3vw,46px)}}
 @media(prefers-reduced-motion:no-preference){.controls button,.btn,.chips button,.option button{transition:background-color .2s,color .2s}.statusline i.on{animation:fill .32s both;transform-origin:left}@keyframes fill{from{transform:scaleX(.25)}}}
 </style>
-</head>
+<style>
+.optics{display:grid;grid-template-columns:45fr 55fr;align-items:center;background:#e7ebf2}.optics .intro{padding:44px 8% 44px 12%}.optics img{width:100%;height:clamp(540px,51vw,830px);object-fit:cover;object-position:50% 55%}.optics .lead{max-width:26ch}.optics .intro h1{font-size:clamp(70px,9vw,150px)}
+@media(max-width:800px){.optics{display:flex;flex-direction:column;align-items:stretch}.optics .intro{display:block;padding:30px 5%}.optics img{height:85vw}.optics .intro h1{font-size:20vw}.optics .lead{max-width:34ch}}
+</style></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 31 9v14l-15 9L1 23V9Z" fill="#131b2a"/><path d="m16 0 15 9-15 8L1 9Z" fill="#5883ff"/><path d="M16 17 31 9v14l-15 9Z" fill="#1a48d4"/></svg>Facet</a><nav aria-label="Main"><a href="#home">Overview</a><a href="#specs">Specs</a><a href="#compare">Compare</a><a href="#orders">Orders</a><a href="#configure">Configure</a></nav></div></header>
 <main id="app"><h1>Facet</h1><p>Separate and reassemble a fictional phone in an interactive 3D viewer. Compare models, configure a finish and try the demo checkout.</p><noscript>Enable JavaScript to explore this local demo.</noscript></main>
@@ -309,8 +312,10 @@ const total=o=>cost(o)+(o.method===1?12:0);
 const complete=o=>valid(o)&&[0,1].includes(o.method)&&[0,1].includes(o.place)&&[0,1,2].includes(o.time);
 if(!valid(state.config))state.config={model:0,finish:0,size:0};
 state.orders=Array.isArray(state.orders)?state.orders.filter(o=>complete(o)&&/^FC[0-9]+$/.test(o.id)&&[0,1,2].includes(o.stage)):[];
-const home=()=>`<section class="hero"><div class="wrap stage">
- <div class="intro"><p class="tag">Product study / 01</p><h1>Facet <span>01.</span></h1><p class="lead">Five layers, one phone. Separate the parts and turn the assembly to see how they fit.</p><div class="actions">${link('configure','Build yours →')}${link('compare','Compare','text')}</div></div>
+const home=()=>`<section class="hero"><div class="optics">
+ <div class="intro"><p class="tag">Product study / 01</p><h1>Facet <span>01.</span></h1><p class="lead">From the lens to the logic board. Discover five layers of a pocket camera.</p><div class="actions">${link('configure','Build yours →')}${link('compare','Compare','text')}</div></div>
+ <img src="reference.webp" alt="Close study of a blue phone camera array"></div>
+ <div class="wrap stage"><div><p class="tag">01 / Assembly study</p><h2>Five layers.</h2><p class="lead">Separate the parts and turn the assembly to see how they fit.</p></div>
  <canvas id="phone" tabindex="0" aria-label="Interactive three-dimensional phone assembly. Drag or use arrow keys to rotate. Press space to play or pause."></canvas>
  <div class="caption"><span>Drag to rotate · Arrow keys to turn</span><button id="reset">Reset view</button></div>
  <div class="deck"><div class="controls"><button id="play">Play sequence</button><button id="back">Assemble</button><button id="explode">Explode</button></div>
@@ -417,5 +422,5 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
-</body>
+<aside style="font:12px/1.6 system-ui;padding:14px 5%;background:#121514;color:#eee">Reference photography · <a style="color:inherit;text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Back_camera_of_iPhone_15_Pro.jpg">Kyu3</a> · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · WebP, responsive crop. Product designs are illustrative.</aside></body>
 </html>
