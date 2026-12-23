@@ -27,7 +27,7 @@ optional and enables JS syntax checks.
 
 ## 0. Inputs
 - Take the theme and content path from the arguments or the conversation.
-- If either is missing, ask once with `AskUserQuestion`:
+- If either is missing, ask using the host question picker or chat:
   - **Theme:** offer 3 themes that suit the content (the host adds "Other"
     for free text).
   - **Content:** offer up to 4 likely paths found with Glob in the working
@@ -60,7 +60,7 @@ happens, palette, type, chapter count and the signature moment. Then carry on
 to step 5 only when all decisions are settled. Otherwise continue with step 3.
 
 ## 3. Consult on open decisions
-Ask round 1 with `AskUserQuestion`, using the director's questions verbatim:
+Use the host question picker if available, otherwise ask in chat. Adapt the director's questions to the owner's language:
 Concept · Palette · Intensity (+ one optional). Ask round 2 only on the
 triggers listed in the protocol. Between rounds, summarise what is decided in
 1–2 sentences. Never ask for facts.

@@ -66,8 +66,8 @@ Otherwise, stop. Tell the user in one line what will be built and start. A
 blocking confirmation round is not needed, because the brief is shown and
 the user can redirect at any time.
 
-## Deep mode (`/openwebx:grill-me`)
-The user explicitly wants to be grilled. Walk the whole design tree
+## Deep mode (`/openwebx:create --deep`)
+For an incomplete concept or an explicit request, walk the whole design tree
 frontier by frontier until it is empty:
 concept → form → held object and verb → first frame → palette → typography
 (Latin + script pairing) → chapter plan (grouping, reading model, compositions, interludes) →
