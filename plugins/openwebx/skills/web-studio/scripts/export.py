@@ -11,6 +11,40 @@ import re
 from zipfile import ZipFile, ZIP_DEFLATED
 
 
+CMS_TARGETS = {
+    "wordpress-theme": "WordPress classic theme | Split templates and theme assets. Preview wordpress/openwebx-page.zip only on an isolated test site.",
+    "wordpress-page": "WordPress page | Start from wordpress/page-openwebx.php in a classic child theme. Preserve the parent theme.",
+    "gutenberg": "Gutenberg | Rebuild with native blocks or patterns. wordpress/custom-html.txt is a single block.",
+    "elementor": "Elementor | Build containers and editable widgets. elementor/page.json and elementor/html-widget.html each produce one HTML widget.",
+    "avada": "Avada Fusion | Recreate containers, columns and elements. avada/fusion-code-block.html is for a Code Block.",
+    "divi": "Divi | Map rows and modules. Use embed/fragment.html only for a Code module.",
+    "woocommerce": "WooCommerce | Map products, variants, stock and cart to native store records and blocks. Test checkout in sandbox mode only.",
+    "shopify": "Shopify | Extend shopify/sections/openwebx.liquid with editable settings, blocks and store bindings in a duplicate theme.",
+    "webflow": "Webflow | Map CMS collections and components. For embedding check webflow/code-embed.html or webflow/SPLIT-REQUIRED.txt.",
+    "wix": "Wix Studio | Map collections and dynamic pages. Use the HTML embed or hosted URL only for a single view.",
+    "squarespace": "Squarespace | Map sections and blocks. Confirm plan permissions before using a Code block.",
+    "framer": "Framer | Map components and CMS collections. Check responsive breakpoints for Embed.",
+    "ghost": "Ghost | Map theme templates and post fields. Use HTML cards only for web embeds.",
+    "drupal": "Drupal | Map content types, fields and templates. Preserve text format restrictions.",
+    "joomla": "Joomla | Map articles, categories and menus. Iframe Wrapper requires an approved hosted URL.",
+    "adobe-commerce": "Adobe Commerce | Map catalog records and Page Builder content. Verify checkout only with test data.",
+}
+
+
+def integration_prompt(cms, native, whole_site):
+    text = (Path(__file__).resolve().parents[1] / "references/cms-integration.md").read_text(encoding="utf-8")
+    if not cms and not native:
+        return text
+    if cms is not None and cms not in CMS_TARGETS:
+        raise ValueError("unknown CMS target")
+    target = CMS_TARGETS.get(cms, "Ask the owner to select the CMS before implementation.")
+    level = ("Native fields required. Deliver editable templates." if native else
+             "Confirm the editing level only if the owner has not specified it.")
+    source = "site/ and cms/pages.json" if whole_site else "index.html and embed/fragment.html"
+    start, end = text.index("## Destination"), text.index("## Inspect")
+    return text[:start] + f"## Destination\n\n{target}\n\n{level}\n\nSource files: {source}\n\n" + text[end:]
+
+
 class Fragment(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in ("html", "head", "body", "base", "link", "script", "style", "iframe", "object", "embed"):
@@ -44,7 +78,7 @@ WP_END = """
 """
 
 
-def export(src, dest, title, lang):
+def export(src, dest, title, lang, *, cms=None, native=False):
     if dest.exists():
         raise ValueError("choose a new output directory")
     if not title.strip() or not re.fullmatch(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*", lang):
@@ -69,7 +103,7 @@ def export(src, dest, title, lang):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{html.escape(title)}</title><style>body{{margin:0}}</style></head>'
             f'<body>{fragment}</body></html>\n')
-    package(dest, title, fragment, page)
+    package(dest, title, fragment, page, cms=cms, native=native)
 
 
 class PageMap(HTMLParser):
@@ -118,7 +152,7 @@ def migration_map(assets, base):
     return json.dumps(pages, indent=2, ensure_ascii=False) + "\n"
 
 
-def export_site(src, dest, title, lang, site_url):
+def export_site(src, dest, title, lang, site_url, *, cms=None, native=False):
     """Package a reviewed public static tree and a separately hosted CMS view."""
     if dest.exists() or dest.resolve() == src.resolve() or src.resolve() in dest.resolve().parents:
         raise ValueError("choose a new destination outside the public folder")
@@ -154,14 +188,14 @@ def export_site(src, dest, title, lang, site_url):
              'style="display:block;width:100%;height:90vh;border:0" loading="lazy" '
              'referrerpolicy="strict-origin-when-cross-origin"></iframe>'
              f'<p><a href="{site_url}" target="_blank" rel="noopener noreferrer">Open full site</a></p>')
-    package(dest, title, frame, None, assets, site_url)
+    package(dest, title, frame, None, assets, site_url, cms=cms, native=native)
 
 
 def raise_error(error):
     raise error
 
 
-def package(dest, title, fragment, page, assets=None, site_url=None):
+def package(dest, title, fragment, page, assets=None, site_url=None, *, cms=None, native=False):
     widget = {"id": "bf206a1c", "elType": "widget", "widgetType": "html",
               "isInner": False, "settings": {"html": fragment}, "elements": []}
     elementor = {"title": title, "type": "page", "version": "0.4", "page_settings": [],
@@ -188,6 +222,7 @@ add_action('wp_enqueue_scripts', function () {
 </main>""" + WP_END,
     }
     files = {
+        "CMS-INTEGRATION.md": integration_prompt(cms, native, page is None),
         "wordpress/page-openwebx.php": template,
         "wordpress/custom-html.txt": "<!-- wp:html -->\n" + fragment + "\n<!-- /wp:html -->",
         "elementor/page.json": json.dumps(elementor, ensure_ascii=False, indent=2),
@@ -234,12 +269,15 @@ if __name__ == "__main__":
     cli.add_argument("--title", required=True)
     cli.add_argument("--lang", default="th")
     cli.add_argument("--site-url", help="Package a complete static folder for hosting at this HTTPS URL")
+    cli.add_argument("--cms", choices=CMS_TARGETS, help="Select the CMS for the receiving agent")
+    cli.add_argument("--native", action="store_true", help="Require field-level editing in the handoff prompt")
     args = cli.parse_args()
+    options = {"cms": args.cms, "native": args.native}
     try:
         if args.site_url is None:
-            export(args.source, args.destination, args.title, args.lang)
+            export(args.source, args.destination, args.title, args.lang, **options)
         else:
-            export_site(args.source, args.destination, args.title, args.lang, args.site_url)
+            export_site(args.source, args.destination, args.title, args.lang, args.site_url, **options)
     except (OSError, ValueError) as exc:
         cli.error(str(exc))
     print(args.destination / "delivery.zip")

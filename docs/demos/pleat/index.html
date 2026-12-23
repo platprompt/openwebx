@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pleat - Printed silk accessories | OpenWebX</title>
+<meta name="description" content="Compare original silk prints, choose a size and manage a sample order.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/pleat/">
+<meta property="og:title" content="Pleat - Printed silk accessories | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/pleat/">
+<meta property="og:description" content="Compare original silk prints, choose a size and manage a sample order.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/pleat.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;padding:0;background:none}button:disabled{cursor:default;opacity:.45}img,svg{display:block;width:100%}main{min-height:74vh}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cd5222;outline-offset:4px}
+.wrap{width:min(90%,1350px);margin:auto}.line,nav,header,footer,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.line,header,footer{justify-content:space-between}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.pad{padding:clamp(38px,6vw,92px) 0}
+@media(max-width:730px){.split{grid-template-columns:1fr}.wrap{width:91%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+body{background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{min-height:86px}nav{gap:28px;font-size:15px}footer{border-top:1px solid var(--rule);padding:24px 0;font-size:14px}
+h1,h2,h3,.brand{font:400 clamp(54px,6.5vw,104px)/1 var(--serif);letter-spacing:-.05em}
+h2{font-size:clamp(36px,4.4vw,68px)}h3{font-size:clamp(25px,2.2vw,36px)}
+.brand{font-size:37px}.brand:hover{text-decoration:none}
+.k{display:block;font:600 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.15em;margin-bottom:16px}
+.lead{font-size:clamp(17px,1.35vw,21px);max-width:43ch;margin:19px 0 26px}
+.primary,.secondary,select{display:inline-flex;justify-content:center;align-items:center;gap:18px;border:1px solid var(--ink);border-radius:var(--radius);padding:13px 20px;min-height:48px}
+.primary{color:var(--paper);background:var(--ink)}.secondary{background:var(--paper)}
+.primary:hover,.secondary:hover,button[aria-pressed=true]{color:var(--ink);background:var(--pop);text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:28px 16px;margin-top:32px}
+.card .line{margin-top:16px;gap:5px}.card:hover{text-decoration:none}.card:hover h3{text-decoration:underline;text-underline-offset:5px}
+.card figure{transition:transform .35s}.card:hover figure{transform:scale(.98)}
+.under,.back{display:inline-block;text-decoration:underline;text-underline-offset:5px}
+.back{margin-bottom:25px}.page{padding:32px 0 70px}
+.banner{background:var(--accent)}.banner h2{max-width:15ch}
+details{padding:17px 0;border-top:1px solid var(--rule)}
+summary{font-size:18px;cursor:pointer}details p{margin-top:14px;max-width:60ch}
+.buy{padding:20px 0}.buy label{display:grid;gap:8px;margin:18px 0}
+.buy .actions{margin-bottom:23px}.price{font-size:21px}
+select{background:var(--paper);max-width:100%;min-width:0}
+.shop{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:start;margin-top:31px}
+.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--rule);padding:20px 0}
+.row figure{width:75px}.row article{flex:1;min-width:130px}
+.row button{font-size:15px;margin:7px 0}
+.qty{display:flex;align-items:center;gap:13px}
+.qty button{min-width:42px;min-height:42px;border:1px solid var(--rule);font-size:22px;border-radius:var(--radius)}
+.box{background:var(--accent);padding:clamp(20px,3.1vw,42px);border-radius:var(--radius)}
+.box .line,.delivery label{padding:15px 0;border-bottom:1px solid var(--rule)}.box .primary{width:100%;margin-top:20px}
+.delivery label{display:flex;gap:10px;cursor:pointer}.delivery input{accent-color:var(--ink)}
+.narrow{max-width:790px}.note{margin:18px 0}.filters{margin:27px 0;gap:9px}.filters button{padding:10px 16px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.shop{gap:20px}.brand{font-size:30px}nav{gap:17px}}
+@media(max-width:730px){header{padding:15px 0;gap:10px}nav{width:100%;justify-content:space-between;gap:8px;font-size:14px}.shop{grid-template-columns:1fr}.page{padding:20px 0 40px}.cards{gap:28px 10px}.card h3{font-size:22px}.card p{font-size:14px}.row{gap:11px}.primary,.secondary{padding:12px 15px}}
+
+:root{--paper:#f6f0df;--ink:#111d4b;--accent:#f1d4c1;--pop:#fbe850;--rule:#111d4b45;--serif:Georgia,serif;--cols:3;--radius:0px}
+.brand{font:900 italic 47px/1 Arial;letter-spacing:-.11em}
+header{border-bottom:1px solid}
+.silk{background:#223f9b;color:white;overflow:hidden}.silk .split{gap:3vw;grid-template-columns:.82fr 1.18fr}
+.silk article{padding:60px 0}.silk h1{font-size:clamp(75px,8.4vw,137px);letter-spacing:-.073em;line-height:.88}
+.silk h1 i{color:#fff068}.silk .primary{background:#fff068;color:#111d4b;border:0}
+.silk figure{overflow:visible;width:85%;margin:8% auto;transform:rotate(9deg);filter:drop-shadow(12px 19px 9px #0a183c55)}
+.silk .lead{max-width:28ch}.hero-actions{display:flex;gap:10px;align-items:center;margin-top:28px}
+.hero-actions button{color:white;border:1px solid white;padding:8px 17px;font-size:22px}
+.hero-actions button:hover{background:#152462}
+.card figure{transition:transform .28s}.card:hover figure{transform:rotate(-2deg)}.banner figure{transform:rotate(-5deg);width:83%;margin:auto}
+.patterns{display:flex;gap:8px}.patterns a{padding:8px;border:1px solid}
+@media(max-width:730px){.silk .split{grid-template-columns:1fr;gap:0}.silk article{padding:40px 0 0}.silk h1{font-size:clamp(65px,17vw,95px)}.silk figure{width:75%;margin:9% auto 12%}.cards{grid-template-columns:1fr}.brand{font-size:36px}}
+</style>
+<header class="wrap"><a href="#home" class="brand">pleat.</a><nav><a href="#shop">Shop</a><a href="#guide">Ways to wear</a><a href="#saved">Saved</a><a href="#orders">Orders</a><a href="#bag">Bag (<span id="count">0</span>)</a></nav></header>
+<main></main>
+<footer class="wrap"><a href="#home">pleat.</a><span>Fictional store · Local demo · No payments</span><a href="../../">OpenWebX gallery →</a></footer>
+<script>
+
+const brand='Pleat',variant='Dimensions',guide='Silk care',collection='Print library';
+const products=[
+ ['marina','Marina','Ultramarine and apricot','Coastal','A tiled study of boat wakes and the stripes of a harbor awning. The navy border stays visible when folded into a narrow band.',['#ff9967','#fff1c0','#153371','#ee5234']],
+ ['orchid','Orchid','Claret and butter','Botanical','An open flower repeated in four directions. Tie a loose knot to let the petals overlap.',['#ffbdce','#ffe783','#6c153c','#eb3843']],
+ ['cove','Cove','Forest green and cornflower','Coastal','A ring of coastal pools in cool blue. Rotate the square to bring the quiet green corners to the front.',['#c9e9ae','#5c93fb','#084e44','#fbf1c7']]
+].map(([id,name,note,group,copy,colors],i)=>({i,id,name,note,group,copy,colors,cost:[68,112],options:['55 × 55 cm','90 × 90 cm'],details:'Printed silk twill with a rolled edge. Store loosely folded and away from direct sunlight. Professional clean only.'}));
+let serial=0,current=0;
+function visual(p){
+ const [base,a,b,c]=p.colors;
+ const ref='drape'+serial++;
+ const shapes=[`<path d="M0 0H120A120 120 0 0 1 0 120Z" fill="${b}"/><path d="M0 0H88A88 88 0 0 1 0 88Z" fill="${a}"/><path d="M0 0H56A56 56 0 0 1 0 56Z" fill="${c}"/>`,`<path d="M60 60Q-24 47 24 10Q56 0 60 60Q68-12 107 17Q130 58 60 60Q130 65 100 106Q62 120 60 60Q52 130 17 104Q-14 64 60 60" fill="${b}"/><circle cx="60" cy="60" r="19" fill="${a}"/>`,`<circle cx="60" cy="60" r="58" fill="${b}"/><circle cx="60" cy="60" r="40" fill="${c}"/><circle cx="60" cy="60" r="25" fill="${a}"/>`];
+ return `<figure><svg viewBox="0 0 560 560" role="img" aria-label="${p.name} printed silk square">
+ <defs><linearGradient id="${ref}" x2="1" y2=".28">${Array.from({length:25},(_,i)=>`<stop offset="${i/24}" stop-color="${i%2?'#fff':'#31110e'}" stop-opacity="${.06+.17*Math.sin(i*1.4)**2}"/>`).join('')}</linearGradient></defs>
+ <rect width="560" height="560" fill="${b}"/><rect x="13" y="13" width="534" height="534" fill="${base}" stroke="${a}" stroke-width="5"/>
+ <rect x="30" y="30" width="500" height="500" fill="none" stroke="${b}" stroke-width="5"/>
+ ${Array.from({length:16},(_,j)=>`<g transform="translate(${40+j%4*120} ${40+Math.floor(j/4)*120}) rotate(${j%2*90+Math.floor(j/4)%2*180} 60 60)">${shapes[p.i]}</g>`).join('')}
+ <rect width="560" height="560" fill="url(#${ref})"/><rect x="457" y="517" width="68" height="27" fill="${a}"/><text x="491" y="537" text-anchor="middle" font-weight="bold" font-style="italic" fill="${b}">pleat.</text></svg></figure>`
+}
+function home(){return `<section class="silk"><div class="wrap split"><article><span class="k">Printed silk / Series 01</span><h1>Color<br><i>unfolds.</i></h1><p class="lead">One silk square, two sizes and a hundred ways to tie it.</p>${link('Shop the prints')}<div class="hero-actions"><button data-dir="-1" aria-label="Previous print">←</button><button data-dir="1" aria-label="Next print">→</button><a id="pattern" class="under" href="#product/${products[current].id}">${products[current].name}</a></div></article><div id="sample">${visual(products[current])}</div></div></section>
+ <section class="wrap pad"><h2>The first edition</h2>${cards()}</section>${extra()}`}
+function extra(){return `<section class="banner"><div class="wrap pad split">${visual(products[1])}<div><span class="k">The tying room</span><h2>One square, three looks.</h2><p class="lead">A small neck knot, a wide head wrap or a flash of color on your favorite bag.</p>${link('Ways to wear','guide')}</div></div></section>`}
+function guidePage(){return `<section class="wrap page narrow">${back('Shop')}<h1>Ways to wear</h1>
+ ${[['The neck knot','Fold the 55 cm square diagonally, then roll the point toward the longest edge. Wrap once and knot loosely to the side.'],['A soft headband','Roll a 90 cm scarf into a wide band. Bring both ends to the nape and tie them under your hair.'],['The handle wrap','Loop the smaller square around a bag handle, twist gently around the length and tuck both ends through the last loop.']].map(([title,text],i)=>`<div class="cart-row">${visual(products[i])}<article class="cart-item"><h3>${title}</h3><p>${text}</p><a class="under" href="#product/${products[i].id}">View ${products[i].name} →</a></article></div>`).join('')}</section>`}
+document.addEventListener('click',e=>{
+ if(!e.target.dataset.dir)return;
+ current=(current+3+Number(e.target.dataset.dir))%3;
+ const p=products[current],a=document.querySelector('#pattern');
+ a.textContent=p.name;a.href='#product/'+p.id;document.querySelector('#sample').innerHTML=visual(p)
+});
+
+const main=document.querySelector('main');
+const key='openwebx.'+brand;
+let state={items:[],orders:[],saved:[],method:0};
+try{Object.assign(state,JSON.parse(localStorage.getItem(key))||{})}catch{}
+const {items,orders,saved}=state;
+function save(){
+ document.querySelector('#count').textContent=items.reduce((sum,t)=>sum+t.qty,0);
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{document.querySelector('footer span').textContent='Storage is unavailable. Edits last for this visit.'}
+}
+const link=(label,url='shop')=>`<a class="primary" href="#${url}">${label} →</a>`;
+const back=(label='All pieces',url='shop')=>`<a class="back" href="#${url}">← ${label}</a>`;
+const options=(a,v)=>a.map((opt,i)=>`<option value="${i}" ${i===v?'selected':''}>${opt}</option>`).join('');
+function cards(list=products){
+ return `<div class="cards">${list.map(p=>`<a class="card" href="#product/${p.id}">${visual(p)}<div class="line"><h3>${p.name}</h3><span>$${p.cost[0]}</span></div><p>${p.note}</p></a>`).join('')}</div>`;
+}
+function detail(p){
+ return `<section class="wrap page">${back('Shop')}<div class="split">${visual(p)}<div class="buy"><span class="k">${p.note}</span><h1>${p.name}</h1><p class="lead">${p.copy}</p><strong class="price" id="unit">$${p.cost[0]}</strong>
+ <label>${variant}<select id="variant">${options(p.options,0)}</select></label>
+ <div class="actions"><button class="primary" id="add">Add to bag →</button><button class="under" aria-pressed="${saved.includes(p.id)}" id="save">${saved.includes(p.id)?'Remove from saved':'Save for later'}</button></div>
+ <details open><summary>${guide}</summary><p>${p.details}</p></details>
+ <details><summary>Shipping and returns</summary><p>Try studio pickup for free or sample delivery for $6. You can cancel an unfulfilled demo order or simulate returning a completed order from Orders.</p></details></div></div></section>
+ <section class="wrap pad"><h2>You may also like</h2>${cards(products.filter(x=>x!==p))}</section>`;
+}
+function browse(id){
+ const groups=['All',...new Set(products.map(p=>p.group))];
+ const n=Number(id)||0;
+ return `<section class="wrap pad"><h1>${collection}</h1><div class="actions filters">${groups.map((g,i)=>`<a class="${i===n?'primary':'secondary'}" href="#shop/${i}">${g}</a>`).join('')}</div>${cards(products.filter(p=>!n||p.group===groups[n]))}</section>${extra()}`;
+}
+const piece=t=>products.find(p=>p.id===t.id);
+const amount=t=>piece(t).cost[t.option]*t.qty;
+const total=list=>list.reduce((s,t)=>s+amount(t),0);
+const fee=m=>m?6:0;
+function bag(){
+ return `<section class="wrap page">${back('Shop')}<h1>Your bag</h1>${!items.length?'<p class="lead">There’s nothing here yet.</p>'+link('Browse the collection'):`<div class="shop"><div>${items.map((t,i)=>`<div class="row">${visual(piece(t))}<article><a href="#product/${t.id}"><h3>${piece(t).name}</h3></a><select aria-label="Change ${variant} for ${piece(t).name}" data-option="${i}">${options(piece(t).options,t.option)}</select><br><button class="under" data-remove="${i}">Remove</button></article><div class="qty"><button data-minus="${i}" aria-label="Decrease" ${t.qty===1?'disabled':''}>-</button>${t.qty}<button data-plus="${i}" aria-label="Increase" ${t.qty>=20?'disabled':''}>+</button></div><strong>$${amount(t)}</strong></div>`).join('')}</div>
+ <aside class="box"><h3>Order summary</h3><div class="line">Subtotal <strong>$${total(items)}</strong></div><p class="note">USD · Pickup or delivery at checkout</p>${link('Checkout','checkout')}</aside></div>`}</section>`;
+}
+function review(list,m){
+ return `${list.map(t=>`<div class="line"><span>${piece(t).name} · ${piece(t).options[t.option]} × ${t.qty}</span><span>$${amount(t)}</span></div>`).join('')}<div class="line"><span>${m?'Sample delivery':'Studio pickup'}</span>$${fee(m)}</div><div class="line"><strong>Total in USD</strong><h3>$${total(list)+fee(m)}</h3></div>`;
+}
+function checkout(){
+ return `<section class="wrap page">${back('Bag','bag')}<h1>Checkout</h1><div class="shop"><article class="delivery"><h3>Choose a method</h3><p class="lead">Local demonstration only. No payment or personal details are required.</p>${['Studio pickup · Free','Sample delivery · $6'].map((s,i)=>`<label><input name="method" type="radio" value="${i}" ${i===state.method?'checked':''}>${s}</label>`).join('')}</article>
+ <article class="box"><div id="summary" aria-live="polite">${review(items,state.method)}</div><button class="primary" id="place">Place demo order →</button></article></div></section>`;
+}
+function historyPage(r){
+ if(!r)return `<section class="wrap page narrow">${back('Home','home')}<h1>Orders</h1><p class="lead">Demo orders saved in this browser.</p>${orders.map(o=>`<a class="row" href="#order/${o.id}">#${o.id} · ${o.status} · $${total(o.items)+fee(o.method)} →</a>`).join('')||link('No orders yet. Start shopping')}</section>`;
+ const open=r.status==='Confirmed',done=r.status==='Received';
+ return `<section class="wrap page narrow">${back('Orders','orders')}<span class="k">Order #${r.id} / Demo receipt</span><h1 role="status">${r.status}</h1><p class="lead">${r.status==='Returned'?'A simulated refund of $'+total(r.items)+' excludes any delivery fee.':'Saved on this device. No charge or shipment.'}</p><div class="box">${review(r.items,r.method)}</div>
+ <div class="actions note">${open?'<button id="receive" class="primary">Simulate receipt</button><button class="under" id="cancel">Cancel order</button>':done?'<button id="return" class="primary">Return order</button>':''}<button class="under" id="again">Add items to bag</button></div>
+ <div id="confirm" hidden><p class="note">Confirm this change to the whole demo order?</p><button class="primary" id="yes">Confirm</button> <button class="under" id="no">Keep order</button></div></section>`;
+}
+function view(focus=false){
+ const [route,id]=location.hash.slice(1).split('/');
+ const p=products.find(x=>x.id===id),order=orders.find(o=>o.id===id);
+ if(route==='shop')main.innerHTML=browse(id);
+ else if(route==='product'&&p)main.innerHTML=detail(p);
+ else if(route==='saved')main.innerHTML='<section class="wrap page">'+back('Shop')+'<h1>Saved</h1>'+(saved.length?cards(products.filter(x=>saved.includes(x.id))):'<p class="lead">Save a piece on its product page to see it here.</p>'+link('Explore'))+'</section>';
+ else if(route==='bag'||route==='checkout'&&!items.length)main.innerHTML=bag();
+ else if(route==='checkout')main.innerHTML=checkout();
+ else if(route==='orders'||route==='order')main.innerHTML=historyPage(order);
+ else if(route==='guide')main.innerHTML=guidePage();
+ else main.innerHTML=home();
+ const h=main.querySelector('h1');
+ document.title=brand+' | '+h.innerText.replaceAll('\n',' ');
+ if(focus){scrollTo(0,0);h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+main.addEventListener('change',e=>{
+ const b=e.target;
+ if(b.id==='variant'){
+  const p=products.find(p=>p.id===location.hash.split('/')[1]);main.querySelector('#unit').textContent='$'+p.cost[b.value];
+ }else if(b.dataset.option!==undefined){items[b.dataset.option].option=+b.value;save();view()}
+ else if(b.name==='method'){state.method=+b.value;save();main.querySelector('#summary').innerHTML=review(items,state.method)}
+});
+main.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const id=location.hash.split('/')[1];
+ const {plus,minus,remove}=b.dataset;
+ const order=orders.find(o=>o.id===id);
+ if(b.id==='save'){
+  if(saved.includes(id))saved.splice(saved.indexOf(id),1);else saved.push(id);
+  b.textContent=saved.includes(id)?'Remove from saved':'Save for later';b.setAttribute('aria-pressed',saved.includes(id));save();
+ }else if(b.id==='add'){
+  items.push({id,option:+main.querySelector('#variant').value,qty:1});save();location.hash='bag';
+ }else if([plus,minus,remove].some(v=>v!==undefined)){
+  if(remove!==undefined)items.splice(+remove,1);else items[plus??minus].qty+=plus!==undefined?1:-1;
+  save();view();
+ }else if(b.id==='place'&&items.length){
+  const r={id:Date.now().toString(36).toUpperCase(),items:items.splice(0),method:state.method,status:'Confirmed'};
+  orders.unshift(r);save();location.hash='order/'+r.id;
+ }else if(order){
+  const box=main.querySelector('#confirm');
+  if(b.id==='again'){items.push(...structuredClone(order.items));save();location.hash='bag'}
+  else if(b.id==='cancel'||b.id==='return'){box.hidden=false;box.querySelector('#yes').focus()}
+  else if(b.id==='no')box.hidden=true;
+  else if(b.id==='yes'||b.id==='receive'){
+   order.status=b.id==='receive'?'Received':order.status==='Confirmed'?'Cancelled':'Returned';save();view(true)
+  }
+ }
+});
+addEventListener('hashchange',()=>view(true));
+save();view();
+</script>
+</html>

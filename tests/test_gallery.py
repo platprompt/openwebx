@@ -32,6 +32,25 @@ class Gallery(unittest.TestCase):
         self.assertEqual(len(categories), len(set(categories)))
         self.assertNotRegex(readme + home, r"\u2014|&mdash;|&#8212;")
         self.assertEqual(categories, re.findall(r"^### (.+)$", readme, re.MULTILINE))
+        blocks = re.findall(r'<h2>[^<]+</h2><div class="cards">(.+?)</div></section>', home, re.S)
+        tables = re.findall(r"<table>(.+?)</table>", readme, re.S)
+        self.assertEqual(len(categories), len(blocks))
+        self.assertEqual(len(categories), len(tables))
+        for category, block, table in zip(categories, blocks, tables):
+            slugs = re.findall(r'src="covers/([a-z0-9-]+)\.webp"', block)
+            self.assertGreaterEqual(len(slugs), 2, category)
+            self.assertEqual(len(slugs) % 2, 0, category)
+            self.assertEqual(slugs, re.findall(r'src="docs/covers/([a-z0-9-]+)\.webp"', table))
+            rows = re.findall(r"<tr>(.*?)</tr>", table, re.S)
+            self.assertEqual(len(rows), 3 * len(slugs) // 2)
+            for i, row in enumerate(rows):
+                self.assertEqual(row.count('<td width="50%"'), 2)
+                if i % 3 == 0:
+                    self.assertEqual(row.count('width="600"'), 2)
+                elif i % 3 == 1:
+                    self.assertEqual(row.count("<strong>"), 2)
+                else:
+                    self.assertEqual(row.count("Live demo"), 2)
         self.assertEqual(len(pages), home.count("<article>"))
         self.assertIn(f"Explore {len(pages)} live demos", readme)
         self.assertIn(f"{len(pages)} live demos across {len(categories)} categories", home)

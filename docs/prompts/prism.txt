@@ -1,0 +1,5 @@
+Create Prism, an original English design conference. Explore talks, plan a day and reserve a sample conference pass.
+
+Use an oversized acid-lime headline, a dark violet field and original iridescent SVG prisms built from repeated transparent outlines. Build a full talk schedule, speaker and workshop details, saved sessions, a venue guide and day-pass wallet. Let visitors register for one of two conference days with a specific afternoon workshop. Review and edit before confirmation. Block duplicate times and support rescheduling, keeping or cancelling a reservation.
+
+Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to the OpenWebX gallery. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.

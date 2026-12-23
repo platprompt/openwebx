@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canopy - Forest restoration</title>
+<meta name="description" content="Explore restoration sites, sponsor a fictional grove and follow its growth.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/canopy/">
+<meta property="og:title" content="Canopy - Forest restoration">
+<meta property="og:description" content="Explore restoration sites, sponsor a fictional grove and follow its growth.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/canopy.webp">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/canopy/">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0}h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(45px,6.5vw,92px)}h2{font-size:clamp(35px,4.4vw,66px)}h3{font-size:clamp(23px,2vw,32px)}a,button,input,select{color:inherit;font:inherit}a{text-decoration:none}button,select{cursor:pointer}button{padding:0;background:none;border:none}button:disabled{opacity:.5;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bd520d;outline-offset:4px}
+.wrap{width:min(1260px,90%);margin:auto}.bar,.row,.actions,nav,.brand{display:flex;align-items:center;gap:17px;flex-wrap:wrap}.bar,.row{justify-content:space-between}.bar{min-height:83px;padding:16px 0}.brand{font-size:29px;letter-spacing:-.065em;font-weight:800;gap:9px}nav{font-weight:650;font-size:14px;gap:28px}nav a:hover,nav [aria-current],.text,footer a{text-decoration:underline;text-underline-offset:5px}.text{font-weight:650;font-size:15px}.actions{margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;min-height:48px;padding:12px 22px;background:var(--action);color:var(--button,white);border-radius:var(--round,0)}.btn:hover{filter:brightness(1.14)}.tag{text-transform:uppercase;font:750 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);margin-bottom:15px}.lead{max-width:53ch;color:var(--dim);font-size:18px;line-height:1.58;margin:20px 0 26px}
+main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}.split{grid-template-columns:1fr 1fr;gap:6vw;align-items:start}.box{background:var(--wash);padding:clamp(22px,2.3vw,34px);border-radius:var(--round,0)}.box p:not(.tag){margin:14px 0;color:var(--dim)}.box .btn{margin-top:16px}.narrow{max-width:740px;margin-top:28px}.list{list-style:none;padding:0;margin:24px 0}.list li,details{padding:18px 0;border-top:1px solid var(--line)}.list li p,details p{margin-top:8px;color:var(--dim)}summary{cursor:pointer;font-weight:700}select,input[type=search]{display:block;width:100%;min-width:0;background:white;border:1px solid #92989c;font-size:16px;font-weight:400;padding:11px;margin-top:6px;color:var(--ink);border-radius:4px}label{font-size:14px;font-weight:650;display:block}label+label{margin-top:15px}footer{font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
+@media(max-width:850px){.grid,.split{grid-template-columns:1fr;gap:18px}nav{gap:14px}.bar{gap:12px}.lead{font-size:16px}}
+@media(max-width:670px){.bar{display:block;padding:15px 0}.brand{width:max-content}nav{justify-content:space-between;gap:10px;margin-top:12px;font-size:13px}nav a{padding:6px 0}.row{gap:12px}.actions{gap:12px}.section{padding:37px 0}.grid{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--ink:#203b28;--paper:#f4f1e5;--action:#213c29;--button:#fff;--line:#bec6b6;--dim:#506553;--accent:#416448;--wash:#e3e8d5;--round:7px}
+body{font-family:Arial,sans-serif}h1,h2,h3,.brand{font-family:Georgia,serif;font-weight:400}.brand{font-size:32px;gap:7px}header{background:var(--ink);color:white}body:has(.hero) header{position:absolute;width:100%;z-index:2;background:none}body:has(.hero) .bar{border-bottom:1px solid #ffffff65}.hero{background:linear-gradient(#092114af,#0b201e31 35%,#071a0bda),url(range.webp) center 52%/cover;color:#fefff1;min-height:clamp(680px,54vw,870px);display:flex;align-items:end;padding:160px 0 65px}.hero h1{font-size:clamp(76px,9.6vw,156px);line-height:.91;letter-spacing:-.075em}.hero h1 i{color:#e3f3ba}.hero .tag{color:white}.hero .lead{color:#fff;max-width:33ch}.hero .row{align-items:end}.hero .btn,nav a:last-child{background:#e4f8ad;color:#153521;border-radius:80px}.btn{border-radius:60px}nav a:last-child{padding:10px 18px}.site{background:#e3ead6;display:block;border-radius:15px;padding:26px}.site:nth-child(2){background:#dae7e8}.site:nth-child(3){background:#efe1c7}.site p{margin:14px 0}.site .text{display:inline-block;margin-top:18px}.site svg{display:block;width:140px;margin:5px auto 33px}.site:hover .text{color:#6c4b1b}.forest{background:#1c3c29;color:white}.forest .tag{color:#dcefa7}.forest .split{margin-top:0;align-items:center}.forest .lead{color:#edf6df}.forest .btn{background:#dcefa7;color:var(--ink)}.trees{width:100%;border-radius:16px;display:block}.grove h3{margin:19px 0}.box .actions .btn{margin-top:0}.cost{font:52px Georgia;margin:14px 0}.list p{max-width:52ch}.list h3{font-size:28px}.text:hover{color:#8d3c20}
+@media(max-width:800px){.hero{min-height:700px;padding-bottom:40px;background-position:53% center}.hero h1{font-size:15vw}.hero .row{gap:8px}.hero .lead{margin:10px 0 20px}.hero .tag{font-size:10px}.brand{font-size:30px}nav a:last-child{padding:7px 11px}.bar{padding-top:11px}nav{font-size:13px}}
+.hero{background-image:linear-gradient(#092114c4,#0b201e66 35%,#071a0bde),url(range.webp)}
+.hero h1,.hero p{text-shadow:0 2px 16px #08180670}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home"><svg width="36" height="34" viewBox="0 0 36 34" fill="currentColor" aria-hidden="true"><path d="M2 30 12 11l9 19zm11-10L23 1l12 29H23z"/></svg>Canopy</a><nav aria-label="Main"><a href="#sites">Projects</a><a href="#process">Our approach</a><a href="#grove">My grove</a><a href="#plant">Sponsor</a></nav></div></header>
+<main id="app"><h1>Canopy</h1><p>Explore restoration sites, sponsor a fictional grove and follow its growth.</p><noscript>Enable JavaScript to explore this local demo.</noscript></main>
+<footer><div class="wrap row"><span>A fictional restoration initiative. No donations, planting commitments or environmental credits are created.</span><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const app=document.getElementById('app'),storageKey='canopy-demo-1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
+const link=(href,text,style='btn')=>`<a class="${style}" href="#${href}">${text}</a>`;
+const page=(title,body,tag='')=>`<section class="wrap section">${tag?`<p class="tag">${tag}</p>`:''}<h1>${title}</h1>${body}</section>`;
+function select(name,title,options,current=0){
+ return `<label>${title}<select name="${name}">${options.map((label,i)=>`<option value="${i}" ${i===current?'selected':''}>${label}</option>`).join('')}</select></label>`;
+}
+const sites=[
+ ['Pine Ridge','Highlands','Pine',8,'Reconnect woodland across the upper slopes.','The project team raises seedlings for open gaps in a highland woodland.'],
+ ['Willow Bend','River valley','Willow',6,'Bring tree cover back along a winding river.','A nursery team prepares young willows for planting beside the river path.'],
+ ['Oak Meadows','Lowland','Oak',10,'Rebuild small stands along old field margins.','Neighboring farms share a nursery for the edges of three open fields.']
+];
+const levels=[3,6,12,24],steps=['Nursery','Planting day','First season'];
+const notes=['Seedlings are starting in the nursery.','A demo field team has planted the grove.','The sample grove has reached its first monitoring visit.'];
+const tree=(i,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-2" y="-63" width="4" height="63" fill="#644424"/><g fill="${['#234a37','#477257','#6d7931'][i]}">${['<path d="M0-95-22-52h9l-17 30h60L13-52h9z"/>','<path d="M-24-22Q-31-91 0-91T24-22Q6-26 0-35Q-9-25-24-22"/>','<circle cy="-62" r="24"/><circle cx="-13" cy="-43" r="20"/><circle cx="13" cy="-43" r="20"/>'][i]}</g></g>`;
+function forest(i,n,stage){
+ return `<svg class="trees" viewBox="0 0 520 300" role="img" aria-label="Illustrated grove of ${n} ${sites[i][2]} trees"><rect width="520" height="300" fill="#d8e6df"/><circle cx="415" cy="63" r="38" fill="#f7ba60"/><path d="M0 183Q121 55 251 131T520 97V300H0" fill="#a2b89c"/><path d="M0 166Q164 203 340 149T520 155V300H0" fill="#cbd99f"/>${Array.from({length:n},(_,k)=>tree(i,50+(k%6)*79+(Math.floor(k/6)%2)*20,165+Math.floor(k/6)*36+(k%3)*9,(.48+stage*.2)*(1+(k%3)*.1))).join('')}</svg>`;
+}
+const projects=()=>`<div class="grid">${sites.map((s,i)=>`<a class="site" href="#site/${i}"><svg viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="62" fill="#ffffe9"/>${tree(i,65,114,1)}</svg><span class="tag">${s[1]}</span><h3>${s[0]}</h3><p>${s[4]}</p><span class="text">Visit project →</span></a>`).join('')}</div>`;
+const process=`<ol class="list">${steps.map((s,i)=>`<li><h3>0${i+1} / ${s}</h3><p>${notes[i]}</p></li>`).join('')}</ol>`;
+const detail=d=>`<h3>${sites[d.site][0]}</h3><p>${levels[d.count]} ${sites[d.site][2].toLowerCase()} trees × $${sites[d.site][3]} per tree</p><div class="cost">$${levels[d.count]*sites[d.site][3]}</div><p>Illustrative total only. No payment or actual planting.</p>`;
+function view(route,id){
+ const r=state.record,s=/^[0-2]$/.test(id)?sites[id]:null,d=state.draft;
+ if(route==='home')return `<section class="hero"><div class="wrap row"><div><p class="tag">Local forest restoration / Three landscapes</p><h1>A forest<br><i>in the making.</i></h1></div><div><p class="lead">Explore the places where new trees take root. Follow a sample grove from nursery to first season.</p>${link('sites','Explore projects →')}</div></div></section>
+ <section class="wrap section"><p class="tag">The project atlas</p><h2>From the ridge to the river.</h2>${projects()}</section>
+ <section class="section forest"><div class="wrap split"><div><p class="tag">Your grove</p><h2>Watch a woodland grow.</h2><p class="lead">Choose the species and size of your sample grove. Return to see an illustration of each stage of its story.</p>${link('plant','Start a grove →')}</div>${forest(0,18,2)}</div></section>
+ <section class="wrap section split"><div><h2>How it works</h2><p class="lead">A three-stage simulation. Every landscape and outcome is fictional.</p></div><div>${process}</div></section>`;
+ if(route==='sites')return page('Restoration projects',projects());
+ if(route==='site'&&s)return page(s[0],`<div class="split">${forest(+id,12,2)}<div><h3>${s[2]} woodland</h3><p class="lead">${s[5]}</p><p>Sample contribution · $${s[3]} per tree</p><div class="actions">${link('plant/'+id,'Choose grove size →')}</div></div></div>`,s[1]);
+ if(route==='process')return page('Our approach',`<div class="split"><div>${process}</div><div>${forest(2,12,1)}<p class="lead">These are illustrative stages. There are no actual environmental credits or measured outcomes.</p>${link('sites','Explore projects →')}</div></div>`);
+ if(route==='plant'){
+  const opts={site:s?+id:d?.site||0,count:d?.count||0};
+  return page('Sponsor a grove',`<div class="split"><form class="box">${select('site','Project',sites.map(t=>t[0]),opts.site)}${select('count','Grove size',levels.map(x=>x+' trees'),opts.count)}<button class="btn">Review example →</button></form><div id="summary" aria-live="polite">${detail(opts)}</div></div>`);
+ }
+ if(route==='review'&&d)return page('Review your grove',`<div class="split">${forest(d.site,levels[d.count],0)}<div>${detail(d)}<p>Saving replaces any previous sample grove.</p><div class="actions">${link('plant','Edit','text')}<button class="btn" data-confirm>Confirm sample sponsorship →</button></div></div></div>`);
+ if(route==='grove'||route==='review')return page('My grove',r?`<div class="split grove"><div>${forest(r.site,levels[r.count],r.stage)}</div><div><p class="tag">${sites[r.site][0]} / ${levels[r.count]} trees</p><h3>${steps[r.stage]}</h3><p>${notes[r.stage]}</p><div class="actions">${r.stage<2?'<button class="btn" data-advance>Simulate next stage →</button>':link('process','Review the stages →')}${link('remove','Remove grove','text')}</div></div></div>`:'<p class="lead">No sample grove yet.</p>'+link('plant','Start a grove →'));
+ if(route==='remove'&&r)return page('Remove this grove?',`<div class="actions">${link('grove','Keep grove')}<button class="text" data-remove>Confirm removal</button></div>`);
+}
+function edit(form){const d=new FormData(form);state.draft={site:+d.get('site'),count:+d.get('count')};save()}
+app.onchange=e=>{edit(e.target.form);document.getElementById('summary').innerHTML=detail(state.draft)};
+app.onsubmit=e=>{e.preventDefault();edit(e.target);location.hash='review'};
+app.onclick=e=>{
+ const d=e.target.dataset;
+ if('confirm'in d){state.record={...state.draft,stage:0};delete state.draft;save();location.replace('#grove')}
+ if('advance'in d){state.record.stage++;save();render(true)}
+ if('remove'in d){delete state.record;save();location.replace('#grove')}
+};
+function render(move=false){
+ const [route,id]=(location.hash.slice(1)||'home').split('/');
+ app.innerHTML=view(route,id)||page('Page unavailable','<div class="actions"><a class="btn" href="#home">Back home →</a></div>');
+ document.querySelectorAll('header a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const heading=app.querySelector('h1');
+ document.title=route==='home'?'Canopy - Forest restoration':'Canopy - '+heading.textContent;
+ if(move){scrollTo(0,0);heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+addEventListener('hashchange',()=>render(true));render();
+</script>
+</body>
+</html>

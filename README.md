@@ -2,7 +2,7 @@
 
 **Build websites, web apps and interactive 3D experiences with Claude Code or Codex.**
 
-[Explore 40 live demos →](https://platprompt.github.io/openwebx/) · [Install](#install) · [Start from a brief](#start-from-a-brief) · [Export a website](#export-a-website)
+[Explore 66 live demos →](https://platprompt.github.io/openwebx/) · [Install](#install) · [Start from a brief](#start-from-a-brief) · [Export a website](#export-a-website) · [AI handoff](#cms-integration-prompt)
 
 Pick an example to try its main flow, open the original English prompt or inspect the source. Each demo runs in the browser. Sample orders, bookings and accounts are fictional.
 
@@ -17,166 +17,559 @@ Pick an example to try its main flow, open the original English prompt or inspec
 
 ### Motion design
 
-| [![Zestpop Fruit soda shop](docs/covers/zestpop.webp)](https://platprompt.github.io/openwebx/demos/zestpop/)<br>**Zestpop** · Fruit soda shop<br>Switch flavors, build a mixed six-pack and check out in a motion-led soda shop.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/zestpop/) · [Prompt](docs/prompts/zestpop.txt) · [Source](docs/demos/zestpop/) | [![Knotroom Interactive 3D gallery](docs/covers/knotroom.webp)](https://platprompt.github.io/openwebx/demos/knotroom/)<br>**Knotroom** · Interactive 3D gallery<br>Explore a gallery of kinetic sculptures. Drag to turn each piece and experiment with changes in its form.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/knotroom/) · [Prompt](docs/prompts/knotroom.txt) · [Source](docs/demos/knotroom/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/zestpop/"><img src="docs/covers/zestpop.webp" width="600" alt="Zestpop · Fruit soda shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/knotroom/"><img src="docs/covers/knotroom.webp" width="600" alt="Knotroom · Interactive 3D gallery"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Zestpop</strong> · Fruit soda shop<br>Switch flavors, build a mixed six-pack and check out in a motion-led soda shop.</td>
+<td width="50%" valign="top"><strong>Knotroom</strong> · Interactive 3D gallery<br>Explore a gallery of kinetic sculptures. Drag to turn each piece and experiment with changes in its form.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/zestpop/">Live demo →</a> · <a href="docs/prompts/zestpop.txt">Prompt</a> · <a href="docs/demos/zestpop/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/knotroom/">Live demo →</a> · <a href="docs/prompts/knotroom.txt">Prompt</a> · <a href="docs/demos/knotroom/">Source</a></td>
+</tr>
+</table>
 
 ### Automotive
 
-| <a href="https://platprompt.github.io/openwebx/demos/volta/"><img src="docs/covers/volta.webp" width="480" alt="Volta Electric car configurator"></a> | **Volta** · Electric car configurator<br>Rotate a 3D car, compare drivetrains and edit a saved configuration.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/volta/) · [Prompt](docs/prompts/volta.txt) · [Source](docs/demos/volta/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/volta/"><img src="docs/covers/volta.webp" width="600" alt="Volta · Electric car configurator"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/apex/"><img src="docs/covers/apex.webp" width="600" alt="Apex · Motorcycle workshop"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Volta</strong> · Electric car configurator<br>Rotate a 3D car, compare drivetrains and edit a saved configuration.</td>
+<td width="50%" valign="top"><strong>Apex</strong> · Motorcycle workshop<br>Select a bike service, add workshop options and book a time.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/volta/">Live demo →</a> · <a href="docs/prompts/volta.txt">Prompt</a> · <a href="docs/demos/volta/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/apex/">Live demo →</a> · <a href="docs/prompts/apex.txt">Prompt</a> · <a href="docs/demos/apex/">Source</a></td>
+</tr>
+</table>
 
 ### Events
 
-| <a href="https://platprompt.github.io/openwebx/demos/reverie/"><img src="docs/covers/reverie.webp" width="480" alt="Reverie Music festival"></a> | **Reverie** · Music festival<br>Explore the lineup and plan a festival visit.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/reverie/) · [Prompt](docs/prompts/reverie.txt) · [Source](docs/demos/reverie/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/reverie/"><img src="docs/covers/reverie.webp" width="600" alt="Reverie · Music festival"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/prism/"><img src="docs/covers/prism.webp" width="600" alt="Prism · Design conference"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Reverie</strong> · Music festival<br>Explore the lineup and plan a festival visit.</td>
+<td width="50%" valign="top"><strong>Prism</strong> · Design conference<br>Explore talks, plan a day and reserve a sample conference pass.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/reverie/">Live demo →</a> · <a href="docs/prompts/reverie.txt">Prompt</a> · <a href="docs/demos/reverie/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/prism/">Live demo →</a> · <a href="docs/prompts/prism.txt">Prompt</a> · <a href="docs/demos/prism/">Source</a></td>
+</tr>
+</table>
 
 ### Fashion
 
-| <a href="https://platprompt.github.io/openwebx/demos/selvedge/"><img src="docs/covers/selvedge.webp" width="480" alt="Selvedge Fashion store"></a> | **Selvedge** · Fashion store<br>Choose a size, try a seasonal look and manage a sample order.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/selvedge/) · [Prompt](docs/prompts/selvedge.txt) · [Source](docs/demos/selvedge/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/selvedge/"><img src="docs/covers/selvedge.webp" width="600" alt="Selvedge · Fashion store"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/pleat/"><img src="docs/covers/pleat.webp" width="600" alt="Pleat · Silk scarf shop"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Selvedge</strong> · Fashion store<br>Choose a size, try a seasonal look and manage a sample order.</td>
+<td width="50%" valign="top"><strong>Pleat</strong> · Silk scarf shop<br>Compare original silk prints, choose a size and manage a sample order.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/selvedge/">Live demo →</a> · <a href="docs/prompts/selvedge.txt">Prompt</a> · <a href="docs/demos/selvedge/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/pleat/">Live demo →</a> · <a href="docs/prompts/pleat.txt">Prompt</a> · <a href="docs/demos/pleat/">Source</a></td>
+</tr>
+</table>
 
 ### AI applications
 
-| <a href="https://platprompt.github.io/openwebx/demos/margin/"><img src="docs/covers/margin.webp" width="480" alt="Margin AI writing workspace"></a> | **Margin** · AI writing workspace<br>Turn notes into an outline, compare edits and export a draft in an offline simulation.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/margin/) · [Prompt](docs/prompts/margin.txt) · [Source](docs/demos/margin/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/margin/"><img src="docs/covers/margin.webp" width="600" alt="Margin · AI writing workspace"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/echo/"><img src="docs/covers/echo.webp" width="600" alt="Echo · Transcript assistant"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Margin</strong> · AI writing workspace<br>Turn notes into an outline, compare edits and export a draft in an offline simulation.</td>
+<td width="50%" valign="top"><strong>Echo</strong> · Transcript assistant<br>Review a sample recording, jump to decisions and export an edited recap.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/margin/">Live demo →</a> · <a href="docs/prompts/margin.txt">Prompt</a> · <a href="docs/demos/margin/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/echo/">Live demo →</a> · <a href="docs/prompts/echo.txt">Prompt</a> · <a href="docs/demos/echo/">Source</a></td>
+</tr>
+</table>
 
 ### Portfolios
 
-| <a href="https://platprompt.github.io/openwebx/demos/offset/"><img src="docs/covers/offset.webp" width="480" alt="Offset Design studio portfolio"></a> | **Offset** · Design studio portfolio<br>Filter design projects, read case studies and download a tailored project brief.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/offset/) · [Prompt](docs/prompts/offset.txt) · [Source](docs/demos/offset/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/offset/"><img src="docs/covers/offset.webp" width="600" alt="Offset · Design studio portfolio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/still/"><img src="docs/covers/still.webp" width="600" alt="Still · Landscape photography portfolio"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Offset</strong> · Design studio portfolio<br>Filter design projects, read case studies and download a tailored project brief.</td>
+<td width="50%" valign="top"><strong>Still</strong> · Landscape photography portfolio<br>Explore photo series, shortlist images and download a creative brief.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/offset/">Live demo →</a> · <a href="docs/prompts/offset.txt">Prompt</a> · <a href="docs/demos/offset/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/still/">Live demo →</a> · <a href="docs/prompts/still.txt">Prompt</a> · <a href="docs/demos/still/">Source</a></td>
+</tr>
+</table>
 
 ### Editorial publishing
 
-| <a href="https://platprompt.github.io/openwebx/demos/lowlight/"><img src="docs/covers/lowlight.webp" width="480" alt="Lowlight Photography magazine"></a> | **Lowlight** · Photography magazine<br>Read three field essays, search the archive and keep a personal reading list.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/lowlight/) · [Prompt](docs/prompts/lowlight.txt) · [Source](docs/demos/lowlight/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/lowlight/"><img src="docs/covers/lowlight.webp" width="600" alt="Lowlight · Photography magazine"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/folio/"><img src="docs/covers/folio.webp" width="600" alt="Folio · Print design journal"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Lowlight</strong> · Photography magazine<br>Read three field essays, search the archive and keep a personal reading list.</td>
+<td width="50%" valign="top"><strong>Folio</strong> · Print design journal<br>Read illustrated essays, explore the archive and save a reading list.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/lowlight/">Live demo →</a> · <a href="docs/prompts/lowlight.txt">Prompt</a> · <a href="docs/demos/lowlight/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/folio/">Live demo →</a> · <a href="docs/prompts/folio.txt">Prompt</a> · <a href="docs/demos/folio/">Source</a></td>
+</tr>
+</table>
 
 ### Online stores
 
-| [![Posy Flower delivery](docs/covers/posy.webp)](https://platprompt.github.io/openwebx/demos/posy/)<br>**Posy** · Flower delivery<br>Choose a bouquet, select a size and follow a sample order from basket to collection.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/posy/) · [Prompt](docs/prompts/posy.txt) · [Source](docs/demos/posy/) | [![Nestwood Furniture shop](docs/covers/nestwood.webp)](https://platprompt.github.io/openwebx/demos/nestwood/)<br>**Nestwood** · Furniture shop<br>Browse a modern furniture collection and explore individual pieces in an editorial storefront.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/nestwood/) · [Prompt](docs/prompts/nestwood.txt) · [Source](docs/demos/nestwood/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/posy/"><img src="docs/covers/posy.webp" width="600" alt="Posy · Flower delivery"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/nestwood/"><img src="docs/covers/nestwood.webp" width="600" alt="Nestwood · Furniture shop"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Posy</strong> · Flower delivery<br>Choose a bouquet, select a size and follow a sample order from basket to collection.</td>
+<td width="50%" valign="top"><strong>Nestwood</strong> · Furniture shop<br>Browse a modern furniture collection and explore individual pieces in an editorial storefront.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/posy/">Live demo →</a> · <a href="docs/prompts/posy.txt">Prompt</a> · <a href="docs/demos/posy/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/nestwood/">Live demo →</a> · <a href="docs/prompts/nestwood.txt">Prompt</a> · <a href="docs/demos/nestwood/">Source</a></td>
+</tr>
+</table>
 
 ### Agriculture
 
-| <a href="https://platprompt.github.io/openwebx/demos/furrow/"><img src="docs/covers/furrow.webp" width="480" alt="Furrow Farm shop"></a> | **Furrow** · Farm shop<br>Browse weekly farm boxes, edit quantities and arrange a farm gate pickup.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/furrow/) · [Prompt](docs/prompts/furrow.txt) · [Source](docs/demos/furrow/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/furrow/"><img src="docs/covers/furrow.webp" width="600" alt="Furrow · Farm shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/orchard/"><img src="docs/covers/orchard.webp" width="600" alt="Orchard · Fruit picking visits"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Furrow</strong> · Farm shop<br>Browse weekly farm boxes, edit quantities and arrange a farm gate pickup.</td>
+<td width="50%" valign="top"><strong>Orchard</strong> · Fruit picking visits<br>Check the harvest calendar and reserve a picking session for your group.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/furrow/">Live demo →</a> · <a href="docs/prompts/furrow.txt">Prompt</a> · <a href="docs/demos/furrow/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/orchard/">Live demo →</a> · <a href="docs/prompts/orchard.txt">Prompt</a> · <a href="docs/demos/orchard/">Source</a></td>
+</tr>
+</table>
 
 ### SaaS
 
-| <a href="https://platprompt.github.io/openwebx/demos/trestle/"><img src="docs/covers/trestle.webp" width="480" alt="Trestle Project management SaaS"></a> | **Trestle** · Project management SaaS<br>Compare plans and open a creative studio workspace to assign and move tasks.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/trestle/) · [Prompt](docs/prompts/trestle.txt) · [Source](docs/demos/trestle/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/trestle/"><img src="docs/covers/trestle.webp" width="600" alt="Trestle · Project management SaaS"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/dock/"><img src="docs/covers/dock.webp" width="600" alt="Dock · Studio project planner"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Trestle</strong> · Project management SaaS<br>Compare plans and open a creative studio workspace to assign and move tasks.</td>
+<td width="50%" valign="top"><strong>Dock</strong> · Studio project planner<br>Plan a studio sprint, move tasks between stages and restore archived work.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/trestle/">Live demo →</a> · <a href="docs/prompts/trestle.txt">Prompt</a> · <a href="docs/demos/trestle/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/dock/">Live demo →</a> · <a href="docs/prompts/dock.txt">Prompt</a> · <a href="docs/demos/dock/">Source</a></td>
+</tr>
+</table>
 
 ### Dashboards
 
-| [![Bayline Order operations](docs/covers/bayline.webp)](https://platprompt.github.io/openwebx/demos/bayline/)<br>**Bayline** · Order operations<br>Inspect order status, receive inventory and export filtered fulfillment records.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/bayline/) · [Prompt](docs/prompts/bayline.txt) · [Source](docs/demos/bayline/) | [![Pulse Energy dashboard](docs/covers/pulse.webp)](https://platprompt.github.io/openwebx/demos/pulse/)<br>**Pulse** · Energy dashboard<br>Track and compare energy use across multiple rooms in a studio.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/pulse/) · [Prompt](docs/prompts/pulse.txt) · [Source](docs/demos/pulse/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/bayline/"><img src="docs/covers/bayline.webp" width="600" alt="Bayline · Order operations"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/pulse/"><img src="docs/covers/pulse.webp" width="600" alt="Pulse · Energy dashboard"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Bayline</strong> · Order operations<br>Inspect order status, receive inventory and export filtered fulfillment records.</td>
+<td width="50%" valign="top"><strong>Pulse</strong> · Energy dashboard<br>Track and compare energy use across multiple rooms in a studio.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/bayline/">Live demo →</a> · <a href="docs/prompts/bayline.txt">Prompt</a> · <a href="docs/demos/bayline/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/pulse/">Live demo →</a> · <a href="docs/prompts/pulse.txt">Prompt</a> · <a href="docs/demos/pulse/">Source</a></td>
+</tr>
+</table>
 
 ### Web utilities
 
-| [![Daymark Daylight calculator](docs/covers/daymark.webp)](https://platprompt.github.io/openwebx/demos/daymark/)<br>**Daymark** · Daylight calculator<br>Calculate daylight times for a date and city in Thailand, in a warm cream and orange interface.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/daymark/) · [Prompt](docs/prompts/daymark.txt) · [Source](docs/demos/daymark/) | [![Sprig Plant finder](docs/covers/sprig.webp)](https://platprompt.github.io/openwebx/demos/sprig/)<br>**Sprig** · Plant finder<br>Find plants that suit the light and space you have, then explore the options before choosing.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/sprig/) · [Prompt](docs/prompts/sprig.txt) · [Source](docs/demos/sprig/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/daymark/"><img src="docs/covers/daymark.webp" width="600" alt="Daymark · Daylight calculator"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/sprig/"><img src="docs/covers/sprig.webp" width="600" alt="Sprig · Plant finder"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Daymark</strong> · Daylight calculator<br>Calculate daylight times for a date and city in Thailand, in a warm cream and orange interface.</td>
+<td width="50%" valign="top"><strong>Sprig</strong> · Plant finder<br>Find plants that suit the light and space you have, then explore the options before choosing.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/daymark/">Live demo →</a> · <a href="docs/prompts/daymark.txt">Prompt</a> · <a href="docs/demos/daymark/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/sprig/">Live demo →</a> · <a href="docs/prompts/sprig.txt">Prompt</a> · <a href="docs/demos/sprig/">Source</a></td>
+</tr>
+</table>
 
 ### Finance
 
-| <a href="https://platprompt.github.io/openwebx/demos/claro/"><img src="docs/covers/claro.webp" width="480" alt="Claro Personal loan simulator"></a> | **Claro** · Personal loan simulator<br>Compare example payments, explore a repayment schedule and save a fictional borrowing scenario.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/claro/) · [Prompt](docs/prompts/claro.txt) · [Source](docs/demos/claro/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/claro/"><img src="docs/covers/claro.webp" width="600" alt="Claro · Personal loan simulator"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/ledger/"><img src="docs/covers/ledger.webp" width="600" alt="Ledger · Monthly budget planner"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Claro</strong> · Personal loan simulator<br>Compare example payments, explore a repayment schedule and save a fictional borrowing scenario.</td>
+<td width="50%" valign="top"><strong>Ledger</strong> · Monthly budget planner<br>Build a monthly budget, compare spending scenarios and save a plan.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/claro/">Live demo →</a> · <a href="docs/prompts/claro.txt">Prompt</a> · <a href="docs/demos/claro/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/ledger/">Live demo →</a> · <a href="docs/prompts/ledger.txt">Prompt</a> · <a href="docs/demos/ledger/">Source</a></td>
+</tr>
+</table>
 
 ### Home services
 
-| <a href="https://platprompt.github.io/openwebx/demos/relay/"><img src="docs/covers/relay.webp" width="480" alt="Relay Home repairs"></a> | **Relay** · Home repairs<br>Describe a home repair, get an estimate, and choose a service time.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/relay/) · [Prompt](docs/prompts/relay.txt) · [Source](docs/demos/relay/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/relay/"><img src="docs/covers/relay.webp" width="600" alt="Relay · Home repairs"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/neat/"><img src="docs/covers/neat.webp" width="600" alt="Neat · Home cleaning"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Relay</strong> · Home repairs<br>Describe a home repair, get an estimate, and choose a service time.</td>
+<td width="50%" valign="top"><strong>Neat</strong> · Home cleaning<br>Choose rooms and extras, see a cleaning estimate and manage a visit.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/relay/">Live demo →</a> · <a href="docs/prompts/relay.txt">Prompt</a> · <a href="docs/demos/relay/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/neat/">Live demo →</a> · <a href="docs/prompts/neat.txt">Prompt</a> · <a href="docs/demos/neat/">Source</a></td>
+</tr>
+</table>
 
 ### Healthcare
 
-| [![Northbank Hospital directory](docs/covers/northbank.webp)](https://platprompt.github.io/openwebx/demos/northbank/)<br>**Northbank** · Hospital directory<br>Find a department or physician, plan a hospital visit and manage a fictional appointment.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/northbank/) · [Prompt](docs/prompts/northbank.txt) · [Source](docs/demos/northbank/) | [![Kindred Dental clinic](docs/covers/kindred.webp)](https://platprompt.github.io/openwebx/demos/kindred/)<br>**Kindred** · Dental clinic<br>Find a dental service, choose a clinician, and try the appointment flow.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/kindred/) · [Prompt](docs/prompts/kindred.txt) · [Source](docs/demos/kindred/) |
-| --- | --- |
-
-| <a href="https://platprompt.github.io/openwebx/demos/veil/"><img src="docs/covers/veil.webp" width="480" alt="Veil Aesthetic clinic"></a> | **Veil** · Aesthetic clinic<br>Explore a fictional aesthetic clinic, meet its providers and change an introductory visit.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/veil/) · [Prompt](docs/prompts/veil.txt) · [Source](docs/demos/veil/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/northbank/"><img src="docs/covers/northbank.webp" width="600" alt="Northbank · Hospital directory"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/kindred/"><img src="docs/covers/kindred.webp" width="600" alt="Kindred · Dental clinic"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Northbank</strong> · Hospital directory<br>Find a department or physician, plan a hospital visit and manage a fictional appointment.</td>
+<td width="50%" valign="top"><strong>Kindred</strong> · Dental clinic<br>Find a dental service, choose a clinician, and try the appointment flow.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/northbank/">Live demo →</a> · <a href="docs/prompts/northbank.txt">Prompt</a> · <a href="docs/demos/northbank/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/kindred/">Live demo →</a> · <a href="docs/prompts/kindred.txt">Prompt</a> · <a href="docs/demos/kindred/">Source</a></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/veil/"><img src="docs/covers/veil.webp" width="600" alt="Veil · Aesthetic clinic"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/vista/"><img src="docs/covers/vista.webp" width="600" alt="Vista · Optical studio"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Veil</strong> · Aesthetic clinic<br>Explore a fictional aesthetic clinic, meet its providers and change an introductory visit.</td>
+<td width="50%" valign="top"><strong>Vista</strong> · Optical studio<br>Browse eyewear, save favorite frames and schedule a visit with an optician.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/veil/">Live demo →</a> · <a href="docs/prompts/veil.txt">Prompt</a> · <a href="docs/demos/veil/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/vista/">Live demo →</a> · <a href="docs/prompts/vista.txt">Prompt</a> · <a href="docs/demos/vista/">Source</a></td>
+</tr>
+</table>
 
 ### Directories
 
-| <a href="https://platprompt.github.io/openwebx/demos/commonplace/"><img src="docs/covers/commonplace.webp" width="480" alt="Commonplace Coworking directory"></a> | **Commonplace** · Coworking directory<br>Search and compare coworking spaces, save favorites and manage a day pass.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/commonplace/) · [Prompt](docs/prompts/commonplace.txt) · [Source](docs/demos/commonplace/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/commonplace/"><img src="docs/covers/commonplace.webp" width="600" alt="Commonplace · Coworking directory"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/atlas/"><img src="docs/covers/atlas.webp" width="600" alt="Atlas · Gallery directory"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Commonplace</strong> · Coworking directory<br>Search and compare coworking spaces, save favorites and manage a day pass.</td>
+<td width="50%" valign="top"><strong>Atlas</strong> · Gallery directory<br>Find an exhibition, inspect the venue and plan your gallery walk.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/commonplace/">Live demo →</a> · <a href="docs/prompts/commonplace.txt">Prompt</a> · <a href="docs/demos/commonplace/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/atlas/">Live demo →</a> · <a href="docs/prompts/atlas.txt">Prompt</a> · <a href="docs/demos/atlas/">Source</a></td>
+</tr>
+</table>
 
 ### Real estate
 
-| <a href="https://platprompt.github.io/openwebx/demos/haven/"><img src="docs/covers/haven.webp" width="480" alt="Haven Real estate search"></a> | **Haven** · Real estate search<br>Search for homes, see property details, and try booking a viewing.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/haven/) · [Prompt](docs/prompts/haven.txt) · [Source](docs/demos/haven/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/haven/"><img src="docs/covers/haven.webp" width="600" alt="Haven · Real estate search"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/loft/"><img src="docs/covers/loft.webp" width="600" alt="Loft · Apartment rentals"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Haven</strong> · Real estate search<br>Search for homes, see property details, and try booking a viewing.</td>
+<td width="50%" valign="top"><strong>Loft</strong> · Apartment rentals<br>Explore rental apartments, compare floor plans and reserve a tour.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/haven/">Live demo →</a> · <a href="docs/prompts/haven.txt">Prompt</a> · <a href="docs/demos/haven/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/loft/">Live demo →</a> · <a href="docs/prompts/loft.txt">Prompt</a> · <a href="docs/demos/loft/">Source</a></td>
+</tr>
+</table>
 
 ### Travel
 
-| [![Tide Coastal stays](docs/covers/tide.webp)](https://platprompt.github.io/openwebx/demos/tide/)<br>**Tide** · Coastal stays<br>Explore seaside stays, pick travel dates, and try the reservation flow.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/tide/) · [Prompt](docs/prompts/tide.txt) · [Source](docs/demos/tide/) | [![Ridgeline Trail planner](docs/covers/ridgeline.webp)](https://platprompt.github.io/openwebx/demos/ridgeline/)<br>**Ridgeline** · Trail planner<br>Compare trails, reorder a weekend itinerary and save a packing checklist.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/ridgeline/) · [Prompt](docs/prompts/ridgeline.txt) · [Source](docs/demos/ridgeline/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/tide/"><img src="docs/covers/tide.webp" width="600" alt="Tide · Coastal stays"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/ridgeline/"><img src="docs/covers/ridgeline.webp" width="600" alt="Ridgeline · Trail planner"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Tide</strong> · Coastal stays<br>Explore seaside stays, pick travel dates, and try the reservation flow.</td>
+<td width="50%" valign="top"><strong>Ridgeline</strong> · Trail planner<br>Compare trails, reorder a weekend itinerary and save a packing checklist.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/tide/">Live demo →</a> · <a href="docs/prompts/tide.txt">Prompt</a> · <a href="docs/demos/tide/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/ridgeline/">Live demo →</a> · <a href="docs/prompts/ridgeline.txt">Prompt</a> · <a href="docs/demos/ridgeline/">Source</a></td>
+</tr>
+</table>
 
 ### Education
 
-| [![Lilt English school](docs/covers/lilt.webp)](https://platprompt.github.io/openwebx/demos/lilt/)<br>**Lilt** · English school<br>Take a short placement quiz, compare English courses and book a sample trial class.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/lilt/) · [Prompt](docs/prompts/lilt.txt) · [Source](docs/demos/lilt/) | [![Fieldwork Design school](docs/covers/fieldwork.webp)](https://platprompt.github.io/openwebx/demos/fieldwork/)<br>**Fieldwork** · Design school<br>Explore the design curriculum and try the first lesson.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/fieldwork/) · [Prompt](docs/prompts/fieldwork.txt) · [Source](docs/demos/fieldwork/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/lilt/"><img src="docs/covers/lilt.webp" width="600" alt="Lilt · English school"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/fieldwork/"><img src="docs/covers/fieldwork.webp" width="600" alt="Fieldwork · Design school"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Lilt</strong> · English school<br>Take a short placement quiz, compare English courses and book a sample trial class.</td>
+<td width="50%" valign="top"><strong>Fieldwork</strong> · Design school<br>Explore the design curriculum and try the first lesson.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/lilt/">Live demo →</a> · <a href="docs/prompts/lilt.txt">Prompt</a> · <a href="docs/demos/lilt/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/fieldwork/">Live demo →</a> · <a href="docs/prompts/fieldwork.txt">Prompt</a> · <a href="docs/demos/fieldwork/">Source</a></td>
+</tr>
+</table>
 
 ### Fitness
 
-| <a href="https://platprompt.github.io/openwebx/demos/tempo/"><img src="docs/covers/tempo.webp" width="480" alt="Tempo Group fitness"></a> | **Tempo** · Group fitness<br>Browse group fitness classes, find a time on the schedule, and try making a booking.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/tempo/) · [Prompt](docs/prompts/tempo.txt) · [Source](docs/demos/tempo/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/tempo/"><img src="docs/covers/tempo.webp" width="600" alt="Tempo · Group fitness"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/stride/"><img src="docs/covers/stride.webp" width="600" alt="Stride · Run club"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Tempo</strong> · Group fitness<br>Browse group fitness classes, find a time on the schedule, and try making a booking.</td>
+<td width="50%" valign="top"><strong>Stride</strong> · Run club<br>Compare running routes, choose a pace and reserve a group run.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/tempo/">Live demo →</a> · <a href="docs/prompts/tempo.txt">Prompt</a> · <a href="docs/demos/tempo/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/stride/">Live demo →</a> · <a href="docs/prompts/stride.txt">Prompt</a> · <a href="docs/demos/stride/">Source</a></td>
+</tr>
+</table>
 
 ### Restaurants
 
-| <a href="https://platprompt.github.io/openwebx/demos/ember/"><img src="docs/covers/ember.webp" width="480" alt="Ember Grill restaurant"></a> | **Ember** · Grill restaurant<br>Explore the grill menu and reserve a table for a meal at Ember.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/ember/) · [Prompt](docs/prompts/ember.txt) · [Source](docs/demos/ember/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/ember/"><img src="docs/covers/ember.webp" width="600" alt="Ember · Grill restaurant"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/crumb/"><img src="docs/covers/crumb.webp" width="600" alt="Crumb · Bakery café"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Ember</strong> · Grill restaurant<br>Explore the grill menu and reserve a table for a meal at Ember.</td>
+<td width="50%" valign="top"><strong>Crumb</strong> · Bakery café<br>Choose fresh bakes, adjust the box and schedule café pickup.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/ember/">Live demo →</a> · <a href="docs/prompts/ember.txt">Prompt</a> · <a href="docs/demos/ember/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/crumb/">Live demo →</a> · <a href="docs/prompts/crumb.txt">Prompt</a> · <a href="docs/demos/crumb/">Source</a></td>
+</tr>
+</table>
 
 ### Beauty
 
-| <a href="https://platprompt.github.io/openwebx/demos/dewpoint/"><img src="docs/covers/dewpoint.webp" width="480" alt="Dewpoint Beauty shop"></a> | **Dewpoint** · Beauty shop<br>Explore a skincare collection and assemble a personal routine.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/dewpoint/) · [Prompt](docs/prompts/dewpoint.txt) · [Source](docs/demos/dewpoint/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/dewpoint/"><img src="docs/covers/dewpoint.webp" width="600" alt="Dewpoint · Beauty shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/bloom/"><img src="docs/covers/bloom.webp" width="600" alt="Bloom · Nail studio"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Dewpoint</strong> · Beauty shop<br>Explore a skincare collection and assemble a personal routine.</td>
+<td width="50%" valign="top"><strong>Bloom</strong> · Nail studio<br>Preview nail colors, choose a service and manage a sample appointment.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/dewpoint/">Live demo →</a> · <a href="docs/prompts/dewpoint.txt">Prompt</a> · <a href="docs/demos/dewpoint/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/bloom/">Live demo →</a> · <a href="docs/prompts/bloom.txt">Prompt</a> · <a href="docs/demos/bloom/">Source</a></td>
+</tr>
+</table>
 
 ### Architecture
 
-| <a href="https://platprompt.github.io/openwebx/demos/foldline/"><img src="docs/covers/foldline.webp" width="480" alt="Foldline Architecture studio"></a> | **Foldline** · Architecture studio<br>Explore a practice through project studies and plan a design enquiry.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/foldline/) · [Prompt](docs/prompts/foldline.txt) · [Source](docs/demos/foldline/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/foldline/"><img src="docs/covers/foldline.webp" width="600" alt="Foldline · Architecture studio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/atrium/"><img src="docs/covers/atrium.webp" width="600" alt="Atrium · Architecture studio"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Foldline</strong> · Architecture studio<br>Explore a practice through project studies and plan a design enquiry.</td>
+<td width="50%" valign="top"><strong>Atrium</strong> · Architecture studio<br>Explore case studies and shortlist references for a project brief.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/foldline/">Live demo →</a> · <a href="docs/prompts/foldline.txt">Prompt</a> · <a href="docs/demos/foldline/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/atrium/">Live demo →</a> · <a href="docs/prompts/atrium.txt">Prompt</a> · <a href="docs/demos/atrium/">Source</a></td>
+</tr>
+</table>
 
 ### Construction
 
-| <a href="https://platprompt.github.io/openwebx/demos/formwork/"><img src="docs/covers/formwork.webp" width="480" alt="Formwork Construction company"></a> | **Formwork** · Construction company<br>Review past builds and prepare a sample project estimate.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/formwork/) · [Prompt](docs/prompts/formwork.txt) · [Source](docs/demos/formwork/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/formwork/"><img src="docs/covers/formwork.webp" width="600" alt="Formwork · Construction company"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/timber/"><img src="docs/covers/timber.webp" width="600" alt="Timber · Cabin builder"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Formwork</strong> · Construction company<br>Review past builds and prepare a sample project estimate.</td>
+<td width="50%" valign="top"><strong>Timber</strong> · Cabin builder<br>Configure a timber cabin, compare upgrades and save a build estimate.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/formwork/">Live demo →</a> · <a href="docs/prompts/formwork.txt">Prompt</a> · <a href="docs/demos/formwork/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/timber/">Live demo →</a> · <a href="docs/prompts/timber.txt">Prompt</a> · <a href="docs/demos/timber/">Source</a></td>
+</tr>
+</table>
 
 ### Manufacturing
 
-| <a href="https://platprompt.github.io/openwebx/demos/forge/"><img src="docs/covers/forge.webp" width="480" alt="Forge Industrial catalogue"></a> | **Forge** · Industrial catalogue<br>Explore industrial equipment and build a sample quotation request.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/forge/) · [Prompt](docs/prompts/forge.txt) · [Source](docs/demos/forge/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/forge/"><img src="docs/covers/forge.webp" width="600" alt="Forge · Industrial catalogue"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/kiln/"><img src="docs/covers/kiln.webp" width="600" alt="Kiln · Ceramic tile factory"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Forge</strong> · Industrial catalogue<br>Explore industrial equipment and build a sample quotation request.</td>
+<td width="50%" valign="top"><strong>Kiln</strong> · Ceramic tile factory<br>Compare tile finishes, calculate coverage and prepare a sample order.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/forge/">Live demo →</a> · <a href="docs/prompts/forge.txt">Prompt</a> · <a href="docs/demos/forge/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/kiln/">Live demo →</a> · <a href="docs/prompts/kiln.txt">Prompt</a> · <a href="docs/demos/kiln/">Source</a></td>
+</tr>
+</table>
 
 ### Legal services
 
-| <a href="https://platprompt.github.io/openwebx/demos/alden/"><img src="docs/covers/alden.webp" width="480" alt="Alden Law firm"></a> | **Alden** · Law firm<br>Browse practice areas and arrange a fictional consultation.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/alden/) · [Prompt](docs/prompts/alden.txt) · [Source](docs/demos/alden/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/alden/"><img src="docs/covers/alden.webp" width="600" alt="Alden · Law firm"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/accord/"><img src="docs/covers/accord.webp" width="600" alt="Accord · Mediation studio"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Alden</strong> · Law firm<br>Browse practice areas and arrange a fictional consultation.</td>
+<td width="50%" valign="top"><strong>Accord</strong> · Mediation studio<br>Explore mediation services, meet the team and book an introductory call.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/alden/">Live demo →</a> · <a href="docs/prompts/alden.txt">Prompt</a> · <a href="docs/demos/alden/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/accord/">Live demo →</a> · <a href="docs/prompts/accord.txt">Prompt</a> · <a href="docs/demos/accord/">Source</a></td>
+</tr>
+</table>
 
 ### Insurance
 
-| <a href="https://platprompt.github.io/openwebx/demos/shelter/"><img src="docs/covers/shelter.webp" width="480" alt="Shelter Insurance comparison"></a> | **Shelter** · Insurance comparison<br>Compare sample plans and follow a fictional claim.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/shelter/) · [Prompt](docs/prompts/shelter.txt) · [Source](docs/demos/shelter/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shelter/"><img src="docs/covers/shelter.webp" width="600" alt="Shelter · Insurance comparison"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/cover/"><img src="docs/covers/cover.webp" width="600" alt="Cover · Travel insurance simulator"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Shelter</strong> · Insurance comparison<br>Compare sample plans and follow a fictional claim.</td>
+<td width="50%" valign="top"><strong>Cover</strong> · Travel insurance simulator<br>Build a sample travel quote, compare plans and review a fictional trip pass.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/shelter/">Live demo →</a> · <a href="docs/prompts/shelter.txt">Prompt</a> · <a href="docs/demos/shelter/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/cover/">Live demo →</a> · <a href="docs/prompts/cover.txt">Prompt</a> · <a href="docs/demos/cover/">Source</a></td>
+</tr>
+</table>
 
 ### Logistics
 
-| <a href="https://platprompt.github.io/openwebx/demos/waypoint/"><img src="docs/covers/waypoint.webp" width="480" alt="Waypoint Shipment tracking"></a> | **Waypoint** · Shipment tracking<br>Estimate a delivery and follow a parcel through its checkpoints.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/waypoint/) · [Prompt](docs/prompts/waypoint.txt) · [Source](docs/demos/waypoint/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/waypoint/"><img src="docs/covers/waypoint.webp" width="600" alt="Waypoint · Shipment tracking"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/harbor/"><img src="docs/covers/harbor.webp" width="600" alt="Harbor · Ocean freight planner"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Waypoint</strong> · Shipment tracking<br>Estimate a delivery and follow a parcel through its checkpoints.</td>
+<td width="50%" valign="top"><strong>Harbor</strong> · Ocean freight planner<br>Compare sailing schedules, price a container load and save a route.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/waypoint/">Live demo →</a> · <a href="docs/prompts/waypoint.txt">Prompt</a> · <a href="docs/demos/waypoint/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/harbor/">Live demo →</a> · <a href="docs/prompts/harbor.txt">Prompt</a> · <a href="docs/demos/harbor/">Source</a></td>
+</tr>
+</table>
 
 ### News
 
-| <a href="https://platprompt.github.io/openwebx/demos/courier/"><img src="docs/covers/courier.webp" width="480" alt="The Courier Local newspaper"></a> | **The Courier** · Local newspaper<br>Browse six reports, bookmark articles and build a personal digest.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/courier/) · [Prompt](docs/prompts/courier.txt) · [Source](docs/demos/courier/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/courier/"><img src="docs/covers/courier.webp" width="600" alt="The Courier · Local newspaper"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/dispatch/"><img src="docs/covers/dispatch.webp" width="600" alt="Dispatch · Transit news desk"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>The Courier</strong> · Local newspaper<br>Browse six reports, bookmark articles and build a personal digest.</td>
+<td width="50%" valign="top"><strong>Dispatch</strong> · Transit news desk<br>Follow transit reports by line and build a personalized briefing.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/courier/">Live demo →</a> · <a href="docs/prompts/courier.txt">Prompt</a> · <a href="docs/demos/courier/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/dispatch/">Live demo →</a> · <a href="docs/prompts/dispatch.txt">Prompt</a> · <a href="docs/demos/dispatch/">Source</a></td>
+</tr>
+</table>
 
 ### Recruitment
 
-| <a href="https://platprompt.github.io/openwebx/demos/shortlist/"><img src="docs/covers/shortlist.webp" width="480" alt="Shortlist Job board"></a> | **Shortlist** · Job board<br>Filter openings, inspect roles and track a sample application.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/shortlist/) · [Prompt](docs/prompts/shortlist.txt) · [Source](docs/demos/shortlist/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shortlist/"><img src="docs/covers/shortlist.webp" width="600" alt="Shortlist · Job board"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/crew/"><img src="docs/covers/crew.webp" width="600" alt="Crew · Remote careers"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Shortlist</strong> · Job board<br>Filter openings, inspect roles and track a sample application.</td>
+<td width="50%" valign="top"><strong>Crew</strong> · Remote careers<br>Filter remote roles, apply with a sample profile and track your application.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/shortlist/">Live demo →</a> · <a href="docs/prompts/shortlist.txt">Prompt</a> · <a href="docs/demos/shortlist/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/crew/">Live demo →</a> · <a href="docs/prompts/crew.txt">Prompt</a> · <a href="docs/demos/crew/">Source</a></td>
+</tr>
+</table>
 
 ### Marketplace
 
-| <a href="https://platprompt.github.io/openwebx/demos/loopmarket/"><img src="docs/covers/loopmarket.webp" width="480" alt="Loop Market Secondhand marketplace"></a> | **Loop Market** · Secondhand marketplace<br>Shop three sellers in one bag and manage pickup and returns.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/loopmarket/) · [Prompt](docs/prompts/loopmarket.txt) · [Source](docs/demos/loopmarket/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/loopmarket/"><img src="docs/covers/loopmarket.webp" width="600" alt="Loop Market · Secondhand marketplace"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/groove/"><img src="docs/covers/groove.webp" width="600" alt="Groove · Record marketplace"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Loop Market</strong> · Secondhand marketplace<br>Shop three sellers in one bag and manage pickup and returns.</td>
+<td width="50%" valign="top"><strong>Groove</strong> · Record marketplace<br>Dig through independent record shops, compare pressings and reserve a pickup.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/loopmarket/">Live demo →</a> · <a href="docs/prompts/loopmarket.txt">Prompt</a> · <a href="docs/demos/loopmarket/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/groove/">Live demo →</a> · <a href="docs/prompts/groove.txt">Prompt</a> · <a href="docs/demos/groove/">Source</a></td>
+</tr>
+</table>
 
 ### Nonprofit
 
-| <a href="https://platprompt.github.io/openwebx/demos/goodsoil/"><img src="docs/covers/goodsoil.webp" width="480" alt="Goodsoil Nonprofit"></a> | **Goodsoil** · Nonprofit<br>Discover community projects and try a volunteer or donation flow.<br>[Live demo →](https://platprompt.github.io/openwebx/demos/goodsoil/) · [Prompt](docs/prompts/goodsoil.txt) · [Source](docs/demos/goodsoil/) |
-| --- | --- |
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/goodsoil/"><img src="docs/covers/goodsoil.webp" width="600" alt="Goodsoil · Nonprofit"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/canopy/"><img src="docs/covers/canopy.webp" width="600" alt="Canopy · Forest restoration"></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Goodsoil</strong> · Nonprofit<br>Discover community projects and try a volunteer or donation flow.</td>
+<td width="50%" valign="top"><strong>Canopy</strong> · Forest restoration<br>Explore restoration sites, sponsor a fictional grove and follow its growth.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/goodsoil/">Live demo →</a> · <a href="docs/prompts/goodsoil.txt">Prompt</a> · <a href="docs/demos/goodsoil/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/canopy/">Live demo →</a> · <a href="docs/prompts/canopy.txt">Prompt</a> · <a href="docs/demos/canopy/">Source</a></td>
+</tr>
+</table>
 
 ## Install
 
@@ -262,6 +655,26 @@ Unzip `delivery.zip`. In A open `index.html`. In B upload the **contents** of `s
 **C. Rebuild with native CMS fields.** Mode B includes `cms/pages.json` and the full source. Use one row per HTML document to assign a target template, map content and review links. Check interactive states separately. See the [migration walkthrough](plugins/openwebx/skills/web-studio/references/cms.md#map-pages-to-a-native-editor). The map is a worksheet, not a CMS import file.
 
 Read [step-by-step CMS instructions in English](plugins/openwebx/skills/web-studio/references/cms.md) or [ภาษาไทย](plugins/openwebx/skills/web-studio/references/export.md). Both are included in the pack. These are starting layouts. Native fields, editable builder widgets, server authentication, orders, email and payments require destination-specific integration. For organic search, publish indexable HTML at your own URLs. Test the actual platform before promising compatibility.
+
+## CMS Integration Prompt
+
+Every `delivery.zip` includes [CMS-INTEGRATION.md](plugins/openwebx/skills/web-studio/references/cms-integration.md). Select the destination when exporting, or give the receiving agent the name later. Example for a site the owner wants to edit in Elementor:
+
+```bash
+python -X utf8 plugins/openwebx/skills/web-studio/scripts/export.py docs/demos/lowlight dist/lowlight-elementor --title "Lowlight" --lang en --site-url https://platprompt.github.io/openwebx/demos/lowlight/ --cms elementor --native
+```
+
+Give the AI the ZIP and this message:
+
+```text
+Read CMS-INTEGRATION.md inside delivery.zip. Implement the selected CMS integration
+in the local project. Keep the original intact. Return the files, field map,
+installation steps, tests, missing connections and rollback steps. Do not publish.
+```
+
+`--cms` accepts `wordpress-theme`, `wordpress-page`, `gutenberg`, `elementor`, `avada`, `divi`, `woocommerce`, `shopify`, `webflow`, `wix`, `squarespace`, `framer`, `ghost`, `drupal`, `joomla` and `adobe-commerce`. For other platforms, omit the flag and specify the exact platform in your message.
+
+`--native` tells the receiving AI to build individually editable fields. The ZIP includes source and starter files. The AI still has to implement the templates and verify them in the destination. The sample URL points to PlatPrompt. Supply your own approved URL before using a hosted wrapper.
 
 ## Run locally
 

@@ -1,5 +1,7 @@
 # CMS handoff guide
 
+Give the receiving agent delivery.zip and tell it to read CMS-INTEGRATION.md. Use --cms to select the target, and --native to require editable fields. These options tailor the instructions. The receiving agent implements the integration.
+
 ## Choose a delivery
 
 **One self-contained section**. Start with body.html, style.css scoped to .owx-page and optional script.js. Inline images as data URLs. Use reviewed content only. The exporter checks a limited set of boundaries and does not sanitize arbitrary JavaScript. This mode writes index.html plus CMS snippets containing the section itself.

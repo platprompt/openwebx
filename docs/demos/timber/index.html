@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timber - Cabin builder | OpenWebX</title>
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/timber/">
+<meta name="description" content="Configure a timber cabin, compare upgrades and save a build estimate. A fictional offline demo.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/timber.webp">
+<meta property="og:title" content="Timber - Cabin builder | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Configure a timber cabin, compare upgrades and save a build estimate. A fictional offline demo.">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}a,button,select,summary{cursor:pointer}
+button{padding:0;background:none;border:0}a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #ab61ed;outline-offset:5px}main:focus{outline:0}
+.wrap{width:min(89%,1380px);margin:auto}.row,nav,header .wrap,footer .wrap,.actions{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}header .wrap{padding-block:20px}nav{font-size:15px}
+footer{border-top:1px solid var(--rule);font-size:13px}footer .wrap{padding:24px 0}footer a,.link{text-decoration:underline;text-underline-offset:4px}
+main{min-height:74vh}section{padding-block:clamp(44px,6vw,104px)}.stack>*+*{margin-top:22px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(45px,6vw,94px)}h2{font-size:clamp(35px,4.6vw,72px)}h3{font-size:clamp(23px,2.1vw,35px)}
+p{max-width:50ch}.lead{font-size:clamp(17px,1.4vw,21px);max-width:39ch}.label{font:bold 12px/1.45 Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+img{display:block;width:100%;object-fit:cover}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.split>*{min-width:0}.actions{justify-content:flex-start;gap:14px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 23px;background:var(--action);color:var(--fg);font-weight:bold;font-size:15px;min-height:48px}.btn:hover{text-decoration:none;filter:brightness(.89)}
+label{display:block;font-weight:600;font-size:14px}input:not([type=range]),select{width:100%;min-width:0;padding:12px;border:1px solid var(--rule);color:var(--ink);background:var(--bg);margin-top:6px;min-height:48px;font-size:16px}
+details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}details p{padding-top:14px}
+@media(max-width:840px){header .wrap{padding:14px 0;gap:15px}nav{order:3;justify-content:space-between;width:100%;font-size:14px;gap:8px}.split{grid-template-columns:1fr}.btn{padding-inline:15px;font-size:14px}}
+
+.brand{font-size:29px;font-weight:800;letter-spacing:-.06em}.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:34px}.catalog h3{margin-block:17px 9px}.catalog img{aspect-ratio:1.22}.catalog a{display:block}
+.panel{border:1px solid var(--rule);padding:clamp(21px,3vw,45px)}.line{padding:20px 0;border-top:1px solid var(--rule)}
+.half{aspect-ratio:1.12}.stack>.link{display:inline-block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formgrid>*{min-width:0}
+nav a:hover,.link:hover{opacity:.78}.btn[disabled]{opacity:.45;cursor:default}
+@media(max-width:840px){.brand{font-size:25px}.catalog{grid-template-columns:1fr}.catalog img{max-height:370px}.half{aspect-ratio:1.3}.split{gap:28px}header .btn{min-height:44px;font-size:13px}.hero h1{overflow-wrap:normal}}
+@media(max-width:385px){.formgrid{grid-template-columns:1fr}.brand{font-size:22px}nav a{font-size:13px}}
+
+:root{--bg:#ede6d5;--ink:#302b1d;--rule:#aca287;--action:#eabd66;--fg:#231f15}
+header{background:#1d3027;color:#fff9e2}.brand{font-family:Georgia;font-weight:400;letter-spacing:-.04em}.brand b{color:var(--action)}
+.hero{padding:0;display:grid;grid-template-columns:1fr 1.05fr;background:#1d3027;color:#fff9e2}.hero .stack{padding:clamp(40px,7vw,128px) 3vw clamp(50px,8vw,148px) max(5.5vw,50vw - 690px);align-self:center}
+.hero img{height:clamp(560px,49vw,850px);object-position:50% 59%}.hero h1{font-size:clamp(58px,7.2vw,110px)}h1,h2,h3{font-family:Georgia;font-weight:400;letter-spacing:-.05em}.hero .label{color:#eabd66}.hero .lead{max-width:32ch}
+.catalog img{aspect-ratio:1}.panel{background:#fffbed}.band{background:#c9cfad}.btn{border-radius:3px}.built{aspect-ratio:1.65;margin-bottom:20px}.hero .link{color:#fff9e2}
+@media(max-width:840px){.hero{grid-template-columns:1fr}.hero img{height:354px}.hero .stack{padding:38px 6%}.hero h1{font-size:14vw}}
+
+</style>
+<header><div class="wrap"><a class="brand" href="#home"><b>△</b> Timber</a><nav><a href="#models">Cabins</a><a href="#guide">Build guide</a><a href="#saved">My plan</a></nav><a href="#configure" class="btn">Design yours →</a></div></header>
+<main tabindex="-1"><section class="wrap stack"><h1>Timber - Cabin builder</h1><p>Configure a timber cabin, compare upgrades and save a build estimate. A fictional offline demo.</p><a class="link" href="../../prompts/timber.txt">Read the prompt</a></section></main>
+<footer><div class="wrap"><span>Timber · Fictional interactive demo</span><a href="#guide">Pricing guide</a><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const main=document.querySelector('main'), $=id=>document.getElementById(id)
+const money=value=>'$'+value.toLocaleString('en-US',{maximumFractionDigits:2})
+const read=(key,fallback=null)=>{try{return JSON.parse(localStorage.getItem('timber-'+key))??fallback}catch{return fallback}}
+function write(key,value){try{localStorage.setItem('timber-'+key,JSON.stringify(value))}catch{}}
+function button(path,text){return '<a class="btn" href="#'+path+'">'+text+' →</a>'}
+function link(path,text){return '<a class="link" href="#'+path+'">'+text+'</a>'}
+function option(value,label,current){return '<option value="'+value+'"'+(value===current?' selected':'')+'>'+label+'</option>'}
+
+const photo=(file,desc,cls='')=>'<img class="'+cls+'" src="'+file+'.webp" alt="'+desc+'">'
+const screen=html=>'<section class="wrap stack">'+html+'</section>'
+const pair=(a,b)=>'<section class="wrap split"><div class="stack">'+a+'</div><div class="stack">'+b+'</div></section>'
+const days=(accept,count=14)=>Array.from({length:count},(_,n)=>{
+ const d=new Date();d.setDate(d.getDate()+n+1)
+ return {label:d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'}),key:[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),day:d.getDay()}
+}).filter(d=>accept(d.day))
+
+const models=[['pine','Pine',26,64000,'A compact A-frame with a sleeping loft and a covered entrance.'],['ridge','Ridge',42,89000,'An open living room faces the trees. A tucked-away bedroom sits behind the kitchen.'],['retreat','Retreat',66,139000,'Two bedrooms, a sheltered porch and a dining space beside the picture window.']]
+const noun='plan',start='configure',valid=d=>d&&[0,1,2].includes(d.model)&&[0,1,2].includes(d.finish)&&typeof d.deck==='boolean',fresh=()=>({model:0,finish:0,deck:false})
+const finishes=[['Natural spruce',0],['Oiled cedar',4500],['Dark ash',6800]]
+function summary(d){
+ const m=models[d.model],f=finishes[d.finish],deck=d.deck?7500:0
+ return `<div class="panel stack">${photo(m[0],m[1]+' cabin','built')}<p class="label">${m[1]} / ${m[2]} m²</p><p class="line row">Cabin <b>${money(m[3])}</b></p><p class="line row">${f[0]} <b>${money(f[1])}</b></p><p class="line row">Deck <b>${money(deck)}</b></p><h3>${money(m[3]+f[1]+deck)} USD</h3></div>`
+}
+function savedPage(view){
+ if(view==='delete'&&saved)return screen('<h1>Remove this '+noun+'?</h1><div class="actions"><button id="delete" class="btn">Yes, remove</button>'+link('saved','Keep it')+'</div>')
+ if(view==='saved'||view==='delete')return saved?pair('<p class="label">Saved in this browser</p><h1>My '+noun+'.</h1><p>Sample only. No actual requests, orders or payments.</p><div class="actions"><button class="btn" id="edit">Edit '+noun+'</button>'+link('delete','Remove')+'</div>',summary(saved)):screen('<h1>No saved '+noun+'.</h1>'+button(start,'Start again'))
+ if(view==='review')return valid(draft)?pair('<h1>Review '+noun+'.</h1><p>One local '+noun+' per browser. Saving replaces the previous copy.</p><div class="actions"><button class="btn" id="save">Save '+noun+'</button>'+link(start,'Edit details')+'</div>',summary(draft)):screen('<h1>Choose your options.</h1>'+button(start,'Go back'))
+}
+function persist(){write('draft',draft)}
+function manage(){
+ if($('save'))$('save').onclick=()=>{saved=structuredClone(draft);write('saved',saved);location.hash='saved'}
+ if($('delete'))$('delete').onclick=()=>{saved=null;write('saved',null);location.hash='saved'}
+ if($('edit'))$('edit').onclick=()=>{draft=structuredClone(saved);persist();location.hash=start}
+}
+let saved=read('saved'),draft=read('draft')
+if(!valid(saved))saved=null
+if(!valid(draft))draft=fresh()
+
+const cards=`<div class="catalog">${models.map(([id,title,size,cost])=>`<a href="#model/${id}">${photo(id,title+' cabin')}<h3>${title} →</h3><p>${size} m² · From ${money(cost)}</p></a>`).join('')}</div>`
+const faq='<div><details open><summary>What does the base price cover?</summary><p>A cabin shell, standard joinery and spruce interior finish. These fictional USD estimates exclude land, site works, transport, permits and tax.</p></details><details><summary>Can I add outdoor space?</summary><p>The optional 12 m² timber deck adds $7,500 to any of the three sample plans.</p></details><details><summary>What happens to my design?</summary><p>My plan keeps your last saved option in this browser. Edit it to compare another layout without placing a real order.</p></details></div>'
+function page(view,id){
+ const shared=savedPage(view);if(shared)return shared
+ const m=models.find(o=>o[0]===id)
+ if(view==='guide')return pair('<h1>Build guide.</h1>'+button('configure','Explore options'),faq)
+ if(view==='model'&&m)return pair(photo(m[0],m[1]+' cabin','half'),`<h1>${m[1]}.</h1><p class="label">${m[2]} m² / ${money(m[3])}</p><p class="lead">${m[4]}</p>${button('configure/'+m[0],'Choose this model')}<br>${link('models','All cabins')}`)
+ if(view==='models'||view==='model')return screen('<h1>Cabin collection.</h1>'+cards)
+ if(view==='configure'){
+  if(m){draft.model=models.indexOf(m);persist();history.replaceState(null,'','#configure')}
+  return pair(`<h1>Your cabin.</h1><label>Layout<select id="model">${models.map((o,i)=>option(i,o[1]+' · '+o[2]+' m²',draft.model)).join('')}</select></label><label>Interior finish<select id="finish">${finishes.map(([name,cost],i)=>option(i,name+' · +'+money(cost),draft.finish)).join('')}</select></label><label>Exterior<select id="deck">${option(false,'No deck',draft.deck)}${option(true,'Add a 12 m² deck',draft.deck)}</select></label>${button('review','Review cabin')}<br>${link('guide','Included costs')}`,`<div id="estimate" aria-live="polite">${summary(draft)}</div>`)
+ }
+ return `<div class="hero"><div class="stack"><span class="label">Cabins by Timber / Collection I</span><h1>At home<br>in the woods.</h1><p class="lead">Three timber cabins. Choose a floor plan, finish the interior and make room for the view.</p>${button('models','Explore cabins')}</div>${photo('pine','Timber A-frame cabin among tall trees')}</div>
+ <section class="wrap"><div class="row"><h2>Find your footprint.</h2>${link('configure','Plan a cabin →')}</div>${cards}</section><section class="band"><div class="wrap split"><h2>Before we build.</h2>${faq}</div></section>`
+}
+function bind(){manage();if($('model'))main.querySelectorAll('select').forEach(el=>el.onchange=()=>{draft={model:+$('model').value,finish:+$('finish').value,deck:$('deck').value==='true'};persist();$('estimate').innerHTML=summary(draft)})}
+
+function render(focus=true){
+ const [view,id]=location.hash.slice(1).split('/')
+ main.innerHTML=page(view,id)
+ for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
+ bind(view,id)
+ if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
+}
+addEventListener('hashchange',()=>render())
+render(false)
+</script></html>

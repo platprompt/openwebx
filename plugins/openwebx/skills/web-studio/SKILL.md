@@ -75,6 +75,8 @@ Check two embeds together. Name any target that needs live import testing.
 
 For a reviewed static site with multiple files, use the [CMS handoff guide](references/cms.md). Pass --site-url with the actual approved HTTPS directory. The exported site/ folder must be hosted there for the CMS frame to work. Do not use an iframe as the primary search content. For native editing, start with cms/pages.json, add client-rendered states, map real CMS fields and test the installed template separately. Confirm whether the owner needs field-level editing before selecting a delivery. Keep both guides in the ZIP.
 
+Include the [CMS Integration Prompt](references/cms-integration.md) with every export. Pass the owner's target via `--cms` (see `python scripts/export.py --help`), plus `--native` if individual fields must be editable. Give the next agent delivery.zip and ask it to follow CMS-INTEGRATION.md. If the platform is outside the preset list, supply its exact name in the owner's brief with the generic prompt. A factory proposal stays a draft. Never use the handoff as permission to publish.
+
 For existing full-stack apps preserve the runnable project and provide startup steps.
 Export only independently usable sections. Keep auth, checkout, persistence and secrets on the server.
 For another CMS check the actual supported embed format before promising compatibility.

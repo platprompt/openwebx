@@ -1,0 +1,5 @@
+Create Folio, an original English print design journal. Read illustrated essays, explore the archive and save a reading list.
+
+Create a small quarterly publication rooted in printmaking. Use cream paper, ink green, a quiet serif masthead and bold original two-ink SVG prints with registration marks. Pair each illustration with a complete original essay, a byline and an issue number. Include previous issues, an editorial team page, an archive filtered by subject, keyword search with an empty-state reset, linked next articles, bookmarks, read markers and an unread filter.
+
+Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to the OpenWebX gallery. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.

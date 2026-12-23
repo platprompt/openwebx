@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stride - Run club | OpenWebX</title>
+<meta name="description" content="Compare running routes, choose a pace and reserve a group run.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/stride/">
+<meta property="og:title" content="Stride - Run club | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/stride/">
+<meta property="og:description" content="Compare running routes, choose a pace and reserve a group run.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/stride.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;padding:0;background:none}button:disabled{cursor:default;opacity:.45}img,svg{display:block;width:100%}main{min-height:74vh}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cd5222;outline-offset:4px}
+.wrap{width:min(90%,1350px);margin:auto}.line,nav,header,footer,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.line,header,footer{justify-content:space-between}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.pad{padding:clamp(38px,6vw,92px) 0}
+@media(max-width:730px){.split{grid-template-columns:1fr}.wrap{width:91%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+body{font:17px/1.5 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 0}nav{font-size:15px;gap:26px}footer{border-top:1px solid var(--line);font-size:13px;padding:24px 0}
+.brand{font-size:34px;font-weight:900;letter-spacing:-.055em;line-height:1.1}
+h1,h2,h3{font:var(--weight,700) clamp(57px,6.4vw,105px)/.97 var(--face,Arial);letter-spacing:-.057em}
+h2{font-size:clamp(36px,4.2vw,68px)}h3{font-size:clamp(24px,2.2vw,38px);line-height:1.1}
+.lead{margin:19px 0 26px;max-width:48ch;font-size:clamp(17px,1.4vw,22px)}
+.k{display:block;font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.095em}
+.k+h1,.k+h2,.k+h3{margin-top:15px}
+.btn,.alt,select,input[type=search]{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);min-height:48px;gap:18px;font-weight:bold;font-size:16px;padding:12px 21px;border-radius:var(--corner,0)}
+.btn{background:var(--button,var(--ink));color:var(--on,var(--bg));border-color:transparent}
+.alt{background:transparent}
+.btn:hover,.alt:hover,button[aria-pressed=true]{background:var(--hover);color:var(--hoverInk,var(--ink));text-decoration:none}
+select,input[type=search]{display:block;width:100%;background:var(--bg);color:var(--ink);font-weight:400}
+.under,.back{display:inline-block;text-decoration:underline;text-underline-offset:5px}.back{margin-bottom:27px}
+.page{padding:34px 0 74px}
+.page .actions{margin:23px 0;gap:10px}
+.actions{gap:12px}.narrow{max-width:875px}
+figure{overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin-top:32px}
+.grid figure{margin-bottom:19px;border-radius:var(--corner,0)}
+.grid a:hover{text-decoration:none}.grid a:hover h3{text-decoration:underline;text-underline-offset:5px}
+.grid p{margin-top:12px}
+.panel{background:var(--soft);padding:clamp(20px,3vw,44px);border-radius:var(--corner,0)}
+.rule{border-top:1px solid var(--line);padding:22px 0}
+details{border-top:1px solid var(--line);padding:17px 0}
+summary{font-weight:600}details p{margin:12px 0;max-width:64ch}
+label{display:grid;gap:8px;font-size:15px;font-weight:600;margin:20px 0}
+[hidden]{display:none!important}
+@media(max-width:850px){header{gap:13px}nav{gap:15px}.grid{gap:20px 13px}}
+@media(max-width:730px){header{padding:15px 0}nav{width:100%;justify-content:space-between;font-size:14px;gap:8px}.grid{grid-template-columns:1fr;gap:34px}.page{padding:26px 0 52px}.btn,.alt{padding:11px 16px;font-size:15px;gap:9px}.lead{margin:16px 0 20px}}
+
+:root{--bg:#f6f6f0;--ink:#152e36;--soft:#dcece8;--line:#152e364a;--hover:#9aebd4;--button:#ff5b30;--on:#152e36}
+.brand{font-style:italic;letter-spacing:-.1em;font-weight:900}
+.hero{background:var(--ink);color:#f8f8ee;overflow:hidden}
+.hero .wrap{gap:2vw;grid-template-columns:.9fr 1.1fr}
+.hero article{padding:70px 0}
+.hero h1{font-size:clamp(79px,8.35vw,145px);font-style:italic;letter-spacing:-.09em;line-height:.86;text-transform:uppercase;font-weight:1000}
+.hero h1 em{color:#ff7044}
+.hero .lead{max-width:32ch;margin:30px 0}.hero .alt{border-color:white}
+.hero figure{position:relative}
+.grid figure,.page figure{background:#152e36}.grid svg{aspect-ratio:1.4}
+.grid .k{color:#914423}
+.facts{background:#98e8d1}.facts .wrap{padding:24px 0}.facts strong{font-size:24px;letter-spacing:-.055em}
+@media(max-width:730px){.hero .wrap{grid-template-columns:1fr}.hero article{padding:35px 0 8px}.hero h1{font-size:18vw}.facts strong{font-size:17px}.facts .line{gap:12px}.hero .lead{margin:20px 0}}
+
+</style>
+<header class="wrap"><a href="#home" class="brand">/// STRIDE</a><nav><a href="#list">Routes</a><a href="#saved">Saved</a><a href="#visit">Club</a><a href="#wallet">My runs</a><a href="#book">Join</a></nav></header>
+<main></main>
+<footer class="wrap"><a href="#home">Stride</a><span>Fictional demo · Saved on this device</span><a href="../../">OpenWebX gallery →</a></footer>
+<script>
+const main=document.querySelector('main');
+const project='Stride';
+const storage='openwebx.stride.1';
+const state={saved:[],bookings:[],picks:[],bag:[]};
+try{Object.assign(state,JSON.parse(localStorage.getItem(storage))||{})}catch{}
+function save(){try{localStorage.setItem(storage,JSON.stringify(state))}catch{document.querySelector('footer span').textContent='Storage unavailable. Changes last until reload.'}}
+const link=(text,to,alt=false)=>'<a class="'+(alt?'alt':'btn')+'" href="#'+to+'">'+text+' →</a>';
+const back=(text='Home',to='home')=>'<a class="back" href="#'+to+'">← '+text+'</a>';
+const options=(a,v)=>a.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('');
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const heading=()=>main.querySelector('h1');
+function render(focus=false){
+ const [route,id,sub]=location.hash.slice(1).split('/');
+ display(route,id,sub);
+ const h=heading();document.title=project+' | '+h.innerText.replaceAll('\n',' ');
+ if(focus){scrollTo(0,0);h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function toggle(i){const j=state.saved.indexOf(i);if(j<0)state.saved.push(i);else state.saved.splice(j,1);save()}
+addEventListener('hashchange',()=>render(true));
+
+const title='Routes',category='Route',action='Join a run',intro='Choose a distance, see the course and meet your pace group at the start.',walletTitle='My runs',savedTitle='Saved',guideTitle='Club guide',guideText='This fictional running club meets at three city landmarks. All distances and route diagrams are illustrative. The day leader introduces each group before the start.',faqTitle='First time out?';
+const days=['Sat 5 June 2027','Sat 12 June 2027','Sat 19 June 2027'],dateLabel='Run date',timeLabel='Start time and pace';
+const entries=[
+ ['Canal loop','5 km · Flat','A social lap beside the water, across the old lock bridge and back along the towpath.','Two long straights, one cobbled section and a shaded finish under the plane trees.','Meet at the blue boathouse.'],
+ ['Market circuit','8 km · Rolling','Run past the morning stalls and through the railway arches to the park.','Three short climbs break up this loop. Regroup by the clock tower after the market.','Meet at Market Square clock.'],
+ ['Ridge return','12 km · Hills','A long climb to the overlook followed by a sweeping descent through the pines.','A mix of gravel and tarmac. The group pauses at the overlook before the return leg.','Meet at North Gate kiosk.']
+].map(([name,meta,copy,detail,meet],i)=>({i,name,meta,copy,detail,meet,slots:['07:00 · 5:15 min/km','07:15 · 6:00 min/km','07:30 · 6:45 min/km']}));
+const questions=[['Which group should I choose?','Each group follows the pace on its booking. Pick the one that matches your preferred speed. A lead and a sweep stay with each group.'],['What does it cost?','Sample runs are free. The club meets on Saturday mornings and each route has three pace groups.'],['Can I change my route?','Open My runs and choose a booking. You can change the course, pace and day, or cancel and free the spot.']];
+function art(e){
+ const routes=['M99 346L83 284L178 107L389 90L497 201L428 330L238 419Z','M99 346L140 213L210 214L255 88L448 151L486 322L360 301L283 414Z','M99 346Q72 268 217 232L142 135L307 91L470 196L388 298L499 378L310 421L200 338Z'];
+ return `<figure><svg viewBox="0 0 570 510" role="img" aria-label="Illustrative ${e.name} course">
+ <rect width="570" height="510" fill="#152e36"/>
+ ${repeat(45,j=>`<path d="M-50 ${j*14-74}Q85 ${j*8-12} 202 ${j*15+22}T468 ${j*15-45}T624 ${j*13}" opacity=".27" fill="none" stroke="#99dace"/>`)}
+ <path d="M-20 52C211 74 149 263 351 261S509 370 620 368" fill="none" stroke="#285360" stroke-width="36"/>
+ <g fill="none" stroke-linejoin="round"><path d="${routes[e.i]}" stroke="#131f27" stroke-width="23"/><path d="${routes[e.i]}" stroke="#ff6a36" stroke-width="15"/><path d="${routes[e.i]}" stroke="#ffce71" stroke-width="3" stroke-dasharray="2 9"/></g>
+ <circle cx="99" cy="346" r="13" fill="#142f35" stroke="white" stroke-width="5"/>
+ <text x="102" y="390" fill="white" font-family="monospace" font-size="16" text-anchor="middle">START</text>
+ <g transform="translate(233 187) rotate(-9)"><rect width="148" height="125" fill="#abf7de"/><text x="74" y="40" fill="#152e36" text-anchor="middle" font-weight="bold" font-size="17">ROUTE 0${e.i+1}</text><text x="74" y="91" fill="#152e36" text-anchor="middle" font-size="44" font-style="italic" font-weight="900">${e.meta.split(' ·')[0]}</text></g>
+ <text x="20" y="35" fill="#b4e9df" font-size="15" font-family="monospace">STRIDE / ${e.name.toUpperCase()}</text></svg></figure>`;
+}
+function home(){return `<section class="hero"><div class="wrap split"><article><span class="k">Saturday morning run club</span><h1>Find your<br><em>pace.</em></h1><p class="lead">From canal paths to hill repeats. Pick a route and run it with people at your speed.</p><div class="actions">${link('Choose a route','list')}${link('Join a run','book',true)}</div></article>${art(entries[0])}</div></section>
+ <section class="facts"><div class="wrap line"><strong>3 routes</strong><strong>5 - 12 km</strong><strong>Free to join</strong></div></section>
+ <section class="wrap pad"><h2>Where we run</h2>${listView(entries)}</section>
+ <section class="panel"><div class="wrap pad split"><h2>Saturday starts here.</h2><div><p class="lead">Three groups set out fifteen minutes apart. Meet the crew at your route’s starting point and return together.</p>${link('Read the club guide','visit')}</div></div></section>${faq()}`}
+
+const booked=(d,s,id)=>state.bookings.some(b=>b.id!==id&&!b.cancelled&&b.day===d&&b.slot===s);
+function booking(current,n){
+ const pick=current?.pick??n??0;
+ main.innerHTML=`<section class="wrap page">${current?back('Details','ticket/'+current.id):back(title,'list')}<h1>${current?'Change booking':action}</h1>
+ <div class="split"><form><label>${category}<select name="pick">${options(entries.map(x=>x.name),pick)}</select></label>
+ <label>${dateLabel}<select name="day">${options(days,current?.day??0)}</select></label>
+ <label>${timeLabel}<select name="slot"></select></label><p role="status"></p>
+ <div class="actions"><button class="btn">Review →</button></div></form>
+ <aside class="panel"><div id="info"></div><p class="lead">Local simulation only. No payment, messages or real reservations.</p></aside></div>
+ <article id="review" hidden></article></section>`;
+ const f=main.querySelector('form'),{day,slot,pick:choice}=f.elements;
+ function update(){
+   const previous=slot.value===''?current?.slot??0:+slot.value;
+   const e=entries[choice.value];
+   slot.innerHTML=options(e.slots,previous);
+   Array.from(slot.options).forEach((o,i)=>o.disabled=booked(+day.value,i,current?.id));
+   if(!slot.selectedOptions[0]||slot.selectedOptions[0].disabled)slot.selectedIndex=Array.from(slot.options).findIndex(o=>!o.disabled);
+   f.querySelector('button').disabled=slot.selectedIndex<0;
+   f.querySelector('[role=status]').textContent=slot.selectedIndex<0?'All openings taken. Choose another day.':'';
+   main.querySelector('#info').innerHTML='<span class="k">'+e.meta+'</span><h3>'+e.name+'</h3><p class="lead">'+e.copy+'</p>';
+ }
+ day.onchange=choice.onchange=update;update();
+ f.onsubmit=event=>{
+  event.preventDefault();
+  if(booked(+day.value,+slot.value,current?.id)){update();return}
+  const draft={id:current?.id||Date.now().toString(36).toUpperCase(),pick:+choice.value,day:+day.value,slot:+slot.value};
+  const review=main.querySelector('#review');
+  f.parentElement.hidden=true;
+  review.hidden=false;
+  review.innerHTML='<p class="lead">Review your sample booking.</p>'+receipt(draft)+'<div class="actions"><button class="btn" id="confirm">Confirm demo booking</button><button class="alt" id="edit">Edit</button></div>';
+  review.querySelector('#confirm').focus();
+  review.querySelector('#edit').onclick=()=>{review.hidden=true;f.parentElement.hidden=false;choice.focus()};
+  review.querySelector('#confirm').onclick=()=>{
+   if(current)Object.assign(current,draft);else state.bookings.unshift(draft);
+   save();location.hash='ticket/'+draft.id;
+  }
+ };
+}
+function receipt(r){
+ const e=entries[r.pick];
+ return `<div class="panel"><span class="k">${e.meta}</span><h3>${e.name}</h3><p class="lead">${days[r.day]} · ${e.slots[r.slot]}</p><p>${e.meet}</p></div>`;
+}
+function wallet(r){
+ if(!r){
+  main.innerHTML=`<section class="wrap page narrow">${back()}<h1>${walletTitle}</h1><p class="lead">Your sample reservations on this device.</p>${state.bookings.map(r=>`<a href="#ticket/${r.id}" class="line rule"><span class="k">${r.cancelled?'Cancelled':'Confirmed'}</span><strong>${entries[r.pick].name}</strong><span>${days[r.day]} →</span></a>`).join('')||'<p class="lead">Nothing booked yet.</p>'}${link(action,'book')}</section>`;
+  return;
+ }
+ main.innerHTML=`<section class="wrap page narrow">${back(walletTitle,'wallet')}<h1>${r.cancelled?'Cancelled':'Confirmed'}</h1><p class="lead">Demo reference ${r.id} · No actual reservation</p>${receipt(r)}
+ <div class="actions">${r.cancelled?link('Book again','book/'+r.pick):link('Change booking','change/'+r.id)+'<button class="alt" id="cancel">Cancel booking</button>'}</div>
+ <div hidden id="check"><p class="lead">Cancel this demonstration booking?</p><button class="btn" id="yes">Confirm cancellation</button> <button class="under" id="no">Keep booking</button></div></section>`;
+ if(!r.cancelled){
+  const check=main.querySelector('#check');
+  main.querySelector('#cancel').onclick=()=>{check.hidden=false;check.querySelector('#no').focus()};
+  check.querySelector('#no').onclick=()=>check.hidden=true;
+  check.querySelector('#yes').onclick=()=>{r.cancelled=true;save();render(true)};
+ }
+}
+function display(route,id){
+ const r=state.bookings.find(x=>x.id===id),e=entries.find(x=>String(x.i)===id);
+ if(route==='book'||route==='change'&&r&&!r.cancelled)booking(route==='change'?r:null,e?.i);
+ else if(['wallet','ticket','change'].includes(route))wallet(r);
+ else if(route==='item'&&e){
+  main.innerHTML=`<section class="wrap page">${back(title,'list')}<div class="split">${art(e)}<article><span class="k">${e.meta}</span><h1>${e.name}</h1><p class="lead">${e.copy}</p><p>${e.detail}</p><p class="lead">${e.meet}</p><div class="actions">${link(action,'book/'+id)}<button class="under" id="save"></button></div></article></div></section>${faq()}`;
+  const b=main.querySelector('#save');
+  const update=()=>{b.textContent=state.saved.includes(e.i)?'Remove from '+savedTitle:'Save to '+savedTitle};
+  update();b.onclick=()=>{toggle(e.i);update()};
+ }else if(route==='list'||route==='saved'){
+  const saved=route==='saved',list=saved?entries.filter(e=>state.saved.includes(e.i)):entries;
+  main.innerHTML=`<section class="wrap page">${back()}<h1>${saved?savedTitle:title}</h1><p class="lead">${saved?'Keep your picks here. Booking is separate.':intro}</p>${list.length?listView(list):link('Browse '+title,'list')}</section>${faq()}`;
+ }else if(route==='visit')main.innerHTML='<section class="wrap page narrow">'+back()+'<h1>'+guideTitle+'</h1><p class="lead">'+guideText+'</p>'+faq()+'<div class="actions">'+link(action,'book')+'</div></section>';
+ else main.innerHTML=home();
+}
+function listView(list){return `<div class="grid">${list.map(e=>`<a href="#item/${e.i}">${art(e)}<span class="k">${e.meta}</span><h3>${e.name} →</h3><p>${e.copy}</p></a>`).join('')}</div>`}
+function faq(){return '<div class="wrap pad split"><h2>'+faqTitle+'</h2><article>'+questions.map(([q,a],i)=>'<details '+(i?'':'open')+'><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</article></div>'}
+render();
+</script>
+</html>

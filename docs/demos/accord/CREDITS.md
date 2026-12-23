@@ -1,0 +1,1 @@
+The hall is a reference photo of architecture, not an actual office. [Image source](https://images.unsplash.com/photo-1487958449943-2429e8be8625) under the [Unsplash License](https://unsplash.com/license). Local copy from Formwork. The copper artwork is original SVG.
