@@ -12,5 +12,4 @@ Agents: `openwebx-director` (concepts, questions, brief), `openwebx-builder`
 (scene and theme CSS on the runtime kit), `openwebx-critic` (static and
 browser QA; never edits).
 
-See the repository README for installation, the architecture and the
-development checks. MIT licensed.
+See the [live gallery](https://platprompt.github.io/openwebx/) for examples and the [README](../../README.md) for installation, exports and checks. MIT licensed.
