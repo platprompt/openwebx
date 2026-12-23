@@ -10,13 +10,17 @@ Pick an example to try its main flow, open its English build specification or in
 
 ## Project gallery
 
-These are English build specifications for recreating the current demos. Each covers the product, visual composition, screen map, functional requirements, interaction and recovery, delivery and acceptance checks.
+Choose **Read prompt** under any preview to open its [PlatPrompt project page](https://platprompt.github.io/work/vanta/?lang=en#prompt). The same controls are available [in Thai](https://platprompt.github.io/work/vanta/?lang=th#prompt).
 
-Paste the text directly into a coding assistant, or [install OpenWebX](#install) and prepend `$web-studio --full` in Codex or `/openwebx:web-studio --full` in Claude Code. Web Studio checks the brief, resolves missing decisions and plans verification. For an exact starting point, [copy the demo files](#start-from-a-demo).
+1. **Start from** defaults to **Build specification**. Change the brand, pages and features freely. No demo download is required. Choose **Original source files** to start from the [pinned revision](https://github.com/platprompt/openwebx/tree/73ebf018f7de3fa39afe7dc666b6443ac665870f) and [verify the copied files](#start-from-a-demo).
+2. Under **Copy as**, keep **Plain text** for any assistant. With [OpenWebX installed](#install), select **Codex · Web Studio** or **Claude Code · Web Studio** to add `$web-studio --full` or `/openwebx:web-studio --full` respectively.
+3. Choose **Copy prompt**. Only the displayed instructions and your selected command are copied. Model suggestions and notes stay on the page.
 
-**Suggested settings for recreating all 80 demos** · Model **GPT-6.3 Astra** · Effort **High**
+**TXT** opens the English specification directly. Its seven sections cover the product, visual composition, screen map, functional requirements, interaction and recovery, delivery and acceptance checks. **Source** opens the implementation.
 
-The same prompt can produce different layouts, motion and interactions across models, versions and effort settings. Test your result on desktop and mobile.
+**Suggested settings** · Model **GPT-6.3 Astra** · Effort **High**
+
+These settings are recommendations. The specifications describe the current demos. We have not independently regenerated all 80 with AI. A new build can vary with the model, version and effort. Test the result on desktop and mobile.
 
 [Motion design](#motion-design) · [Automotive](#automotive) · [Motorsport](#motorsport) · [Water activities](#water-activities) · [Electronics](#electronics) · [Fresh food](#fresh-food) · [Events](#events) · [Fashion](#fashion) · [AI applications](#ai-applications) · [Portfolios](#portfolios)<br>
 [Editorial publishing](#editorial-publishing) · [Online stores](#online-stores) · [Agriculture](#agriculture) · [SaaS](#saas) · [Dashboards](#dashboards) · [Web utilities](#web-utilities)<br>
@@ -37,8 +41,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Knotroom</strong> · Interactive 3D gallery<br>Explore a gallery of kinetic sculptures. Drag to turn each piece and experiment with changes in its form.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/zestpop/">Live demo →</a> · <a href="docs/prompts/zestpop.txt">Prompt</a> · <a href="docs/demos/zestpop/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/knotroom/">Live demo →</a> · <a href="docs/prompts/knotroom.txt">Prompt</a> · <a href="docs/demos/knotroom/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/zestpop/">Live demo →</a> · <a href="https://platprompt.github.io/work/zestpop/#prompt">Read prompt</a> · <a href="docs/prompts/zestpop.txt">TXT</a> · <a href="docs/demos/zestpop/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/knotroom/">Live demo →</a> · <a href="https://platprompt.github.io/work/knotroom/#prompt">Read prompt</a> · <a href="docs/prompts/knotroom.txt">TXT</a> · <a href="docs/demos/knotroom/">Source</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/facet/"><img src="docs/previews/facet-c045950925ad.jpg" width="600" alt="Facet · Phone teardown"></a></td>
@@ -49,8 +53,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Rill</strong> · Mineral water studio<br>Make a splash, compare still and sparkling water and build a delivery crate.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/facet/">Live demo →</a> · <a href="docs/prompts/facet.txt">Prompt</a> · <a href="docs/demos/facet/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/rill/">Live demo →</a> · <a href="docs/prompts/rill.txt">Prompt</a> · <a href="docs/demos/rill/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/facet/">Live demo →</a> · <a href="https://platprompt.github.io/work/facet/#prompt">Read prompt</a> · <a href="docs/prompts/facet.txt">TXT</a> · <a href="docs/demos/facet/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/rill/">Live demo →</a> · <a href="https://platprompt.github.io/work/rill/#prompt">Read prompt</a> · <a href="docs/prompts/rill.txt">TXT</a> · <a href="docs/demos/rill/">Source</a></td>
 </tr>
 </table>
 
@@ -66,8 +70,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Apex</strong> · Motorcycle workshop<br>Select a bike service, add workshop options and book a time.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/volta/">Live demo →</a> · <a href="docs/prompts/volta.txt">Prompt</a> · <a href="docs/demos/volta/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/apex/">Live demo →</a> · <a href="docs/prompts/apex.txt">Prompt</a> · <a href="docs/demos/apex/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/volta/">Live demo →</a> · <a href="https://platprompt.github.io/work/volta/#prompt">Read prompt</a> · <a href="docs/prompts/volta.txt">TXT</a> · <a href="docs/demos/volta/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/apex/">Live demo →</a> · <a href="https://platprompt.github.io/work/apex/#prompt">Read prompt</a> · <a href="docs/prompts/apex.txt">TXT</a> · <a href="docs/demos/apex/">Source</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/arvell/"><img src="docs/previews/arvell-0fe6a70a7cba.jpg" width="600" alt="Arvell · Electric vehicle showroom"></a></td>
@@ -78,8 +82,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Mileway</strong> · Car rental<br>Choose a car for your dates, review extras and manage a rental.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/arvell/">Live demo →</a> · <a href="docs/prompts/arvell.txt">Prompt</a> · <a href="docs/demos/arvell/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/mileway/">Live demo →</a> · <a href="docs/prompts/mileway.txt">Prompt</a> · <a href="docs/demos/mileway/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/arvell/">Live demo →</a> · <a href="https://platprompt.github.io/work/arvell/#prompt">Read prompt</a> · <a href="docs/prompts/arvell.txt">TXT</a> · <a href="docs/demos/arvell/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/mileway/">Live demo →</a> · <a href="https://platprompt.github.io/work/mileway/#prompt">Read prompt</a> · <a href="docs/prompts/mileway.txt">TXT</a> · <a href="docs/demos/mileway/">Source</a></td>
 </tr>
 </table>
 
@@ -95,8 +99,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Radial</strong> · Performance wheels<br>Inspect a wheel in layers, compare finishes and request a sample fitment.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/vanta/">Live demo →</a> · <a href="docs/prompts/vanta.txt">Prompt</a> · <a href="docs/demos/vanta/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/radial/">Live demo →</a> · <a href="docs/prompts/radial.txt">Prompt</a> · <a href="docs/demos/radial/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/vanta/">Live demo →</a> · <a href="https://platprompt.github.io/work/vanta/#prompt">Read prompt</a> · <a href="docs/prompts/vanta.txt">TXT</a> · <a href="docs/demos/vanta/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/radial/">Live demo →</a> · <a href="https://platprompt.github.io/work/radial/#prompt">Read prompt</a> · <a href="docs/prompts/radial.txt">TXT</a> · <a href="docs/demos/radial/">Source</a></td>
 </tr>
 </table>
 
@@ -112,8 +116,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Driftline</strong> · Fly fishing guides<br>Pick a stretch of river, meet a guide and book a day on the water.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/skerry/">Live demo →</a> · <a href="docs/prompts/skerry.txt">Prompt</a> · <a href="docs/demos/skerry/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/driftline/">Live demo →</a> · <a href="docs/prompts/driftline.txt">Prompt</a> · <a href="docs/demos/driftline/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/skerry/">Live demo →</a> · <a href="https://platprompt.github.io/work/skerry/#prompt">Read prompt</a> · <a href="docs/prompts/skerry.txt">TXT</a> · <a href="docs/demos/skerry/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/driftline/">Live demo →</a> · <a href="https://platprompt.github.io/work/driftline/#prompt">Read prompt</a> · <a href="docs/prompts/driftline.txt">TXT</a> · <a href="docs/demos/driftline/">Source</a></td>
 </tr>
 </table>
 
@@ -129,8 +133,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Silica</strong> · Computer hardware comparison<br>Compare graphics cards and processors side by side with a shareable result.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/iris/">Live demo →</a> · <a href="docs/prompts/iris.txt">Prompt</a> · <a href="docs/demos/iris/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/silica/">Live demo →</a> · <a href="docs/prompts/silica.txt">Prompt</a> · <a href="docs/demos/silica/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/iris/">Live demo →</a> · <a href="https://platprompt.github.io/work/iris/#prompt">Read prompt</a> · <a href="docs/prompts/iris.txt">TXT</a> · <a href="docs/demos/iris/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/silica/">Live demo →</a> · <a href="https://platprompt.github.io/work/silica/#prompt">Read prompt</a> · <a href="docs/prompts/silica.txt">TXT</a> · <a href="docs/demos/silica/">Source</a></td>
 </tr>
 </table>
 
@@ -146,8 +150,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Rind</strong> · Artisan cheese counter<br>Build a tasting box by milk and texture, then reserve a collection slot.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/cleaver/">Live demo →</a> · <a href="docs/prompts/cleaver.txt">Prompt</a> · <a href="docs/demos/cleaver/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/rind/">Live demo →</a> · <a href="docs/prompts/rind.txt">Prompt</a> · <a href="docs/demos/rind/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/cleaver/">Live demo →</a> · <a href="https://platprompt.github.io/work/cleaver/#prompt">Read prompt</a> · <a href="docs/prompts/cleaver.txt">TXT</a> · <a href="docs/demos/cleaver/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/rind/">Live demo →</a> · <a href="https://platprompt.github.io/work/rind/#prompt">Read prompt</a> · <a href="docs/prompts/rind.txt">TXT</a> · <a href="docs/demos/rind/">Source</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shoal/"><img src="docs/previews/shoal-c8f9cafd9908.jpg" width="600" alt="Shoal · Fresh fish market"></a></td>
@@ -158,8 +162,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Brine</strong> · Seafood delivery<br>Mix a shellfish box, review delivery and manage the sample order.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/shoal/">Live demo →</a> · <a href="docs/prompts/shoal.txt">Prompt</a> · <a href="docs/demos/shoal/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/brine/">Live demo →</a> · <a href="docs/prompts/brine.txt">Prompt</a> · <a href="docs/demos/brine/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/shoal/">Live demo →</a> · <a href="https://platprompt.github.io/work/shoal/#prompt">Read prompt</a> · <a href="docs/prompts/shoal.txt">TXT</a> · <a href="docs/demos/shoal/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/brine/">Live demo →</a> · <a href="https://platprompt.github.io/work/brine/#prompt">Read prompt</a> · <a href="docs/prompts/brine.txt">TXT</a> · <a href="docs/demos/brine/">Source</a></td>
 </tr>
 </table>
 
@@ -175,8 +179,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Prism</strong> · Design conference<br>Explore talks, plan a day and reserve a sample conference pass.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/reverie/">Live demo →</a> · <a href="docs/prompts/reverie.txt">Prompt</a> · <a href="docs/demos/reverie/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/prism/">Live demo →</a> · <a href="docs/prompts/prism.txt">Prompt</a> · <a href="docs/demos/prism/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/reverie/">Live demo →</a> · <a href="https://platprompt.github.io/work/reverie/#prompt">Read prompt</a> · <a href="docs/prompts/reverie.txt">TXT</a> · <a href="docs/demos/reverie/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/prism/">Live demo →</a> · <a href="https://platprompt.github.io/work/prism/#prompt">Read prompt</a> · <a href="docs/prompts/prism.txt">TXT</a> · <a href="docs/demos/prism/">Source</a></td>
 </tr>
 </table>
 
@@ -192,8 +196,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Pleat</strong> · Silk scarf shop<br>Compare original silk prints, choose a size and manage a sample order.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/selvedge/">Live demo →</a> · <a href="docs/prompts/selvedge.txt">Prompt</a> · <a href="docs/demos/selvedge/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/pleat/">Live demo →</a> · <a href="docs/prompts/pleat.txt">Prompt</a> · <a href="docs/demos/pleat/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/selvedge/">Live demo →</a> · <a href="https://platprompt.github.io/work/selvedge/#prompt">Read prompt</a> · <a href="docs/prompts/selvedge.txt">TXT</a> · <a href="docs/demos/selvedge/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/pleat/">Live demo →</a> · <a href="https://platprompt.github.io/work/pleat/#prompt">Read prompt</a> · <a href="docs/prompts/pleat.txt">TXT</a> · <a href="docs/demos/pleat/">Source</a></td>
 </tr>
 </table>
 
@@ -209,8 +213,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Echo</strong> · Transcript assistant<br>Review a sample recording, jump to decisions and export an edited recap.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/margin/">Live demo →</a> · <a href="docs/prompts/margin.txt">Prompt</a> · <a href="docs/demos/margin/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/echo/">Live demo →</a> · <a href="docs/prompts/echo.txt">Prompt</a> · <a href="docs/demos/echo/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/margin/">Live demo →</a> · <a href="https://platprompt.github.io/work/margin/#prompt">Read prompt</a> · <a href="docs/prompts/margin.txt">TXT</a> · <a href="docs/demos/margin/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/echo/">Live demo →</a> · <a href="https://platprompt.github.io/work/echo/#prompt">Read prompt</a> · <a href="docs/prompts/echo.txt">TXT</a> · <a href="docs/demos/echo/">Source</a></td>
 </tr>
 </table>
 
@@ -226,8 +230,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Still</strong> · Landscape photography portfolio<br>Explore photo series, shortlist images and download a creative brief.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/offset/">Live demo →</a> · <a href="docs/prompts/offset.txt">Prompt</a> · <a href="docs/demos/offset/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/still/">Live demo →</a> · <a href="docs/prompts/still.txt">Prompt</a> · <a href="docs/demos/still/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/offset/">Live demo →</a> · <a href="https://platprompt.github.io/work/offset/#prompt">Read prompt</a> · <a href="docs/prompts/offset.txt">TXT</a> · <a href="docs/demos/offset/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/still/">Live demo →</a> · <a href="https://platprompt.github.io/work/still/#prompt">Read prompt</a> · <a href="docs/prompts/still.txt">TXT</a> · <a href="docs/demos/still/">Source</a></td>
 </tr>
 </table>
 
@@ -243,8 +247,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Folio</strong> · Print design journal<br>Read illustrated essays, explore the archive and save a reading list.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/lowlight/">Live demo →</a> · <a href="docs/prompts/lowlight.txt">Prompt</a> · <a href="docs/demos/lowlight/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/folio/">Live demo →</a> · <a href="docs/prompts/folio.txt">Prompt</a> · <a href="docs/demos/folio/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/lowlight/">Live demo →</a> · <a href="https://platprompt.github.io/work/lowlight/#prompt">Read prompt</a> · <a href="docs/prompts/lowlight.txt">TXT</a> · <a href="docs/demos/lowlight/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/folio/">Live demo →</a> · <a href="https://platprompt.github.io/work/folio/#prompt">Read prompt</a> · <a href="docs/prompts/folio.txt">TXT</a> · <a href="docs/demos/folio/">Source</a></td>
 </tr>
 </table>
 
@@ -260,8 +264,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Nestwood</strong> · Furniture shop<br>Browse a modern furniture collection and explore individual pieces in an editorial storefront.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/posy/">Live demo →</a> · <a href="docs/prompts/posy.txt">Prompt</a> · <a href="docs/demos/posy/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/nestwood/">Live demo →</a> · <a href="docs/prompts/nestwood.txt">Prompt</a> · <a href="docs/demos/nestwood/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/posy/">Live demo →</a> · <a href="https://platprompt.github.io/work/posy/#prompt">Read prompt</a> · <a href="docs/prompts/posy.txt">TXT</a> · <a href="docs/demos/posy/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/nestwood/">Live demo →</a> · <a href="https://platprompt.github.io/work/nestwood/#prompt">Read prompt</a> · <a href="docs/prompts/nestwood.txt">TXT</a> · <a href="docs/demos/nestwood/">Source</a></td>
 </tr>
 </table>
 
@@ -277,8 +281,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Orchard</strong> · Fruit picking visits<br>Check the harvest calendar and reserve a picking session for your group.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/furrow/">Live demo →</a> · <a href="docs/prompts/furrow.txt">Prompt</a> · <a href="docs/demos/furrow/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/orchard/">Live demo →</a> · <a href="docs/prompts/orchard.txt">Prompt</a> · <a href="docs/demos/orchard/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/furrow/">Live demo →</a> · <a href="https://platprompt.github.io/work/furrow/#prompt">Read prompt</a> · <a href="docs/prompts/furrow.txt">TXT</a> · <a href="docs/demos/furrow/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/orchard/">Live demo →</a> · <a href="https://platprompt.github.io/work/orchard/#prompt">Read prompt</a> · <a href="docs/prompts/orchard.txt">TXT</a> · <a href="docs/demos/orchard/">Source</a></td>
 </tr>
 </table>
 
@@ -294,8 +298,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Dock</strong> · Studio project planner<br>Plan a studio sprint, move tasks between stages and restore archived work.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/trestle/">Live demo →</a> · <a href="docs/prompts/trestle.txt">Prompt</a> · <a href="docs/demos/trestle/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/dock/">Live demo →</a> · <a href="docs/prompts/dock.txt">Prompt</a> · <a href="docs/demos/dock/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/trestle/">Live demo →</a> · <a href="https://platprompt.github.io/work/trestle/#prompt">Read prompt</a> · <a href="docs/prompts/trestle.txt">TXT</a> · <a href="docs/demos/trestle/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/dock/">Live demo →</a> · <a href="https://platprompt.github.io/work/dock/#prompt">Read prompt</a> · <a href="docs/prompts/dock.txt">TXT</a> · <a href="docs/demos/dock/">Source</a></td>
 </tr>
 </table>
 
@@ -311,8 +315,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Pulse</strong> · Energy dashboard<br>Track and compare energy use across multiple rooms in a studio.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/bayline/">Live demo →</a> · <a href="docs/prompts/bayline.txt">Prompt</a> · <a href="docs/demos/bayline/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/pulse/">Live demo →</a> · <a href="docs/prompts/pulse.txt">Prompt</a> · <a href="docs/demos/pulse/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/bayline/">Live demo →</a> · <a href="https://platprompt.github.io/work/bayline/#prompt">Read prompt</a> · <a href="docs/prompts/bayline.txt">TXT</a> · <a href="docs/demos/bayline/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/pulse/">Live demo →</a> · <a href="https://platprompt.github.io/work/pulse/#prompt">Read prompt</a> · <a href="docs/prompts/pulse.txt">TXT</a> · <a href="docs/demos/pulse/">Source</a></td>
 </tr>
 </table>
 
@@ -328,8 +332,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Sprig</strong> · Plant finder<br>Find plants that suit the light and space you have, then explore the options before choosing.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/daymark/">Live demo →</a> · <a href="docs/prompts/daymark.txt">Prompt</a> · <a href="docs/demos/daymark/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/sprig/">Live demo →</a> · <a href="docs/prompts/sprig.txt">Prompt</a> · <a href="docs/demos/sprig/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/daymark/">Live demo →</a> · <a href="https://platprompt.github.io/work/daymark/#prompt">Read prompt</a> · <a href="docs/prompts/daymark.txt">TXT</a> · <a href="docs/demos/daymark/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/sprig/">Live demo →</a> · <a href="https://platprompt.github.io/work/sprig/#prompt">Read prompt</a> · <a href="docs/prompts/sprig.txt">TXT</a> · <a href="docs/demos/sprig/">Source</a></td>
 </tr>
 </table>
 
@@ -345,8 +349,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Ledger</strong> · Monthly budget planner<br>Build a monthly budget, compare spending scenarios and save a plan.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/claro/">Live demo →</a> · <a href="docs/prompts/claro.txt">Prompt</a> · <a href="docs/demos/claro/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/ledger/">Live demo →</a> · <a href="docs/prompts/ledger.txt">Prompt</a> · <a href="docs/demos/ledger/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/claro/">Live demo →</a> · <a href="https://platprompt.github.io/work/claro/#prompt">Read prompt</a> · <a href="docs/prompts/claro.txt">TXT</a> · <a href="docs/demos/claro/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/ledger/">Live demo →</a> · <a href="https://platprompt.github.io/work/ledger/#prompt">Read prompt</a> · <a href="docs/prompts/ledger.txt">TXT</a> · <a href="docs/demos/ledger/">Source</a></td>
 </tr>
 </table>
 
@@ -362,8 +366,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Neat</strong> · Home cleaning<br>Choose rooms and extras, see a cleaning estimate and manage a visit.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/relay/">Live demo →</a> · <a href="docs/prompts/relay.txt">Prompt</a> · <a href="docs/demos/relay/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/neat/">Live demo →</a> · <a href="docs/prompts/neat.txt">Prompt</a> · <a href="docs/demos/neat/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/relay/">Live demo →</a> · <a href="https://platprompt.github.io/work/relay/#prompt">Read prompt</a> · <a href="docs/prompts/relay.txt">TXT</a> · <a href="docs/demos/relay/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/neat/">Live demo →</a> · <a href="https://platprompt.github.io/work/neat/#prompt">Read prompt</a> · <a href="docs/prompts/neat.txt">TXT</a> · <a href="docs/demos/neat/">Source</a></td>
 </tr>
 </table>
 
@@ -379,8 +383,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Kindred</strong> · Dental clinic<br>Find a dental service, choose a clinician, and try the appointment flow.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/northbank/">Live demo →</a> · <a href="docs/prompts/northbank.txt">Prompt</a> · <a href="docs/demos/northbank/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/kindred/">Live demo →</a> · <a href="docs/prompts/kindred.txt">Prompt</a> · <a href="docs/demos/kindred/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/northbank/">Live demo →</a> · <a href="https://platprompt.github.io/work/northbank/#prompt">Read prompt</a> · <a href="docs/prompts/northbank.txt">TXT</a> · <a href="docs/demos/northbank/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/kindred/">Live demo →</a> · <a href="https://platprompt.github.io/work/kindred/#prompt">Read prompt</a> · <a href="docs/prompts/kindred.txt">TXT</a> · <a href="docs/demos/kindred/">Source</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/veil/"><img src="docs/previews/veil-c0ebf7c7bb99.jpg" width="600" alt="Veil · Aesthetic clinic"></a></td>
@@ -391,8 +395,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Vista</strong> · Optical studio<br>Browse eyewear, save favorite frames and schedule a visit with an optician.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/veil/">Live demo →</a> · <a href="docs/prompts/veil.txt">Prompt</a> · <a href="docs/demos/veil/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/vista/">Live demo →</a> · <a href="docs/prompts/vista.txt">Prompt</a> · <a href="docs/demos/vista/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/veil/">Live demo →</a> · <a href="https://platprompt.github.io/work/veil/#prompt">Read prompt</a> · <a href="docs/prompts/veil.txt">TXT</a> · <a href="docs/demos/veil/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/vista/">Live demo →</a> · <a href="https://platprompt.github.io/work/vista/#prompt">Read prompt</a> · <a href="docs/prompts/vista.txt">TXT</a> · <a href="docs/demos/vista/">Source</a></td>
 </tr>
 </table>
 
@@ -408,8 +412,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Atlas</strong> · Gallery directory<br>Find an exhibition, inspect the venue and plan your gallery walk.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/commonplace/">Live demo →</a> · <a href="docs/prompts/commonplace.txt">Prompt</a> · <a href="docs/demos/commonplace/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/atlas/">Live demo →</a> · <a href="docs/prompts/atlas.txt">Prompt</a> · <a href="docs/demos/atlas/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/commonplace/">Live demo →</a> · <a href="https://platprompt.github.io/work/commonplace/#prompt">Read prompt</a> · <a href="docs/prompts/commonplace.txt">TXT</a> · <a href="docs/demos/commonplace/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/atlas/">Live demo →</a> · <a href="https://platprompt.github.io/work/atlas/#prompt">Read prompt</a> · <a href="docs/prompts/atlas.txt">TXT</a> · <a href="docs/demos/atlas/">Source</a></td>
 </tr>
 </table>
 
@@ -425,8 +429,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Loft</strong> · Apartment rentals<br>Explore rental apartments, compare floor plans and reserve a tour.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/haven/">Live demo →</a> · <a href="docs/prompts/haven.txt">Prompt</a> · <a href="docs/demos/haven/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/loft/">Live demo →</a> · <a href="docs/prompts/loft.txt">Prompt</a> · <a href="docs/demos/loft/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/haven/">Live demo →</a> · <a href="https://platprompt.github.io/work/haven/#prompt">Read prompt</a> · <a href="docs/prompts/haven.txt">TXT</a> · <a href="docs/demos/haven/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/loft/">Live demo →</a> · <a href="https://platprompt.github.io/work/loft/#prompt">Read prompt</a> · <a href="docs/prompts/loft.txt">TXT</a> · <a href="docs/demos/loft/">Source</a></td>
 </tr>
 </table>
 
@@ -442,8 +446,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Ridgeline</strong> · Trail planner<br>Compare trails, reorder a weekend itinerary and save a packing checklist.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/tide/">Live demo →</a> · <a href="docs/prompts/tide.txt">Prompt</a> · <a href="docs/demos/tide/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/ridgeline/">Live demo →</a> · <a href="docs/prompts/ridgeline.txt">Prompt</a> · <a href="docs/demos/ridgeline/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/tide/">Live demo →</a> · <a href="https://platprompt.github.io/work/tide/#prompt">Read prompt</a> · <a href="docs/prompts/tide.txt">TXT</a> · <a href="docs/demos/tide/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/ridgeline/">Live demo →</a> · <a href="https://platprompt.github.io/work/ridgeline/#prompt">Read prompt</a> · <a href="docs/prompts/ridgeline.txt">TXT</a> · <a href="docs/demos/ridgeline/">Source</a></td>
 </tr>
 </table>
 
@@ -459,8 +463,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Fieldwork</strong> · Design school<br>Explore the design curriculum and try the first lesson.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/lilt/">Live demo →</a> · <a href="docs/prompts/lilt.txt">Prompt</a> · <a href="docs/demos/lilt/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/fieldwork/">Live demo →</a> · <a href="docs/prompts/fieldwork.txt">Prompt</a> · <a href="docs/demos/fieldwork/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/lilt/">Live demo →</a> · <a href="https://platprompt.github.io/work/lilt/#prompt">Read prompt</a> · <a href="docs/prompts/lilt.txt">TXT</a> · <a href="docs/demos/lilt/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/fieldwork/">Live demo →</a> · <a href="https://platprompt.github.io/work/fieldwork/#prompt">Read prompt</a> · <a href="docs/prompts/fieldwork.txt">TXT</a> · <a href="docs/demos/fieldwork/">Source</a></td>
 </tr>
 </table>
 
@@ -476,8 +480,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Stride</strong> · Run club<br>Compare running routes, choose a pace and reserve a group run.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/tempo/">Live demo →</a> · <a href="docs/prompts/tempo.txt">Prompt</a> · <a href="docs/demos/tempo/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/stride/">Live demo →</a> · <a href="docs/prompts/stride.txt">Prompt</a> · <a href="docs/demos/stride/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/tempo/">Live demo →</a> · <a href="https://platprompt.github.io/work/tempo/#prompt">Read prompt</a> · <a href="docs/prompts/tempo.txt">TXT</a> · <a href="docs/demos/tempo/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/stride/">Live demo →</a> · <a href="https://platprompt.github.io/work/stride/#prompt">Read prompt</a> · <a href="docs/prompts/stride.txt">TXT</a> · <a href="docs/demos/stride/">Source</a></td>
 </tr>
 </table>
 
@@ -493,8 +497,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Crumb</strong> · Bakery café<br>Choose fresh bakes, adjust the box and schedule café pickup.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/ember/">Live demo →</a> · <a href="docs/prompts/ember.txt">Prompt</a> · <a href="docs/demos/ember/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/crumb/">Live demo →</a> · <a href="docs/prompts/crumb.txt">Prompt</a> · <a href="docs/demos/crumb/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/ember/">Live demo →</a> · <a href="https://platprompt.github.io/work/ember/#prompt">Read prompt</a> · <a href="docs/prompts/ember.txt">TXT</a> · <a href="docs/demos/ember/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/crumb/">Live demo →</a> · <a href="https://platprompt.github.io/work/crumb/#prompt">Read prompt</a> · <a href="docs/prompts/crumb.txt">TXT</a> · <a href="docs/demos/crumb/">Source</a></td>
 </tr>
 </table>
 
@@ -510,8 +514,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Bloom</strong> · Nail studio<br>Preview nail colors, choose a service and manage a sample appointment.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/dewpoint/">Live demo →</a> · <a href="docs/prompts/dewpoint.txt">Prompt</a> · <a href="docs/demos/dewpoint/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/bloom/">Live demo →</a> · <a href="docs/prompts/bloom.txt">Prompt</a> · <a href="docs/demos/bloom/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/dewpoint/">Live demo →</a> · <a href="https://platprompt.github.io/work/dewpoint/#prompt">Read prompt</a> · <a href="docs/prompts/dewpoint.txt">TXT</a> · <a href="docs/demos/dewpoint/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/bloom/">Live demo →</a> · <a href="https://platprompt.github.io/work/bloom/#prompt">Read prompt</a> · <a href="docs/prompts/bloom.txt">TXT</a> · <a href="docs/demos/bloom/">Source</a></td>
 </tr>
 </table>
 
@@ -527,8 +531,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Atrium</strong> · Architecture studio<br>Explore case studies and shortlist references for a project brief.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/foldline/">Live demo →</a> · <a href="docs/prompts/foldline.txt">Prompt</a> · <a href="docs/demos/foldline/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/atrium/">Live demo →</a> · <a href="docs/prompts/atrium.txt">Prompt</a> · <a href="docs/demos/atrium/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/foldline/">Live demo →</a> · <a href="https://platprompt.github.io/work/foldline/#prompt">Read prompt</a> · <a href="docs/prompts/foldline.txt">TXT</a> · <a href="docs/demos/foldline/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/atrium/">Live demo →</a> · <a href="https://platprompt.github.io/work/atrium/#prompt">Read prompt</a> · <a href="docs/prompts/atrium.txt">TXT</a> · <a href="docs/demos/atrium/">Source</a></td>
 </tr>
 </table>
 
@@ -544,8 +548,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Timber</strong> · Cabin builder<br>Configure a timber cabin, compare upgrades and save a build estimate.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/formwork/">Live demo →</a> · <a href="docs/prompts/formwork.txt">Prompt</a> · <a href="docs/demos/formwork/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/timber/">Live demo →</a> · <a href="docs/prompts/timber.txt">Prompt</a> · <a href="docs/demos/timber/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/formwork/">Live demo →</a> · <a href="https://platprompt.github.io/work/formwork/#prompt">Read prompt</a> · <a href="docs/prompts/formwork.txt">TXT</a> · <a href="docs/demos/formwork/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/timber/">Live demo →</a> · <a href="https://platprompt.github.io/work/timber/#prompt">Read prompt</a> · <a href="docs/prompts/timber.txt">TXT</a> · <a href="docs/demos/timber/">Source</a></td>
 </tr>
 </table>
 
@@ -561,8 +565,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Kiln</strong> · Ceramic tile factory<br>Compare tile finishes, calculate coverage and prepare a sample order.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/forge/">Live demo →</a> · <a href="docs/prompts/forge.txt">Prompt</a> · <a href="docs/demos/forge/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/kiln/">Live demo →</a> · <a href="docs/prompts/kiln.txt">Prompt</a> · <a href="docs/demos/kiln/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/forge/">Live demo →</a> · <a href="https://platprompt.github.io/work/forge/#prompt">Read prompt</a> · <a href="docs/prompts/forge.txt">TXT</a> · <a href="docs/demos/forge/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/kiln/">Live demo →</a> · <a href="https://platprompt.github.io/work/kiln/#prompt">Read prompt</a> · <a href="docs/prompts/kiln.txt">TXT</a> · <a href="docs/demos/kiln/">Source</a></td>
 </tr>
 </table>
 
@@ -578,8 +582,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Accord</strong> · Mediation studio<br>Explore mediation services, meet the team and book an introductory call.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/alden/">Live demo →</a> · <a href="docs/prompts/alden.txt">Prompt</a> · <a href="docs/demos/alden/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/accord/">Live demo →</a> · <a href="docs/prompts/accord.txt">Prompt</a> · <a href="docs/demos/accord/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/alden/">Live demo →</a> · <a href="https://platprompt.github.io/work/alden/#prompt">Read prompt</a> · <a href="docs/prompts/alden.txt">TXT</a> · <a href="docs/demos/alden/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/accord/">Live demo →</a> · <a href="https://platprompt.github.io/work/accord/#prompt">Read prompt</a> · <a href="docs/prompts/accord.txt">TXT</a> · <a href="docs/demos/accord/">Source</a></td>
 </tr>
 </table>
 
@@ -595,8 +599,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Cover</strong> · Travel insurance simulator<br>Build a sample travel quote, compare plans and review a fictional trip pass.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/shelter/">Live demo →</a> · <a href="docs/prompts/shelter.txt">Prompt</a> · <a href="docs/demos/shelter/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/cover/">Live demo →</a> · <a href="docs/prompts/cover.txt">Prompt</a> · <a href="docs/demos/cover/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/shelter/">Live demo →</a> · <a href="https://platprompt.github.io/work/shelter/#prompt">Read prompt</a> · <a href="docs/prompts/shelter.txt">TXT</a> · <a href="docs/demos/shelter/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/cover/">Live demo →</a> · <a href="https://platprompt.github.io/work/cover/#prompt">Read prompt</a> · <a href="docs/prompts/cover.txt">TXT</a> · <a href="docs/demos/cover/">Source</a></td>
 </tr>
 </table>
 
@@ -612,8 +616,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Harbor</strong> · Ocean freight planner<br>Compare sailing schedules, price a container load and save a route.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/waypoint/">Live demo →</a> · <a href="docs/prompts/waypoint.txt">Prompt</a> · <a href="docs/demos/waypoint/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/harbor/">Live demo →</a> · <a href="docs/prompts/harbor.txt">Prompt</a> · <a href="docs/demos/harbor/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/waypoint/">Live demo →</a> · <a href="https://platprompt.github.io/work/waypoint/#prompt">Read prompt</a> · <a href="docs/prompts/waypoint.txt">TXT</a> · <a href="docs/demos/waypoint/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/harbor/">Live demo →</a> · <a href="https://platprompt.github.io/work/harbor/#prompt">Read prompt</a> · <a href="docs/prompts/harbor.txt">TXT</a> · <a href="docs/demos/harbor/">Source</a></td>
 </tr>
 </table>
 
@@ -629,8 +633,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Dispatch</strong> · Transit news desk<br>Follow transit reports by line and build a personalized briefing.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/courier/">Live demo →</a> · <a href="docs/prompts/courier.txt">Prompt</a> · <a href="docs/demos/courier/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/dispatch/">Live demo →</a> · <a href="docs/prompts/dispatch.txt">Prompt</a> · <a href="docs/demos/dispatch/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/courier/">Live demo →</a> · <a href="https://platprompt.github.io/work/courier/#prompt">Read prompt</a> · <a href="docs/prompts/courier.txt">TXT</a> · <a href="docs/demos/courier/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/dispatch/">Live demo →</a> · <a href="https://platprompt.github.io/work/dispatch/#prompt">Read prompt</a> · <a href="docs/prompts/dispatch.txt">TXT</a> · <a href="docs/demos/dispatch/">Source</a></td>
 </tr>
 </table>
 
@@ -646,8 +650,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Crew</strong> · Remote careers<br>Filter remote roles, apply with a sample profile and track your application.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/shortlist/">Live demo →</a> · <a href="docs/prompts/shortlist.txt">Prompt</a> · <a href="docs/demos/shortlist/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/crew/">Live demo →</a> · <a href="docs/prompts/crew.txt">Prompt</a> · <a href="docs/demos/crew/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/shortlist/">Live demo →</a> · <a href="https://platprompt.github.io/work/shortlist/#prompt">Read prompt</a> · <a href="docs/prompts/shortlist.txt">TXT</a> · <a href="docs/demos/shortlist/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/crew/">Live demo →</a> · <a href="https://platprompt.github.io/work/crew/#prompt">Read prompt</a> · <a href="docs/prompts/crew.txt">TXT</a> · <a href="docs/demos/crew/">Source</a></td>
 </tr>
 </table>
 
@@ -663,8 +667,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Groove</strong> · Record marketplace<br>Dig through independent record shops, compare pressings and reserve a pickup.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/loopmarket/">Live demo →</a> · <a href="docs/prompts/loopmarket.txt">Prompt</a> · <a href="docs/demos/loopmarket/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/groove/">Live demo →</a> · <a href="docs/prompts/groove.txt">Prompt</a> · <a href="docs/demos/groove/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/loopmarket/">Live demo →</a> · <a href="https://platprompt.github.io/work/loopmarket/#prompt">Read prompt</a> · <a href="docs/prompts/loopmarket.txt">TXT</a> · <a href="docs/demos/loopmarket/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/groove/">Live demo →</a> · <a href="https://platprompt.github.io/work/groove/#prompt">Read prompt</a> · <a href="docs/prompts/groove.txt">TXT</a> · <a href="docs/demos/groove/">Source</a></td>
 </tr>
 </table>
 
@@ -680,8 +684,8 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%" valign="top"><strong>Canopy</strong> · Forest restoration<br>Explore restoration sites, sponsor a fictional grove and follow its growth.</td>
 </tr>
 <tr>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/goodsoil/">Live demo →</a> · <a href="docs/prompts/goodsoil.txt">Prompt</a> · <a href="docs/demos/goodsoil/">Source</a></td>
-<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/canopy/">Live demo →</a> · <a href="docs/prompts/canopy.txt">Prompt</a> · <a href="docs/demos/canopy/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/goodsoil/">Live demo →</a> · <a href="https://platprompt.github.io/work/goodsoil/#prompt">Read prompt</a> · <a href="docs/prompts/goodsoil.txt">TXT</a> · <a href="docs/demos/goodsoil/">Source</a></td>
+<td width="50%"><a href="https://platprompt.github.io/openwebx/demos/canopy/">Live demo →</a> · <a href="https://platprompt.github.io/work/canopy/#prompt">Read prompt</a> · <a href="docs/prompts/canopy.txt">TXT</a> · <a href="docs/demos/canopy/">Source</a></td>
 </tr>
 </table>
 
