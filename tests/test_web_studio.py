@@ -73,6 +73,8 @@ class SiteScope(unittest.TestCase):
         skills = SKILL.parent
         self.assertEqual({p.parent.name for p in skills.glob("*/SKILL.md")}, {"create", "web-studio"})
         for path in skills.glob("*/SKILL.md"):
+            for document in path.parent.rglob("*.md"):
+                self.assertNotIn("/openwebx:grill-me", document.read_text(encoding="utf-8"))
             for resource in ("concept.md", "seo.md"):
                 self.assertIn(resource, path.read_text(encoding="utf-8"))
 

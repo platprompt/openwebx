@@ -72,6 +72,15 @@ Serve `docs` locally with `python -m http.server 8000 --bind 127.0.0.1 --directo
 
 For portable delivery see the [Thai Daymark example](examples/daymark/) and [export guide](plugins/openwebx/skills/web-studio/references/export.md). Static bundles can be prepared for WordPress, Elementor, Avada and Shopify. Test the actual theme and CMS integration separately. A static example does not process live orders.
 
+### Run a scope check
+
+```bash
+python plugins/openwebx/skills/web-studio/scripts/scope.py "Flower shop" --kind shop --pages 5
+python plugins/openwebx/skills/web-studio/scripts/export.py examples/daymark dist/daymark-new --title "Daymark แผนที่แสง"
+```
+
+The first command returns a draft page list. The second produces a complete offline sample and a delivery ZIP in a new directory. See the [brief schema](plugins/openwebx/skills/web-studio/references/handoff.md) for a structured planning handoff.
+
 ## Interactive 3D pipeline
 
 ![An openwebx page: a mechanical watch in a night studio beside its text column](docs/images/hing-hoi-hero.jpg)
