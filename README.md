@@ -10,6 +10,10 @@ Pick an example to try its main flow, open the original English prompt or inspec
 
 ## Project gallery
 
+**Suggested settings for recreating all 80 demos** · Model **GPT-6.3 Astra** · Effort **High**
+
+The same prompt can produce different layouts, motion and interactions across models, versions and effort settings. Test your result on desktop and mobile.
+
 [Motion design](#motion-design) · [Automotive](#automotive) · [Motorsport](#motorsport) · [Water activities](#water-activities) · [Electronics](#electronics) · [Fresh food](#fresh-food) · [Events](#events) · [Fashion](#fashion) · [AI applications](#ai-applications) · [Portfolios](#portfolios)<br>
 [Editorial publishing](#editorial-publishing) · [Online stores](#online-stores) · [Agriculture](#agriculture) · [SaaS](#saas) · [Dashboards](#dashboards) · [Web utilities](#web-utilities)<br>
 [Finance](#finance) · [Home services](#home-services) · [Healthcare](#healthcare) · [Directories](#directories) · [Real estate](#real-estate) · [Travel](#travel)<br>
