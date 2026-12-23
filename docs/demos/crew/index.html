@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crew | Remote careers</title>
+<meta name="description" content="Filter remote roles, apply with a sample profile and track your application.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/crew/">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/crew.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit;padding:10px 16px;background:none;border:1px solid;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{filter:brightness(.89);text-decoration:underline}button:focus-visible{outline:3px solid #ef6437;outline-offset:3px}button:disabled{cursor:default;opacity:.55}a{color:inherit}h1,h2,p{margin:0}h1,h2{line-height:1.03;letter-spacing:-.045em}dialog{color:inherit;padding:28px;width:min(92%,500px);border:0;border-radius:14px}dialog::backdrop{background:#1119}dialog>*+*{margin-top:18px}dialog h2{font-size:32px}dialog input,dialog textarea{width:100%}small{font-size:13px}footer{padding:30px 5%;font-size:13px} [hidden]{display:none!important}
+body{color:#112f25;background:#fffcf4}header,nav,article{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}header{padding:16px 6%;background:#d8f896}header b{font-size:36px;letter-spacing:-2px}.hero{background:#d8f896;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;padding:52px 6%;align-items:center}.hero h1{font-size:clamp(63px,8vw,128px);letter-spacing:-.08em;line-height:.89;margin:22px 0}.hero h1 i{font:italic 1em Georgia}svg{width:100%;height:auto;max-height:365px}main{width:min(1200px,90%);margin:40px auto}h2{font-size:34px}h3{margin:6px 0;font-size:26px;letter-spacing:-1px}article{border-top:1px solid #879387;padding:25px 0}button,select{border-radius:32px}button{background:#112f25;color:white}nav{margin-bottom:28px}dialog{background:#fffcf4}dialog button{margin:18px 8px 0 0}@media(max-width:690px){.hero{grid-template-columns:1fr;padding-top:20px}svg{height:180px}.hero p{margin-bottom:12px}}
+</style></head><body>
+<header><b>crew✳</b><button onclick="track()" id="track">Applications</button></header>
+<div class="hero"><div><small>THE REMOTE JOB BOARD</small><h1>Good work.<br><i>Anywhere.</i></h1><p>Find a team that works on your time.</p></div>
+<svg viewBox="0 0 510 360" aria-hidden="true"><g transform="rotate(-21 255 180)" stroke="#102c21" stroke-width="2" fill="#fe855f"><circle cx="255" cy="180" r="161"/><g fill="none"><ellipse cx="255" cy="180" rx="118" ry="161"/><ellipse cx="255" cy="180" rx="52" ry="161"/><ellipse cx="255" cy="180" rx="161" ry="55"/><ellipse cx="255" cy="180" rx="161" ry="111"/><path d="M94 180h322M255 19v322"/></g></g><path d="M30 284 Q10 210 145 130 M393 102 Q600 72 373 201 T30 284" stroke="#102c21" stroke-width="4" fill="none"/><path fill="#fffbea" stroke="#112f25" stroke-width="4" d="M306 94l171-70-47 122-39-41-23 27 4-48 105-60-90 75"/></svg></div>
+<main><nav><h2>Open roles</h2><select aria-label="Team" id="team"><option>All teams</option><option>Design</option><option>Engineering</option><option>Marketing</option></select></nav><div id="jobs"></div></main><footer>Sample openings only · No personal data collected or sent.</footer>
+<dialog id="panel"></dialog>
+<script>
+const $=s=>document.querySelector(s), panel=$('#panel')
+const closePanel=()=>panel.close()
+function show(markup){panel.innerHTML=markup+'<button onclick="closePanel()">Close</button>';panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'Details');if(!panel.open)panel.showModal()}
+function loadData(fallback){try{return JSON.parse(localStorage.getItem('crew-demo'))??fallback}catch{return fallback}}
+function persist(value){try{localStorage.setItem('crew-demo',JSON.stringify(value))}catch{document.querySelector('footer').textContent='Storage unavailable. Changes last only for this session.'}}
+const jobs=[['Design','Product designer','Moss','Europe','Own the design system and run weekly user interviews.'],['Engineering','Frontend engineer','Fern','Global','Build accessible scheduling tools in TypeScript.'],['Marketing','Brand editor','Vale','Asia','Plan stories and edit the company journal.']]
+let applied=loadData([])
+function render(){$('#jobs').innerHTML=jobs.map(([team,title,company,zone],i)=>$('#team').selectedIndex&&$('#team').value!==team?'':'<article><div><small>'+company+' / '+team+'</small><h3>'+title+'</h3></div><span>Remote · '+zone+'</span><button onclick="detail('+i+')">View role →</button></article>').join('');$('#track').textContent='Applications ('+applied.length+')'}
+function detail(i){show('<h2>'+jobs[i][1]+'</h2><p>'+jobs[i][4]+'</p><p>'+jobs[i][2]+' · Full time · '+jobs[i][3]+'</p>'+(applied.includes(i)?'<button onclick="track()">Track application</button>':'<button onclick="applyFor('+i+')">Apply with sample profile</button>'))}
+function applyFor(i){show('<h2>Review application</h2><p>Alex Green · Sample candidate<br>'+jobs[i][1]+' at '+jobs[i][2]+'</p><p>Saved locally. No application is sent.</p><button onclick="submitFor('+i+')">Confirm demo</button>')}
+function submitFor(i){if(!applied.includes(i))applied.push(i);persist(applied);render();track()}
+function withdraw(i){applied=applied.filter(x=>x!==i);persist(applied);render();track()}
+function track(){show('<h2>Applications</h2>'+(applied.map(i=>'<p>'+jobs[i][1]+' · Submitted (demo) <button onclick="withdraw('+i+')">Withdraw</button></p>').join('')||'<p>No active applications.</p>'))}
+$('#team').onchange=render;render()
+</script></body></html>

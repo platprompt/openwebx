@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas | Gallery directory</title>
+<meta name="description" content="Find an exhibition, inspect the venue and plan your gallery walk.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/atlas/">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/atlas.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit;padding:10px 16px;background:none;border:1px solid;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{filter:brightness(.89);text-decoration:underline}button:focus-visible{outline:3px solid #ef6437;outline-offset:3px}button:disabled{cursor:default;opacity:.55}a{color:inherit}h1,h2,p{margin:0}h1,h2{line-height:1.03;letter-spacing:-.045em}dialog{color:inherit;padding:28px;width:min(92%,500px);border:0;border-radius:14px}dialog::backdrop{background:#1119}dialog>*+*{margin-top:18px}dialog h2{font-size:32px}dialog input,dialog textarea{width:100%}small{font-size:13px}footer{padding:30px 5%;font-size:13px} [hidden]{display:none!important}
+body{background:#f5f3e9;color:#24231c;font-family:Georgia,serif}main,header{width:min(1320px,92%);margin:auto}button,select,small,footer{font-family:Arial,sans-serif}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid}strong{font:bold 34px Arial;letter-spacing:-2px}strong span{color:#db4a23}h1{font-weight:normal;font-size:clamp(60px,9vw,144px);line-height:1;letter-spacing:-.065em;margin:50px 0}h1 i{color:#bb411b}#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:24px 0}img{width:100%;height:clamp(270px,27vw,380px);object-fit:cover;margin:0 0 14px}h2{font-weight:normal;font-size:37px;margin:15px 0}article{border-top:1px solid;padding-top:16px}button{border-radius:40px}button.dark{background:#23251d;color:white}article button{margin-top:18px}dialog{background:#f5f3e9}dialog button{margin-right:6px}dialog p{margin-bottom:15px}@media(max-width:740px){#list{grid-template-columns:1fr}header small{display:none}}
+</style></head><body>
+<header><strong>Atlas<span>✳</span></strong><small>THE EXHIBITION INDEX &nbsp; / &nbsp; ISSUE 08</small><button class="dark" onclick="walk()" id="plan"></button></header>
+<main><h1>Art on <i>foot.</i></h1><section><nav><label>Area <select id="area"><option>All areas</option><option>Old Town</option><option>Harbour</option></select></label><label><input type="checkbox" id="free"> Free only</label></nav><small id="status" role="status"></small></section><div id="list"></div></main><footer>Fictional venues · Plan saved in this browser</footer>
+<dialog id="panel"></dialog>
+<script>
+const $=s=>document.querySelector(s), panel=$('#panel')
+const closePanel=()=>panel.close()
+function show(markup){panel.innerHTML=markup+'<button onclick="closePanel()">Close</button>';panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'Details');if(!panel.open)panel.showModal()}
+function loadData(fallback){try{return JSON.parse(localStorage.getItem('atlas-demo'))??fallback}catch{return fallback}}
+function persist(value){try{localStorage.setItem('atlas-demo',JSON.stringify(value))}catch{document.querySelector('footer').textContent='Storage unavailable. Changes last only for this session.'}}
+const places=[['gallery','Colour Studies','Room 03','Old Town','11:00 to 17:30','Free','Abstract painting and new work on paper.'],['park','Open Ground','City Garden','Harbour','09:00 to 16:00','Free','Sculpture trail with six outdoor installations.'],['library','Beyond the Page','Pier Library','Harbour','10:00 to 19:00','$8','A collection of handmade art books from five cities.']]
+let saved=loadData([])
+function render(){
+ $('#plan').textContent='My walk ('+saved.length+')'
+ let count=0
+ $('#list').innerHTML=places.map(([image,title,venue,area,time,price],i)=>{
+ if($('#area').selectedIndex&&$('#area').value!==area||$('#free').checked&&price!=='Free')return ''
+ count++
+ return '<article><img alt="'+venue+'" src="'+image+'.webp"><nav><small>0'+(i+1)+' / '+area+'</small><small>'+price+'</small></nav><h2>'+title+'</h2><p>'+venue+' · '+time+'</p><button onclick="detail('+i+')">Visit details →</button></article>'
+ }).join('')
+ $('#status').textContent=count+' exhibitions'
+}
+function detail(i){const [image,title,venue,area,time,price,desc]=places[i];show('<h2>'+title+'</h2><p>'+desc+'</p><p>'+venue+', '+area+'<br>'+time+' · '+price+'</p><button class="dark" onclick="toggle('+i+')">'+(saved.includes(i)?'Remove stop':'Add to walk')+'</button>')}
+function toggle(i){saved=saved.includes(i)?saved.filter(k=>k!==i):[...saved,i];persist(saved);render();walk()}
+function walk(){show('<h2>My walk</h2>'+(saved.length?saved.map((i,n)=>'<p>'+(n+1)+'. '+places[i][2]+' · '+places[i][4]+' <button onclick="toggle('+i+')">Remove</button></p>').join(''):'<p>Open a venue to add your first stop.</p>'))}
+$('#area').onchange=$('#free').onchange=render;render()
+</script></body></html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loft - Apartment rentals</title>
+<meta name="description" content="Explore rental apartments, compare floor plans and reserve a tour.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/loft/">
+<meta property="og:title" content="Loft - Apartment rentals">
+<meta property="og:description" content="Explore rental apartments, compare floor plans and reserve a tour.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/loft.webp">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/loft/">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0}h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(45px,6.5vw,92px)}h2{font-size:clamp(35px,4.4vw,66px)}h3{font-size:clamp(23px,2vw,32px)}a,button,input,select{color:inherit;font:inherit}a{text-decoration:none}button,select{cursor:pointer}button{padding:0;background:none;border:none}button:disabled{opacity:.5;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bd520d;outline-offset:4px}
+.wrap{width:min(1260px,90%);margin:auto}.bar,.row,.actions,nav,.brand{display:flex;align-items:center;gap:17px;flex-wrap:wrap}.bar,.row{justify-content:space-between}.bar{min-height:83px;padding:16px 0}.brand{font-size:29px;letter-spacing:-.065em;font-weight:800;gap:9px}nav{font-weight:650;font-size:14px;gap:28px}nav a:hover,nav [aria-current],.text,footer a{text-decoration:underline;text-underline-offset:5px}.text{font-weight:650;font-size:15px}.actions{margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;min-height:48px;padding:12px 22px;background:var(--action);color:var(--button,white);border-radius:var(--round,0)}.btn:hover{filter:brightness(1.14)}.tag{text-transform:uppercase;font:750 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);margin-bottom:15px}.lead{max-width:53ch;color:var(--dim);font-size:18px;line-height:1.58;margin:20px 0 26px}
+main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}.split{grid-template-columns:1fr 1fr;gap:6vw;align-items:start}.box{background:var(--wash);padding:clamp(22px,2.3vw,34px);border-radius:var(--round,0)}.box p:not(.tag){margin:14px 0;color:var(--dim)}.box .btn{margin-top:16px}.narrow{max-width:740px;margin-top:28px}.list{list-style:none;padding:0;margin:24px 0}.list li,details{padding:18px 0;border-top:1px solid var(--line)}.list li p,details p{margin-top:8px;color:var(--dim)}summary{cursor:pointer;font-weight:700}select,input[type=search]{display:block;width:100%;min-width:0;background:white;border:1px solid #92989c;font-size:16px;font-weight:400;padding:11px;margin-top:6px;color:var(--ink);border-radius:4px}label{font-size:14px;font-weight:650;display:block}label+label{margin-top:15px}footer{font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
+@media(max-width:850px){.grid,.split{grid-template-columns:1fr;gap:18px}nav{gap:14px}.bar{gap:12px}.lead{font-size:16px}}
+@media(max-width:670px){.bar{display:block;padding:15px 0}.brand{width:max-content}nav{justify-content:space-between;gap:10px;margin-top:12px;font-size:13px}nav a{padding:6px 0}.row{gap:12px}.actions{gap:12px}.section{padding:37px 0}.grid{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--ink:#29261f;--action:#29261f;--paper:#f7f5ef;--accent:#78634c;--dim:#665e56;--wash:#e7e4db;--line:#c7c3b7}
+body{font-family:Arial,sans-serif}.brand{font-size:36px;letter-spacing:-.07em;gap:4px}.brand span{font-size:12px;align-self:start;letter-spacing:0;margin-top:6px}.hero{background:linear-gradient(0deg,#0a0906d9,transparent 75%),url(interior.webp) center 56%/cover;color:white;min-height:clamp(590px,49vw,770px);display:flex;align-items:end;margin:0 2vw;padding:50px 0}.hero .wrap{width:min(1260px,94%)}.hero .row{align-items:end}.hero h1{font-size:clamp(83px,9.5vw,150px);font-weight:400;letter-spacing:-.09em;line-height:.87}.hero .tag{color:white}.hero .btn{background:white;color:var(--ink);margin-top:15px}.hero p{max-width:320px}.hero .cta{padding:9px 0}h1,h2,h3{font-weight:500}.plan{background:#ece9df;display:grid;place-items:center;padding:28px 6px;aspect-ratio:1.4}.plan svg{width:88%;max-height:320px}.unit h3{margin:20px 0 10px}.unit:hover .plan{background:#dfdacc}.unit p{color:var(--dim);margin-bottom:12px}.unit .row{gap:9px}.filter{display:flex;gap:19px;margin:26px 0;flex-wrap:wrap}.filter label{flex:1;min-width:155px}.filter label+label{margin-top:0}.unit .text{display:inline-block;margin-block:10px}.photo{width:100%;aspect-ratio:1.4;object-fit:cover}.property{background:var(--wash)}.property .split{margin-top:0;align-items:center}.compare{width:100%;border-collapse:collapse;text-align:left;margin-top:24px}.compare th,.compare td{padding:18px 6px;border-bottom:1px solid var(--line)}.box .actions .btn{margin-top:0}#live p{margin-top:16px}.text:hover{color:var(--accent)}.summary{font:28px Georgia}
+@media(max-width:700px){.hero{margin:0;min-height:590px;padding:35px 0;background-position:49% center}.hero .wrap{width:89%}.hero h1{font-size:16vw}.hero .cta{margin-top:12px}.hero .cta p{font-size:15px}.compare th,.compare td{padding:12px 2px;font-size:13px}.compare .text{font-size:13px}nav{gap:9px}.filter{gap:10px}.filter label{min-width:130px}}
+.hero{background-image:linear-gradient(0deg,#0a0906cf,#0a090688 50%,#0a090615 100%),url(interior.webp)}
+.hero p,.hero h1{text-shadow:0 1px 15px #15120d52}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home">LOFT<span>07</span></a><nav aria-label="Main"><a href="#homes">Apartments</a><a href="#compare">Compare</a><a href="#building">Building</a><a href="#visits">My tour</a></nav></div></header>
+<main id="app"><h1>Loft</h1><p>Explore rental apartments, compare floor plans and reserve a tour.</p><noscript>Enable JavaScript to explore this local demo.</noscript></main>
+<footer><div class="wrap row"><span>A fictional residence. Tours, rents and apartment availability are illustrative.</span><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const app=document.getElementById('app'),storageKey='loft-demo-1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
+const link=(href,text,style='btn')=>`<a class="${style}" href="#${href}">${text}</a>`;
+const page=(title,body,tag='')=>`<section class="wrap section">${tag?`<p class="tag">${tag}</p>`:''}<h1>${title}</h1>${body}</section>`;
+function select(name,title,options,current=0){
+ return `<label>${title}<select name="${name}">${options.map((label,i)=>`<option value="${i}" ${i===current?'selected':''}>${label}</option>`).join('')}</select></label>`;
+}
+const units=[
+ ['A1 Studio',1550,485,'East','Open studio with a wall of morning light and a built-in desk.'],
+ ['B2 One bed',2090,720,'South','A bedroom off the main living area, a long kitchen island and an inset balcony.'],
+ ['C3 Two bed',2790,985,'West','Two separate bedrooms with a shared dining area and sunset-facing windows.']
+];
+const options=units.map(u=>u[0]),choiceLabel='Apartment',bookTitle='Book a tour',formats=['In person','Virtual preview'];
+const fields=b=>select('format','Tour format',formats,b.format);
+const describe=b=>`${formats[b.format||0]} · 30 minutes<br>$${units[b.choice][1]} per month · ${units[b.choice][2]} sq ft`;
+const floor=i=>`<figure class="plan"><svg viewBox="0 0 340 210" role="img" aria-label="Illustrative ${options[i]} floor plan"><g transform="translate(${[60,30,0][i]} 0)" fill="#fcfbf7" stroke="#29261f" stroke-width="4"><rect x="9" y="8" width="${[202,263,322][i]}" height="192"/><path d="M10 80h84V9M120 200v-35h-39M86 165v-25M35 80v-1h27" fill="none"/><g fill="#ddd6c7" stroke-width="1.4"><rect x="22" y="20" width="56" height="22" rx="8"/><rect x="18" y="103" width="22" height="78"/><rect x="65" y="106" width="34" height="20"/><circle cx="142" cy="118" r="23"/><rect x="126" y="153" width="69" height="29" rx="4"/></g>
+ ${i?'<path d="M164 9v90h25m28 0h54"/>':''}<rect x="${i?190:121}" y="19" width="57" height="68" stroke-width="1.5" fill="#dbd3bf"/>${i===2?'<path d="M242 200v-69m0-32V82h89"/><rect x="259" y="112" width="58" height="75" stroke-width="1.5" fill="#dbd3bf"/>':''}
+ <path d="M98 8h46M133 200h56M11 147v31" stroke="#fff" stroke-width="5"/></g></svg></figure>`;
+const unitsGrid=ids=>`<div class="grid">${ids.map(i=>`<a class="unit" href="#unit/${i}">${floor(i)}<h3>${options[i]}</h3><div class="row"><p>${units[i][2]} sq ft</p><p>$${units[i][1]} / month</p></div><span class="text">View apartment →</span></a>`).join('')}</div>`;
+const story=`<div class="wrap split"><img class="photo" src="interior.webp" alt="Open kitchen, dining table and stairs in a light-filled apartment"><div><p class="tag">The building / North Wharf</p><h2>Life on seven floors.</h2><p class="lead">A shared reading room sits above the courtyard. Downstairs, a bicycle workshop opens onto the towpath. The rooftop garden overlooks the quay.</p>${link('book','Plan a visit →')}</div></div>`;
+let bedrooms=0,rent=0;
+function view(route,id){
+ const i=+id,u=units[i];
+ if(route==='home')return `<section class="hero"><div class="wrap row"><div><p class="tag">Rental residences / North Wharf</p><h1>Space to<br>live well.</h1></div><div class="cta"><p>Three floor plans. Open interiors, generous light and a short walk to the water.</p>${link('homes','Explore apartments →')}</div></div></section>
+ <section class="section wrap"><div class="row"><h2>The residences</h2>${link('compare','Compare layouts →','text')}</div>${unitsGrid([0,1,2])}</section>
+ <section class="section property">${story}</section><section class="wrap section"><h2>Visiting Loft</h2><div class="narrow"><details open><summary>Where do tours start?</summary><p>Meet in the courtyard lobby at 7 North Wharf. All places are fictional. The virtual option saves a demo time without sending a link.</p></details><details><summary>What does the rent include?</summary><p>Sample monthly rents include access to shared spaces. Utilities are separate. The plans are illustrative and not drawn to scale.</p></details></div></section>`;
+ if(route==='building')return page('Inside Loft',story);
+ if(route==='homes'){
+  const ids=[0,1,2].filter(n=>(!bedrooms||n===bedrooms-1)&&(!rent||units[n][1]<=[0,1700,2200,3000][rent]));
+  return page('Apartments',`<div class="filter">${select('bed','Bedrooms',['Any','Studio','One','Two'],bedrooms)}${select('rent','Maximum rent',['Any price','$1,700','$2,200','$3,000'],rent)}</div><div class="row"><p role="status">${ids.length} layouts</p>${link('compare','Compare all →','text')}</div>${ids.length?unitsGrid(ids):'<p class="lead">No matching apartments.</p><button class="btn" data-reset>Clear filters</button>'}`);
+ }
+ if(route==='unit'&&u)return page(u[0],`<div class="split">${floor(i)}<div><h3>$${u[1]} / month</h3><p class="lead">${u[4]}</p><p>${u[2]} sq ft · ${u[3]} exposure · Illustrative layout</p><div class="actions">${link('book/'+i,'Tour this apartment →')}${link('compare','Compare','text')}</div></div></div>`);
+ if(route==='compare')return page('Compare layouts',`<table class="compare"><thead><tr><th>Type</th><th>Sq ft</th><th>View</th><th>Rent / mo</th></tr></thead><tbody>${units.map((u,n)=>`<tr><td>${link('unit/'+n,u[0],'text')}</td><td>${u[2]}</td><td>${u[3]}</td><td>$${u[1]}</td></tr>`).join('')}</tbody></table>${unitsGrid([0,1,2])}`);
+ return appointment(route,id);
+}
+app.onchange=e=>{if(!e.target.closest('.filter'))return;const key=e.target.name;if(key==='bed')bedrooms=+e.target.value;else rent=+e.target.value;render();app.querySelector('[name='+key+']').focus()};
+app.onclick=e=>{if(e.target.matches('[data-reset]')){bedrooms=rent=0;render(true)}};
+const nextDays=[];
+for(let d=new Date();nextDays.length<6;){d.setDate(d.getDate()+1);if(d.getDay()%6)nextDays.push(d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric'}))}
+const windows=['09:00','11:30','14:00','16:30'];
+function appointment(route,id){
+ const active=state.booking,b=state.draft||active||{},i=/^[0-2]$/.test(id)?Number(id):b.choice||0;
+ const summary=data=>`<h3>${options[data.choice]}</h3><p>${describe(data)}</p><p>${data.day} · ${windows[data.time]} local time</p>`;
+ if(route==='book'){
+  return page(active?'Change visit':bookTitle,`<div class="split"><form class="box" id="appointment">
+  ${select('choice',choiceLabel,options,i)}${fields(b)}
+  ${select('day','Day',nextDays,Math.max(0,nextDays.indexOf(b.day)))}${select('time','Start time',windows,b.time)}
+  <button class="btn">Review visit →</button></form>
+  <div><p class="tag">Visit summary</p><div id="live" aria-live="polite">${summary({...b,choice:i,day:nextDays.includes(b.day)?b.day:nextDays[0],time:b.time||0})}</div>
+  <p class="lead">${active?'Confirming will replace your current sample visit.':'This fictional visit stays on your device.'}</p>${link('visits','Manage my visit','text')}</div></div>`);
+ }
+ if(route==='review'&&state.draft){
+  return page('Review your visit',`<div class="box narrow">${summary(state.draft)}<p>No real booking, payment or message will be made.</p><div class="actions">${link('book','Edit','text')}<button class="btn" data-confirm>Confirm demo visit →</button></div></div>`);
+ }
+ if(route==='cancel'&&active)return page('Cancel this visit?',`<div class="box narrow">${summary(active)}<div class="actions">${link('visits','Keep visit')}<button class="text" data-cancel>Confirm cancellation</button></div></div>`);
+ if(['visits','review','cancel'].includes(route))return page('My visit',active?`<div class="box narrow"><p class="tag">Visit confirmed / ${active.ref}</p>${summary(active)}<div class="actions">${link('book','Reschedule →')}${link('cancel','Cancel visit','text')}</div></div>`:`<p class="lead">You have no scheduled visits.</p>${link('book',bookTitle+' →')}`);
+}
+function appointmentData(f){
+ const input=Object.fromEntries(new FormData(f));
+ const d=Object.fromEntries(Object.entries(input).map(([k,v])=>[k,Number(v)]));
+ d.day=nextDays[d.day];return d;
+}
+app.addEventListener('change',e=>{
+ if(!e.target.closest('#appointment'))return;
+ const d=appointmentData(e.target.form);state.draft=d;save();
+ document.getElementById('live').innerHTML=`<h3>${options[d.choice]}</h3><p>${describe(d)}</p><p>${d.day} · ${windows[d.time]} local time</p>`;
+});
+app.addEventListener('submit',e=>{
+ if(e.target.id!=='appointment')return;
+ e.preventDefault();state.draft=appointmentData(e.target);save();location.hash='review';
+});
+app.addEventListener('click',e=>{
+ if(e.target.matches('[data-confirm]')&&state.draft){
+  state.booking={...state.draft,ref:'V'+Date.now().toString(36).toUpperCase()};delete state.draft;save();location.replace('#visits');
+ }
+ if(e.target.matches('[data-cancel]')){delete state.booking;delete state.draft;save();location.replace('#visits')}
+});
+function render(move=false){
+ const [route,id]=(location.hash.slice(1)||'home').split('/');
+ app.innerHTML=view(route,id)||page('Page unavailable','<div class="actions"><a class="btn" href="#home">Back home →</a></div>');
+ document.querySelectorAll('header a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const heading=app.querySelector('h1');
+ document.title=route==='home'?'Loft - Apartment rentals':'Loft - '+heading.textContent;
+ if(move){scrollTo(0,0);heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+addEventListener('hashchange',()=>render(true));render();
+</script>
+</body>
+</html>

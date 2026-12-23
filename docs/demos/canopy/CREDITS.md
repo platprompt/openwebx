@@ -1,0 +1,1 @@
+[Mountain and valley image source](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b) under the [Unsplash License](https://unsplash.com/license), local copy from the Ridgeline project. Original SVG grove and project emblems.

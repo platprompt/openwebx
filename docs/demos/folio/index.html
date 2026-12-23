@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio - Print design journal | OpenWebX</title>
+<meta name="description" content="Read illustrated essays, explore the archive and save a reading list.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/folio/">
+<meta property="og:title" content="Folio - Print design journal | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/folio/">
+<meta property="og:description" content="Read illustrated essays, explore the archive and save a reading list.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/folio.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;padding:0;background:none}button:disabled{cursor:default;opacity:.45}img,svg{display:block;width:100%}main{min-height:74vh}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cd5222;outline-offset:4px}
+.wrap{width:min(90%,1350px);margin:auto}.line,nav,header,footer,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.line,header,footer{justify-content:space-between}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.pad{padding:clamp(38px,6vw,92px) 0}
+@media(max-width:730px){.split{grid-template-columns:1fr}.wrap{width:91%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+body{font:17px/1.5 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 0}nav{font-size:15px;gap:26px}footer{border-top:1px solid var(--line);font-size:13px;padding:24px 0}
+.brand{font-size:34px;font-weight:900;letter-spacing:-.055em;line-height:1.1}
+h1,h2,h3{font:var(--weight,700) clamp(57px,6.4vw,105px)/.97 var(--face,Arial);letter-spacing:-.057em}
+h2{font-size:clamp(36px,4.2vw,68px)}h3{font-size:clamp(24px,2.2vw,38px);line-height:1.1}
+.lead{margin:19px 0 26px;max-width:48ch;font-size:clamp(17px,1.4vw,22px)}
+.k{display:block;font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.095em}
+.k+h1,.k+h2,.k+h3{margin-top:15px}
+.btn,.alt,select,input[type=search]{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);min-height:48px;gap:18px;font-weight:bold;font-size:16px;padding:12px 21px;border-radius:var(--corner,0)}
+.btn{background:var(--button,var(--ink));color:var(--on,var(--bg));border-color:transparent}
+.alt{background:transparent}
+.btn:hover,.alt:hover,button[aria-pressed=true]{background:var(--hover);color:var(--hoverInk,var(--ink));text-decoration:none}
+select,input[type=search]{display:block;width:100%;background:var(--bg);color:var(--ink);font-weight:400}
+.under,.back{display:inline-block;text-decoration:underline;text-underline-offset:5px}.back{margin-bottom:27px}
+.page{padding:34px 0 74px}
+.page .actions{margin:23px 0;gap:10px}
+.actions{gap:12px}.narrow{max-width:875px}
+figure{overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin-top:32px}
+.grid figure{margin-bottom:19px;border-radius:var(--corner,0)}
+.grid a:hover{text-decoration:none}.grid a:hover h3{text-decoration:underline;text-underline-offset:5px}
+.grid p{margin-top:12px}
+.panel{background:var(--soft);padding:clamp(20px,3vw,44px);border-radius:var(--corner,0)}
+.rule{border-top:1px solid var(--line);padding:22px 0}
+details{border-top:1px solid var(--line);padding:17px 0}
+summary{font-weight:600}details p{margin:12px 0;max-width:64ch}
+label{display:grid;gap:8px;font-size:15px;font-weight:600;margin:20px 0}
+[hidden]{display:none!important}
+@media(max-width:850px){header{gap:13px}nav{gap:15px}.grid{gap:20px 13px}}
+@media(max-width:730px){header{padding:15px 0}nav{width:100%;justify-content:space-between;font-size:14px;gap:8px}.grid{grid-template-columns:1fr;gap:34px}.page{padding:26px 0 52px}.btn,.alt{padding:11px 16px;font-size:15px;gap:9px}.lead{margin:16px 0 20px}}
+
+:root{--bg:#f1eddd;--ink:#17281f;--line:#17281f77;--hover:#ff9c78;--soft:#f7c4a9;--face:Georgia,serif;--weight:400}
+header{border-bottom:1px solid}.brand{font:bold 50px/.91 Georgia,serif;letter-spacing:-.095em}
+.cover{display:grid;grid-template-columns:.9fr 1.1fr;align-items:stretch;padding:32px 0}
+.cover article{border:1px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:52px;padding:clamp(27px,4.4vw,80px)}
+.cover h1{font-size:clamp(70px,7.8vw,132px);line-height:.9;letter-spacing:-.074em}
+.cover article i{font-family:Georgia,serif;color:#a63315}
+.cover article .lead{max-width:28ch}.cover .btn{align-self:start}
+.cover figure svg{height:100%;object-fit:cover}.cover figure{background:#ff8656}
+.grid figure{aspect-ratio:1.35;display:grid;align-content:center}
+.issue{border-block:1px solid;padding:17px 0}
+.band{background:#193f31;color:var(--bg)}
+.copy{max-width:650px;margin:42px auto;font:22px/1.68 Georgia,serif}.copy p{margin-bottom:24px}.copy p:first-child:first-letter{float:left;font-size:76px;line-height:.87;margin-right:9px}
+.reading{max-width:910px}.reading figure{max-width:710px;margin:25px auto}
+.reading h1{font-size:clamp(49px,6vw,99px);margin-top:15px}
+@media(max-width:730px){.cover{grid-template-columns:1fr;padding:15px 0}.cover article{gap:20px}.cover h1{font-size:clamp(60px,14vw,92px)}.copy{font-size:20px}.brand{font-size:42px}}
+
+</style>
+<header class="wrap"><a href="#home" class="brand">Folio.</a><nav><a href="#archive">Archive</a><a href="#saved">Reading list</a><a href="#about">About</a></nav></header>
+<main></main>
+<footer class="wrap"><a href="#home">Folio</a><span>Fictional demo · Saved on this device</span><a href="../../">OpenWebX gallery →</a></footer>
+<script>
+const main=document.querySelector('main');
+const project='Folio';
+const storage='openwebx.folio.1';
+const state={saved:[],bookings:[],picks:[],bag:[]};
+try{Object.assign(state,JSON.parse(localStorage.getItem(storage))||{})}catch{}
+function save(){try{localStorage.setItem(storage,JSON.stringify(state))}catch{document.querySelector('footer span').textContent='Storage unavailable. Changes last until reload.'}}
+const link=(text,to,alt=false)=>'<a class="'+(alt?'alt':'btn')+'" href="#'+to+'">'+text+' →</a>';
+const back=(text='Home',to='home')=>'<a class="back" href="#'+to+'">← '+text+'</a>';
+const options=(a,v)=>a.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('');
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const heading=()=>main.querySelector('h1');
+function render(focus=false){
+ const [route,id,sub]=location.hash.slice(1).split('/');
+ display(route,id,sub);
+ const h=heading();document.title=project+' | '+h.innerText.replaceAll('\n',' ');
+ if(focus){scrollTo(0,0);h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function toggle(i){const j=state.saved.indexOf(i);if(j<0)state.saved.push(i);else state.saved.splice(j,1);save()}
+addEventListener('hashchange',()=>render(true));
+
+const archiveTitle='Archive',savedTitle='Reading list';
+const stories=[
+ ['Ink in motion','Process','Mara Finn','What happens when a single shape goes through the press twice?',[
+ 'The first print was a mistake. A loose paper stop let the red plate slip a few millimeters. Where the circles overlapped, a strip of dark ink appeared, as thin and precise as a drawn line.',
+ 'We kept the paper stop loose for a second run. Two people pulled the paper in opposite directions, taking turns every ten sheets. At the end of the table, a stack of prints described a slow orbit.',
+ 'A print like this has two clocks. One belongs to the machine, which takes the same amount of time on every sheet. The other belongs to a person deciding where to put a hand.',
+ 'Try it with tracing paper. Paint the same circle on two sheets, then move the top sheet a little with each turn. The narrowest strip of light is often the most animated part of the drawing.']],
+ ['Room for a margin','Layout','Ivo Pike','The quiet edge of a page can be a place for conversation.',[
+ 'At the back of the bookshop is a table of damaged books. I pick out a weathered manual with an unusually wide outer margin. Someone has used it as a second, parallel book.',
+ 'Small pencil notes mark each failed recipe. A date, a crossed-out temperature and a sketch of a pan tell me more about the reader than a signature could.',
+ 'When we laid out our next issue, we moved the text inward by a thumb’s width. A little space for the next reader became part of the printing budget.']],
+ ['Green after blue','Color','Ren Oak','A color experiment with two inks and an afternoon of changing light.',[
+ 'A stack of yellow sheets waited by the press. The plan was to print every one of them in blue. At noon the first sheet looked almost green.',
+ 'We pinned the print in three places. Under the strip light it looked cool and flat. Near the window a bright yellow edge appeared. Against the wood of the door the blue had a new weight.',
+ 'Later we made the cover from three narrow strips of the same print. The folds cast their own shadows. It was the smallest possible color chart.']],
+ ['A book in one fold','Process','Mara Finn','How to plan a small edition with a single sheet and one staple.',[
+ 'Start with the back cover. Put it on the left of a landscape sheet and draw the front cover on the right. Turn the sheet over and the whole middle of your book is waiting.',
+ 'We made a map of our street this way. Shops lived on the covers, the road ran through the fold and a paper clip marked the bus stop.',
+ 'Fold one copy before printing a second. See where the thumb lands and which words disappear into the crease. That small test saves a great deal of paper.']]
+].map(([title,section,by,deck,text],i)=>({i,title,section,by,deck,text,date:'Issue 0'+(4-i)}));
+function art(p){
+ const [paper,ink,tone]=[['#ff8756','#172e24','#ffdd77'],['#b9c4fa','#242452','#fff8df'],['#f4dc5a','#005a4a','#5eadde'],['#f2afc4','#a12536','#eee19c']][p.i];
+ return `<figure><svg role="img" aria-label="Two-ink print study for ${p.title}" viewBox="0 0 620 560" preserveAspectRatio="xMidYMid slice">
+ <rect width="620" height="560" fill="${paper}"/>
+ ${repeat(26,j=>`<path d="M0 ${j*23}H620 M${j*25} 0V560" fill="none" stroke="${ink}" opacity=".09"/>`)}
+ ${p.i===1?`<g transform="translate(134 68) rotate(-8 175 210)">
+ <rect width="350" height="420" fill="${tone}"/><rect x="63" y="28" width="200" height="82" fill="${ink}"/>
+ ${repeat(12,i=>`<path d="M63 ${140+i*19}h${i%4===3?103:200}" stroke="${ink}" stroke-width="8"/>`)}
+ <path d="M36 -24v458M278 -24v458M-27 117h403M-27 378h403" stroke="${paper}" stroke-width="3"/>
+ <circle cx="310" cy="74" r="48" stroke="${ink}" stroke-width="5" fill="none"/></g>`:
+ p.i===2?`<g transform="translate(310 280) rotate(21)">
+ ${repeat(16,j=>`<ellipse cx="${j*17-127}" rx="91" ry="214" fill="${j<8?tone:ink}" stroke="${paper}" stroke-width="3"/>`)}
+ <circle r="50" fill="${paper}"/></g>`:
+ p.i===3?`<g transform="translate(310 280) rotate(-12)">
+ ${repeat(5,j=>`<g transform="translate(${j*9-232} ${j*23-170})"><path d="M0 0L200 53 400 0V250L200 303 0 250Z" fill="${ink}" stroke="${paper}" stroke-width="4"/><path d="M200 53 400 0V250L200 303Z" fill="${tone}" stroke="${paper}" stroke-width="4"/></g>`)}
+ </g>`:`<g transform="translate(310 286) rotate(${-23+p.i*20})">
+ ${repeat(12+p.i*2,j=>`<g transform="rotate(${360*j/(12+p.i*2)})"><ellipse cy="-123" rx="${47-p.i*6}" ry="115" fill="${tone}"/><ellipse cx="14" cy="-115" rx="${35-p.i*5}" ry="112" fill="${ink}"/></g>`)}
+ <circle r="72" fill="${paper}"/>${repeat(7,i=>`<circle r="${8*i+12}" stroke="${ink}" fill="none" stroke-width="3"/>`)}</g>`}
+ <path d="M28 28h30m-15-15v30M562 532h30m-15-15v30" stroke="${ink}" stroke-width="2"/>
+ <text x="28" y="530" fill="${ink}" font-size="16" font-family="monospace">FOLIO / 0${4-p.i}</text></svg></figure>`;
+}
+function list(items){return '<div class="grid">'+items.map(p=>`<a href="#story/${p.i}">${art(p)}<span class="k">${p.date} / ${p.section} ${state.picks.includes(p.i)?'· Read':''}</span><h3>${p.title}</h3><p>${p.deck}</p></a>`).join('')+'</div>'}
+function home(){return `<section class="wrap cover"><article><span class="k">Issue 04 · The print journal</span><div><h1>Ink in<br><i>motion.</i></h1><p class="lead">${stories[0].deck}</p></div>${link('Read the essay','story/0')}</article>${art(stories[0])}</section>
+ <div class="wrap line k issue"><span>Folio press / Quarterly</span><span>Color · Layout · Process</span></div>
+ <section class="wrap pad"><h2>Previous issues</h2>${list(stories.slice(1))}</section>
+ <section class="band"><div class="wrap split pad"><h2>Notes from the pressroom</h2><div><p class="lead">A quarterly journal about ink, paper and the people who put the two together.</p><a class="under" href="#about">Meet the editors →</a></div></div></section>`}
+function about(){main.innerHTML=`<section class="wrap page narrow">${back()}<h1>Folio Press</h1><p class="lead">An independent print journal imagined for this demo. Our essays and illustrations are original.</p>
+ ${[['Mara Finn','Printmaking and small editions'],['Ivo Pike','Books and page design'],['Ren Oak','Color and paper studies']].map(([n,t])=>`<div class="line rule"><h3>${n}</h3><p>${t}</p></div>`).join('')}${link('Browse issues','archive')}</section>`}
+
+function controls(p){
+ const selected=state.saved.includes(p.i),read=state.picks.includes(p.i);
+ return `<div class="actions"><button class="btn" id="save">${selected?'Remove bookmark':'Bookmark'}</button><button class="alt" id="read">${read?'Mark unread':'Mark as read'}</button></div>`;
+}
+function story(p){
+ const next=stories[(p.i+1)%stories.length];
+ return `<article class="wrap page reading">${back(archiveTitle,'archive')}
+ <span class="k">${p.section} / ${p.date}</span><h1>${p.title}</h1><p class="lead">${p.deck}</p><p class="by">By ${p.by} · ${project}</p>
+ ${controls(p)}${art(p)}
+ <div class="copy">${p.text.map(t=>'<p>'+t+'</p>').join('')}<div class="rule"><span class="k">Next story</span><a href="#story/${next.i}"><h3>${next.title} →</h3></a></div></div></article>`;
+}
+function indexPage(id){
+ const sections=['All',...new Set(stories.map(p=>p.section))];
+ const filter=sections[id]||'All';
+ main.innerHTML=`<section class="wrap page">${back()}<h1>${archiveTitle}</h1>
+ <div class="actions">${sections.map((s,i)=>link(s,'archive/'+i,s!==filter)).join('')}</div>
+ <label>Search headlines, summaries or authors<input id="query" type="search" placeholder="Search the archive"></label>
+ <p role="status" id="status"></p><div id="matches"></div></section>`;
+ const input=main.querySelector('#query');
+ input.value=state.query||'';
+ function search(){
+  state.query=input.value;save();
+  const result=stories.filter(p=>(filter==='All'||p.section===filter)&&[p.deck,p.title,p.by].join(' ').toLowerCase().includes(input.value.toLowerCase().trim()));
+  main.querySelector('#status').textContent=result.length+' '+(result.length===1?'story':'stories');
+  main.querySelector('#matches').innerHTML=result.length?list(result):'<p class="lead">Nothing found. Try a different section or clear the search.</p><button class="btn" id="reset">Clear search</button>';
+  const clear=main.querySelector('#reset');
+  if(clear)clear.onclick=()=>{input.value='';search();input.focus()};
+ }
+ input.oninput=search;search();
+}
+function display(route,id){
+ const p=stories.find(p=>String(p.i)===id);
+ if(route==='story'&&p){
+  main.innerHTML=story(p);
+  main.querySelector('#save').onclick=()=>{toggle(p.i);render();main.querySelector('#save').focus({preventScroll:true})};
+  main.querySelector('#read').onclick=()=>{
+   const i=state.picks.indexOf(p.i);if(i<0)state.picks.push(p.i);else state.picks.splice(i,1);
+   save();render();main.querySelector('#read').focus({preventScroll:true});
+  };
+ }else if(route==='archive')indexPage(id);
+ else if(route==='saved'){
+  const rows=state.saved.map(i=>stories[i]).filter(p=>p&&(id!=='unread'||!state.picks.includes(p.i)));
+  main.innerHTML=`<section class="wrap page">${back()}<h1>${savedTitle}</h1><p class="lead">Bookmarks and reading history stay in this browser.</p><div class="actions">${link('All saved','saved',!!id)}${link('Unread','saved/unread',!id)}</div>
+  ${rows.length?list(rows):'<p class="lead">No stories here yet.</p>'+link('Explore '+archiveTitle,'archive')}</section>`;
+ }else if(route==='about')about();
+ else main.innerHTML=home();
+}
+render();
+</script>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex - Motorcycle workshop | OpenWebX</title>
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/apex/">
+<meta name="description" content="Select a bike service, add workshop options and book a time. A fictional offline demo.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/apex.webp">
+<meta property="og:title" content="Apex - Motorcycle workshop | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Select a bike service, add workshop options and book a time. A fictional offline demo.">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}a,button,select,summary{cursor:pointer}
+button{padding:0;background:none;border:0}a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #ab61ed;outline-offset:5px}main:focus{outline:0}
+.wrap{width:min(89%,1380px);margin:auto}.row,nav,header .wrap,footer .wrap,.actions{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}header .wrap{padding-block:20px}nav{font-size:15px}
+footer{border-top:1px solid var(--rule);font-size:13px}footer .wrap{padding:24px 0}footer a,.link{text-decoration:underline;text-underline-offset:4px}
+main{min-height:74vh}section{padding-block:clamp(44px,6vw,104px)}.stack>*+*{margin-top:22px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(45px,6vw,94px)}h2{font-size:clamp(35px,4.6vw,72px)}h3{font-size:clamp(23px,2.1vw,35px)}
+p{max-width:50ch}.lead{font-size:clamp(17px,1.4vw,21px);max-width:39ch}.label{font:bold 12px/1.45 Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+img{display:block;width:100%;object-fit:cover}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.split>*{min-width:0}.actions{justify-content:flex-start;gap:14px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 23px;background:var(--action);color:var(--fg);font-weight:bold;font-size:15px;min-height:48px}.btn:hover{text-decoration:none;filter:brightness(.89)}
+label{display:block;font-weight:600;font-size:14px}input:not([type=range]),select{width:100%;min-width:0;padding:12px;border:1px solid var(--rule);color:var(--ink);background:var(--bg);margin-top:6px;min-height:48px;font-size:16px}
+details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}details p{padding-top:14px}
+@media(max-width:840px){header .wrap{padding:14px 0;gap:15px}nav{order:3;justify-content:space-between;width:100%;font-size:14px;gap:8px}.split{grid-template-columns:1fr}.btn{padding-inline:15px;font-size:14px}}
+
+.brand{font-size:29px;font-weight:800;letter-spacing:-.06em}.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:34px}.catalog h3{margin-block:17px 9px}.catalog img{aspect-ratio:1.22}.catalog a{display:block}
+.panel{border:1px solid var(--rule);padding:clamp(21px,3vw,45px)}.line{padding:20px 0;border-top:1px solid var(--rule)}
+.half{aspect-ratio:1.12}.stack>.link{display:inline-block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formgrid>*{min-width:0}
+nav a:hover,.link:hover{opacity:.78}.btn[disabled]{opacity:.45;cursor:default}
+@media(max-width:840px){.brand{font-size:25px}.catalog{grid-template-columns:1fr}.catalog img{max-height:370px}.half{aspect-ratio:1.3}.split{gap:28px}header .btn{min-height:44px;font-size:13px}.hero h1{overflow-wrap:normal}}
+@media(max-width:385px){.formgrid{grid-template-columns:1fr}.brand{font-size:22px}nav a{font-size:13px}}
+
+:root{--ink:#fafafa;--bg:#101112;--action:#d2ff36;--fg:#101112;--rule:#494b50}
+.brand{font:italic 950 35px/1 Arial;letter-spacing:-.095em}.brand i{color:var(--action)}.btn{transform:skew(-5deg);text-transform:uppercase;font-size:13px}
+.hero{min-height:clamp(560px,48vw,780px);background:linear-gradient(90deg,#0a0e0ff7 3%,#111518cf 32%,transparent 78%),url(ride.webp) center 53%/cover;display:grid;align-items:center}
+h1,h2{font-weight:950;letter-spacing:-.07em;text-transform:uppercase}.hero h1{line-height:.87;font-size:clamp(62px,8.8vw,150px);font-style:italic}.hero h1 i,.label,.line b{color:var(--action)}
+.hero p{max-width:34ch}.bar{background:var(--action);font-size:15px;padding:20px 0;font-weight:700;color:black}
+.panel{background:#191c20}.line:hover{color:var(--action);text-decoration:none}
+@media(max-width:720px){.hero{background:linear-gradient(0deg,#101112 5%,#101112eb 40%,transparent 77%),url(ride.webp) 69% top/auto 58% no-repeat;min-height:630px;align-items:end;padding:260px 0 34px}.hero h1{font-size:15vw}.hero .label{display:none}.bar .row{gap:8px}}
+
+</style>
+<header><div class="wrap"><a class="brand" href="#home">APEX<i>//</i></a><nav><a href="#services">Workshop</a><a href="#visit">Find us</a><a href="#saved">My visit</a></nav><a class="btn" href="#book">Book a service →</a></div></header>
+<main tabindex="-1"><section class="wrap stack"><h1>Apex - Motorcycle workshop</h1><p>Select a bike service, add workshop options and book a time. A fictional offline demo.</p><a class="link" href="../../prompts/apex.txt">Read the prompt</a></section></main>
+<footer><div class="wrap"><span>Apex · Fictional interactive demo</span><a href="#visit">Workshop hours</a><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const main=document.querySelector('main'), $=id=>document.getElementById(id)
+const money=value=>'$'+value.toLocaleString('en-US',{maximumFractionDigits:2})
+const read=(key,fallback=null)=>{try{return JSON.parse(localStorage.getItem('apex-'+key))??fallback}catch{return fallback}}
+function write(key,value){try{localStorage.setItem('apex-'+key,JSON.stringify(value))}catch{}}
+function button(path,text){return '<a class="btn" href="#'+path+'">'+text+' →</a>'}
+function link(path,text){return '<a class="link" href="#'+path+'">'+text+'</a>'}
+function option(value,label,current){return '<option value="'+value+'"'+(value===current?' selected':'')+'>'+label+'</option>'}
+
+const photo=(file,desc,cls='')=>'<img class="'+cls+'" src="'+file+'.webp" alt="'+desc+'">'
+const screen=html=>'<section class="wrap stack">'+html+'</section>'
+const pair=(a,b)=>'<section class="wrap split"><div class="stack">'+a+'</div><div class="stack">'+b+'</div></section>'
+const days=(accept,count=14)=>Array.from({length:count},(_,n)=>{
+ const d=new Date();d.setDate(d.getDate()+n+1)
+ return {label:d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'}),key:[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-'),day:d.getDay()}
+}).filter(d=>accept(d.day))
+
+const services=[['Street service',135,'A 90-minute workshop slot for everyday bikes, with a scheduled handover at the service desk.'],['Touring service',215,'A half-day slot with space for luggage and touring equipment. Collect your bike before closing.'],['Detail session',90,'A one-hour exterior wash and finish with a dedicated detailing bay.']]
+const bookingTitle='Book a bay.',suffix=' / bike',unitLabel='Motorcycles',extraCost=35,extraLabel='Covered overnight storage',open=d=>d>1,slots=['9:00 am','11:30 am','1:30 pm'],limit=2
+const heading='Workshop services',copy='Choose a service, then reserve a bay for up to two motorcycles.',photoAlt='Motorcycle on a city street'
+const locationText='Bay 8, Eastworks Yard',hours='Tuesday to Saturday · 9 am to 6 pm. Ride through the black gate at River Road and check in at the lime sign.'
+const faq='<div><details open><summary>Can two riders book together?</summary><p>Yes. Choose two motorcycles with the same service. Overnight storage is priced once per booking.</p></details><details><summary>When can I pick up?</summary><p>Collection is at the workshop desk by 6 pm. Overnight slots include collection the following morning by arrangement.</p></details><details><summary>Can I change a visit?</summary><p>Open My visit to edit your slot or cancel. The demo saves one confirmed slot.</p></details></div>'
+function home(){return `<section class="hero"><div class="wrap stack"><p class="label">Independent motorcycle workshop</p><h1>Back on<br><i>the road.</i></h1><p class="lead">Book workshop time for your daily ride or a weekend away.</p>${button('book','Configure a visit')}</div></section>
+<div class="bar"><div class="row wrap"><span>EASTWORKS YARD · BAY 8</span><span>TUE - SAT / 9 AM - 6 PM</span>${link('visit','DIRECTIONS →')}</div></div>
+<section class="wrap split"><div class="stack"><p class="label">01 / Select a bay</p><h2>On the bench.</h2>${list()}</div>${photo('detail',photoAlt,'half')}</section><section class="wrap split"><h2>Before you arrive.</h2>${faq}</section>`}
+const planDays=days(open)
+const when=d=>planDays.find(o=>o.key===d.date)
+const valid=d=>d&&Number.isInteger(d.index)&&services[d.index]&&Number.isInteger(d.qty)&&d.qty>=1&&d.qty<=limit&&typeof d.extra==='boolean'&&when(d)&&slots.includes(d.time)
+let draft=read('draft'),saved=read('saved')
+if(!valid(draft))draft={index:0,qty:1,extra:false,date:planDays[0].key,time:slots[0]}
+if(!valid(saved))saved=null
+const defaults={...draft}
+const list=()=>services.map(([name,price,desc],i)=>`<a class="line row" href="#service/${i}"><h3>${name}</h3><b>${money(price)}${suffix} →</b></a>`).join('')
+function receipt(d){
+ const [name,base]=services[d.index]
+ return `<div class="panel stack"><p class="label">${when(d).label} · ${d.time}</p><h2>${name}</h2><p>${d.qty} × ${money(base)}${d.extra?' + '+money(extraCost)+' '+extraLabel:''}</p><h3>Total · ${money(base*d.qty+(d.extra?extraCost:0))}</h3><p>Demo only. Nothing is reserved or charged.</p></div>`
+}
+function page(view,id){
+ const i=Number(id),product=services[i]
+ if(view==='services'||view==='service'&&!product)return screen(`<h1>${heading}</h1><p>${copy}</p>${list()}${button('book','Choose a time')}`)
+ if(view==='service')return pair(`<p class="label">${money(product[1])}${suffix}</p><h1>${product[0]}</h1><p class="lead">${product[2]}</p>${button('book/'+i,'Select a time')}<br>${link('services','Compare options')}`,photo('detail',photoAlt,'half'))
+ if(view==='visit')return pair(`<h1>Plan your visit.</h1><h3>${locationText}</h3><p>${hours}</p>${button('book','Find a slot')}`,faq)
+ if(view==='book'){
+ if(product){draft.index=i;write('draft',draft);history.replaceState(null,'','#book')}
+ return pair(`<h1>${bookingTitle}</h1><form class="stack" id="reserve"><label>${heading}<select id="pick">${services.map(([n],k)=>option(k,n,draft.index)).join('')}</select></label>
+ <div class="formgrid"><label>Date<select id="date">${planDays.map(o=>option(o.key,o.label,draft.date)).join('')}</select></label><label>Arrival<select id="time">${slots.map(s=>option(s,s,draft.time)).join('')}</select></label></div>
+ <label>${unitLabel}<select id="qty">${Array.from({length:limit},(_,k)=>option(k+1,k+1,draft.qty)).join('')}</select></label>
+ <label>${extraLabel}<select id="extra">${option(false,'Skip',draft.extra)}${option(true,'Add for '+money(extraCost),draft.extra)}</select></label>
+ <button class="btn">Review booking →</button></form>`,`<div id="receipt" aria-live="polite">${receipt(draft)}</div>`)
+ }
+ if(view==='review')return pair('<h1>Check the details.</h1><p>Confirming replaces any earlier booking saved here.</p><div class="actions"><button id="save" class="btn">Confirm demo booking</button>'+link('book','Edit details')+'</div>',receipt(draft))
+ if(view==='cancel'&&saved)return pair('<h1>Cancel your visit?</h1><div class="actions"><button id="remove" class="btn">Cancel booking</button>'+link('saved','Keep booking')+'</div>',receipt(saved))
+ if(view==='saved'||view==='cancel')return saved?pair('<h1>Visit confirmed.</h1><p>'+locationText+' · This booking lives in this browser.</p><div class="actions"><button id="edit" class="btn">Change visit</button>'+link('cancel','Cancel')+'</div>',receipt(saved)):screen('<h1>No visits booked.</h1>'+button('book','Choose a date'))
+ return home()
+}
+function bind(){
+ if($('reserve')){
+ const update=()=>{draft={index:+$('pick').value,qty:+$('qty').value,extra:$('extra').value==='true',date:$('date').value,time:$('time').value};write('draft',draft);$('receipt').innerHTML=receipt(draft)}
+ $('reserve').onchange=update;$('reserve').onsubmit=e=>{e.preventDefault();update();location.hash='review'}
+ }
+ if($('save'))$('save').onclick=()=>{saved={...draft};write('saved',saved);location.hash='saved'}
+ if($('edit'))$('edit').onclick=()=>{draft={...saved};write('draft',draft);location.hash='book'}
+ if($('remove'))$('remove').onclick=()=>{saved=null;write('saved',null);location.hash='saved'}
+}
+function render(focus=true){
+ const [view,id]=location.hash.slice(1).split('/')
+ main.innerHTML=page(view,id)
+ for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
+ bind(view,id)
+ if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
+}
+addEventListener('hashchange',()=>render())
+render(false)
+</script></html>

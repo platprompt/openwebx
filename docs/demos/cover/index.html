@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cover - Travel insurance simulator</title>
+<meta name="description" content="Build a sample travel quote, compare plans and review a fictional trip pass.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/cover/">
+<meta property="og:title" content="Cover - Travel insurance simulator">
+<meta property="og:description" content="Build a sample travel quote, compare plans and review a fictional trip pass.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/cover.webp">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/cover/">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0}h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(45px,6.5vw,92px)}h2{font-size:clamp(35px,4.4vw,66px)}h3{font-size:clamp(23px,2vw,32px)}a,button,input,select{color:inherit;font:inherit}a{text-decoration:none}button,select{cursor:pointer}button{padding:0;background:none;border:none}button:disabled{opacity:.5;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bd520d;outline-offset:4px}
+.wrap{width:min(1260px,90%);margin:auto}.bar,.row,.actions,nav,.brand{display:flex;align-items:center;gap:17px;flex-wrap:wrap}.bar,.row{justify-content:space-between}.bar{min-height:83px;padding:16px 0}.brand{font-size:29px;letter-spacing:-.065em;font-weight:800;gap:9px}nav{font-weight:650;font-size:14px;gap:28px}nav a:hover,nav [aria-current],.text,footer a{text-decoration:underline;text-underline-offset:5px}.text{font-weight:650;font-size:15px}.actions{margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;min-height:48px;padding:12px 22px;background:var(--action);color:var(--button,white);border-radius:var(--round,0)}.btn:hover{filter:brightness(1.14)}.tag{text-transform:uppercase;font:750 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);margin-bottom:15px}.lead{max-width:53ch;color:var(--dim);font-size:18px;line-height:1.58;margin:20px 0 26px}
+main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}.split{grid-template-columns:1fr 1fr;gap:6vw;align-items:start}.box{background:var(--wash);padding:clamp(22px,2.3vw,34px);border-radius:var(--round,0)}.box p:not(.tag){margin:14px 0;color:var(--dim)}.box .btn{margin-top:16px}.narrow{max-width:740px;margin-top:28px}.list{list-style:none;padding:0;margin:24px 0}.list li,details{padding:18px 0;border-top:1px solid var(--line)}.list li p,details p{margin-top:8px;color:var(--dim)}summary{cursor:pointer;font-weight:700}select,input[type=search]{display:block;width:100%;min-width:0;background:white;border:1px solid #92989c;font-size:16px;font-weight:400;padding:11px;margin-top:6px;color:var(--ink);border-radius:4px}label{font-size:14px;font-weight:650;display:block}label+label{margin-top:15px}footer{font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
+@media(max-width:850px){.grid,.split{grid-template-columns:1fr;gap:18px}nav{gap:14px}.bar{gap:12px}.lead{font-size:16px}}
+@media(max-width:670px){.bar{display:block;padding:15px 0}.brand{width:max-content}nav{justify-content:space-between;gap:10px;margin-top:12px;font-size:13px}nav a{padding:6px 0}.row{gap:12px}.actions{gap:12px}.section{padding:37px 0}.grid{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--paper:#fcfaf1;--ink:#15287a;--action:#182d8e;--accent:#2639a8;--dim:#374975;--line:#c6cce2;--wash:#e9edf9;--round:6px}
+body{font-family:Arial,sans-serif}header{background:#ffdf56}.brand{font-size:36px;letter-spacing:-.07em;line-height:1}.brand span{font-size:31px}.hero{background:#ffdf56;overflow:hidden}.hero .wrap{display:grid;grid-template-columns:1fr .95fr;gap:2vw;align-items:center;padding:56px 0 84px}.hero h1{font-size:clamp(71px,8.1vw,126px);letter-spacing:-.088em;line-height:.91}.hero .lead{max-width:36ch;color:var(--ink)}.flight{width:108%;display:block}.hero .tag{color:var(--ink)}.box{padding:30px}.cost{font-size:42px;line-height:1.1;letter-spacing:-.07em;font-weight:800;margin-block:12px}.box ul{padding:0;list-style:none}.box li{padding:11px 0;border-top:1px solid var(--line)}.box .actions .btn{margin:0}.ticket{background:white;max-width:680px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin-top:30px}.ticket .row{border-bottom:2px dashed var(--line);padding:25px}.ticket .row:first-child{background:var(--action);color:white}.ticket .inside{padding:25px}.ticket .actions{margin-top:18px}.barcode{height:48px;background:repeating-linear-gradient(90deg,#15287a 0 3px,transparent 3px 8px,#15287a 8px 10px,transparent 10px 14px,#15287a 14px 23px,transparent 23px 31px)}.blue{background:var(--ink);color:white}.blue .split{margin-top:0}.blue .tag{color:#ffdf56}.blue .btn{background:#ffdf56;color:var(--ink)}.blue p{max-width:42ch}.text:hover{opacity:.8}.ticket h3{font-size:25px}.ticket .inside p{margin-bottom:20px}.box:nth-child(2){background:#ffea9c}.box select{border-color:#9ba6cb}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding:38px 0;gap:22px}.hero h1{font-size:15vw}.flight{max-width:500px;margin:auto;width:100%}.box{padding:21px}.ticket .row,.ticket .inside{padding:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home"><span>✈</span>cover</a><nav aria-label="Main"><a href="#quote">Get a quote</a><a href="#plans">Plans</a><a href="#help">Help</a><a href="#pass">Trip pass</a></nav></div></header>
+<main id="app"><h1>Cover</h1><p>Build a sample travel quote, compare plans and review a fictional trip pass.</p><noscript>Enable JavaScript to explore this local demo.</noscript></main>
+<footer><div class="wrap row"><span>Fictional insurance simulator. No advice, actual protection, policies or charges.</span><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const app=document.getElementById('app'),storageKey='cover-demo-1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
+const link=(href,text,style='btn')=>`<a class="${style}" href="#${href}">${text}</a>`;
+const page=(title,body,tag='')=>`<section class="wrap section">${tag?`<p class="tag">${tag}</p>`:''}<h1>${title}</h1>${body}</section>`;
+function select(name,title,options,current=0){
+ return `<label>${title}<select name="${name}">${options.map((label,i)=>`<option value="${i}" ${i===current?'selected':''}>${label}</option>`).join('')}</select></label>`;
+}
+const art=`<svg viewBox="0 0 600 510" class="flight" role="img" aria-label="A blue travel passport and an illustrated boarding pass">
+ <g transform="translate(80 60) rotate(-14 155 200)"><rect width="310" height="396" rx="18" fill="#112676"/><rect x="12" width="310" height="390" rx="18" fill="#2448bd"/>
+ <g stroke="#ffdf56" fill="none" stroke-width="2.6"><path d="M32 0v390"/><circle cx="174" cy="179" r="97"/><ellipse cx="174" cy="179" rx="46" ry="97"/><path d="M77 179h194M174 82v194M93 131q81 27 163 0M93 227q81-27 163 0"/></g>
+ <text x="174" y="53" fill="#ffdf56" font-family="Arial" font-size="22" letter-spacing="5" font-weight="bold" text-anchor="middle">TRAVEL</text></g>
+ <g transform="translate(105 205) rotate(12 212 98)"><rect y="10" width="449" height="188" rx="18" fill="#142976"/><rect width="449" height="188" rx="18" fill="#fffaf0"/>
+ <path d="M330 0v188" stroke="#15287a" stroke-width="2" stroke-dasharray="5 6"/>
+ <g fill="#15287a" font-family="Arial" font-weight="bold"><text x="27" y="37" letter-spacing="2" font-size="15">SAMPLE TRIP PASS</text><text x="27" y="110" font-size="51">GO</text><text x="203" y="110" font-size="51">FAR</text>
+ <path d="M114 85h28l-12-31h11l23 31h17q15 5 0 10h-17l-23 31h-11l12-31h-28z"/><text x="27" y="159" letter-spacing="4" font-size="15">COVER / 021</text>
+ ${Array.from({length:21},(_,n)=>`<rect x="354" y="${26+n*6.7}" width="72" height="${n%3+2}"/>`).join('')}</g></g></svg>`;
+const destinations=['Coastal break','City weekend','Mountain holiday'],lengths=[3,5,7,14],groups=['1 traveler','2 travelers','3 travelers','4 travelers'];
+const plans=[
+ ['Light',2,300,150,'A small luggage allowance for the fictional city weekend.'],
+ ['Plus',4,750,400,'A larger luggage limit with extra room for sample delay costs.'],
+ ['Max',7,1500,800,'The highest luggage and delay limits in this simulation.']
+];
+const trip=()=>state.draft||{place:1,days:1,count:0};
+const price=(d,i)=>(plans[i][1]+[1,0,2][d.place])*lengths[d.days]*(1+d.count);
+const label=d=>destinations[d.place]+' · '+lengths[d.days]+' days · '+groups[d.count];
+const limits=i=>`<ul><li>Baggage example · $${plans[i][2]}</li><li>Delay example · $${plans[i][3]}</li></ul>`;
+const cards=d=>`<div class="grid">${plans.map((p,i)=>`<article class="box"><h3>${p[0]}</h3><div class="cost">$${price(d,i)}</div><p>Total sample price · USD</p>${limits(i)}${link('plan/'+i,'Explore '+p[0]+' →')}</article>`).join('')}</div>`;
+const faq=`<details open><summary>How is the sample price calculated?</summary><p>Multiply the daily rate and trip supplement by the number of days and travelers. Coastal breaks add $1 a day, mountain holidays add $2 and city weekends have no supplement.</p></details><details><summary>Is my pass a real policy?</summary><p>No. The pass is a local example. It provides no coverage or proof of insurance.</p></details><details><summary>Can I change the trip?</summary><p>Open Trip pass, select Edit trip and create a replacement. Your previous pass stays available until you confirm.</p></details>`;
+function view(route,id){
+ const d=trip(),r=state.pass,i=/^[0-2]$/.test(id)?+id:-1,p=plans[i];
+ if(route==='home')return `<section class="hero"><div class="wrap"><div><p class="tag">Travel insurance playground</p><h1>Pack light.<br>Go far.</h1><p class="lead">Try a sample trip and see how the price changes with your itinerary and travel companions.</p><div class="actions">${link('quote','Start a quote →')}${link('plans','Browse plans','text')}</div></div>${art}</div></section>
+ <section class="wrap section"><p class="tag">Side by side</p><h2>Three ways to travel.</h2><p class="lead">${label(d)}</p>${cards(d)}</section>
+ <section class="section blue"><div class="wrap split"><div><p class="tag">A souvenir for your browser</p><h2>Your own trip pass.</h2></div><div><p>Compare fictional prices and save a printable sample with your selected terms. No names, passport details or credit cards required.</p><div class="actions">${link('pass','Open trip pass →')}</div></div></div></section>
+ <section class="wrap section"><h2>Before you go</h2><div class="narrow">${faq}</div></section>`;
+ if(route==='quote')return page('Your sample trip',`<div class="split"><form class="box">${select('place','Trip type',destinations,d.place)}${select('days','Duration',lengths.map(x=>x+' days'),d.days)}${select('count','Group size',groups,d.count)}<button class="btn">Compare totals →</button></form><div><h3>Light plan preview</h3><div class="cost" id="cost" role="status">$${price(d,0)}</div><p class="lead">Sample cost for the entire group in USD. No travel information leaves your browser.</p>${faq}</div></div>`);
+ if(route==='plans')return page('Compare plans',`<p class="lead">${label(d)}</p>${link('quote','Edit trip','text')}${cards(d)}`);
+ if(route==='plan'&&p)return page(p[0]+' plan',`<div class="split"><div><p class="lead">${p[4]}</p>${limits(i)}<p class="lead">$${p[1]} per traveler per day, plus the selected trip supplement.</p>${link('plans','Compare plans →','text')}</div><aside class="box"><h3>Review your example</h3><p>${label(d)}</p><div class="cost">$${price(d,i)}</div><p>Sample total. Nothing is charged. This replaces any current demo pass.</p><button class="btn" data-save="${i}">Create demo pass →</button></aside></div>`);
+ if(route==='help')return page('How it works',`<div class="narrow">${faq}${link('quote','Try a trip →')}</div>`);
+ if(route==='pass')return page('Trip pass',r?`<div class="ticket"><div class="row"><h3>Cover / ${plans[r.plan][0]}</h3><strong>DEMO</strong></div><div class="row"><strong>${label(r)}</strong><b>$${price(r,r.plan)} USD</b></div><div class="inside"><p>Sample only. Not valid for travel or insurance.</p><div class="barcode"></div><div class="actions"><button class="btn" data-edit>Edit trip</button>${link('remove','Delete pass','text')}</div></div></div>`:'<p class="lead">No saved trip yet.</p>'+link('quote','Choose a trip →'));
+ if(route==='remove'&&r)return page('Delete trip pass?',`<p class="lead">${label(r)}</p><div class="actions">${link('pass','Keep pass')}<button class="text" data-delete>Delete example</button></div>`);
+}
+function setTrip(form){const f=new FormData(form);state.draft={place:+f.get('place'),days:+f.get('days'),count:+f.get('count')};save()}
+app.onchange=e=>{setTrip(e.target.form);document.getElementById('cost').textContent='$'+price(trip(),0)};
+app.onsubmit=e=>{e.preventDefault();setTrip(e.target);location.hash='plans'};
+app.onclick=e=>{
+ const d=e.target.dataset;
+ if('save'in d){state.pass={...trip(),plan:+d.save};save();location.hash='pass'}
+ if('edit'in d){state.draft={...state.pass};save();location.hash='quote'}
+ if('delete'in d){delete state.pass;delete state.draft;save();location.replace('#pass')}
+};
+function render(move=false){
+ const [route,id]=(location.hash.slice(1)||'home').split('/');
+ app.innerHTML=view(route,id)||page('Page unavailable','<div class="actions"><a class="btn" href="#home">Back home →</a></div>');
+ document.querySelectorAll('header a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const heading=app.querySelector('h1');
+ document.title=route==='home'?'Cover - Travel insurance simulator':'Cover - '+heading.textContent;
+ if(move){scrollTo(0,0);heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+addEventListener('hashchange',()=>render(true));render();
+</script>
+</body>
+</html>

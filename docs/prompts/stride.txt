@@ -1,0 +1,5 @@
+Create Stride, an original English run club. Compare running routes, choose a pace and reserve a group run.
+
+Create a confident sports identity with slate, mint and vivid orange. Use large italic type and hand-built route diagrams with flowing contour lines, a river, distance marker and start point. Provide three routes with distinct lengths, terrain, meeting points and details. Let visitors save routes, browse a club guide, pick a Saturday and pace group, review and confirm a run. Include a persistent booking list with changes, cancellation and double-booking protection.
+
+Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to the OpenWebX gallery. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.

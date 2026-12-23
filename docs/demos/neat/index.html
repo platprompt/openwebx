@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neat - Home cleaning</title>
+<meta name="description" content="Choose rooms and extras, see a cleaning estimate and manage a visit.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/neat/">
+<meta property="og:title" content="Neat - Home cleaning">
+<meta property="og:description" content="Choose rooms and extras, see a cleaning estimate and manage a visit.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/neat.webp">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/neat/">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0}h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(45px,6.5vw,92px)}h2{font-size:clamp(35px,4.4vw,66px)}h3{font-size:clamp(23px,2vw,32px)}a,button,input,select{color:inherit;font:inherit}a{text-decoration:none}button,select{cursor:pointer}button{padding:0;background:none;border:none}button:disabled{opacity:.5;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bd520d;outline-offset:4px}
+.wrap{width:min(1260px,90%);margin:auto}.bar,.row,.actions,nav,.brand{display:flex;align-items:center;gap:17px;flex-wrap:wrap}.bar,.row{justify-content:space-between}.bar{min-height:83px;padding:16px 0}.brand{font-size:29px;letter-spacing:-.065em;font-weight:800;gap:9px}nav{font-weight:650;font-size:14px;gap:28px}nav a:hover,nav [aria-current],.text,footer a{text-decoration:underline;text-underline-offset:5px}.text{font-weight:650;font-size:15px}.actions{margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;min-height:48px;padding:12px 22px;background:var(--action);color:var(--button,white);border-radius:var(--round,0)}.btn:hover{filter:brightness(1.14)}.tag{text-transform:uppercase;font:750 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);margin-bottom:15px}.lead{max-width:53ch;color:var(--dim);font-size:18px;line-height:1.58;margin:20px 0 26px}
+main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}.split{grid-template-columns:1fr 1fr;gap:6vw;align-items:start}.box{background:var(--wash);padding:clamp(22px,2.3vw,34px);border-radius:var(--round,0)}.box p:not(.tag){margin:14px 0;color:var(--dim)}.box .btn{margin-top:16px}.narrow{max-width:740px;margin-top:28px}.list{list-style:none;padding:0;margin:24px 0}.list li,details{padding:18px 0;border-top:1px solid var(--line)}.list li p,details p{margin-top:8px;color:var(--dim)}summary{cursor:pointer;font-weight:700}select,input[type=search]{display:block;width:100%;min-width:0;background:white;border:1px solid #92989c;font-size:16px;font-weight:400;padding:11px;margin-top:6px;color:var(--ink);border-radius:4px}label{font-size:14px;font-weight:650;display:block}label+label{margin-top:15px}footer{font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
+@media(max-width:850px){.grid,.split{grid-template-columns:1fr;gap:18px}nav{gap:14px}.bar{gap:12px}.lead{font-size:16px}}
+@media(max-width:670px){.bar{display:block;padding:15px 0}.brand{width:max-content}nav{justify-content:space-between;gap:10px;margin-top:12px;font-size:13px}nav a{padding:6px 0}.row{gap:12px}.actions{gap:12px}.section{padding:37px 0}.grid{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--ink:#09287f;--action:#123cdc;--paper:#fbfcf9;--accent:#1641b8;--dim:#344f7b;--wash:#e4efff;--line:#c4d4e9;--round:19px}
+body{font-family:Arial,sans-serif}header,.hero{background:#daeaff}.brand{font-size:41px;letter-spacing:-.08em;color:#1035c9}.brand span{font-size:34px}.hero .wrap{display:grid;grid-template-columns:1fr .86fr;gap:5vw;align-items:center;padding:32px 0 64px}.hero h1{font-size:clamp(64px,7.9vw,115px);line-height:.9;letter-spacing:-.09em}.hero h1 i{font:italic 1em/.95 Georgia}.hero figure{position:relative}.hero img{display:block;width:100%;height:clamp(480px,41vw,650px);object-fit:cover;object-position:center 49%;border-radius:180px 20px 180px 20px}.hero figure b{position:absolute;right:-2%;top:8%;background:#edfa8b;font-size:56px;width:100px;height:100px;display:grid;place-items:center;border-radius:50%}.btn{border-radius:45px}.service{display:block;background:#eef4ff;padding:30px;border-radius:20px}.service:nth-child(2){background:#f1f7af}.service:nth-child(3){background:#f4dedb}.service p{margin:13px 0 21px}.service strong{display:block;font-size:19px;margin-bottom:35px}.service:hover .text{color:#0722da}.blue{background:#102dab;color:white}.blue .tag,.blue .lead{color:white}.blue .btn{color:var(--ink);background:#edfa8b}.blue .split{margin-block:0}.price{font-weight:800;font-size:42px;letter-spacing:-.06em}.box .actions .btn{margin-top:0}.box .lead{font-size:16px}#live p{margin-top:15px}nav a{font-size:14px}.list li{font-size:18px}.list li::before{content:"✓";margin-right:12px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding:30px 0}.hero h1{font-size:15vw}.hero img{height:360px;border-radius:85px 12px}.hero figure b{font-size:34px;width:63px;height:63px}.brand{font-size:36px}nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home"><span aria-hidden="true">✳</span>neat.</a><nav aria-label="Main"><a href="#services">Services</a><a href="#estimate">Estimate</a><a href="#checklist">Checklist</a><a href="#visits">My visit</a></nav></div></header>
+<main id="app"><h1>Neat</h1><p>Choose rooms and extras, see a cleaning estimate and manage a visit.</p><noscript>Enable JavaScript to explore this local demo.</noscript></main>
+<footer><div class="wrap row"><span>A home cleaning demo. No real teams are scheduled and no personal data is requested.</span><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const app=document.getElementById('app'),storageKey='neat-demo-1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
+const link=(href,text,style='btn')=>`<a class="${style}" href="#${href}">${text}</a>`;
+const page=(title,body,tag='')=>`<section class="wrap section">${tag?`<p class="tag">${tag}</p>`:''}<h1>${title}</h1>${body}</section>`;
+function select(name,title,options,current=0){
+ return `<label>${title}<select name="${name}">${options.map((label,i)=>`<option value="${i}" ${i===current?'selected':''}>${label}</option>`).join('')}</select></label>`;
+}
+const services=[
+ ['The tidy-up',65,90,'A quick reset for the rooms you use every day.',['Dust exposed surfaces','Vacuum and mop floors','Wipe kitchen counters','Clean sinks and mirrors']],
+ ['The deep clean',120,180,'A longer visit for neglected corners and busy kitchens.',['Everything in the tidy-up','Clean cabinet fronts','Wipe baseboards','Scrub bath and shower']],
+ ['Move-out clean',185,240,'An empty-home clean before handing over the keys.',['Everything in the deep clean','Wipe empty wardrobes','Clean interior door frames','Check empty shelves']]
+];
+const options=services.map(s=>s[0]),choiceLabel='Cleaning service',bookTitle='Schedule a clean';
+const extras=['None','Inside the fridge','Inside the oven','Fridge and oven'];
+function fields(b){return select('rooms','Bedrooms',['Studio','One','Two','Three','Four'],b.rooms)+select('extra','Add-on',extras,b.extra)}
+function describe(d){
+ const s=services[d.choice],room=d.rooms||0,extra=d.extra||0,cost=s[1]+room*15+[0,20,25,45][extra],minutes=s[2]+room*20+[0,20,30,50][extra];
+ return `<span class="price">$${cost}</span><br>${room?room+' bedroom'+(room>1?'s':''):'Studio'} · ${minutes} minutes<br>Extras: ${extras[extra]}`;
+}
+const cards=()=>`<div class="grid">${services.map((s,i)=>`<a class="service" href="#service/${i}"><strong>From $${s[1]}</strong><h3>${s[0]}</h3><p>${s[3]}</p><span class="text">See what’s included →</span></a>`).join('')}</div>`;
+const checklist=i=>`<ul class="list">${services[i][4].map(t=>`<li>${t}</li>`).join('')}</ul>`;
+function view(route,id){
+ if(route==='home')return `<section class="hero"><div class="wrap"><div><p class="tag">At-home cleaning / Weekdays</p><h1>Less mess.<br><i>More life.</i></h1><p class="lead">Pick the clean your space needs, see the price and leave the dusting to us.</p><div class="actions">${link('estimate','Get my estimate →')}${link('services','Browse services','text')}</div></div><figure><img src="lounge.webp" alt="Sunlight on a tidy lounge chair"><b aria-hidden="true">✳</b></figure></div></section>
+ <section class="section wrap"><p class="tag">01 / Pick your clean</p><h2>What kind of day is it?</h2>${cards()}</section>
+ <section class="blue section"><div class="wrap split"><div><p class="tag">02 / Room by room</p><h2>A clean you can check.</h2><p class="lead">Every visit starts with a clear list. See exactly which surfaces are included before you book.</p>${link('checklist','View all checklists →')}</div><div><h3>Inside the tidy-up</h3>${checklist(0)}</div></div></section>
+ <section class="wrap section"><h2>Before we arrive.</h2><div class="narrow"><details open><summary>Do I need supplies?</summary><p>The fictional team brings tools and cleaning products. Clear the surfaces you want included.</p></details><details><summary>What affects the estimate?</summary><p>Each bedroom adds $15. The fridge adds $20 and the oven adds $25. The basic kitchen and one bathroom are included.</p></details><details><summary>Can I move my time?</summary><p>Open My visit to change your service, extras or arrival time.</p></details></div></section>`;
+ if(route==='services')return page('Cleaning services',cards());
+ if(route==='service'&&/^[0-2]$/.test(id)){
+  const s=services[id];return page(s[0],`<div class="split"><div><p class="lead">${s[3]}</p>${checklist(id)}</div><aside class="box"><h3>From $${s[1]} · ${s[2]} min</h3><p>Studio, one bathroom and kitchen included. Add rooms and extras to see your total.</p>${link('estimate/'+id,'Customize this clean →')}</aside></div>`);
+ }
+ if(route==='checklist')return page('Cleaning checklists',`<div class="grid">${services.map((s,i)=>`<div class="box"><h3>${s[0]}</h3>${checklist(i)}${link('estimate/'+i,'Estimate →')}</div>`).join('')}</div>`);
+ if(route==='estimate'){
+  const b=state.draft||state.booking||{},choice=/^[0-2]$/.test(id)?+id:b.choice||0;
+  return page('Your estimate',`<div class="split"><form id="estimate" class="box">${select('choice','Service',options,choice)}${fields(b)}<button class="btn">Choose a time →</button></form><aside><p class="tag">Sample cost / USD</p><div id="quote" aria-live="polite">${describe({...b,choice})}</div><p class="lead">All rates include supplies. A bedroom adds $15, the fridge adds $20 and the oven adds $25.</p></aside></div>`);
+ }
+ return appointment(route,id);
+}
+app.oninput=e=>{if(e.target.closest('#estimate'))document.getElementById('quote').innerHTML=describe(appointmentData(e.target.form))};
+app.onsubmit=e=>{if(e.target.id==='estimate'){e.preventDefault();state.draft={...state.booking,...appointmentData(e.target)};save();location.hash='book'}};
+const nextDays=[];
+for(let d=new Date();nextDays.length<6;){d.setDate(d.getDate()+1);if(d.getDay()%6)nextDays.push(d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric'}))}
+const windows=['09:00','11:30','14:00','16:30'];
+function appointment(route,id){
+ const active=state.booking,b=state.draft||active||{},i=/^[0-2]$/.test(id)?Number(id):b.choice||0;
+ const summary=data=>`<h3>${options[data.choice]}</h3><p>${describe(data)}</p><p>${data.day} · ${windows[data.time]} local time</p>`;
+ if(route==='book'){
+  return page(active?'Change visit':bookTitle,`<div class="split"><form class="box" id="appointment">
+  ${select('choice',choiceLabel,options,i)}${fields(b)}
+  ${select('day','Day',nextDays,Math.max(0,nextDays.indexOf(b.day)))}${select('time','Start time',windows,b.time)}
+  <button class="btn">Review visit →</button></form>
+  <div><p class="tag">Visit summary</p><div id="live" aria-live="polite">${summary({...b,choice:i,day:nextDays.includes(b.day)?b.day:nextDays[0],time:b.time||0})}</div>
+  <p class="lead">${active?'Confirming will replace your current sample visit.':'This fictional visit stays on your device.'}</p>${link('visits','Manage my visit','text')}</div></div>`);
+ }
+ if(route==='review'&&state.draft){
+  return page('Review your visit',`<div class="box narrow">${summary(state.draft)}<p>No real booking, payment or message will be made.</p><div class="actions">${link('book','Edit','text')}<button class="btn" data-confirm>Confirm demo visit →</button></div></div>`);
+ }
+ if(route==='cancel'&&active)return page('Cancel this visit?',`<div class="box narrow">${summary(active)}<div class="actions">${link('visits','Keep visit')}<button class="text" data-cancel>Confirm cancellation</button></div></div>`);
+ if(['visits','review','cancel'].includes(route))return page('My visit',active?`<div class="box narrow"><p class="tag">Visit confirmed / ${active.ref}</p>${summary(active)}<div class="actions">${link('book','Reschedule →')}${link('cancel','Cancel visit','text')}</div></div>`:`<p class="lead">You have no scheduled visits.</p>${link('book',bookTitle+' →')}`);
+}
+function appointmentData(f){
+ const input=Object.fromEntries(new FormData(f));
+ const d=Object.fromEntries(Object.entries(input).map(([k,v])=>[k,Number(v)]));
+ d.day=nextDays[d.day];return d;
+}
+app.addEventListener('change',e=>{
+ if(!e.target.closest('#appointment'))return;
+ const d=appointmentData(e.target.form);state.draft=d;save();
+ document.getElementById('live').innerHTML=`<h3>${options[d.choice]}</h3><p>${describe(d)}</p><p>${d.day} · ${windows[d.time]} local time</p>`;
+});
+app.addEventListener('submit',e=>{
+ if(e.target.id!=='appointment')return;
+ e.preventDefault();state.draft=appointmentData(e.target);save();location.hash='review';
+});
+app.addEventListener('click',e=>{
+ if(e.target.matches('[data-confirm]')&&state.draft){
+  state.booking={...state.draft,ref:'V'+Date.now().toString(36).toUpperCase()};delete state.draft;save();location.replace('#visits');
+ }
+ if(e.target.matches('[data-cancel]')){delete state.booking;delete state.draft;save();location.replace('#visits')}
+});
+function render(move=false){
+ const [route,id]=(location.hash.slice(1)||'home').split('/');
+ app.innerHTML=view(route,id)||page('Page unavailable','<div class="actions"><a class="btn" href="#home">Back home →</a></div>');
+ document.querySelectorAll('header a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const heading=app.querySelector('h1');
+ document.title=route==='home'?'Neat - Home cleaning':'Neat - '+heading.textContent;
+ if(move){scrollTo(0,0);heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+addEventListener('hashchange',()=>render(true));render();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism - Design conference | OpenWebX</title>
+<meta name="description" content="Explore talks, plan a day and reserve a sample conference pass.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/prism/">
+<meta property="og:title" content="Prism - Design conference | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/prism/">
+<meta property="og:description" content="Explore talks, plan a day and reserve a sample conference pass.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/prism.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;padding:0;background:none}button:disabled{cursor:default;opacity:.45}img,svg{display:block;width:100%}main{min-height:74vh}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cd5222;outline-offset:4px}
+.wrap{width:min(90%,1350px);margin:auto}.line,nav,header,footer,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.line,header,footer{justify-content:space-between}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.pad{padding:clamp(38px,6vw,92px) 0}
+@media(max-width:730px){.split{grid-template-columns:1fr}.wrap{width:91%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+body{font:17px/1.5 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 0}nav{font-size:15px;gap:26px}footer{border-top:1px solid var(--line);font-size:13px;padding:24px 0}
+.brand{font-size:34px;font-weight:900;letter-spacing:-.055em;line-height:1.1}
+h1,h2,h3{font:var(--weight,700) clamp(57px,6.4vw,105px)/.97 var(--face,Arial);letter-spacing:-.057em}
+h2{font-size:clamp(36px,4.2vw,68px)}h3{font-size:clamp(24px,2.2vw,38px);line-height:1.1}
+.lead{margin:19px 0 26px;max-width:48ch;font-size:clamp(17px,1.4vw,22px)}
+.k{display:block;font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.095em}
+.k+h1,.k+h2,.k+h3{margin-top:15px}
+.btn,.alt,select,input[type=search]{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);min-height:48px;gap:18px;font-weight:bold;font-size:16px;padding:12px 21px;border-radius:var(--corner,0)}
+.btn{background:var(--button,var(--ink));color:var(--on,var(--bg));border-color:transparent}
+.alt{background:transparent}
+.btn:hover,.alt:hover,button[aria-pressed=true]{background:var(--hover);color:var(--hoverInk,var(--ink));text-decoration:none}
+select,input[type=search]{display:block;width:100%;background:var(--bg);color:var(--ink);font-weight:400}
+.under,.back{display:inline-block;text-decoration:underline;text-underline-offset:5px}.back{margin-bottom:27px}
+.page{padding:34px 0 74px}
+.page .actions{margin:23px 0;gap:10px}
+.actions{gap:12px}.narrow{max-width:875px}
+figure{overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 20px;margin-top:32px}
+.grid figure{margin-bottom:19px;border-radius:var(--corner,0)}
+.grid a:hover{text-decoration:none}.grid a:hover h3{text-decoration:underline;text-underline-offset:5px}
+.grid p{margin-top:12px}
+.panel{background:var(--soft);padding:clamp(20px,3vw,44px);border-radius:var(--corner,0)}
+.rule{border-top:1px solid var(--line);padding:22px 0}
+details{border-top:1px solid var(--line);padding:17px 0}
+summary{font-weight:600}details p{margin:12px 0;max-width:64ch}
+label{display:grid;gap:8px;font-size:15px;font-weight:600;margin:20px 0}
+[hidden]{display:none!important}
+@media(max-width:850px){header{gap:13px}nav{gap:15px}.grid{gap:20px 13px}}
+@media(max-width:730px){header{padding:15px 0}nav{width:100%;justify-content:space-between;font-size:14px;gap:8px}.grid{grid-template-columns:1fr;gap:34px}.page{padding:26px 0 52px}.btn,.alt{padding:11px 16px;font-size:15px;gap:9px}.lead{margin:16px 0 20px}}
+
+:root{--bg:#0c0b11;--ink:#fff9ec;--line:#ffffff45;--button:#e0ff5b;--on:#13121f;--hover:white;--hoverInk:black;--soft:#262332}
+header{border-bottom:1px solid var(--line)}.brand{font-weight:900;letter-spacing:-.08em}.brand i{color:#dfff65}
+.hero{background:radial-gradient(ellipse at 72% 52%,#393064,transparent 52%);position:relative;isolation:isolate;overflow:hidden}
+.hero h1{font-size:clamp(84px,10vw,159px);line-height:.84;letter-spacing:-.093em;margin-top:29px}.hero h1 i{color:#e0ff5b;font-family:Georgia;font-weight:400}
+.hero .lead{max-width:31ch;margin-top:34px}
+.hero .wrap{padding:clamp(64px,7vw,120px) 0}
+.hero figure{position:absolute;right:0;top:0;width:58%;height:100%;z-index:-1}
+.hero svg{height:100%}.grid figure,.page figure{background:#201c31}.grid svg{aspect-ratio:1.6}
+.strip{background:#e0ff5b;color:#100e19}.strip .line{padding:22px 0;font-weight:800}
+.venue{background:#4527ea}
+@media(max-width:730px){.hero figure{position:static;width:100%;height:72vw;max-height:400px}.hero .wrap{padding:45px 0 0}.hero h1{font-size:18vw}.strip .line{font-size:14px;gap:8px}.strip span:last-child{display:none}nav{font-size:13px}}
+
+</style>
+<header class="wrap"><a href="#home" class="brand"><i>△</i> Prism</a><nav><a href="#list">Talks</a><a href="#saved">My day</a><a href="#visit">Venue</a><a href="#wallet">Passes</a><a href="#book">Register</a></nav></header>
+<main></main>
+<footer class="wrap"><a href="#home">Prism</a><span>Fictional demo · Saved on this device</span><a href="../../">OpenWebX gallery →</a></footer>
+<script>
+const main=document.querySelector('main');
+const project='Prism';
+const storage='openwebx.prism.1';
+const state={saved:[],bookings:[],picks:[],bag:[]};
+try{Object.assign(state,JSON.parse(localStorage.getItem(storage))||{})}catch{}
+function save(){try{localStorage.setItem(storage,JSON.stringify(state))}catch{document.querySelector('footer span').textContent='Storage unavailable. Changes last until reload.'}}
+const link=(text,to,alt=false)=>'<a class="'+(alt?'alt':'btn')+'" href="#'+to+'">'+text+' →</a>';
+const back=(text='Home',to='home')=>'<a class="back" href="#'+to+'">← '+text+'</a>';
+const options=(a,v)=>a.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('');
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const heading=()=>main.querySelector('h1');
+function render(focus=false){
+ const [route,id,sub]=location.hash.slice(1).split('/');
+ display(route,id,sub);
+ const h=heading();document.title=project+' | '+h.innerText.replaceAll('\n',' ');
+ if(focus){scrollTo(0,0);h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function toggle(i){const j=state.saved.indexOf(i);if(j<0)state.saved.push(i);else state.saved.splice(j,1);save()}
+addEventListener('hashchange',()=>render(true));
+
+const title='Talks',category='Featured workshop',action='Register',intro='Choose a keynote and add its hands-on workshop to your day pass. All talks are included.',walletTitle='Passes',savedTitle='My day',guideTitle='The Glassworks',guideText='A converted glass factory hosts two days of design conversations. Doors open at 08:30. Both days repeat the full program.',faqTitle='On the day';
+const days=['Thu 10 June 2027','Fri 11 June 2027'],dateLabel='Conference day',timeLabel='Workshop time';
+const entries=[
+ ['Type in space','09:30 · Ines Vale','See how a word changes as it leaves a page and wraps around a room.','Prototype a sign for the mezzanine using acetate, tape and a pocket projector.'],
+ ['Useful friction','11:00 · Kit Mora','Explore the small pauses that help people make deliberate choices on screen.','Bring a checkout flow to the critique table. Sketch three alternatives to the last confirmation.'],
+ ['After the grid','13:00 · Teo Wu','Turn a repeating unit into an identity for a changing public program.','Print a small poster series using the same set of modular shapes and three colors.']
+].map(([name,meta,copy,detail],i)=>({i,name,meta,copy,detail,slots:['14:15','15:30','16:45'],meet:'Day pass · $95 USD · Workshop studio '+(i+1)}));
+const questions=[['What does a pass include?','One full day of three talks, one workshop and lunch in the courtyard. Workshops run for one hour.'],['How do I get there?','Take the demo tram to Foundry Square. The glass doors opposite the fountain lead to check-in. A lift connects both floors.'],['Can I change a workshop?','Choose your pass under Passes and select Change booking. Edit your choice before confirming.']];
+function art(e){
+ const i=e.i;
+ return `<figure><svg viewBox="0 0 640 570" role="img" aria-label="A stack of iridescent glass forms"><defs><linearGradient id="ray${i}" x1="0" x2="1" y1=".2" y2=".8"><stop stop-color="#8affec"/><stop offset=".26" stop-color="#7f7aff"/><stop offset=".5" stop-color="#e7b2ff"/><stop offset=".63" stop-color="#ff8a55"/><stop offset=".88" stop-color="#fcff85"/><stop offset="1" stop-color="#a9ffeb"/></linearGradient></defs>
+ <g transform="translate(320 286) rotate(-16)">${repeat(49,j=>`<g transform="translate(${j*4-96} ${80-j*3}) rotate(${j*1.3})" fill="url(#ray${i})" stroke="url(#ray${i})" fill-opacity=".043" stroke-width="2.8">${i===1?'<ellipse rx="157" ry="188"/>':i===2?'<rect x="-146" y="-146" width="292" height="292" rx="36"/>':'<path d="M0-220 199 145H-199Z"/>'}</g>`)}</g></svg></figure>`;
+}
+function home(){return `<section class="hero"><div class="wrap"><span class="k">Design conference / June 10 + 11</span><h1>Shift your<br><i>angle.</i></h1><p class="lead">Two days of design at the Glassworks. Three talks, one workshop and a different view of your practice.</p><div class="actions">${link('Get a pass','book')}${link('See talks','list',true)}</div></div>${art({i:3})}</section>
+ <div class="strip"><div class="wrap line"><span>10 + 11 JUN 2027</span><span>THE GLASSWORKS</span><span>DAY PASS / $95</span></div></div>
+ <section class="wrap pad"><span class="k">01 / The program</span><h2>In the room</h2>${listView(entries)}</section>
+ <section class="venue"><div class="wrap pad split"><h2>From talk to workshop.</h2><div><p class="lead">Meet your speaker again in a small group studio. Materials, lunch and a printed reader come with every day pass.</p>${link('Plan your visit','visit')}</div></div></section>${faq()}`}
+
+const booked=(d,s,id)=>state.bookings.some(b=>b.id!==id&&!b.cancelled&&b.day===d&&b.slot===s);
+function booking(current,n){
+ const pick=current?.pick??n??0;
+ main.innerHTML=`<section class="wrap page">${current?back('Details','ticket/'+current.id):back(title,'list')}<h1>${current?'Change booking':action}</h1>
+ <div class="split"><form><label>${category}<select name="pick">${options(entries.map(x=>x.name),pick)}</select></label>
+ <label>${dateLabel}<select name="day">${options(days,current?.day??0)}</select></label>
+ <label>${timeLabel}<select name="slot"></select></label><p role="status"></p>
+ <div class="actions"><button class="btn">Review →</button></div></form>
+ <aside class="panel"><div id="info"></div><p class="lead">Local simulation only. No payment, messages or real reservations.</p></aside></div>
+ <article id="review" hidden></article></section>`;
+ const f=main.querySelector('form'),{day,slot,pick:choice}=f.elements;
+ function update(){
+   const previous=slot.value===''?current?.slot??0:+slot.value;
+   const e=entries[choice.value];
+   slot.innerHTML=options(e.slots,previous);
+   Array.from(slot.options).forEach((o,i)=>o.disabled=booked(+day.value,i,current?.id));
+   if(!slot.selectedOptions[0]||slot.selectedOptions[0].disabled)slot.selectedIndex=Array.from(slot.options).findIndex(o=>!o.disabled);
+   f.querySelector('button').disabled=slot.selectedIndex<0;
+   f.querySelector('[role=status]').textContent=slot.selectedIndex<0?'All openings taken. Choose another day.':'';
+   main.querySelector('#info').innerHTML='<span class="k">'+e.meta+'</span><h3>'+e.name+'</h3><p class="lead">'+e.copy+'</p>';
+ }
+ day.onchange=choice.onchange=update;update();
+ f.onsubmit=event=>{
+  event.preventDefault();
+  if(booked(+day.value,+slot.value,current?.id)){update();return}
+  const draft={id:current?.id||Date.now().toString(36).toUpperCase(),pick:+choice.value,day:+day.value,slot:+slot.value};
+  const review=main.querySelector('#review');
+  f.parentElement.hidden=true;
+  review.hidden=false;
+  review.innerHTML='<p class="lead">Review your sample booking.</p>'+receipt(draft)+'<div class="actions"><button class="btn" id="confirm">Confirm demo booking</button><button class="alt" id="edit">Edit</button></div>';
+  review.querySelector('#confirm').focus();
+  review.querySelector('#edit').onclick=()=>{review.hidden=true;f.parentElement.hidden=false;choice.focus()};
+  review.querySelector('#confirm').onclick=()=>{
+   if(current)Object.assign(current,draft);else state.bookings.unshift(draft);
+   save();location.hash='ticket/'+draft.id;
+  }
+ };
+}
+function receipt(r){
+ const e=entries[r.pick];
+ return `<div class="panel"><span class="k">${e.meta}</span><h3>${e.name}</h3><p class="lead">${days[r.day]} · ${e.slots[r.slot]}</p><p>${e.meet}</p></div>`;
+}
+function wallet(r){
+ if(!r){
+  main.innerHTML=`<section class="wrap page narrow">${back()}<h1>${walletTitle}</h1><p class="lead">Your sample reservations on this device.</p>${state.bookings.map(r=>`<a href="#ticket/${r.id}" class="line rule"><span class="k">${r.cancelled?'Cancelled':'Confirmed'}</span><strong>${entries[r.pick].name}</strong><span>${days[r.day]} →</span></a>`).join('')||'<p class="lead">Nothing booked yet.</p>'}${link(action,'book')}</section>`;
+  return;
+ }
+ main.innerHTML=`<section class="wrap page narrow">${back(walletTitle,'wallet')}<h1>${r.cancelled?'Cancelled':'Confirmed'}</h1><p class="lead">Demo reference ${r.id} · No actual reservation</p>${receipt(r)}
+ <div class="actions">${r.cancelled?link('Book again','book/'+r.pick):link('Change booking','change/'+r.id)+'<button class="alt" id="cancel">Cancel booking</button>'}</div>
+ <div hidden id="check"><p class="lead">Cancel this demonstration booking?</p><button class="btn" id="yes">Confirm cancellation</button> <button class="under" id="no">Keep booking</button></div></section>`;
+ if(!r.cancelled){
+  const check=main.querySelector('#check');
+  main.querySelector('#cancel').onclick=()=>{check.hidden=false;check.querySelector('#no').focus()};
+  check.querySelector('#no').onclick=()=>check.hidden=true;
+  check.querySelector('#yes').onclick=()=>{r.cancelled=true;save();render(true)};
+ }
+}
+function display(route,id){
+ const r=state.bookings.find(x=>x.id===id),e=entries.find(x=>String(x.i)===id);
+ if(route==='book'||route==='change'&&r&&!r.cancelled)booking(route==='change'?r:null,e?.i);
+ else if(['wallet','ticket','change'].includes(route))wallet(r);
+ else if(route==='item'&&e){
+  main.innerHTML=`<section class="wrap page">${back(title,'list')}<div class="split">${art(e)}<article><span class="k">${e.meta}</span><h1>${e.name}</h1><p class="lead">${e.copy}</p><p>${e.detail}</p><p class="lead">${e.meet}</p><div class="actions">${link(action,'book/'+id)}<button class="under" id="save"></button></div></article></div></section>${faq()}`;
+  const b=main.querySelector('#save');
+  const update=()=>{b.textContent=state.saved.includes(e.i)?'Remove from '+savedTitle:'Save to '+savedTitle};
+  update();b.onclick=()=>{toggle(e.i);update()};
+ }else if(route==='list'||route==='saved'){
+  const saved=route==='saved',list=saved?entries.filter(e=>state.saved.includes(e.i)):entries;
+  main.innerHTML=`<section class="wrap page">${back()}<h1>${saved?savedTitle:title}</h1><p class="lead">${saved?'Keep your picks here. Booking is separate.':intro}</p>${list.length?listView(list):link('Browse '+title,'list')}</section>${faq()}`;
+ }else if(route==='visit')main.innerHTML='<section class="wrap page narrow">'+back()+'<h1>'+guideTitle+'</h1><p class="lead">'+guideText+'</p>'+faq()+'<div class="actions">'+link(action,'book')+'</div></section>';
+ else main.innerHTML=home();
+}
+function listView(list){return `<div class="grid">${list.map(e=>`<a href="#item/${e.i}">${art(e)}<span class="k">${e.meta}</span><h3>${e.name} →</h3><p>${e.copy}</p></a>`).join('')}</div>`}
+function faq(){return '<div class="wrap pad split"><h2>'+faqTitle+'</h2><article>'+questions.map(([q,a],i)=>'<details '+(i?'':'open')+'><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</article></div>'}
+render();
+</script>
+</html>

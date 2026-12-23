@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledger - Monthly budget planner</title>
+<meta name="description" content="Build a monthly budget, compare spending scenarios and save a plan.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/ledger/">
+<meta property="og:title" content="Ledger - Monthly budget planner">
+<meta property="og:description" content="Build a monthly budget, compare spending scenarios and save a plan.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/ledger.webp">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/ledger/">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0}h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(45px,6.5vw,92px)}h2{font-size:clamp(35px,4.4vw,66px)}h3{font-size:clamp(23px,2vw,32px)}a,button,input,select{color:inherit;font:inherit}a{text-decoration:none}button,select{cursor:pointer}button{padding:0;background:none;border:none}button:disabled{opacity:.5;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bd520d;outline-offset:4px}
+.wrap{width:min(1260px,90%);margin:auto}.bar,.row,.actions,nav,.brand{display:flex;align-items:center;gap:17px;flex-wrap:wrap}.bar,.row{justify-content:space-between}.bar{min-height:83px;padding:16px 0}.brand{font-size:29px;letter-spacing:-.065em;font-weight:800;gap:9px}nav{font-weight:650;font-size:14px;gap:28px}nav a:hover,nav [aria-current],.text,footer a{text-decoration:underline;text-underline-offset:5px}.text{font-weight:650;font-size:15px}.actions{margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;min-height:48px;padding:12px 22px;background:var(--action);color:var(--button,white);border-radius:var(--round,0)}.btn:hover{filter:brightness(1.14)}.tag{text-transform:uppercase;font:750 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);margin-bottom:15px}.lead{max-width:53ch;color:var(--dim);font-size:18px;line-height:1.58;margin:20px 0 26px}
+main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}.split{grid-template-columns:1fr 1fr;gap:6vw;align-items:start}.box{background:var(--wash);padding:clamp(22px,2.3vw,34px);border-radius:var(--round,0)}.box p:not(.tag){margin:14px 0;color:var(--dim)}.box .btn{margin-top:16px}.narrow{max-width:740px;margin-top:28px}.list{list-style:none;padding:0;margin:24px 0}.list li,details{padding:18px 0;border-top:1px solid var(--line)}.list li p,details p{margin-top:8px;color:var(--dim)}summary{cursor:pointer;font-weight:700}select,input[type=search]{display:block;width:100%;min-width:0;background:white;border:1px solid #92989c;font-size:16px;font-weight:400;padding:11px;margin-top:6px;color:var(--ink);border-radius:4px}label{font-size:14px;font-weight:650;display:block}label+label{margin-top:15px}footer{font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
+@media(max-width:850px){.grid,.split{grid-template-columns:1fr;gap:18px}nav{gap:14px}.bar{gap:12px}.lead{font-size:16px}}
+@media(max-width:670px){.bar{display:block;padding:15px 0}.brand{width:max-content}nav{justify-content:space-between;gap:10px;margin-top:12px;font-size:13px}nav a{padding:6px 0}.row{gap:12px}.actions{gap:12px}.section{padding:37px 0}.grid{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--paper:#141e1c;--ink:#edf9f2;--wash:#202e2b;--line:#43534c;--dim:#b7cabe;--action:#a5f7bb;--accent:#a5f7bb;--button:#12231d;--round:12px}
+header{border-bottom:1px solid var(--line)}.hero{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:7vw 0}.hero h1{font-size:clamp(66px,7.25vw,112px);line-height:.96;letter-spacing:-.085em}.hero em{font-style:normal;color:var(--accent)}.graph{padding:32px;border-radius:24px;background:var(--wash);border:1px solid var(--line)}.graph h3{font-size:43px}.ring{width:min(240px,81%);aspect-ratio:1;border-radius:100%;margin:26px auto;display:grid;place-items:center}.ring b{background:var(--wash);width:70%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:28px}.ring small{font-size:13px;color:var(--dim)}.key{display:grid;grid-template-columns:1fr 1fr;gap:13px;font-size:14px}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.money{font-variant-numeric:tabular-nums}.box .money{font-size:36px;letter-spacing:-.06em;font-weight:750}.strip{background:#d8f2e3;color:#162822}.strip .box{background:#fff}.strip .box p{color:#47574e}.strip .tag{color:#316444}.strip .btn{background:#132e25;color:white}.barline{height:15px;display:flex;overflow:hidden;border-radius:15px;margin:20px 0}.fine{font-size:14px;color:var(--dim)}input[type=range]{display:block;width:100%;accent-color:var(--accent);margin-top:12px}label+label{margin-top:25px}output{float:right}details p{max-width:68ch}.negative{color:#ffb8ad}.text:hover{color:var(--accent)}.box .actions .btn{margin:0}nav a{font-weight:550}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:48px 0 30px;gap:34px}.graph{padding:23px}.ring{max-width:175px}.hero h1{font-size:clamp(52px,13vw,80px)}.key{font-size:13px}nav{font-size:12px}.box .money{font-size:31px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home"><svg viewBox="0 0 32 32" width="32" aria-hidden="true"><path d="M2 4h8v24H2zm11 8h7v16h-7zm10 7h7v9h-7z" fill="#a5f7bb"/></svg>Ledger</a><nav aria-label="Main"><a href="#edit">Budget builder</a><a href="#compare">Compare</a><a href="#saved">My budgets</a><a href="#guide">Guide</a></nav></div></header>
+<main id="app"><h1>Ledger</h1><p>Build a monthly budget, compare spending scenarios and save a plan.</p><noscript>Enable JavaScript to explore this local demo.</noscript></main>
+<footer><div class="wrap row"><span>Fictional budgeting sandbox. No connection to bank accounts or financial advice.</span><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const app=document.getElementById('app'),storageKey='ledger-demo-1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
+const link=(href,text,style='btn')=>`<a class="${style}" href="#${href}">${text}</a>`;
+const page=(title,body,tag='')=>`<section class="wrap section">${tag?`<p class="tag">${tag}</p>`:''}<h1>${title}</h1>${body}</section>`;
+function select(name,title,options,current=0){
+ return `<label>${title}<select name="${name}">${options.map((label,i)=>`<option value="${i}" ${i===current?'selected':''}>${label}</option>`).join('')}</select></label>`;
+}
+const labels=['Take-home pay','Housing','Food','Transport','Other spending'],colors=['#a5f7bb','#afb7ff','#ffc381','#fb8f99'];
+const samples=[[4000,1450,450,220,650],[4200,1120,640,190,880],[3600,1270,390,240,480]],names=['City flat','Shared home','Small town'];
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const spent=a=>a.slice(1).reduce((x,y)=>x+y,0),balance=a=>a[0]-spent(a);
+const saved=()=>state.saved||[],draft=()=>state.draft||samples[0];
+function graph(a){
+ let prev=0;const sum=spent(a);
+ const stops=a.slice(1).map((v,i)=>{const start=prev;prev+=100*v/(sum||1);return colors[i]+' '+start+'% '+prev+'%'}).join(',');
+ return `<div class="graph"><p class="tag">${balance(a)<0?'Over budget':'Left this month'}</p><h3 class="money ${balance(a)<0?'negative':''}">${money(Math.abs(balance(a)))}</h3><div class="ring" style="background:${sum?'conic-gradient('+stops+')':'#405148'}"><b>${money(sum)}<small>Expenses</small></b></div><div class="key">${a.slice(1).map((v,i)=>`<span><i style="background:${colors[i]}"></i>${labels[i+1]} ${money(v)}</span>`).join('')}</div></div>`;
+}
+function summary(a,title,tools){
+ return `<article class="box"><h3>${title}</h3><div class="barline">${a.slice(1).map((v,i)=>`<span style="width:${v/(spent(a)||1)*100}%;background:${colors[i]}"></span>`).join('')}</div><span class="money">${money(balance(a))}</span><p>Monthly balance · ${money(a[0])} income</p>${tools}</article>`;
+}
+const explanation=`<details open><summary>How does the balance work?</summary><p>The monthly balance is take-home pay minus housing, food, transport and other spending. An over-budget result shows the size of the shortfall.</p></details><details><summary>What does the ring show?</summary><p>Each color is one category’s share of all expenses. The number in the middle is total spending.</p></details><details><summary>Where is my budget stored?</summary><p>Sample numbers stay in this browser. Save a snapshot to compare it with later changes.</p></details>`;
+function view(route,id){
+ const current=draft(),num=Number(id),record=saved().find(x=>x.id===num);
+ if(route==='home')return `<section class="wrap hero"><div><p class="tag">Personal budget lab / USD</p><h1>Make room<br>for <em>what’s<br>next.</em></h1><p class="lead">Try a month of everyday spending. Move the numbers and see what’s left.</p><div class="actions">${link('edit','Build a budget →')}${link('compare','Compare plans','text')}</div></div>${graph(current)}</section>
+ <section class="strip section"><div class="wrap"><p class="tag">Sample households</p><h2>Start with an example.</h2><div class="grid">${samples.map((a,i)=>summary(a,names[i],`<button class="btn" data-use="${i}">Try this example →</button>`)).join('')}</div></div></section>
+ <section class="wrap section split"><h2>Inside the numbers</h2><div>${explanation}</div></section>`;
+ if(route==='edit')return page('Budget builder',`<p class="lead">Use sample amounts only. Adjust each slider to model one month.</p><div class="split"><form>${labels.map((s,i)=>`<label>${s}<output>${money(current[i])}</output><input type="range" data-field="${i}" min="${i?0:1000}" max="${i?4500:12000}" step="10" value="${current[i]}"></label>`).join('')}<div class="actions"><button class="btn">Save snapshot →</button>${link('compare','Compare','text')}<button type="button" class="text" data-use="0">Reset</button></div></form><div id="graph" aria-live="polite">${graph(current)}</div></div>`);
+ if(route==='compare'){
+  const choices=saved().map(x=>x.a).concat(samples),titles=saved().map(x=>'Plan '+x.id).concat(names);
+  return page('Compare months',`<div class="split"><div>${summary(current,'Current budget',link('edit','Edit budget →','text'))}</div><div>${select('against','Compare with',titles)}<div style="margin-top:16px" id="comparison">${difference(choices[0])}</div></div></div>`);
+ }
+ if(route==='saved')return page('My budgets',saved().length?`<div class="grid">${saved().map(r=>summary(r.a,'Plan '+r.id,link('plan/'+r.id,'View snapshot →'))).join('')}</div>`:'<p class="lead">No snapshots saved yet.</p>'+link('edit','Start a budget →'));
+ if(route==='plan'&&record)return page('Plan '+record.id,`<div class="split">${graph(record.a)}<div><p class="lead">Saved snapshot · Monthly income ${money(record.a[0])}</p><ul class="list">${record.a.slice(1).map((v,i)=>`<li class="row">${labels[i+1]}<strong>${money(v)}</strong></li>`).join('')}</ul><div class="actions"><button class="btn" data-copy="${num}">Edit a copy</button>${link('remove/'+num,'Delete','text')}</div></div></div>`);
+ if(route==='remove'&&record)return page('Delete plan '+num+'?',`<div class="actions">${link('plan/'+num,'Keep it')}<button class="text" data-remove="${num}">Delete snapshot</button></div>`);
+ if(route==='guide')return page('Budget guide','<div class="narrow">'+explanation+link('edit','Try a budget →')+'</div>');
+}
+function difference(a){
+ const change=balance(draft())-balance(a);
+ return summary(a,'Comparison',`<p>${change===0?'Balances are equal.':'Your current balance is '+money(Math.abs(change))+(change>0?' higher.':' lower.')}</p>`);
+}
+app.oninput=e=>{
+ const input=e.target;
+ if(input.name==='against'){document.getElementById('comparison').innerHTML=difference(saved().map(r=>r.a).concat(samples)[+input.value]);return}
+ const a=[...draft()];a[+input.dataset.field]=+input.value;state.draft=a;save();input.previousElementSibling.textContent=money(+input.value);document.getElementById('graph').innerHTML=graph(a);
+};
+app.onsubmit=e=>{
+ e.preventDefault();const id=(state.last||0)+1;state.last=id;state.saved=[{id,a:[...draft()]},...saved()];save();location.hash='plan/'+id;
+};
+app.onclick=e=>{
+ const d=e.target.dataset;
+ if('remove'in d){state.saved=saved().filter(x=>x.id!==+d.remove);save();location.replace('#saved')}
+ if('use'in d||'copy'in d){state.draft='use'in d?samples[+d.use]:saved().find(r=>r.id===+d.copy).a;save();if(location.hash==='#edit')render(true);else location.hash='edit'}
+};
+function render(move=false){
+ const [route,id]=(location.hash.slice(1)||'home').split('/');
+ app.innerHTML=view(route,id)||page('Page unavailable','<div class="actions"><a class="btn" href="#home">Back home →</a></div>');
+ document.querySelectorAll('header a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const heading=app.querySelector('h1');
+ document.title=route==='home'?'Ledger - Monthly budget planner':'Ledger - '+heading.textContent;
+ if(move){scrollTo(0,0);heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+addEventListener('hashchange',()=>render(true));render();
+</script>
+</body>
+</html>
