@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tide - Coastal stays demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Explore seaside stays, pick travel dates, and try the reservation flow.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/tide/">
 <meta property="og:title" content="Tide - Coastal stays demo | OpenWebX">
@@ -35,14 +36,16 @@ details{border-top:1px solid #143f4a44;padding:18px 0}summary{cursor:pointer;fon
 @media(max-width:440px){header{padding-inline:4vw}nav{font-size:12px;gap:9px}header .cta{padding:11px 9px}strong{font-size:31px}.rooms h3{font-size:31px}}
 .drift{position:absolute;bottom:15px;right:20px;font-size:13px;padding:10px 14px;background:#0b292ed9;border:1px solid #fff8}
 @media(prefers-reduced-motion:reduce){.drift{display:none}.rooms .art{transition:none}}
+
+.stay-comparison strong{font:clamp(24px,2.3vw,38px) Georgia}.stay-comparison .rooms article{border-top:1px solid;padding-top:14px}.rooms article button,.rooms article .more{margin-top:14px}.side form .more{align-self:start;display:inline-flex;align-items:center;min-height:44px}.side form{row-gap:16px}
 </style>
 <header><strong><a href="#home">Tide.</a></strong><nav><a href="#rooms">Suites</a><a href="#island">Island</a><a href="#visit">Visit</a><a class="cta" href="#dates">Book a stay</a></nav></header>
 <main tabindex="-1"><h1>Tide</h1><p>Explore seaside stays, pick travel dates, and try the reservation flow.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/tide.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main><footer><a href="#manage">My stay</a><a href="../../">← OpenWebX</a><a href="#visit">Arrival and FAQ</a><span>Fictional retreat · Demo bookings only</span></footer>
 
 <script>
 const main=document.querySelector('main')
-const scenery=['bay','foam','palm']
-const views=['Sheltered bay with a pier','Sea foam on the sand','Pool overlooking the water']
+const scenery=['bay','garden','palm']
+const views=['Sheltered bay with a pier','A garden path through palms and thatched cottages','Pool overlooking the water']
 function photo(i){return '<img class="art" src="'+scenery[i]+'.webp" alt="'+views[i]+'">'}
 const rooms=[['Cove','Sea view · King bed · 42 m²',4200],['Canopy','Garden · Twin beds · 48 m²',3600],['Horizon','Private pool · King bed · 70 m²',6900]]
 const day=86400000, today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bangkok'}).format(new Date())
@@ -72,7 +75,7 @@ function roomList(home){
  return `<section><small>01 / Suites</small><h2>Choose your view.</h2><div class="rooms">${rooms.map(([label,d,p],i)=>`<article>
  <a href="#suite/${slugs[i]}">${photo(i)}<h3>${label}</h3></a><p>${d}</p><p>฿${p.toLocaleString('en')} / night</p>
  <a class="more" href="#suite/${slugs[i]}">Explore ${label} →</a>${home?'':`<br><button data-room="${i}">Stay in ${label} →</button>`}</article>`).join('')}</div>
- ${home?link('rooms','Compare all suites'):'<p>All rates include breakfast, pier transfers and taxes for up to two guests.</p>'}</section>`
+ ${home?link('rooms','Compare all suites'):'<a class="more" href="#compare">Compare stay totals →</a><p>All rates include breakfast, pier transfers and taxes for up to two guests.</p>'}</section>`
 }
 const link=(url,title)=>'<a class="cta" href="#'+url+'">'+title+' →</a>'
 let pauseDrift=false,savedBooking=null
@@ -84,7 +87,7 @@ function render(moveFocus=false){
  let view=location.hash.slice(1)||'home'
  const suite=slugs.indexOf(view.split('/')[1])
  if(view==='suite'||view.startsWith('suite/'))view=suite<0?'rooms':'suite'
- if(!['home','rooms','suite','visit','island','dates','guest','confirmed','manage','cancel'].includes(view))view='home'
+ if(!['home','rooms','compare','suite','visit','island','dates','guest','confirmed','manage','cancel'].includes(view))view='home'
  if(view==='cancel'&&!savedBooking)view='manage'
  if(view==='guest'&&!state.dated)view='dates'
  if(view==='confirmed'&&!state.receipt)view='home'
@@ -95,6 +98,11 @@ function render(moveFocus=false){
  if(view==='home')html='<section id="hero"><picture><source media="(max-width: 720px)" srcset="shore-small.webp"><img fetchpriority="high" src="shore.webp" alt=""></picture><button class="drift" type="button" aria-pressed="false">Pause motion</button><div><small>Koh Lanta &nbsp; / &nbsp; Thailand</small><h1>Keep island<br><i>time.</i></h1><p>Three quiet suites, a cove to yourself and long breakfasts under the palms.</p>'+link('rooms','Find your suite')+'</div></section>'
    +roomList(true)+`<section class="side guide"><img class="art" src="coast.webp" alt="Morning beach"><div><small>02 / Island life</small><h2>From pier<br>to palms.</h2><p>Pick up a bike at breakfast and take the lane past the old boat sheds. The village market is ten minutes away, just beyond the bend.</p>${link('island','Spend a day here')}</div></section>`+questions
  else if(view==='rooms')html=roomList(false)
+ else if(view==='compare')html=`<section class="stay-comparison"><a class="back" href="#rooms">← All suites</a>
+ <h2>Compare your stay.</h2><p>${state.start} to ${state.end} · ${nights} ${nights===1?'night':'nights'} · ${state.guests} ${state.guests===1?'guest':'guests'}</p>
+ <div class="rooms">${rooms.map(([suiteName,info,nightly],i)=>`<article>${photo(i)}<h3>${suiteName}</h3><p>${info}</p>
+ <strong>฿${(nightly*nights).toLocaleString('en')} total</strong><p>฿${nightly.toLocaleString('en')} per night</p><button data-room="${i}">Choose ${suiteName} →</button></article>`).join('')}</div>
+ <p>Breakfast, transfers and taxes included. Sample rates for up to two guests.</p>${link('dates','Edit dates')}</section>`
  else {
  let content=''
  if(view==='suite'){
@@ -109,7 +117,7 @@ function render(moveFocus=false){
  else if(view==='manage')content=savedBooking?'<h2>My stay.</h2><p id="receipt"></p><p>A new confirmation will replace this sample stay.</p><button id="change-booking">Change stay</button><p><a class="more" href="#cancel">Cancel stay</a></p>':'<h2>My stay.</h2><p>No confirmed stay in this tab.</p>'+link('rooms','Find your suite')
  else if(view==='cancel')content='<h2>Cancel stay?</h2><p id="receipt"></p><button id="cancel-yes">Yes, cancel</button><p><a href="#manage">Keep stay</a></p>'
  else if(view==='confirmed')content='<small>Demo confirmation</small><h2>See you by<br>the sea.</h2><p id="receipt"></p><p>No room has been reserved or charged.</p>'+'<a class="more" href="#manage">Manage stay →</a><br><button id="again">Explore another stay →</button><p><a class="more" href="#visit">Arrival guide →</a></p>'
- else content='<a class="back" href="#rooms">← Change suite</a><h2>'+name+'</h2><p>'+desc+'</p><form><label>Check in<input name="start" required type="date" min="'+today+'" value="'+state.start+'"></label><label>Check out<input required name="end" type="date" value="'+state.end+'"></label><label>Guests<select name="guests"><option>1</option><option>2</option></select></label><p aria-live="polite" id="total"></p><button>Review your stay →</button></form>'
+ else content='<a class="back" href="#rooms">← Change suite</a><h2>'+name+'</h2><p>'+desc+'</p><form><label>Check in<input name="start" required type="date" min="'+today+'" value="'+state.start+'"></label><label>Check out<input required name="end" type="date" value="'+state.end+'"></label><label>Guests<select name="guests"><option>1</option><option>2</option></select></label><p aria-live="polite" id="total"></p><a class="more" href="#compare">Compare stay totals →</a><button>Review your stay →</button></form>'
  html='<section class="side"><div>'+content+'</div>'+photo(view==='suite'?suite:view==='island'?2:view==='visit'?0:state.room)+'</section>'+(view==='visit'?questions.replace('<a class="more" href="#visit">Arrival guide →</a>',''):view==='suite'?questions:'')
  }
  document.body.classList.toggle('arrival',view==='home')
@@ -162,4 +170,5 @@ function render(moveFocus=false){
  window.scrollTo(0,0)
 }
 addEventListener('hashchange',()=>render(true));render()
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

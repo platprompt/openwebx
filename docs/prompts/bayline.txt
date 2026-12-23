@@ -2,27 +2,36 @@
 Build Bayline, a responsive English e-commerce fulfillment dashboard.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Dispatch queue, bin map, receiving, orders, viewer permissions, local activity and CSV, depot history and receipt forecast. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Line up SKU, available stock and inbound quantity in tabular figures. Distinguish receiving stock from reviewing an order. Make viewer permissions visible where changes would occur.
 
-Use Segoe UI and tabular figures on a cool #f1f3f5 canvas. Set a 44px desktop title, 30px on phones. Frame the workspace with a fixed 216px #101f30 left rail, a slashed white and orange mark, three navigation links and a Pier 04 depot footer. Collapse to top navigation at 1020px. Put demo access above the heading. Follow with a single divided KPI strip for order value, to pack, ready to ship and low stock. Reflow it to two columns on phones.
+Use Segoe UI for operations, Impact or Arial Narrow for large manifest figures, warm paper #f7f7f2 and an orange #ff6230 dispatch strip. Put access and navigation above the queue. Pair the Pier 04 warehouse photograph and open count with three linked stages. Prioritize the oldest open orders with bin, quantity and next action. Put a flat six-bin rack plan and text equivalents alongside, then weekly bars, recent orders, stock alerts and activity. On mobile stack the photograph, manifest, queue and bins.
 
-Make a white warehouse floor diagram the dominant panel. Draw a fine isometric grid, dashed aisle markings, stacked blue-gray crates for healthy bins and single orange crates for low bins. Show bin codes next to each stack. Pair this with a narrower dark navy panel containing a dispatch ring and three linked counts. Below, place latest orders beside incoming volume, then restock and local activity. Stack panels on phones.
+Use aligned stock figures and a warm receipt preview directly beneath the form.
 
 03 / Screen map
 Inventory detail, receiving, orders, viewer mode and CSV.
 Implement these navigation targets with safe fallbacks when required data is missing: #overview, #orders, #inventory. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
-04 / Product requirements
-Deliver an offline HTML file with inline CSS, JavaScript and original vector icons. Put all six bins A01, A02, B04, B07, C02 and C03 in the map. Include a text link for every bin with its free count. Both links open the same SKU. Use five free units or fewer as the low-stock boundary. Draw the ring from shipped, packed and queued counts.
+Link the manifest activity panel to #activity. Keep #orders, #inventory, #order/{id} and #item/{sku} addressable.
 
-Create a useful overview with linked KPIs, clickable daily bars, a dispatch donut, recent orders, a restock watch list and local activity. Supply a consistent seven-day fictional dataset with three channels, six products and orders at different stages. Build filterable order and inventory pages. Keep search, stage, day, channel and stock health filters through drilldown, Back and reload. Let users export the visible rows to CSV.
+04 / Product requirements
+Deliver an offline HTML file with inline CSS, JavaScript and original vector icons. Put all six bins A01, A02, B04, B07, C02 and C03 in the map. Include a text link for every bin with its free count. Both links open the same SKU. Use five free units or fewer as the low-stock boundary. Calculate each stage from the same order records.
+
+Create a useful overview with linked KPIs, clickable daily bars, an oldest-first dispatch queue, recent orders, a restock watch list and local activity. Supply a consistent seven-day fictional dataset with three channels, six products and orders at different stages. Build filterable order and inventory pages. Keep search, stage, day, channel and stock health filters through drilldown, Back and reload. Let users export the visible rows to CSV.
 
 Give every order a detail page with totals, product links and a workflow from Queued to Packed to Shipped. Hold units on open orders. Dispatch must deduct the right units exactly once and release the reservation. Each stock page needs a working receipt form, on-hand and free quantities and links to open orders. Persist changes locally and refresh all KPIs and charts. Do not collect personal data, use external libraries, create real shipments or contact a service. Test desktop and mobile, including narrow screens, keyboard focus, CSV totals and stock arithmetic. Use ordinary hyphens and horizontal navigation arrows.
 
 Offer a simulated read-only Viewer and a stock Operator. Block dispatch and inventory changes while viewing. Preserve navigation and the session role. Do not imply server-side access control.
 
 Keep the credited warehouse photograph local and confined to the depot footer.
+
+Show the free and reserved counts that would result from a valid receipt before updating stock. Link every entry in the full local activity history back to its order or SKU.
 
 05 / Interaction and recovery
 Interaction cues: table feedback.
@@ -33,8 +42,11 @@ Scope limits: No warehouse synchronization or server permissions.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Type ten units into a low-stock record. Verify the forecast, receive once, reload and follow the new activity link.
 - Journey to reproduce: Receive stock and exercise read-only controls and export.
 - Receive stock once, reload and compare the SKU total to the exported row. In viewer mode try to receive again and verify the quantity stays fixed.
-- Open a low bin from the diagram, receive enough stock to exceed five free units, then return. Confirm the stack, text count, low-stock KPI and restock list all agree.
+- Open a low bin from the diagram, receive enough stock to exceed five free units, then return. Confirm the bin label, text count, low-stock KPI and restock list all agree.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

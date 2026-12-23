@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Waypoint - Parcel tracking and shipping rates | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/waypoint/">
 <meta name="description" content="Track a sample shipment through a delivery timeline or compare parcel rates and save a local shipment in Waypoint.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/waypoint.webp">
@@ -49,6 +50,10 @@ details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}
 @media(max-width:1050px){.bar .wrap{grid-template-columns:auto 1fr}.bar .wrap>div{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}.bar .label{margin:0}.road .lead{max-width:27ch}}
 @media(max-width:840px){nav{gap:11px}.road{display:flex;flex-direction:column-reverse;padding:0}.road .wrap{padding:36px 0 22px}.road img{position:static;width:100%;height:clamp(205px,50vw,340px);clip-path:polygon(0 16%,100% 0,100% 100%,0 100%);object-position:center 68%}.road h1{margin-top:15px;font-size:clamp(48px,12vw,75px)}.road .lead{max-width:37ch;margin-top:15px}.road .actions{margin-top:20px}.bar .wrap{display:block}.bar .track{margin-block:16px}.bar .wrap>div{gap:10px}.bar{padding:24px 0}.road .actions{gap:20px}.bar .chip{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.road img{animation:drive 1.5s ease-out}@keyframes drive{from{object-position:40% 64%}}}
+.charge{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #d3caef;padding-block:18px}
+.charge p{margin-top:8px}.charge button{font-variant-numeric:tabular-nums}.spaced{margin:0 16px 12px 0}
+#rates .link{width:fit-content;padding-block:8px}
+.actions{gap:14px 20px;flex-wrap:wrap}.actions a,.actions button{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <header><div class="wrap"><a href="#home" class="logo"><b>///</b>Waypoint</a><nav><a href="#track">Track</a><a href="#services">Services</a><a href="#saved">Shipments</a></nav><a href="#quote" class="btn">Get a rate →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Waypoint - Parcel tracking and shipping rates</h1><p>Track a sample shipment through a delivery timeline or compare parcel rates and save a local shipment in Waypoint.</p><a class="link" href="../../prompts/waypoint.txt">Read the prompt</a></section></main>
@@ -97,19 +102,32 @@ const help=`<div><details open><summary>Which codes can I try?</summary><p>WP204
 <details><summary>What is included in the estimate?</summary><p>The base route rate, each started half kilogram and the service multiplier. All figures are fictional USD. No address or payment is needed.</p></details>
 <details><summary>Can I change my shipment?</summary><p>Open Shipments and choose Edit. The current shipment stays in place until you save the replacement.</p></details></div>`
 function page(view,id){
+ if(view==='breakdown'){
+  const legs=Math.abs(draft.from-draft.to)
+  const blocks=Math.ceil(draft.kg*2)
+  const base=6+legs*3.25+blocks*.95
+  return `<section class="wrap split"><div class="stack"><p class="label">${locations[draft.from]} → ${locations[draft.to]}</p>
+    <h1>Rate breakdown</h1><p class="lead">${draft.kg} kg · Weight rounds up to each half kilogram.</p>
+    <p>Base ${money(6)} + ${legs} route ${legs===1?'step':'steps'} × $3.25 + ${blocks} weight ${blocks===1?'step':'steps'} × $0.95 = ${money(base)}.</p>
+    ${link('quote','Edit parcel →')}</div><div class="stack">
+    ${services.map(([name,multiplier,days],i)=>`<div class="charge"><div><h3>${name}</h3><p>${days} · × ${multiplier}</p></div>
+    <button class="btn" data-rate="${i}">${money(amount(draft,i))} →</button></div>`).join('')}
+    <p>Choose a sample rate to review a shipment.</p></div></section>`
+ }
+
  if(view==='track'){
   const record=id==='WP9000'&&shipment?shipment:Object.hasOwn(samples,id)?samples[id]:null
   return `<section class="hero"><div class="wrap stack"><h1>Track a shipment.</h1>${field}${badges()}</div></section>`+(record?`<section class="wrap split"><div class="stack"><p class="label">${id} · ${services[record.tier][0]}</p><h2>${locations[record.from]} → ${locations[record.to]}</h2><p aria-live="polite" id="status">${events[record.step]} · Sample tracking history</p>${map(record.step)}${id==='WP9000'?'<button id="advance" class="btn">'+(record.step===3?'Restart simulation':'Next sample checkpoint')+'</button><br>':''}${link('saved','My shipments')}</div><ol class="steps box">${['Label created','Collected at '+locations[record.from],'Departed sorting hub','Delivered in '+locations[record.to]].map((step,k)=>`<li class="${k<=record.step?'done':''}">${step}${k===record.step?' · Latest':''}</li>`).join('')}</ol></section>`:id?'<section class="wrap"><h2>Code not found.</h2><p>Check the code or select a sample above.</p></section>':'')
  }
  if(view==='services'||view==='service')return `<section class="wrap split"><div class="stack"><h1>${services[Number(id)]?.[0]||'Delivery options'}</h1><p class="lead">${services[Number(id)]?.[3]||'Choose how quickly your parcel needs to arrive.'}</p>${button('quote','Compare rates')}</div><div>${serviceList()}</div></section>`
- if(view==='quote')return `<section class="soft"><div class="wrap split"><form id="rates" class="stack"><p class="label">Parcel calculator</p><h1>Get a rate.</h1><div class="fields">${['from','to'].map((key,i)=>`<label>${i?'Destination':'Origin'}<select id="${key}">${locations.map((city,n)=>option(n,city,draft[key])).join('')}</select></label>`).join('')}</div>
+ if(view==='quote')return `<section class="soft"><div class="wrap split"><form id="rates" class="stack"><p class="label">Parcel calculator</p><h1>Get a rate.</h1><a class="link" href="#breakdown">How your rate is calculated →</a><div class="fields">${['from','to'].map((key,i)=>`<label>${i?'Destination':'Origin'}<select id="${key}">${locations.map((city,n)=>option(n,city,draft[key])).join('')}</select></label>`).join('')}</div>
  <label>Weight in kg · 0.1 to 30<input id="kg" type="number" step="0.1" min="0.1" max="30" required value="${draft.kg}"></label><button class="btn">Calculate rates →</button></form><div class="box stack" id="totals" aria-live="polite"></div></div></section>`
  if(view==='review'||view==='saved'){
   const review=view==='review',d=review?draft:shipment
   if(!d)return '<section class="wrap stack"><h1>No shipments yet.</h1>'+button('quote','Calculate a rate')+'</section>'
   return `<section class="wrap split"><div class="stack"><p class="label">${review?'Review':'WP9000 · Saved in this browser'}</p><h1>${locations[d.from]} to ${locations[d.to]}</h1><p class="lead">${d.kg} kg · ${services[d.tier][0]} · ${services[d.tier][2]}</p></div><div class="stack box"><h2>${money(amount(d))}</h2><p>One sample shipment per browser. Saving replaces your previous label. Nothing is sent or charged.</p><div class="actions">${review?'<button class="btn" id="save">Save shipment</button>':button('track/WP9000','Track WP9000')}<button class="link" id="edit">Edit</button>${review?'':link('remove','Delete')}</div></div></section>`
  }
- if(view==='remove'&&shipment)return '<section class="wrap stack"><h1>Delete WP9000?</h1><button id="remove" class="btn">Delete shipment</button> '+link('saved','Keep it')+'</section>'
+ if(view==='remove'&&shipment)return '<section class="wrap stack"><h1>Delete WP9000?</h1><button id="remove" class="btn spaced">Delete shipment</button> '+link('saved','Keep it')+'</section>'
  if(view==='help')return '<section class="wrap split"><h1>Shipping FAQ</h1>'+help+'</section>'
  return `<section class="road"><img src="linehaul.webp" alt="Truck on a rural highway at sunset"><div class="wrap stack"><p class="label">Parcel delivery network</p><h1>Your parcel,<br><span>on its way.</span></h1><p class="lead">From a next-day deadline to a flexible delivery window, find the right rate for your shipment.</p><div class="actions">${button('quote','Get a rate')}${link('track','Track a parcel')}</div></div></section>
  <section class="bar"><div class="wrap"><h2>Track a parcel</h2>${field}<div><p class="label">Try a sample</p>${badges()}</div></div></section>
@@ -117,12 +135,20 @@ function page(view,id){
  <section class="soft"><div class="wrap split"><img class="photo" src="warehouse.webp" alt="Parcel sorting warehouse"><div class="stack"><h2>Inside the network.</h2>${help}</div></div></section>`
 }
 function bind(view){
+ main.querySelectorAll('[data-rate]').forEach(button=>button.onclick=()=>{
+   draft.tier=Number(button.dataset.rate)
+   write('draft',draft)
+   location.hash='review'
+ })
+
  if($('advance'))$('advance').onclick=advance
  if($('find'))$('find').onsubmit=e=>{e.preventDefault();const code=e.target.elements[0].value.trim().toUpperCase();location.hash='track/'+(Object.hasOwn(samples,code)||code==='WP9000'?code:'unknown')}
  if($('rates')){
   const calculate=()=>{
    const d={from:Number($('from').value),to:Number($('to').value),kg:Number($('kg').value),tier:draft.tier}
-   if(!valid(d)||!$('kg').validity.valid){$('totals').textContent=d.from===d.to?'Choose different hubs.':'Enter 0.1 to 30 kg in tenths.';return}
+   const invalid=!valid(d)||!$('kg').validity.valid
+   $('rates').querySelector('[href="#breakdown"]').hidden=invalid
+   if(invalid){$('totals').textContent=d.from===d.to?'Choose different hubs.':'Enter 0.1 to 30 kg in tenths.';return}
    draft=d;write('draft',draft)
    $('totals').innerHTML='<h3>Sample rates · USD</h3>'+services.map(([name,,days],i)=>`<div class="row line"><div><b>${name}</b><br>${days}</div><button class="btn" data-tier="${i}">${money(amount(d,i))} →</button></div>`).join('')
    $('totals').querySelectorAll('button').forEach(b=>b.onclick=()=>{draft.tier=+b.dataset.tier;write('draft',draft);location.hash='review'})
@@ -137,10 +163,13 @@ function bind(view){
 function render(focus=true){
  const [view,id]=location.hash.slice(1).split('/')
  main.innerHTML=page(view,id)
+ const heading=main.querySelector('h1')
+ if(heading)document.title='Waypoint | '+heading.innerText.replaceAll('\n',' ')
  for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
  bind(view,id)
  if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

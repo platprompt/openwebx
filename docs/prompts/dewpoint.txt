@@ -2,16 +2,24 @@
 Design Dewpoint, a fictional English cosmetics brand, using art-directed beauty photography, tight editorial crops, warm cream and plum tones, and expressive serif type.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Shade comparison. Finish and color finder, product shades, saved cosmetics, bag, delivery and order history. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Use consistent lighting for shade samples. Show a text label and selected indicator for every swatch. Retain the exact finish in the shopping bag.
 
 Start with Georgia at weight 400 for the main heading. Aim for 112px at 1440px and 62px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #341828 for the headline and #FCF9F6 for the page ground.
 
 03 / Screen map
+Shade comparison
 Finish and color finder, product shades, saved cosmetics, bag, delivery and order history.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #shop, #guide, #saved, #orders, #bag. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Use finish photography as a reference and label digital colors. Open #options/oil or the corresponding product comparison to see three named swatches with color families. Each swatch should select the corresponding variant on its product page.
+
 Use an original editorial layout with a close photograph of glossy lips alongside the collection headline. Give Melt balm, Cloud blush and Glass oil their own product and finish photographs, with a real three-shade swatch strip over each image. Selecting a finish and color family in the finder should open the right product in that shade. Update the swatch and shade name while keeping the photograph unchanged. Use compact color chips in the bag. Add a separate texture photograph for the finder. Include a catalog with lip and cheek filters, individual product pages, saved products and a bag with editable quantity and shade. Continue through pickup or sample delivery, a cost breakdown, simulated checkout and order history. Support cancellation before receipt, returns after receipt and reordering. Clearly distinguish a demo preview from a real purchase.
 
 Deliver a single offline HTML page with inline CSS and JavaScript and locally stored photos. Persist the bag, saved products and orders locally. Provide hash navigation, Back, reload, keyboard focus and useful empty states. Test at narrow mobile and wide desktop sizes. No external requests, personal information, real payment or medical claims. Include share metadata.
@@ -29,7 +37,10 @@ Scope limits: No calibrated try-on, live stock, payment processing or refund ser
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Compare Glass oil shades, open Lychee and verify the pink swatch and name survive selection.
 - Journey to reproduce: Find a berry blush, change the shade, reload, edit the bag, check totals, return and cancel a reorder.
 - Find berry blush and change the shade. Verify it after reload, then return the order and cancel a reorder without changing the first receipt.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

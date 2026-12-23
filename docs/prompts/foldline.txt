@@ -2,6 +2,11 @@
 Create Foldline, a fictional architectural practice in English.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Project index, civic filter, project detail, practice profile, appointment review and visit management. Service studies. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Pair each project with a restrained typology caption. Carry the chosen project into the visit planner and distinguish unavailable times with explicit labels.
 
@@ -11,7 +16,11 @@ Start with Arial at weight 400 for the main heading. Aim for 125px at 1440px and
 Project index, civic filter, project detail, practice profile, appointment review and visit management.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #projects, #practice, #consult, #visits. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
+Add direct links for service studies (#service/2). Include a return path and a fallback for unavailable records.
+
 04 / Product requirements
+Give each of the three services its own page. Pair the scope with a relevant example project, one preparation task and the next design output. Carry the service choice into the 30-minute call calendar.
+
 Aim for a contemporary architectural monograph with a precise geometric wordmark, generous white space, a restrained olive and concrete palette, monospaced project notes and a large timber-screened residence as the lead image. Use locally licensed architectural images with source credits. Label the work as illustrative. Extend the homepage into two more featured projects, three service links and an invitation to an introduction.
 
 Create a filterable project index for homes, public space and interiors. Give each project a large image, title, location, scale, year, brief, material notes, next-project navigation and a route to the relevant consultation. Include a practice and services page. Build a sample appointment calendar with service, day and UTC time selection. Prevent double booking. Let visitors review and edit a choice before confirmation, see their appointment after a refresh, reschedule, keep a booking or confirm cancellation. Release cancelled time slots.
@@ -27,7 +36,9 @@ Scope limits: No shared appointment calendar, meeting invitations or client mess
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
-- Journey to reproduce: Filter projects, book and edit a visit, reload, verify a taken slot, reschedule and cancel.
+- Open Interior renewal from Practice. Check the related project, then confirm Interior renewal is preselected on the calendar.
 - Book a visit and revisit the same slot. Prevent a duplicate, then move the visit and make the old time available again.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

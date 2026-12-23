@@ -10,7 +10,7 @@
       "name": "openwebx",
       "source": "./plugins/openwebx",
       "description": "Build websites and web apps with Web Studio or create interactive 3D stories from supplied content with Create.",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "author": {
         "name": "BIQDADDY"
       },

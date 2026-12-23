@@ -4,6 +4,8 @@
 
 [Explore 80 live demos →](https://platprompt.github.io/openwebx/) · [Install](#install) · [Start from a brief](#start-from-a-brief) · [Export a website](#export-a-website) · [AI handoff](#cms-integration-prompt)
 
+Each build prompt starts with core pages, business-specific views and owner inputs. Every example includes a local favicon and a visitor guide with About, FAQ, Contact, Privacy and Terms. Contact downloads a draft. Replace preview policies and approve live destinations before publishing your own site.
+
 Pick an example to try its main flow, open its English build specification or inspect the source. Each demo runs in the browser. Sample orders, bookings and accounts are fictional.
 
 [Page and interaction audit](DEMO-AUDIT.md) lists the tested journeys and limits for each demo. [Photography credits](PHOTOGRAPHY.md)
@@ -33,8 +35,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/zestpop/"><img src="docs/previews/zestpop-915432dfcb6b.jpg" width="600" alt="Zestpop · Fruit soda shop"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/knotroom/"><img src="docs/previews/knotroom-067b042d173f.jpg" width="600" alt="Knotroom · Interactive 3D gallery"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/zestpop/"><img src="docs/previews/zestpop-5d3fb00a7edc.jpg" width="600" alt="Zestpop · Fruit soda shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/knotroom/"><img src="docs/previews/knotroom-2b355c45e654.jpg" width="600" alt="Knotroom · Interactive 3D gallery"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Zestpop</strong> · Fruit soda shop<br>Switch flavors, build a mixed six-pack and check out in a motion-led soda shop.</td>
@@ -45,8 +47,8 @@ These settings are recommendations. The specifications describe the current demo
 <td width="50%"><a href="https://platprompt.github.io/openwebx/demos/knotroom/">Live demo →</a> · <a href="https://platprompt.github.io/work/knotroom/#prompt">Read prompt</a> · <a href="docs/prompts/knotroom.txt">TXT</a> · <a href="docs/demos/knotroom/">Source</a></td>
 </tr>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/facet/"><img src="docs/previews/facet-c045950925ad.jpg" width="600" alt="Facet · Phone teardown"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/rill/"><img src="docs/previews/rill-c7f6363d1d5c.jpg" width="600" alt="Rill · Mineral water studio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/facet/"><img src="docs/previews/facet-b80885e29709.jpg" width="600" alt="Facet · Phone teardown"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/rill/"><img src="docs/previews/rill-a8f7285e212a.jpg" width="600" alt="Rill · Mineral water studio"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Facet</strong> · Phone teardown<br>Explore a phone in layers, configure a model and try a demo checkout.</td>
@@ -62,8 +64,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/volta/"><img src="docs/previews/volta-6d2def597fc2.jpg" width="600" alt="Volta · Electric car configurator"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/apex/"><img src="docs/previews/apex-926624350510.jpg" width="600" alt="Apex · Motorcycle workshop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/volta/"><img src="docs/previews/volta-c5e7d3c67a5e.jpg" width="600" alt="Volta · Electric car configurator"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/apex/"><img src="docs/previews/apex-fbf063711a30.jpg" width="600" alt="Apex · Motorcycle workshop"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Volta</strong> · Electric car configurator<br>Rotate a 3D car, compare drivetrains and edit a saved configuration.</td>
@@ -74,8 +76,8 @@ These settings are recommendations. The specifications describe the current demo
 <td width="50%"><a href="https://platprompt.github.io/openwebx/demos/apex/">Live demo →</a> · <a href="https://platprompt.github.io/work/apex/#prompt">Read prompt</a> · <a href="docs/prompts/apex.txt">TXT</a> · <a href="docs/demos/apex/">Source</a></td>
 </tr>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/arvell/"><img src="docs/previews/arvell-0fe6a70a7cba.jpg" width="600" alt="Arvell · Electric vehicle showroom"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/mileway/"><img src="docs/previews/mileway-66b2bf2eb6e4.jpg" width="600" alt="Mileway · Car rental"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/arvell/"><img src="docs/previews/arvell-2e38a889d629.jpg" width="600" alt="Arvell · Electric vehicle showroom"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/mileway/"><img src="docs/previews/mileway-2c374707df5a.jpg" width="600" alt="Mileway · Car rental"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Arvell</strong> · Electric vehicle showroom<br>Compare trims, configure an electric car and plan a test drive.</td>
@@ -91,8 +93,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/vanta/"><img src="docs/previews/vanta-3a97d0945262.jpg" width="600" alt="Vanta · Race car engineering"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/radial/"><img src="docs/previews/radial-ecba1e286506.jpg" width="600" alt="Radial · Performance wheels"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/vanta/"><img src="docs/previews/vanta-e6eadf49a557.jpg" width="600" alt="Vanta · Race car engineering"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/radial/"><img src="docs/previews/radial-10b6d38fd5a2.jpg" width="600" alt="Radial · Performance wheels"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Vanta</strong> · Race car engineering<br>Rotate an open-wheel racer, separate its assemblies and save a track build.</td>
@@ -108,8 +110,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/skerry/"><img src="docs/previews/skerry-a74d2217c3a8.jpg" width="600" alt="Skerry · Yacht charter"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/driftline/"><img src="docs/previews/driftline-ae7438742d79.jpg" width="600" alt="Driftline · Fly fishing guides"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/skerry/"><img src="docs/previews/skerry-4221b269c74f.jpg" width="600" alt="Skerry · Yacht charter"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/driftline/"><img src="docs/previews/driftline-d0c0c8180613.jpg" width="600" alt="Driftline · Fly fishing guides"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Skerry</strong> · Yacht charter<br>Tour the fleet and plan a private sailing trip with your group.</td>
@@ -125,8 +127,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/iris/"><img src="docs/previews/iris-afd2493ac224.jpg" width="600" alt="Iris · Camera shop"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/silica/"><img src="docs/previews/silica-3c0c2cb8d166.jpg" width="600" alt="Silica · Computer hardware comparison"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/iris/"><img src="docs/previews/iris-6cf5cb19ec7b.jpg" width="600" alt="Iris · Camera shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/silica/"><img src="docs/previews/silica-f9fa7a1c1319.jpg" width="600" alt="Silica · Computer hardware comparison"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Iris</strong> · Camera shop<br>Compare cameras, check lens compatibility and assemble your kit.</td>
@@ -142,8 +144,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/cleaver/"><img src="docs/previews/cleaver-db61c9b3bc3c.jpg" width="600" alt="Cleaver · Butcher shop"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/rind/"><img src="docs/previews/rind-b1d3fffdbba8.jpg" width="600" alt="Rind · Artisan cheese counter"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/cleaver/"><img src="docs/previews/cleaver-e17a3a43c8e1.jpg" width="600" alt="Cleaver · Butcher shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/rind/"><img src="docs/previews/rind-663b64a01555.jpg" width="600" alt="Rind · Artisan cheese counter"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Cleaver</strong> · Butcher shop<br>Choose a cut, adjust steak thickness and review your order.</td>
@@ -154,8 +156,8 @@ These settings are recommendations. The specifications describe the current demo
 <td width="50%"><a href="https://platprompt.github.io/openwebx/demos/rind/">Live demo →</a> · <a href="https://platprompt.github.io/work/rind/#prompt">Read prompt</a> · <a href="docs/prompts/rind.txt">TXT</a> · <a href="docs/demos/rind/">Source</a></td>
 </tr>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shoal/"><img src="docs/previews/shoal-c8f9cafd9908.jpg" width="600" alt="Shoal · Fresh fish market"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/brine/"><img src="docs/previews/brine-3689860f3556.jpg" width="600" alt="Brine · Seafood delivery"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shoal/"><img src="docs/previews/shoal-81c2dad57f7d.jpg" width="600" alt="Shoal · Fresh fish market"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/brine/"><img src="docs/previews/brine-c52043f075fa.jpg" width="600" alt="Brine · Seafood delivery"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Shoal</strong> · Fresh fish market<br>Order fish by weight and choose how the fishmonger prepares it.</td>
@@ -171,8 +173,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/reverie/"><img src="docs/previews/reverie-899673de7629.jpg" width="600" alt="Reverie · Music festival"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/prism/"><img src="docs/previews/prism-bbbb251f3d54.jpg" width="600" alt="Prism · Design conference"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/reverie/"><img src="docs/previews/reverie-2f78c4ec03a6.jpg" width="600" alt="Reverie · Music festival"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/prism/"><img src="docs/previews/prism-7c35eaa5538f.jpg" width="600" alt="Prism · Design conference"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Reverie</strong> · Music festival<br>Explore the lineup and plan a festival visit.</td>
@@ -188,8 +190,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/selvedge/"><img src="docs/previews/selvedge-20818aaef68d.jpg" width="600" alt="Selvedge · Fashion store"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/pleat/"><img src="docs/previews/pleat-56c50b60d7c6.jpg" width="600" alt="Pleat · Silk scarf shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/selvedge/"><img src="docs/previews/selvedge-a84b8eb964a5.jpg" width="600" alt="Selvedge · Fashion store"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/pleat/"><img src="docs/previews/pleat-3d8c3c5e303a.jpg" width="600" alt="Pleat · Silk scarf shop"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Selvedge</strong> · Fashion store<br>Choose a size, try a seasonal look and manage a sample order.</td>
@@ -205,8 +207,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/margin/"><img src="docs/previews/margin-5c486e611e1d.jpg" width="600" alt="Margin · AI writing workspace"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/echo/"><img src="docs/previews/echo-ee49b6502dc2.jpg" width="600" alt="Echo · Transcript assistant"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/margin/"><img src="docs/previews/margin-7a760c2a9d10.jpg" width="600" alt="Margin · AI writing workspace"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/echo/"><img src="docs/previews/echo-445dcbfffc5b.jpg" width="600" alt="Echo · Transcript assistant"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Margin</strong> · AI writing workspace<br>Turn notes into an outline, compare edits and export a draft in an offline simulation.</td>
@@ -222,8 +224,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/offset/"><img src="docs/previews/offset-df46201c291b.jpg" width="600" alt="Offset · Design studio portfolio"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/still/"><img src="docs/previews/still-b8adece347b8.jpg" width="600" alt="Still · Landscape photography portfolio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/offset/"><img src="docs/previews/offset-b3290a2da10e.jpg" width="600" alt="Offset · Design studio portfolio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/still/"><img src="docs/previews/still-ebeff9436ced.jpg" width="600" alt="Still · Landscape photography portfolio"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Offset</strong> · Design studio portfolio<br>Filter design projects, read case studies and download a tailored project brief.</td>
@@ -239,8 +241,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/lowlight/"><img src="docs/previews/lowlight-9a0853f138b5.jpg" width="600" alt="Lowlight · Photography magazine"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/folio/"><img src="docs/previews/folio-b7bd41373760.jpg" width="600" alt="Folio · Print design journal"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/lowlight/"><img src="docs/previews/lowlight-4acc8ddb4de5.jpg" width="600" alt="Lowlight · Photography magazine"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/folio/"><img src="docs/previews/folio-48d159c34ba3.jpg" width="600" alt="Folio · Print design journal"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Lowlight</strong> · Photography magazine<br>Read three field essays, search the archive and keep a personal reading list.</td>
@@ -256,8 +258,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/posy/"><img src="docs/previews/posy-8b85730b01fa.jpg" width="600" alt="Posy · Flower delivery"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/nestwood/"><img src="docs/previews/nestwood-22ed4f992ec2.jpg" width="600" alt="Nestwood · Furniture shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/posy/"><img src="docs/previews/posy-86f0b8c82ef3.jpg" width="600" alt="Posy · Flower delivery"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/nestwood/"><img src="docs/previews/nestwood-060de551e356.jpg" width="600" alt="Nestwood · Furniture shop"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Posy</strong> · Flower delivery<br>Choose a bouquet, select a size and follow a sample order from basket to collection.</td>
@@ -273,8 +275,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/furrow/"><img src="docs/previews/furrow-69af09bbd851.jpg" width="600" alt="Furrow · Farm shop"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/orchard/"><img src="docs/previews/orchard-de1cb174b2d5.jpg" width="600" alt="Orchard · Fruit picking visits"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/furrow/"><img src="docs/previews/furrow-1a25d6801a12.jpg" width="600" alt="Furrow · Farm shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/orchard/"><img src="docs/previews/orchard-33da472bea6f.jpg" width="600" alt="Orchard · Fruit picking visits"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Furrow</strong> · Farm shop<br>Browse weekly farm boxes, edit quantities and arrange a farm gate pickup.</td>
@@ -290,8 +292,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/trestle/"><img src="docs/previews/trestle-e0de1c62e0d8.jpg" width="600" alt="Trestle · Project management SaaS"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/dock/"><img src="docs/previews/dock-a83566234803.jpg" width="600" alt="Dock · Studio project planner"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/trestle/"><img src="docs/previews/trestle-71445ee389c6.jpg" width="600" alt="Trestle · Project management SaaS"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/dock/"><img src="docs/previews/dock-a56ecae4d831.jpg" width="600" alt="Dock · Studio project planner"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Trestle</strong> · Project management SaaS<br>Compare plans and open a creative studio workspace to assign and move tasks.</td>
@@ -307,8 +309,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/bayline/"><img src="docs/previews/bayline-a1f315c1b052.jpg" width="600" alt="Bayline · Order operations"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/pulse/"><img src="docs/previews/pulse-c8942e875f88.jpg" width="600" alt="Pulse · Energy dashboard"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/bayline/"><img src="docs/previews/bayline-f1023ef4b220.jpg" width="600" alt="Bayline · Order operations"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/pulse/"><img src="docs/previews/pulse-aef4dd0f80d5.jpg" width="600" alt="Pulse · Energy dashboard"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Bayline</strong> · Order operations<br>Inspect order status, receive inventory and export filtered fulfillment records.</td>
@@ -324,8 +326,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/daymark/"><img src="docs/previews/daymark-6c7bef456aa3.jpg" width="600" alt="Daymark · Daylight calculator"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/sprig/"><img src="docs/previews/sprig-e49b0efb7875.jpg" width="600" alt="Sprig · Plant finder"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/daymark/"><img src="docs/previews/daymark-85ed91bbe5b4.jpg" width="600" alt="Daymark · Daylight calculator"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/sprig/"><img src="docs/previews/sprig-9c071189d920.jpg" width="600" alt="Sprig · Plant finder"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Daymark</strong> · Daylight calculator<br>Calculate daylight times for a date and city in Thailand, in a warm cream and orange interface.</td>
@@ -341,8 +343,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/claro/"><img src="docs/previews/claro-c51e28ec81b6.jpg" width="600" alt="Claro · Personal loan simulator"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/ledger/"><img src="docs/previews/ledger-68ef683505ee.jpg" width="600" alt="Ledger · Monthly budget planner"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/claro/"><img src="docs/previews/claro-54711df0053b.jpg" width="600" alt="Claro · Personal loan simulator"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/ledger/"><img src="docs/previews/ledger-e03d7ff79bee.jpg" width="600" alt="Ledger · Monthly budget planner"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Claro</strong> · Personal loan simulator<br>Compare example payments, explore a repayment schedule and save a fictional borrowing scenario.</td>
@@ -358,8 +360,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/relay/"><img src="docs/previews/relay-db0233f1dfde.jpg" width="600" alt="Relay · Home repairs"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/neat/"><img src="docs/previews/neat-735500ad8b05.jpg" width="600" alt="Neat · Home cleaning"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/relay/"><img src="docs/previews/relay-cd7de41e88b8.jpg" width="600" alt="Relay · Home repairs"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/neat/"><img src="docs/previews/neat-d0cf10af6b3b.jpg" width="600" alt="Neat · Home cleaning"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Relay</strong> · Home repairs<br>Describe a home repair, get an estimate, and choose a service time.</td>
@@ -375,8 +377,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/northbank/"><img src="docs/previews/northbank-b83aef0022fc.jpg" width="600" alt="Northbank · Hospital directory"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/kindred/"><img src="docs/previews/kindred-3043b5c549f0.jpg" width="600" alt="Kindred · Dental clinic"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/northbank/"><img src="docs/previews/northbank-e51e7c393dab.jpg" width="600" alt="Northbank · Hospital directory"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/kindred/"><img src="docs/previews/kindred-0b50bde64e9c.jpg" width="600" alt="Kindred · Dental clinic"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Northbank</strong> · Hospital directory<br>Find a department or physician, plan a hospital visit and manage a fictional appointment.</td>
@@ -387,8 +389,8 @@ These settings are recommendations. The specifications describe the current demo
 <td width="50%"><a href="https://platprompt.github.io/openwebx/demos/kindred/">Live demo →</a> · <a href="https://platprompt.github.io/work/kindred/#prompt">Read prompt</a> · <a href="docs/prompts/kindred.txt">TXT</a> · <a href="docs/demos/kindred/">Source</a></td>
 </tr>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/veil/"><img src="docs/previews/veil-c0ebf7c7bb99.jpg" width="600" alt="Veil · Aesthetic clinic"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/vista/"><img src="docs/previews/vista-c9b1638cd4b0.jpg" width="600" alt="Vista · Optical studio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/veil/"><img src="docs/previews/veil-1e81f02d9cf0.jpg" width="600" alt="Veil · Aesthetic clinic"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/vista/"><img src="docs/previews/vista-9c0a1d2def11.jpg" width="600" alt="Vista · Optical studio"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Veil</strong> · Aesthetic clinic<br>Explore a fictional aesthetic clinic, meet its providers and change an introductory visit.</td>
@@ -404,8 +406,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/commonplace/"><img src="docs/previews/commonplace-431a546c3447.jpg" width="600" alt="Commonplace · Coworking directory"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/atlas/"><img src="docs/previews/atlas-31625547e851.jpg" width="600" alt="Atlas · Gallery directory"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/commonplace/"><img src="docs/previews/commonplace-8e6830205202.jpg" width="600" alt="Commonplace · Coworking directory"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/atlas/"><img src="docs/previews/atlas-f37af425c4f0.jpg" width="600" alt="Atlas · Gallery directory"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Commonplace</strong> · Coworking directory<br>Search and compare coworking spaces, save favorites and manage a day pass.</td>
@@ -421,8 +423,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/haven/"><img src="docs/previews/haven-dd5247213899.jpg" width="600" alt="Haven · Real estate search"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/loft/"><img src="docs/previews/loft-a6a44757b143.jpg" width="600" alt="Loft · Apartment rentals"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/haven/"><img src="docs/previews/haven-97402a64ca39.jpg" width="600" alt="Haven · Real estate search"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/loft/"><img src="docs/previews/loft-9b1f715b98ff.jpg" width="600" alt="Loft · Apartment rentals"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Haven</strong> · Real estate search<br>Search for homes, see property details, and try booking a viewing.</td>
@@ -438,8 +440,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/tide/"><img src="docs/previews/tide-e30e56624bfd.jpg" width="600" alt="Tide · Coastal stays"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/ridgeline/"><img src="docs/previews/ridgeline-9b664f5205d9.jpg" width="600" alt="Ridgeline · Trail planner"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/tide/"><img src="docs/previews/tide-1d364014572e.jpg" width="600" alt="Tide · Coastal stays"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/ridgeline/"><img src="docs/previews/ridgeline-aff0498802e8.jpg" width="600" alt="Ridgeline · Trail planner"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Tide</strong> · Coastal stays<br>Explore seaside stays, pick travel dates, and try the reservation flow.</td>
@@ -455,8 +457,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/lilt/"><img src="docs/previews/lilt-f902bd385d5b.jpg" width="600" alt="Lilt · English school"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/fieldwork/"><img src="docs/previews/fieldwork-39f49bb2d930.jpg" width="600" alt="Fieldwork · Design school"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/lilt/"><img src="docs/previews/lilt-e99cb4c5efe2.jpg" width="600" alt="Lilt · English school"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/fieldwork/"><img src="docs/previews/fieldwork-df7dcf86aa36.jpg" width="600" alt="Fieldwork · Design school"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Lilt</strong> · English school<br>Take a short placement quiz, compare English courses and book a sample trial class.</td>
@@ -472,8 +474,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/tempo/"><img src="docs/previews/tempo-7064127f1d58.jpg" width="600" alt="Tempo · Group fitness"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/stride/"><img src="docs/previews/stride-44794a1d9228.jpg" width="600" alt="Stride · Run club"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/tempo/"><img src="docs/previews/tempo-b15c7115b944.jpg" width="600" alt="Tempo · Group fitness"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/stride/"><img src="docs/previews/stride-e334bd8de8b4.jpg" width="600" alt="Stride · Run club"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Tempo</strong> · Group fitness<br>Browse group fitness classes, find a time on the schedule, and try making a booking.</td>
@@ -489,8 +491,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/ember/"><img src="docs/previews/ember-125b643ab719.jpg" width="600" alt="Ember · Grill restaurant"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/crumb/"><img src="docs/previews/crumb-a4897248fe90.jpg" width="600" alt="Crumb · Bakery café"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/ember/"><img src="docs/previews/ember-6c314c2e8510.jpg" width="600" alt="Ember · Grill restaurant"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/crumb/"><img src="docs/previews/crumb-a914173b71d7.jpg" width="600" alt="Crumb · Bakery café"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Ember</strong> · Grill restaurant<br>Explore the grill menu and reserve a table for a meal at Ember.</td>
@@ -506,8 +508,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/dewpoint/"><img src="docs/previews/dewpoint-7c1624ee469a.jpg" width="600" alt="Dewpoint · Beauty shop"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/bloom/"><img src="docs/previews/bloom-75230df2cf4a.jpg" width="600" alt="Bloom · Nail studio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/dewpoint/"><img src="docs/previews/dewpoint-dd31943d5253.jpg" width="600" alt="Dewpoint · Beauty shop"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/bloom/"><img src="docs/previews/bloom-197543bcfaf0.jpg" width="600" alt="Bloom · Nail studio"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Dewpoint</strong> · Beauty shop<br>Explore a skincare collection and assemble a personal routine.</td>
@@ -523,8 +525,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/foldline/"><img src="docs/previews/foldline-1d69ea08aba1.jpg" width="600" alt="Foldline · Architecture studio"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/atrium/"><img src="docs/previews/atrium-32fc4aef024b.jpg" width="600" alt="Atrium · Architecture studio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/foldline/"><img src="docs/previews/foldline-cf04165fa318.jpg" width="600" alt="Foldline · Architecture studio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/atrium/"><img src="docs/previews/atrium-74d3e493d4ae.jpg" width="600" alt="Atrium · Architecture studio"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Foldline</strong> · Architecture studio<br>Explore a practice through project studies and plan a design enquiry.</td>
@@ -540,8 +542,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/formwork/"><img src="docs/previews/formwork-c9930e0dd89f.jpg" width="600" alt="Formwork · Construction company"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/timber/"><img src="docs/previews/timber-0b30aab1f4b3.jpg" width="600" alt="Timber · Cabin builder"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/formwork/"><img src="docs/previews/formwork-252699f33038.jpg" width="600" alt="Formwork · Construction company"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/timber/"><img src="docs/previews/timber-fd46faf69d62.jpg" width="600" alt="Timber · Cabin builder"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Formwork</strong> · Construction company<br>Review past builds and prepare a sample project estimate.</td>
@@ -557,8 +559,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/forge/"><img src="docs/previews/forge-8aeff6451166.jpg" width="600" alt="Forge · Industrial catalogue"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/kiln/"><img src="docs/previews/kiln-b4de6f9e51f8.jpg" width="600" alt="Kiln · Ceramic tile factory"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/forge/"><img src="docs/previews/forge-123847a9756c.jpg" width="600" alt="Forge · Industrial catalogue"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/kiln/"><img src="docs/previews/kiln-5ebf3feae012.jpg" width="600" alt="Kiln · Ceramic tile factory"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Forge</strong> · Industrial catalogue<br>Explore industrial equipment and build a sample quotation request.</td>
@@ -574,8 +576,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/alden/"><img src="docs/previews/alden-2f8c6e236d12.jpg" width="600" alt="Alden · Law firm"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/accord/"><img src="docs/previews/accord-42fdf729029e.jpg" width="600" alt="Accord · Mediation studio"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/alden/"><img src="docs/previews/alden-61a21542cd29.jpg" width="600" alt="Alden · Law firm"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/accord/"><img src="docs/previews/accord-7ce3ee64962e.jpg" width="600" alt="Accord · Mediation studio"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Alden</strong> · Law firm<br>Browse practice areas and arrange a fictional consultation.</td>
@@ -591,8 +593,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shelter/"><img src="docs/previews/shelter-fc86ec38591e.jpg" width="600" alt="Shelter · Insurance comparison"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/cover/"><img src="docs/previews/cover-15a5d3c1579c.jpg" width="600" alt="Cover · Travel insurance simulator"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shelter/"><img src="docs/previews/shelter-8c4de0c8524d.jpg" width="600" alt="Shelter · Insurance comparison"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/cover/"><img src="docs/previews/cover-b94ae9fa0c0e.jpg" width="600" alt="Cover · Travel insurance simulator"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Shelter</strong> · Insurance comparison<br>Compare sample plans and follow a fictional claim.</td>
@@ -608,8 +610,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/waypoint/"><img src="docs/previews/waypoint-160e631ce61a.jpg" width="600" alt="Waypoint · Shipment tracking"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/harbor/"><img src="docs/previews/harbor-af679c826c3a.jpg" width="600" alt="Harbor · Ocean freight planner"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/waypoint/"><img src="docs/previews/waypoint-f0b32ad95e3f.jpg" width="600" alt="Waypoint · Shipment tracking"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/harbor/"><img src="docs/previews/harbor-5fe012321ae7.jpg" width="600" alt="Harbor · Ocean freight planner"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Waypoint</strong> · Shipment tracking<br>Estimate a delivery and follow a parcel through its checkpoints.</td>
@@ -625,8 +627,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/courier/"><img src="docs/previews/courier-68f4c299860c.jpg" width="600" alt="The Courier · Local newspaper"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/dispatch/"><img src="docs/previews/dispatch-109af645025c.jpg" width="600" alt="Dispatch · Transit news desk"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/courier/"><img src="docs/previews/courier-7e977a8b4698.jpg" width="600" alt="The Courier · Local newspaper"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/dispatch/"><img src="docs/previews/dispatch-78c1b50f5578.jpg" width="600" alt="Dispatch · Transit news desk"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>The Courier</strong> · Local newspaper<br>Browse six reports, bookmark articles and build a personal digest.</td>
@@ -642,8 +644,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shortlist/"><img src="docs/previews/shortlist-b9f985a47c98.jpg" width="600" alt="Shortlist · Job board"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/crew/"><img src="docs/previews/crew-a6db87ae2ee6.jpg" width="600" alt="Crew · Remote careers"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/shortlist/"><img src="docs/previews/shortlist-560c18ff6e37.jpg" width="600" alt="Shortlist · Job board"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/crew/"><img src="docs/previews/crew-43a19b8fae5e.jpg" width="600" alt="Crew · Remote careers"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Shortlist</strong> · Job board<br>Filter openings, inspect roles and track a sample application.</td>
@@ -659,8 +661,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/loopmarket/"><img src="docs/previews/loopmarket-29d257018536.jpg" width="600" alt="Loop Market · Secondhand marketplace"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/groove/"><img src="docs/previews/groove-29911ca921e9.jpg" width="600" alt="Groove · Record marketplace"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/loopmarket/"><img src="docs/previews/loopmarket-795e109c6371.jpg" width="600" alt="Loop Market · Secondhand marketplace"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/groove/"><img src="docs/previews/groove-c5fbea1a138b.jpg" width="600" alt="Groove · Record marketplace"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Loop Market</strong> · Secondhand marketplace<br>Shop three sellers in one bag and manage pickup and returns.</td>
@@ -676,8 +678,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/goodsoil/"><img src="docs/previews/goodsoil-dd652d1823df.jpg" width="600" alt="Goodsoil · Nonprofit"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/canopy/"><img src="docs/previews/canopy-226f0066ff3e.jpg" width="600" alt="Canopy · Forest restoration"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/goodsoil/"><img src="docs/previews/goodsoil-46f4ccd6a657.jpg" width="600" alt="Goodsoil · Nonprofit"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/canopy/"><img src="docs/previews/canopy-052c3d8479dc.jpg" width="600" alt="Canopy · Forest restoration"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Goodsoil</strong> · Nonprofit<br>Discover community projects and try a volunteer or donation flow.</td>
@@ -717,7 +719,7 @@ For Codex, open the [plugin directory](plugins/openwebx/) and use the [Web Studi
 
 For dashboards, use [Bayline](docs/prompts/bayline.txt) to plan a warehouse receiving task or [Pulse](docs/prompts/pulse.txt) to plan a time series investigation. Each prompt describes its data, layout, interaction and recovery checks.
 
-Web Studio 0.4.1 plans pages, product motion and recovery from the same brief. Create handles immersive scenes. For physical products, specify component groups, travel axes, order and omitted constraints. For comparison sites, separate measured values from fictional samples and explain every delta. Test the main task with motion disabled.
+Web Studio 0.4.2 plans pages, product motion and recovery from the same brief. Create handles immersive scenes. For physical products, specify component groups, travel axes, order and omitted constraints. For comparison sites, separate measured values from fictional samples and explain every delta. Test the main task with motion disabled.
 
 ```text
 /openwebx:web-studio Build a flower shop with same-day delivery. --full
@@ -825,6 +827,14 @@ Open [localhost:8000](http://127.0.0.1:8000/). To check the plugin and gallery o
 python scripts/validate.py
 python -m unittest discover -s tests -v
 ```
+
+## Keep demos and prompts together
+
+Review the home page, a business detail and the final action at phone and desktop widths. Compare them with sections 1, 3, 4 and 7 of the paired prompt. Recheck the visible product, imagery, model or variant, type and color against section 2. Test reload and Back. Update the screenshot and run `python scripts/refresh_previews.py` if the opening screen changed.
+
+Run `python scripts/check_journeys.py` to inventory linked documents, hash routes and button labels. A route can change a filter or a tab. Its presence does not prove a completed customer journey. Run `python scripts/check_visitors.py`, `python scripts/check_layout.py` and `python scripts/check_dashboards.py` to exercise the visitor guide, selected interactions and layout regressions. These checks need Playwright and Chromium.
+
+`python scripts/check_demo_pairs.py` reports changes since the last paired review. After comparing a changed demo and its prompt, record just the reviewed slugs with `python scripts/check_demo_pairs.py --record driftline` and commit the updated fixture with them. Matching hashes detect drift only. They cannot judge the quality or factual accuracy of the content.
 
 ## Check demo photography
 

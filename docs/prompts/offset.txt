@@ -2,22 +2,33 @@
 Create an English graphic design studio portfolio called Offset.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Work index, case details, project brief and export, case-linked project brief. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Keep artwork at the center of each case and let a typographic caption identify the discipline. Lead from the case back to the relevant work list and into a brief.
 
 Start with Arial at weight 600 for the main heading. Aim for 138px at 1440px and 55px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Use #151514 for the headline and #F8F8F6 for the page ground.
 
+Give industry filters generous gaps and wrap them into two columns on narrow phones.
+
 03 / Screen map
 Work index, case details, project brief and export.
 Use real paths relative to the site root for brief/, form/, loop/, phase/, rise/, studio/. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+Provide phase/, form/, loop/, rise/, studio/ and brief/ as individual pages. Keep #music, #publishing, #culture and #all as filter states on the work index.
 
 04 / Product requirements
 Use editorial black typography with tight tracking on a warm white ground, a striped circle beside the wordmark and a single vermilion full stop. Place a large Selected work heading above a responsive two-column grid. Create original SVG artwork for a vinyl sleeve with offset rings, blue architectural monographs, a green festival poster and a sunset identity.
 
 Let the visitor filter by industry, enter four individually addressable case studies and follow a next-project link. Include the assignment, approach and deliverables in each case. Write a studio page and a local project planner with project type, schedule, live summary, reset and a working text download. Never imply that a message was sent. Provide keyboard focus, reduced motion, meaningful image descriptions and distinct metadata on each URL.
 
+Offer a link from each case to a matching project type in the planner. Include a multiline creative direction field alongside type and schedule. Preserve punctuation and line breaks in the preview and the text file.
+
 05 / Interaction and recovery
-Interaction cues: case and brief dialogs.
+Interaction cues: industry filters, case navigation and a live brief preview.
 Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
 
 Scope limits: No agency inbox.
@@ -25,7 +36,10 @@ Scope limits: No agency inbox.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Open Forma Press, follow the similar-project link and confirm Book series is selected. Test multiline notes and reset.
 - Journey to reproduce: Filter work, prepare a brief and download it.
 - Filter by industry, open a case and go back. Prepare a project brief with punctuation and line breaks. Inspect the downloaded text for missing characters.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

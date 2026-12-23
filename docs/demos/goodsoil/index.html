@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goodsoil - A neighborhood food project</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Visit a fictional food nonprofit, explore garden and pantry programs, practice a donation and choose a volunteer shift.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/goodsoil/">
 <meta property="og:title" content="Goodsoil - A neighborhood food project">
@@ -32,6 +33,7 @@ body{font-family:Arial,sans-serif}header{border-bottom:1px solid var(--line)}.br
   .activity{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:translateX(-8px)}}
 }
+.week-list{margin:32px 0}.week-list>div{display:grid;grid-template-columns:1fr 2fr auto;gap:24px;align-items:center;border-top:1px solid #829783;padding:22px 0}.week-list strong{color:#993916}.week-list p{margin:6px 0}.week-list a{padding-block:12px}.hero .lead{text-wrap:pretty}@media(max-width:690px){.week-list>div{grid-template-columns:1fr;gap:10px}.week-list a{justify-self:start}.bar nav{row-gap:12px}}
 </style>
 </head>
 <body>
@@ -69,10 +71,18 @@ const actions=i=>`<div class="actions">${link('volunteer/'+i,'Choose a shift →
 const receipt=r=>r.type==='gift'?'$'+amounts[r.amount]+' · '+freq[r.freq]:programs[r.program].times[r.time]+' · 90 minutes';
 const history=()=>state.history||[];
 function view(route,id){
+ if(route==='week'){
+  const days=['Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const shifts=programs.flatMap((program,i)=>program.times.map((time,j)=>({program,i,j,time})));
+  shifts.sort((a,b)=>days.indexOf(a.time.split(' ')[0])-days.indexOf(b.time.split(' ')[0]));
+  return page('The volunteer week',`<p class="lead">Six sample starts, each lasting 90 minutes. Choose a day to review the shift with its host project.</p>
+   <div class="week-list">${shifts.map(({program,i,j,time})=>`<div><strong>${time}</strong><div><h3>${program.name}</h3><p>${program.place} · ${program.work}</p></div>${link('volunteer/'+i+'/'+j,'Choose shift →','text')}</div>`).join('')}</div>
+   ${link('mine','My activity →')}`,'Volunteer calendar');
+ }
  const p=programs[id],record=history().find(r=>r.id===id),d=state.draft;
  if(route==='home')return `<section class="wrap hero"><div><p class="tag">Neighborhood food project</p><h1>Good food.<br><i>Grown</i><br>together.</h1><p class="lead">Help us grow vegetables, share the market harvest and keep neighborhood pantries full.</p><div class="actions">${link('donate','Make a donation →')}${link('volunteer','Find a shift','text')}</div></div><figure><img src="harvest.webp" alt="Market baskets filled with carrots, peppers and freshly picked produce">${badge}</figure></section>
  <div class="ribbon"><div class="wrap row"><span>Grow locally</span>✳<span>Waste less</span>✳<span>Share more</span></div></div>
- <section class="wrap section"><p class="tag">The work</p><h2>From seed to supper.</h2>${cards()}</section>
+ <section class="wrap section"><p class="tag">The work</p><h2>From seed to supper.</h2>${cards()}<p>${link('week','View the volunteer week →','text')}</p></section>
  <section class="section band"><div class="wrap split"><div><p class="tag">Join a project</p><h2>Give us 90 minutes.</h2></div><div><p>Start a tray of seedlings, sort the market harvest or welcome your neighbors at the pantry. A local host leads every shift.</p><div class="actions">${link('volunteer','See volunteer shifts →')}</div></div></div></section>
  <section class="section wrap"><p class="tag">A sample week / Illustrative figures</p><h2>What the neighborhood shares.</h2>${stats()}<div class="actions">${link('impact','Read the impact notes →','text')}</div></section>`;
  if(route==='programs')return page('Our programs',cards());
@@ -83,9 +93,9 @@ function view(route,id){
   const i=/^[0-2]$/.test(id)?+id:current?.program||0,project=programs[i];
   return page(gift?'Make a sample gift':'Find a shift',`<div class="split"><form class="box" data-type="${gift?'gift':'shift'}">
   ${select('program','Choose a project',programs.map(p=>p.name),i)}
-  ${gift?select('amount','Sample donation (USD)',amounts.map(n=>'$'+n),current?.amount??1)+select('frequency','Frequency',freq,current?.freq):select('time','Weekly shift',project.times,current?.time)}
+  ${gift?select('amount','Sample donation (USD)',amounts.map(n=>'$'+n),current?.amount??1)+select('frequency','Frequency',freq,current?.freq):select('time','Weekly shift',project.times,/^#volunteer\/[0-2]\/[01]$/.test(location.hash)?Number(location.hash.split('/')[2]):current?.time)}
   <button class="btn">Review ${gift?'gift':'shift'} →</button></form>
-  <div><p class="tag">${project.place}</p><h3>${project.name}</h3><p class="lead">${gift?project.purpose:project.work+' Each shift lasts 90 minutes.'}</p><p>Practice only. No money is collected, no schedule is sent and no recurring charge is created.</p></div></div>`);
+  <div><p class="tag">${project.place}</p><h3>${project.name}</h3><p class="lead">${gift?project.purpose:project.work+' Each shift lasts 90 minutes.'}</p>${gift?'':link('week','Compare all six shifts →','text')}<p>Practice only. No money is collected, no schedule is sent and no recurring charge is created.</p></div></div>`);
  }
  if(route==='review'&&d){
   const duplicate=d.type==='shift'&&history().some(r=>r.type==='shift'&&r.program===d.program&&r.time===d.time);
@@ -126,5 +136,6 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brine | Shellfish boxes</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Build a four-pack shellfish box with lobster, oysters and prawns, choose a finish and plan a local chilled delivery.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/brine/">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/brine.webp">
@@ -32,6 +33,13 @@ header{border-top:12px solid transparent;border-image:repeating-linear-gradient(
 .hero{padding:28px 3vw 50px;grid-template-columns:.96fr 1.04fr;gap:5vw;min-height:clamp(510px,46vw,760px)}
 .hero h1{font-size:clamp(71px,8.4vw,145px);line-height:.9}.hero h1 em{color:var(--accent)}.hero figure{grid-column:1;grid-row:1;transform:rotate(-3deg);margin:26px 0}.hero article{grid-column:2;grid-row:1}.hero img{height:clamp(400px,33vw,590px);border:11px solid white;outline:1px solid var(--ink);box-shadow:8px 10px var(--ink);border-radius:3px;object-position:center 42%}.hero .seal{transform:rotate(-9deg);right:-5%;bottom:-6%;background:#f9d13d;color:var(--ink);border:2px solid var(--ink);font-weight:900}.cta{box-shadow:0 4px var(--ink)}.listing{border-top:2px dashed var(--ink);padding-top:50px}.listing>.inline{align-items:center}.card figure{aspect-ratio:1.12;border:2px solid var(--ink)}.card h3{font-size:clamp(32px,3vw,54px)}.card:nth-child(2) figure{border-radius:50% 50% var(--corner) var(--corner)}.story{background:#fcdd84;border:2px solid var(--ink)}.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.meter i,.meter img{width:100%;height:69px;object-fit:cover;border-radius:10px;border:1px dashed var(--ink)}.meter i{display:grid;place-items:center;font-size:25px}.meter img{border-style:solid}.narrow h1{font-size:clamp(45px,6vw,92px)}
 @media(max-width:760px){.cart-link{padding:7px 12px}.hero{padding:30px 0 43px;text-align:center}.hero small{justify-content:center}.hero p{margin-inline:auto}.hero h1{font-size:clamp(66px,17vw,95px)}.hero figure{width:89%;margin:36px auto 12px}.hero img{height:65vw;border-width:8px;box-shadow:5px 6px var(--ink)}.brand{font-size:40px}.listing{padding-top:33px}.hero .seal{bottom:-8%}.meter i,.meter img{height:55px}.row h3{overflow-wrap:anywhere}}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(22px,3vw,46px);margin:36px 0}
+.specs article{border-top:2px dashed #a53623;padding:22px 0 8px}
+.specs h3{margin:12px 0}.specs dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #91847777;padding:12px 0}.specs dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.compare-link{margin:24px 0}.compare-link a,.specs .text{display:inline-flex;align-items:center;min-height:44px}
+#options>.text,.narrow .cta+.text{margin-inline-start:12px}.choices,.filters{gap:12px}.step button{min-width:42px;min-height:42px}
+@media(max-width:530px){#options>.text,.narrow .cta+.text{display:inline-flex;align-items:center;margin:12px 14px 0 0;min-height:44px}}
+
 </style>
 </head>
 <body>
@@ -50,7 +58,7 @@ const D={
  "guide": "Box guide",
  "micro": "Shellfish club    /    Pier 12",
  "hero": "Pass the<br><em>shells!</em>",
- "sub": "Four packs, one cold box. Mix lobster, prawns and oysters for a proper feast at home.",
+ "sub": "Pick four packs of lobster, prawns or oysters. Finish the box with lemon, chilli oil or herb vinegar.",
  "cover": "supper",
  "small": "The shellfish club",
  "list": "Pick a starting mix",
@@ -152,16 +160,27 @@ const D={
   return `<section class="faq"><h2>Counter notes</h2>${[[D.help,D.a],['Where can I collect?',D.address+'. Select a collection window during checkout. Our local delivery option costs '+money(D.fee)+' per order.'],['How can I change my order?','Open Orders to move a confirmed time or cancel before packing starts. Reorder a previous selection to edit the items in your '+D.bag.toLowerCase()+'.'],['Is this a real shop?','This is a fictional shop. Orders, times and status updates are simulated in this browser. No payments or personal information are collected.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
  }
  const indices=products.map((_,i)=>i);
+ function comparison(){
+  const rows=products.map((product,i)=>{
+   const entries=D.packs.map(([pack,cost],j)=>[pack+' × '+product[4][j],money(cost*product[4][j])]);
+   return `<article><small>${'Box subtotal '+money(price(unit(i)))}</small><h3>${product[1]}</h3>
+    <dl>${entries.map(([name,cost])=>`<div><dt>${name}</dt><dd>${cost}</dd></div>`).join('')}</dl>
+    ${link('item/'+i,'Customize mix →','text')}</article>`
+  }).join('');
+  return `<section class="comparison">${head(D.micro,'Pack list')}<p>Each box holds four packs. Swap packs in any starting mix and choose a finish at no extra cost.</p><p>${D.packs.map(([label,cost])=>label+' / '+money(cost)).join(' · ')}</p>
+
+   <div class="specs">${rows}</div>${link('shop',D.shop+' →')}</section>`
+ }
  function front(){
   return `<section class="hero"><article>${kicker(D.micro)}<h1>${D.hero}</h1><p>${D.sub}</p>${link('shop',D.button+' <span>→</span>')}</article><figure>${image(D.cover,box?'Grilled prawns with lime':fish?'A detail of fresh salmon':'Steaks, salt and a butcher knife',true)}<div class="seal">${box?'4 PACKS<br>YOUR MIX':fish?'NORTH<br>QUAY':'HAND<br>CUT'}</div></figure></section>
-  <section class="listing">${kicker(D.small)}<div class="inline"><h2>${D.list}</h2>${link('shop',D.shop+' →','text')}</div>${cards(indices)}</section>${guide()}${faq()}`
+  <section class="listing">${kicker(D.small)}<div class="inline"><h2>${D.list}</h2>${link('shop',D.shop+' →','text')}</div>${cards(indices)}<p class="compare-link">${link('packs','Pack list →','text')}</p></section>${guide()}${faq()}`
  }
  const head=(caption,title)=>`<div class="head">${kicker(caption)}<h1>${title}</h1></div>`;
  const empty=(text,go='shop',label=D.shop)=>`<section class="empty"><p>${text}</p>${link(go,label)}</section>`;
  function shop(filter){
   const narrowed=D.filters.includes(filter)?filter:'All';
   const ids=filter==='Saved'?state.favorites:indices.filter(i=>narrowed==='All'||products[i][2]===filter);
-  return `<section>${head(D.small,D.list)}<nav class="filters">${['All',...D.filters,'Saved'].map(x=>link('shop/'+encodeURIComponent(x),x,'btn '+(x===(filter==='Saved'?filter:narrowed)?'active':''))).join('')}</nav>${ids.length?cards(ids):empty('Save an item at the counter to find it here.')}</section>${guide()}`
+  return `<section>${head(D.small,D.list)}<p class="compare-link">${link('packs','Pack list →','text')}</p><nav class="filters">${['All',...D.filters,'Saved'].map(x=>link('shop/'+encodeURIComponent(x),x,'btn '+(x===(filter==='Saved'?filter:narrowed)?'active':''))).join('')}</nav>${ids.length?cards(ids):empty('Save an item at the counter to find it here.')}</section>${guide()}`
  }
  function choices(key,list,v){return `<div class="choices">${list.map((title,i)=>`<button data-action="${key}" data-n="${i}" aria-pressed="${i===v}" class="btn ${v===i?'active':''}">${title}</button>`).join('')}</div>`}
  function counter(kind,v,n,label,lo,hi){
@@ -240,8 +259,9 @@ const D={
   [route,a,b]=location.hash.slice(1).split('/');
   if(!keep&&b==='move')newslot=slots.findIndex(slot=>slot!==state.orders.find(o=>o.id===a)?.time);
   app.classList.toggle('intro',!keep);
-  app.innerHTML=route==='shop'?shop(a):route==='item'?item(+a,b):route==='cart'?basket(false):route==='checkout'?basket(true):route==='orders'?orders():route==='receipt'?receipt(a,b):route==='guide'?`<section>${head(D.micro,D.guide)}<p>${D.more}</p></section>${guide().replace(/<a class="text"[^>]+>.*?<\/a>/,link('shop',D.button))}${faq()}`:!route||route==='home'?front():missing();
+  app.innerHTML=route==='packs'?comparison():route==='shop'?shop(a):route==='item'?item(+a,b):route==='cart'?basket(false):route==='checkout'?basket(true):route==='orders'?orders():route==='receipt'?receipt(a,b):route==='guide'?`<section>${head(D.micro,D.guide)}<p>${D.more}</p></section>${guide().replace(/<a class="text"[^>]+>.*?<\/a>/,link('shop',D.button))}${faq()}`:!route||route==='home'?front():missing();
   if($('#config'))config();
+  document.title=(route&&route!=='home'?app.querySelector('h1')?.innerText+' | ':'')+D.title;
   if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}
   save()
  }
@@ -290,5 +310,6 @@ const D={
  render()
 
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

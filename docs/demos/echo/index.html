@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Echo | Transcript assistant</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Review a sample recording, jump to decisions and export an edited recap.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/echo/">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/echo.webp">
@@ -11,12 +12,48 @@
 body{background:#121417;color:#f4f2ed;font-family:system-ui}header,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #38393b;padding:20px 6%}strong{font-size:26px;letter-spacing:-1px}strong i,.label,time{color:#bba9ff}main{width:min(1130px,90%);margin:54px auto}h1{font-size:clamp(40px,5vw,68px);font-weight:480;margin:13px 0 32px}section{background:#212329;border-radius:20px;padding:28px}#wave{display:flex;align-items:center;gap:2px;height:180px}#wave i{background:#a593fd;flex:1;border-radius:12px}#wave i.on{background:#f4fcac}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:24px}button{border-color:#62646e;border-radius:25px}.active,.primary{background:#c6baff;color:#151323;border-color:transparent}h2{font-size:24px;font-weight:500;margin:0 0 20px}.line{display:grid;grid-template-columns:65px 1fr;text-align:left;width:100%;padding:15px 0;border:none;border-top:1px solid #46454f;border-radius:0}.line b{display:block;color:#d1c5ff}.line span{font-size:15px}textarea{width:100%;margin:0 0 15px;height:180px;border-color:#676571;resize:vertical}dialog{background:#292936}footer,small{color:#adb1b9}@media(max-width:730px){.grid{grid-template-columns:1fr}section{padding:18px}main{margin-top:28px}#wave{height:115px}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:present .18s ease-out}@keyframes present{from{opacity:0;transform:translateY(10px)}}}
 .recording{padding:clamp(26px,4.6vw,80px) 5%;background:linear-gradient(90deg,#141319 0%,transparent 95%),url(context.webp) 66% 47%/cover;margin-bottom:24px}.recording h1{max-width:10ch;font-size:clamp(45px,6.5vw,99px);letter-spacing:-.055em;line-height:.96;margin:20px 0 0}
+
+ .record-index{padding:48px 6%;border-block:1px solid currentColor;line-height:1.5;text-align:left;max-width:100%}
+ .record-index h2{font-size:clamp(26px,3vw,46px);margin:0 0 24px;overflow-wrap:anywhere}
+ .record-index a{display:inline-block;margin:0 24px 12px 0;padding-block:10px;text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere;color:inherit}
+ .record-index p{margin:14px 0;max-width:60ch}.record-index button{margin:12px 0}
+ dialog button+button{margin-inline-start:10px}dialog button{margin-block:8px}
+
+ .view-links{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:14px}
+ .view-links a{display:inline-flex;align-items:center;min-height:42px;text-underline-offset:5px}
+ .view-links a[aria-current]{text-decoration:none;font-weight:700}
+ .record-index{max-width:960px;margin:24px auto;border:none;padding:22px 5%}
+ .record-index h1{font-size:clamp(35px,5vw,64px);margin:20px 0 32px;overflow-wrap:anywhere}
+ .record-index h1~a{display:block;padding:16px 0;margin:0;border-top:1px solid #8886;text-decoration:none}
+ .record-index h1~a:hover{text-decoration:underline}
+ .record-index p{font-size:19px}
+ body:has(.record-index:not([hidden])) footer{display:none}
+ @media(max-width:760px){.view-links{order:5;width:100%;gap:8px 14px}header>span{display:none}}
+
+
+  header .view-links{justify-content:start;color:#d5c9ff}
+  #jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  #jumps:has([hidden]){grid-template-columns:1fr 1fr}
+  #jumps button{width:100%;min-height:44px;padding:8px 3px;font-variant-numeric:tabular-nums}
+  #notes{line-height:1.6;padding:18px;border:1px solid #797485}
+  .tools{gap:12px;flex-wrap:wrap}
+  .record-index h1~a{color:#c8bcff}
+  @media(max-width:480px){#jumps{gap:6px;font-size:13px}.recording h1{font-size:clamp(34px,10vw,45px)}}
+
+
+@media(max-width:540px){
+ #wave{display:grid;grid-template-columns:repeat(140,minmax(0,1fr));align-items:center;gap:0}
+ #wave i{display:block;width:100%;min-width:0;max-width:none;border-radius:0}
+ .recording .label{font-size:12px}
+ .recording h1{text-shadow:0 1px 9px #08090b}
+}
+
 </style></head><body>
-<header><strong><i>ııIıı</i> echo</strong><span>Sample workspace</span><button onclick="guide()">How it works</button></header>
+<header><strong><i>ııIıı</i> echo</strong><span>Sample workspace</span><button onclick="guide()">How it works</button><nav class="view-links"><a href="#home">Transcript</a><a href="#entries">Excerpt index</a><a href="#decisions">Decision log</a></nav></header>
 <main><div class="recording"><div class="label">Studio calls &nbsp; / &nbsp; 03 &nbsp; / &nbsp; Recorded notes</div><h1>Summer launch review</h1></div>
 <section><nav><b id="speaker">00:00 / Maya</b><small>Transcript timeline · 4 excerpts</small></nav><div id="wave" aria-hidden="true"></div><nav id="jumps"></nav></section>
-<div class="grid"><section><h2>Transcript</h2><div class="tools"><button id="all" class="active" onclick="filter(false)">All excerpts</button><button id="dec" onclick="filter(true)">Decisions</button></div><div id="lines"></div></section>
-<section><h2>Recap <small> / Simulated AI</small></h2><textarea id="notes" aria-label="Edit recap"></textarea><div class="tools"><button onclick="restore()">Reset sample</button><button class="primary" onclick="saveFile()">Export notes ↓</button></div><p id="msg" role="status"></p></section></div></main>
+<div class="grid"><section><h2>Transcript</h2><div class="tools"><button id="all" class="active" onclick="location.hash='home'">All excerpts</button><button id="dec" onclick="location.hash='decisions'">Decisions</button></div><div id="lines"></div></section>
+<section><h2>Recap <small> / Editable notes</small></h2><textarea id="notes" aria-label="Edit recap"></textarea><div class="tools"><button onclick="restore()">Reset sample</button><button class="primary" onclick="saveFile()">Export notes ↓</button></div><p id="msg" role="status"></p></section></div></main>
 <footer>Transcript demo only. Waveform is illustrative. No audio, AI service or upload.</footer>
 <dialog id="panel"></dialog>
 <script>
@@ -30,10 +67,71 @@ const recap='Release plan\n\n• Publish the catalog on June 18.\n• Allow one 
 const notes=$('#notes')
 notes.value=loadData(recap)
 notes.oninput=()=>{persist(notes.value);$('#msg').textContent=''}
-function pick(i){$('#speaker').textContent=rows[i][0]+' / '+rows[i][1]+' · '+rows[i][2];$('#wave').innerHTML=Array.from({length:140},(_,j)=>'<i class="'+(Math.floor(j/35)===i?'on':'')+'" style="height:'+(5+Math.abs(Math.sin(j*.14)*Math.cos(j*.75))*85)+'%"></i>').join('');document.querySelectorAll('#jumps button').forEach((b,k)=>b.classList.toggle('active',i===k))}
-function filter(d){$('#all').classList.toggle('active',!d);$('#dec').classList.toggle('active',d);$('#lines').innerHTML=rows.map(([t,n,s],i)=>d&&i%2===0?'':'<button class="line" onclick="pick('+i+')"><time>'+t+'</time><span><b>'+n+'</b>'+s+'</span></button>').join('');pick(d?1:0)}
+function pick(i){$('#speaker').textContent=rows[i][0]+' / '+rows[i][1]+' · '+rows[i][2];$('#wave').innerHTML=Array.from({length:140},(_,j)=>'<i class="'+(Math.floor(j/35)===i?'on':'')+'" style="height:'+(5+Math.abs(Math.sin(j*.14)*Math.cos(j*.75))*85)+'%"></i>').join('');document.querySelectorAll('#jumps button').forEach((b,k)=>{b.classList.toggle('active',i===k);b.setAttribute('aria-pressed',String(i===k))})}
+function filter(d){
+ $('#all').setAttribute('aria-pressed',String(!d))
+ $('#dec').setAttribute('aria-pressed',String(d))
+ document.querySelectorAll('#jumps button').forEach((button,index)=>button.hidden=d&&index%2===0)
+ $('#speaker + small').textContent=d?'2 decisions · Summer launch review':'Transcript timeline · 4 excerpts'
+ $('#all').classList.toggle('active',!d);$('#dec').classList.toggle('active',d);$('#lines').innerHTML=rows.map(([t,n,s],i)=>d&&i%2===0?'':'<button class="line" onclick="pick('+i+')"><time>'+t+'</time><span><b>'+n+'</b>'+s+'</span></button>').join('');pick(d?1:0)}
 function restore(){notes.value=recap;notes.oninput()}
 function saveFile(){if(!notes.value.trim()){$('#msg').textContent='Add a note before exporting.';return}const a=document.createElement('a');a.download='recap.txt';a.href=URL.createObjectURL(new Blob([notes.value],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('#msg').textContent='Export prepared'}
 function guide(){show('<h2>Review a sample</h2><p>Pick a timestamp to see a transcript excerpt. Filter decisions, edit the sample recap and export it as plain text. Reset restores the sample.</p>')}
 $('#jumps').innerHTML=rows.map((r,i)=>'<button onclick="pick('+i+')">'+r[0]+'</button>').join('');filter(false)
-</script></body></html>
+</script>
+<div class="record-index" tabindex="-1" hidden></div>
+<script>
+{
+ const root=document.querySelector('.record-index')
+ const records=rows
+ const title=v=>v[0]+" / "+v[1]
+ function readRecord(){
+  const route=location.hash.match(/^#entry-([0-9]+)$/)
+  const i=route?Number(route[1]):-1
+  const v=records[i]
+  root.replaceChildren()
+  const detail=Boolean(route)||location.hash==='#entries'
+  root.hidden=!detail
+  document.querySelector('main').hidden=detail
+  document.querySelectorAll('.view-links a').forEach(link=>{
+   const active=detail?'#entries':location.hash==='#decisions'?'#decisions':'#home'
+   if(link.hash===active)link.setAttribute('aria-current','page')
+   else link.removeAttribute('aria-current')
+  })
+  const moment=location.hash.match(/^#moment\/([0-3])$/)
+  const decisions=location.hash==='#decisions'
+  if(!detail){
+   filter(decisions)
+   document.querySelector('.recording h1').textContent=decisions?'Decision log':'Summer launch review'
+   if(moment){
+    pick(Number(moment[1]))
+    document.querySelectorAll('#jumps button')[Number(moment[1])].focus()
+    document.querySelector('#speaker').scrollIntoView({block:'center'})
+   }else window.scrollTo(0,0)
+   return
+  }
+  add('a','← Transcript').href='#home'
+  function add(tag,copy){
+   const node=document.createElement(tag)
+   node.textContent=copy
+   root.append(node)
+   return node
+  }
+  if(v){
+   add('a','← Transcript index').href='#entries'
+   add('h1',title(v))
+   const lines=[v[2],['Opening question · Collection launch date','Release decision · June 18 with a week reserved for printing','Delivery question · Catalog and interview timing','Editorial decision · Catalog first, interviews edited by Friday'][i]]
+   lines.forEach(line=>add('p',line))
+   add('button','Show timestamp').onclick=()=>{location.hash='moment/'+i}
+  }else{
+   add('h1','Transcript index')
+   records.forEach((item,j)=>add('a',title(item)+' →').href='#entry-'+j)
+  }
+  root.focus({preventScroll:true});window.scrollTo(0,0)
+ }
+ readRecord()
+ addEventListener('hashchange',readRecord)
+}
+</script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</body></html>

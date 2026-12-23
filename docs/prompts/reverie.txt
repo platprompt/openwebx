@@ -2,16 +2,24 @@
 Build Reverie, a fictional outdoor music festival website for two nights at Willow Fields.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Lineup, day filters, artists, saved plan, passes, wallet and visitor guide, plus stage-by-stage running order. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Give artist names a prominent rhythm and place day and stage on the same reading line. Separate a saved performance plan from a paid pass simulation.
 
 Start with Georgia at weight 400 for the main heading. Aim for 220px at 1440px and 101px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Use #EAFF65 for the headline and #1B143B for the page ground.
 
 03 / Screen map
+Open stage-by-stage running order at #stages/meadow. Use the existing hash navigation, support direct entry and keep browser Back usable.
 Lineup, day filters, artists, saved plan, passes, wallet and visitor guide.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #lineup, #plan, #visit, #wallet, #passes. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Give Meadow and Orchard separate stage links across both evenings. Preserve festival times, genre, artist detail, preview audio and the same saved-plan control across stage and day views. Identify locally generated passes clearly.
+
 Use English, indigo and violet color fields, luminous yellow typography and an oversized italic serif masthead. Draw a luminous orbital sculpture from repeating ellipses in SVG. Vary the geometry and ink colors by artist. Keep it still under reduced motion. Give the homepage a full timetable, visitor information and three pass options.
 
 Provide six original artists across two stages. Filter the lineup by night, read artist profiles, play or stop a short original synthesized sound study and save or remove sets from a personal plan. Never autoplay audio. Add arrival, access, water and ticket guidance. Offer a Friday pass, Saturday pass and weekend pass with quantities from one to four. Provide editable review and confirmation, a local wallet, day and quantity changes and reversible cancellation confirmation. Show updated totals, including when changing a pass. Clearly label the tickets as a simulation with no real admission or charge.
@@ -27,9 +35,11 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: No live capacity, payment, ticket delivery or admission scanning.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return index.html with runnable CSS and JavaScript, a local favicon.svg and guide.html with links to #about, #faq, #contact, #privacy and #terms. The contact form prepares a local draft download. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
-- Journey to reproduce: Pause artwork, save an artist, compare weekend and Saturday totals, issue and cancel passes.
+- Journey to reproduce: Switch stages, save Harbor Keys, open the artist profile, review a Friday pass and reload the demo ticket. Check pass edits and cancellation.
 - Save an artist and switch from a weekend to a Saturday pass. Cancel the sample pass and verify the artist still appears in the saved plan.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

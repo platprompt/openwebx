@@ -2,19 +2,30 @@
 Create Ledger, an English personal budgeting sandbox.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Budget sliders, deficit state, snapshots, comparisons, copy and removal, category differences. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Show money remaining beside the live category controls. Use a signed value and text for a shortfall. Compare snapshots using identical categories and scales.
 
 Start with system-ui at weight 700 for the main heading. Aim for 104px at 1440px and 52px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #EDF9F2 for the headline and #141E1C for the page ground.
 
+Use tabular dollar amounts and fine green rules to align category changes.
+
 03 / Screen map
 Budget sliders, deficit state, snapshots, comparisons, copy and removal.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #edit, #compare, #saved, #guide. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
+Keep #edit, #compare, #saved, #plan/{id}, #remove/{id} and #guide reachable from the budget planner.
+
 04 / Product requirements
-Use a dark forest theme, oversized mint typography and a crisp interactive expense ring. Give the home screen three fictional households, stacked category bars, real monthly arithmetic and a guide to reading the figures. Let visitors open an example and adjust five sliders, including take-home pay. Handle negative balances and zero spending. Support saved numbered snapshots, detailed monthly breakdowns, comparisons against examples and saved plans, copying into the editor, reset and confirmed deletion. Do not request real financial records or provide advice.
+Use a dark forest theme, oversized mint typography and a live expense ring. Give the home screen three fictional households, stacked category bars, real monthly arithmetic and a guide to reading the figures. Let visitors open an example and adjust five sliders, including take-home pay. Handle negative balances and zero spending. Support saved numbered snapshots, detailed monthly breakdowns, comparisons against examples and saved plans, copying into the editor, reset and confirmed deletion. Do not request real financial records or provide advice.
 
 Use a locally credited photograph of an open road through a canyon.
+
+Display the signed balance alongside the over-budget label. For each comparison show current minus reference for income and each of the four expenses. Copy amounts before editing a saved example.
 
 05 / Interaction and recovery
 Interaction cues: category bars expand. Sliders directly update the spending ring and balance.
@@ -25,7 +36,10 @@ Scope limits: Only local monthly scenarios. No bank sync, transaction history or
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Check all five differences, including the direction of the housing change. Reset a copy and reopen the original.
 - Journey to reproduce: Started with a sample household, created a deficit, compared a saved plan, copied, reset and deleted it.
 - Raise an expense into deficit, save and then edit the current month. Check that the frozen snapshot retains its amount when the current plan resets.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

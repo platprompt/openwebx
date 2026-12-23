@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stride - Run club | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Compare running routes, choose a pace and reserve a group run.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/stride/">
 <meta property="og:title" content="Stride - Run club | OpenWebX">
@@ -74,6 +75,17 @@ label{display:grid;gap:8px;font-size:15px;font-weight:600;margin:20px 0}
 .grid figure{aspect-ratio:1.36}.page .split>.course{aspect-ratio:1}.course img,.club img{height:100%;object-fit:cover}.course img{transition:transform .44s}.grid a:hover img{transform:scale(1.045)}.club{background:#e6eeea}.club figure{aspect-ratio:1.5}.map figure{margin-top:16px;max-width:470px}.map p{font-size:14px}.grid .k{color:#a63512}
 @media(max-width:730px){.hero .wrap{display:block}.hero article{padding:172px 0 32px}.hero .track:after{background:linear-gradient(0deg,#091718f2 1%,#10151191 53%,transparent 95%)}.hero h1{font-size:clamp(54px,15.5vw,96px);margin-top:18px}.hero .lead{margin:17px 0 22px;font-size:16px;max-width:35ch}.hero .k{font-size:11px}.hero .actions{gap:9px}.hero .actions a{font-size:14px;padding:11px 15px}.facts strong{font-size:17px}.facts .wrap{gap:8px;padding:17px 0}.track img{object-position:62% 50%}.page .split>.course{aspect-ratio:1.48}}
 
+
+.pathway{display:inline-flex;align-items:center;min-height:44px;margin-block:8px 14px;font-size:1rem;font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pathway:hover{text-decoration-thickness:2px}
+main :is(.actions,.controls){row-gap:12px}
+main :is(button,a.btn,a.button){min-height:44px}
+main a:focus-visible,main button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:720px){header nav a{display:inline-flex;align-items:center;min-height:42px}main h1{overflow-wrap:anywhere}main :is(.actions,.controls){flex-wrap:wrap}}
+.pacer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:22px 14px;border-block-end:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pacer strong{font-size:clamp(22px,3vw,44px);font-style:italic}
+.pacer:hover,.actions .alt[aria-current]{background:var(--hover)}
+.hero .actions{row-gap:12px}
 </style>
 <header class="wrap"><a href="#home" class="brand">/// STRIDE</a><nav><a href="#list">Routes</a><a href="#saved">Saved</a><a href="#visit">Club</a><a href="#wallet">My runs</a><a href="#book">Join</a></nav></header>
 <main></main>
@@ -130,11 +142,11 @@ function art(e){
 }
 function home(){return `<section class="hero"><div class="wrap split"><article><span class="k">Saturday morning run club</span><h1>Find your<br><em>pace.</em></h1><p class="lead">From canal paths to hill repeats. Pick a route and run it with people at your speed.</p><div class="actions">${link('Choose a route','list')}${link('Join a run','book',true)}</div></article><figure class="track"><img src="group.webp" alt="Morning light on a group running a road race"></figure></div></section>
  <section class="facts"><div class="wrap line"><strong>3 routes</strong><strong>5 - 12 km</strong><strong>Free to join</strong></div></section>
- <section class="wrap pad"><h2>Where we run</h2>${listView(entries)}</section>
+ <section class="wrap pad"><h2>Where we run</h2><a class="pathway" href="#pace">Compare pace groups →</a>${listView(entries)}</section>
  <section class="club"><div class="wrap pad split"><figure><img src="club.webp" alt="Running together on an early city morning"></figure><div><h2>Saturday starts here.</h2><p class="lead">Three groups set out fifteen minutes apart. Meet the crew at your route’s starting point and return together.</p>${link('Read the club guide','visit')}</div></div></section>${faq()}`}
 
 const booked=(d,s,id)=>state.bookings.some(b=>b.id!==id&&!b.cancelled&&b.day===d&&b.slot===s);
-function booking(current,n){
+function booking(current,n,initialSlot=0){
  const pick=current?.pick??n??0;
  main.innerHTML=`<section class="wrap page">${current?back('Details','ticket/'+current.id):back(title,'list')}<h1>${current?'Change booking':action}</h1>
  <div class="split"><form><label>${category}<select name="pick">${options(entries.map(x=>x.name),pick)}</select></label>
@@ -145,7 +157,7 @@ function booking(current,n){
  <article id="review" hidden></article></section>`;
  const f=main.querySelector('form'),{day,slot,pick:choice}=f.elements;
  function update(){
-   const previous=slot.value===''?current?.slot??0:+slot.value;
+   const previous=slot.value===''?current?.slot??initialSlot:+slot.value;
    const e=entries[choice.value];
    slot.innerHTML=options(e.slots,previous);
    Array.from(slot.options).forEach((o,i)=>o.disabled=booked(+day.value,i,current?.id));
@@ -190,12 +202,25 @@ function wallet(r){
   check.querySelector('#yes').onclick=()=>{r.cancelled=true;save();render(true)};
  }
 }
-function display(route,id){
+function display(route,id,sub){
+ if(route==='pace'){
+  const course=entries.find(e=>String(e.i)===id)||entries[0];
+  main.innerHTML=`<section class="wrap page">${back('Routes','list')}<h1>Pace groups</h1>
+   <div class="actions">${entries.map(e=>`<a class="alt" ${course===e?'aria-current="page"':''} href="#pace/${e.i}">${e.name}</a>`).join('')}</div>
+   <p class="lead">${course.meta} · ${course.meet} Times assume a constant pace without stops.</p>
+   ${course.slots.map((label,index)=>{
+    const [start,pace]=label.split(' · ');
+    const [minutes,seconds]=pace.split(':').map(n=>parseInt(n,10));
+    const duration=parseInt(course.meta,10)*(minutes*60+seconds);
+    return `<a class="pacer" href="#book/${course.i}/${index}"><span>${start} start</span><strong>${pace}</strong><span>${Math.floor(duration/60)} min ${duration%60}s · Join →</span></a>`;
+   }).join('')}</section>`;
+  return;
+ }
  const r=state.bookings.find(x=>x.id===id),e=entries.find(x=>String(x.i)===id);
- if(route==='book'||route==='change'&&r&&!r.cancelled)booking(route==='change'?r:null,e?.i);
+ if(route==='book'||route==='change'&&r&&!r.cancelled)booking(route==='change'?r:null,e?.i,/^[0-2]$/.test(sub)?Number(sub):0);
  else if(['wallet','ticket','change'].includes(route))wallet(r);
  else if(route==='item'&&e){
-  main.innerHTML=`<section class="wrap page">${back(title,'list')}<div class="split">${routePhoto(e)}<article><span class="k">${e.meta}</span><h1>${e.name}</h1><p class="lead">${e.copy}</p><p>${e.detail}</p><p class="lead">${e.meet}</p><details class="map"><summary>Course diagram · ${e.meta}</summary>${art(e)}<p>Illustrative route for this fictional club.</p></details><div class="actions">${link(action,'book/'+id)}<button class="under" id="save"></button></div></article></div></section>${faq()}`;
+  main.innerHTML=`<section class="wrap page">${back(title,'list')}<div class="split">${routePhoto(e)}<article><span class="k">${e.meta}</span><h1>${e.name}</h1><p class="lead">${e.copy}</p><p>${e.detail}</p><p class="lead">${e.meet}</p><a class="pathway" href="#pace/${e.i}">Compare pace groups →</a><details class="map"><summary>Course diagram · ${e.meta}</summary>${art(e)}<p>Illustrative route for this fictional club.</p></details><div class="actions">${link(action,'book/'+id)}<button class="under" id="save"></button></div></article></div></section>${faq()}`;
   const b=main.querySelector('#save');
   const update=()=>{b.textContent=state.saved.includes(e.i)?'Remove from '+savedTitle:'Save to '+savedTitle};
   update();b.onclick=()=>{toggle(e.i);update()};
@@ -209,4 +234,5 @@ function listView(list){return `<div class="grid">${list.map(e=>`<a href="#item/
 function faq(){return '<div class="wrap pad split"><h2>'+faqTitle+'</h2><article>'+questions.map(([q,a],i)=>'<details '+(i?'':'open')+'><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</article></div>'}
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

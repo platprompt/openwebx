@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#131513">
 <title>Tempo - Group fitness demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Browse group fitness classes, find a time on the schedule, and try making a booking.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/tempo/">
 <meta property="og:title" content="Tempo - Group fitness demo | OpenWebX">
@@ -68,6 +69,21 @@
 @media(max-width:370px){nav{font-size:13px}.schedule-row .btn{font-size:12px;padding:0 8px;gap:6px}.crew a{grid-template-columns:90px 1fr auto}}
 .schedule-row>div:last-child{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
 @media(max-width:660px){.schedule-row>div:last-child{grid-row:2/4;grid-column:2;align-self:center;display:grid}}
+
+.pathway{display:inline-flex;align-items:center;min-height:44px;margin-block:8px 14px;font-size:1rem;font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pathway:hover{text-decoration-thickness:2px}
+main :is(.actions,.controls){row-gap:12px}
+main :is(button,a.btn,a.button){min-height:44px}
+main a:focus-visible,main button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:720px){header nav a{display:inline-flex;align-items:center;min-height:42px}main h1{overflow-wrap:anywhere}main :is(.actions,.controls){flex-wrap:wrap}}
+.effort{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:26px 0;border-bottom:4px solid var(--line)}
+.effort i{position:absolute;bottom:-4px;background:var(--volt);height:4px;left:0}
+.effort b{font-size:1.55rem}
+.effort:hover span,.pathway{color:var(--volt)}
+.section .detail h2{margin-bottom:18px}
+.detail .schedule-row .btn{margin-top:0}
+.schedule-row>div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:660px){.schedule-row>div:last-child{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -93,7 +109,7 @@
   </div>
 </section>
 <div class="band wrap"><a href="#schedule">Weekly schedule <span aria-hidden="true">→</span></a><a href="#classes">Find your class <span aria-hidden="true">→</span></a><a href="#coaches">Meet the coaches <span aria-hidden="true">→</span></a></div>
-<section class="section wrap"><div class="section-head"><div><p class="label">On the floor</p><h2>Pick your pace.</h2></div><a class="btn ghost" href="#classes">All classes →</a></div><div class="cards" id="featured"></div></section>
+<section class="section wrap"><div class="section-head"><div><p class="label">On the floor</p><h2>Pick your pace.</h2><a class="pathway" href="#intensity">Compare effort levels →</a></div><a class="btn ghost" href="#classes">All classes →</a></div><div class="cards" id="featured"></div></section>
 <section class="wrap preview"><div class="section-head"><div><p class="label">Studio timetable</p><h2>On the clock.</h2></div><a href="#schedule" class="btn ghost">Filter sessions →</a></div><div id="preview"></div></section>
 <section class="floor"><div class="wrap"><div><p class="label">Tempo / Foundry Yard</p><h2>One club.<br><em>Three rooms.</em></h2><p>Start with the racks, ride to the beat or stretch out on the mat. One drop-in pass gets you a coached session, a locker and a towel.</p><a class="btn" href="#club">Plan your first visit →</a></div><div class="floorplan"></div></div></section>
 <section class="wrap crew"><p class="label">The coaching team</p><h2>In your corner.</h2><div id="lineup"></div></section>
@@ -114,9 +130,9 @@ function club(){
   <article class="card"><p class="label">03 / Changes</p><h3>Plans shift.</h3><p>In My bookings, choose Change to move a reservation without losing your original spot, or Cancel to release it.</p><a href="#bookings" class="btn ghost">My bookings →</a></article></div>`);
 }
 const classes = {
-  power:{name:'Power Circuit',type:'Strength',duration:50,description:'Four stations, progressive loads and a coach who helps you find a strong, repeatable pace.'},
-  rhythm:{name:'Rhythm Ride',type:'Cardio',duration:45,description:'An interval ride with fast flats, steady climbs and room to set your own resistance.'},
-  reset:{name:'Reset Flow',type:'Mobility',duration:40,description:'A guided full-body mobility session with slow transitions and options for every range of motion.'}
+  power:{name:'Power Circuit',type:'Strength',effort:'Steady to hard',duration:50,description:'Four stations, progressive loads and a coach who helps you find a strong, repeatable pace.'},
+  rhythm:{name:'Rhythm Ride',type:'Cardio',effort:'High intervals',duration:45,description:'An interval ride with fast flats, steady climbs and room to set your own resistance.'},
+  reset:{name:'Reset Flow',type:'Mobility',effort:'Gentle',duration:40,description:'A guided full-body mobility session with slow transitions and options for every range of motion.'}
 };
 const coaches = {
   nia:{name:'Nia Brooks',focus:'Strength',bio:'Nia coaches simple lifts, steady progression and the confidence to finish your last rep well.'},
@@ -150,7 +166,7 @@ function section(label,title,body){return `<section class="section"><p class="la
 function classCards(){return Object.entries(classes).map(([id,c])=>`<article class="card"><p class="label">${c.type} / ${c.duration} min</p><h3>${c.name}</h3><p>${c.description}</p><a class="btn ghost" href="#class/${id}">Class details →</a></article>`).join('')}
 function row(s,manage=false,showDay=manage){
   const c=classes[s.kind], booked=state.bookings.includes(s.id);
-  return `<article class="schedule-row"><time class="time" datetime="${s.time}">${showDay?days[s.day].slice(0,3)+' ':''}${s.time}</time><div><h3><a href="#class/${s.kind}">${c.name}</a></h3><p>${c.type} · ${c.duration} min${booked?' · Booked':''}</p></div><a class="coach-link" href="#coach/${s.coach}">${coaches[s.coach].name}</a><div>${manage?`<a class="btn ghost" href="#change/${s.id}">Change</a> `:''}<a class="btn ${manage||booked?'ghost':''}" href="#${manage?'cancel':'session'}/${s.id}">${manage?'Cancel':booked?'View booking':'View session'} <span aria-hidden="true">→</span></a></div></article>`;
+  return `<article class="schedule-row"><time class="time" datetime="${s.time}">${showDay?days[s.day].slice(0,3)+' ':''}${s.time}</time><div><h3><a href="#class/${s.kind}">${c.name}</a></h3><p>${c.type} · ${c.duration} min · ${c.effort}${booked?' · Booked':''}</p></div><a class="coach-link" href="#coach/${s.coach}">${coaches[s.coach].name}</a><div>${manage?`<a class="btn ghost" href="#change/${s.id}">Change</a> `:''}<a class="btn ${manage||booked?'ghost':''}" href="#${manage?'cancel':'session'}/${s.id}">${manage?'Cancel':booked?'View booking':'View session'} <span aria-hidden="true">→</span></a></div></article>`;
 }
 function showSchedule(){
   const buttons=(items,field,selected)=>items.map(([value,label])=>`<button class="chip" data-${field}="${value}" aria-pressed="${value===selected}">${label}</button>`).join('');
@@ -174,7 +190,17 @@ function render(focus=false){
   }else if(route==='club'){
     app.innerHTML=club();
   }else if(route==='schedule')app.innerHTML=showSchedule();
-  else if(route==='classes')app.innerHTML=section('Training formats','Classes',`<div class="cards">${classCards()}</div>`);
+  else if(route==='intensity'){
+    const kit={power:'Adjustable weights and four stations',rhythm:'Studio bike and adjustable resistance',reset:'Mat and floor space'};
+    app.innerHTML=section('Training formats','Effort guide',`
+      <p class="sub">Compare a typical session at each station. Choose a class to see all its times.</p>
+      ${['reset','power','rhythm'].map((key,i)=>{
+        const activity=classes[key];
+        return `<a class="effort" href="#class/${key}"><div><b>${activity.name}</b><p>${kit[key]} · ${activity.duration} min</p></div><span>${activity.effort} →</span><i aria-hidden="true" style="width:${[30,65,94][i]}%"></i></a>`;
+      }).join('')}
+      <a class="pathway" href="#schedule">Full schedule →</a>`);
+  }
+  else if(route==='classes')app.innerHTML=section('Training formats','Classes',`<a class="pathway" href="#intensity">Compare effort levels →</a><div class="cards">${classCards()}</div>`);
   else if(route==='class'&&c)app.innerHTML=section(c.type,c.name,`<div class="detail"><p class="sub">${c.description} · ${c.duration} min</p><h2>On the schedule</h2><div class="sub">${sessions.filter(s=>s.kind===id).map(s=>row(s,false,true)).join('')}</div></div>`);
   else if(route==='coaches')app.innerHTML=section('The coaching team','Coaches',`<div class="cards">${Object.entries(coaches).map(([slug,item])=>`<article class="card"><p class="label">${item.focus}</p><h3>${item.name}</h3><p>${item.bio}</p><a class="btn ghost" href="#coach/${slug}">Meet ${item.name.split(' ')[0]} →</a></article>`).join('')}</div>`);
   else if(route==='coach'&&coach)app.innerHTML=section(coach.focus,coach.name,`<div class="detail"><p class="sub">${coach.bio}</p><h2>Train with ${coach.name.split(' ')[0]}</h2><div class="sub">${sessions.filter(s=>s.coach===id).map(s=>row(s,false,true)).join('')}</div></div>`);
@@ -225,5 +251,6 @@ app.addEventListener('click',event=>{
 window.addEventListener('hashchange',()=>render(true));
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

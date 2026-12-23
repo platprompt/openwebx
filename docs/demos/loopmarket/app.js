@@ -31,8 +31,23 @@ function render(){
  function button(label,fn){const b=text('button',label);b.onclick=()=>change(fn)}
  if(view==='orders'){
   if(!state.orders.length)text('p','You have no pickups yet.')
-  for(const o of state.orders){
+  const selected=state.orders.find(o=>location.hash==='#pickup-'+o.code)
+  el.hidden=false
+  if(selected){
+   const all=text('a','← All pickups')
+   all.href='#orders'
+   all.className='receipt-link'
+  }
+  for(const o of selected?[selected]:state.orders){
    text('h2','LM-'+o.code+' · '+o.stage)
+   if(!selected){
+    const receipt=text('a','View pickup details →')
+    receipt.href='#pickup-'+o.code
+    receipt.className='receipt-link'
+   }else{
+    const notes={Reserved:'Check the listed condition before collecting. Use Change time to switch Saturday windows.',Collected:'You can return all pieces together from this demo receipt.',Cancelled:'This pickup is closed. You can add these pieces to the bag again.',Returned:'The items are available in the market again. No money changed hands.'}
+    text('p',notes[o.stage])
+   }
    text('p',o.slot+' / Main desk')
    for(const k of o.items)text('p',goods[k][0]+' · '+goods[k][2]+' · $'+goods[k][1])
    text('b','Total $'+sum(o.items))
@@ -83,3 +98,5 @@ if($('#reset')){
 }
 addEventListener('pageshow',()=>{get();render()})
 get();render()
+
+if(view==='orders')addEventListener('hashchange',()=>{render();scrollTo(0,0)})

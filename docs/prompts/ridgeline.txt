@@ -2,6 +2,11 @@
 Create Ridgeline, a fictional trail guide and local trip planner in English, as one static HTML file with inline CSS and JavaScript.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Trail filters, three route guides, saved trails, itinerary and packing checklist. Route comparison. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Pair the landscape with a legible trail profile and difficulty information. Distinguish a saved guide from an itinerary day with its own checklist.
 
@@ -11,7 +16,11 @@ Start with Georgia at weight 400 for the main heading. Aim for 141px at 1440px a
 Trail filters, three route guides, saved trails, itinerary and packing checklist.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #trails, #saved, #packing, #trip. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
+Add direct links for route comparison (#compare). Include a return path and a fallback for unavailable records.
+
 04 / Product requirements
+Compare all three routes on one page, including illustrative elevation profiles, distance, ascent, estimated duration, grade and rounded metres of ascent per kilometre. Offer save and add-to-trip actions beside each profile.
+
 Use three licensed local landscape photos of a forest valley, a rocky mountain path and a lakeside village. Document their credits. Set the masthead over a panoramic valley with an original mountain mark, a large centered serif headline, an amber accent and an inset route profile. Add three illustrated route cards, a dark green alpine feature and a ready-to-use weekend itinerary.
 
 Provide a trail finder with text search, difficulty and distance filters, an empty state and a reset. Give each route a separate guide with distance, ascent, walking time, a custom illustrative SVG elevation profile and three stops. Label all routes as fictional and unsuitable for navigation.
@@ -27,7 +36,9 @@ Scope limits: No live conditions, geolocation or navigation. Routes and profiles
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
-- Journey to reproduce: Reset an empty search, saved a trail, added a day, reloaded the checklist, reset it and removed the day.
+- Open the comparison, save Cedar Valley, add it to a day and verify that removing the day keeps the trail saved.
 - Add a saved trail to a day, mark supplies and reload. Reset the checklist and remove that day without losing the saved trail.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

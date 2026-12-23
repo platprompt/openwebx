@@ -25,6 +25,14 @@ Use the [shared concept interview](../web-studio/references/concept.md) and [SEO
 the skill loads. Scripts need Python 3.9+ (standard library only). Node is
 optional and enables JS syntax checks.
 
+## Page plan and evidence
+
+1. Before visual design, map core pages, business pages and owner inputs. Confirm full scope, exact page count or named routes. Respect explicit limits. Put every required step outside a limited page list into an approved state or flag a conflict. Give each destination an entry, purpose, title, next action, return and failure path.
+2. For a public site check Home, About, Contact and FAQ. Add Services and service details for a provider. Add Category, Product, basket, checkout, delivery, order status and returns for a shop. For a workspace use task routes, preferences, help and recovery. A homepage section or confirmation dialog cannot replace a promised detail page.
+3. Obtain owner details before publishing live contact channels, claims, rates, availability, consent, Privacy or Terms and conditions. Use labelled preview policies and local actions for demos. Do not invent endorsements or accept real customer information.
+4. Map each hero, comparison and cover to its product, exact model, variant, source and rights. Inspect badges, text and fit on screen. For unverified appearances use clearly labelled illustrative art or remove the claim. Show isolated products at comparable scale on transparent backgrounds. Verify swap, replace, filtering, direct links and saved pairs.
+5. Package a brand favicon on every HTML entry including deep paths. Resolve its URL from that document and decode it offline at tab size. Check every route at 320, 390, 768, breakpoint boundaries and desktop. Test text overlap, image crops, meaningful button gaps, long content, keyboard, back, refresh, empty/error states and reduced motion. Check looping motion beyond two cycles, suspension out of view and manual pause. Recapture covers from the tested build.
+
 ## 0. Inputs
 - Take the theme and content path from the arguments or the conversation.
 - If either is missing, ask using the host question picker or chat:

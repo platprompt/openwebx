@@ -2,16 +2,24 @@
 Create Prism, an original English design conference.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Conference program, talk detail, saved plan, workshop review, booking and venue guide, plus chronological day schedule. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Place talk time, speaker and room on a predictable schedule grid. Distinguish a bookmarked talk from a seat reserved for a workshop.
 
 Start with Arial at weight 700 for the main heading. Aim for 144px at 1440px and 70px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Use #FFF9EC for the headline and #0C0B11 for the page ground.
 
 03 / Screen map
+Open chronological day schedule at #schedule. Use the existing hash navigation, support direct entry and keep browser Back usable.
 Conference program, talk detail, saved plan, workshop review, booking and venue guide.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #list, #saved, #visit, #wallet, #book. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Provide a linked running order with times in lime, speaker names, saved indicators and workshop studio numbers. Show the two dates, three afternoon start options and $95 sample pass. Each workshop opens its own preselected registration form.
+
 Explore talks, plan a day and reserve a sample conference pass.
 
 Use an oversized acid-lime headline, a dark violet field and original iridescent SVG prisms built from repeated transparent outlines. Build a full talk schedule, speaker and workshop details, saved sessions, a venue guide and day-pass wallet. Let visitors register for one of two conference days with a specific afternoon workshop. Review and edit before confirmation. Block duplicate times and support rescheduling, keeping or cancelling a reservation.
@@ -25,9 +33,11 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: No shared seat allocation, payment or entry scanning.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return index.html with runnable CSS and JavaScript, a local favicon.svg and guide.html with links to #about, #faq, #contact, #privacy and #terms. The contact form prepares a local draft download. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
-- Journey to reproduce: Save a talk, edit a workshop date, book, reload, check duplicates, reschedule and cancel.
+- Journey to reproduce: Open the schedule, save Useful friction, review its workshop, create a demo pass and verify the workshop after reload. Check change and cancellation paths.
 - Save a talk, book a workshop and try the same booking again after reload. Show a single reservation and let the visitor reschedule it.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

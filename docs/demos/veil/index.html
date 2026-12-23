@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#efeaf5"><title>Veil - Aesthetic clinic demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Explore a fictional aesthetic clinic, meet its providers and change an introductory visit.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/veil/">
 <meta property="og:title" content="Veil - Aesthetic clinic demo | OpenWebX">
@@ -52,6 +53,16 @@ footer{font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){.btn{transition:background-color .3s ease}}
 .inner h1,.receipt h2{overflow-wrap:anywhere}
 @media(max-width:480px){.inner h1{font-size:clamp(42px,11.5vw,54px)}.receipt h2{font-size:clamp(34px,9.7vw,43px)}}
+
+.pathway{display:inline-flex;align-items:center;min-height:44px;margin-block:8px 14px;font-size:1rem;font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pathway:hover{text-decoration-thickness:2px}
+main :is(.actions,.controls){row-gap:12px}
+main :is(button,a.btn,a.button){min-height:44px}
+main a:focus-visible,main button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:720px){header nav a{display:inline-flex;align-items:center;min-height:42px}main h1{overflow-wrap:anywhere}main :is(.actions,.controls){flex-wrap:wrap}}
+.host-hours{display:grid;gap:18px;justify-items:start;align-self:start;background:var(--lilac);border-radius:48px 4px;padding:clamp(22px,5vw,68px)}
+.profiles h3 .pathway{font:inherit;margin:0;text-decoration-thickness:1px}
+.actions{row-gap:16px}
 </style>
 <header><div class="wrap">
 <a href="#home" class="wordmark" aria-label="Veil home">VEIL</a>
@@ -94,10 +105,16 @@ document.addEventListener('click',event=>{
  document.querySelector('#stage-info').innerHTML=stageInfo(Number(tab.dataset.stage))
 })
 function page(view,i){
+ if(view==='provider'&&i)return layout(`<div class="stack">
+  ${link('providers','← Our providers')}<p class="tags">${i.role}</p>
+  <h1>${i.provider}</h1><p class="lead">${i.bio}</p><p>${i.story}</p></div>
+  <article class="host-hours"><p class="tags">Consultation hours</p><h2>${i.title}</h2>
+  <strong>${i.when} · ${i.time}</strong><p>${i.duration} minutes · $${i.fee} USD</p>
+  ${action('book/'+i.id,'Choose a date')}${link('service/'+i.id,'Visit details →')}</article>`)
  if(view==='services'||view==='service'&&!i)return `<section class="wrap inner stack"><p class="tags">Veil Aesthetic Clinic</p><h1>Consultations.</h1><p class="lead">Choose a first visit, a dedicated skin consultation or a return appointment. Visits take place in a private room at the clinic.</p>${list()}${link('schedule','Weekly schedule →')}</section>`
- if(view==='service')return layout(`<div class="stack">${link('services','← All consultations')}<h1>${i.title}</h1><p class="tags">${slotInfo(i)}</p><p class="lead">${i.story}</p><p>${i.when} · ${i.time}</p><div class="actions">${action('book/'+i.id,'Choose a date')}${link('providers','Meet the providers')}</div></div><div class="editorial">${studio}</div>`)
+ if(view==='service')return layout(`<div class="stack">${link('services','← All consultations')}<h1>${i.title}</h1><p class="tags">${slotInfo(i)}</p><p class="lead">${i.story}</p><p>${i.when} · ${i.time}</p><div class="actions">${action('book/'+i.id,'Choose a date')}${link('provider/'+i.id,'Meet '+i.provider+' →')}</div></div><div class="editorial">${studio}</div>`)
  if(view==='schedule')return `<section class="wrap inner stack"><p class="tags">Tuesday to Saturday · Clinic local time</p><h1>Weekly schedule.</h1><p class="lead">See visit times by provider. Select a row for individual dates over the next three weeks.</p>${list('book')}${link('visit','Getting here →')}</section>`
- if(view==='providers')return layout(`<div class="stack editorial"><h1>Our providers.</h1>${studio}</div><div class="profiles">${items.map(i=>`<article><p class="tags">${i.role}</p><h3>${i.provider}</h3><p>${i.bio}</p><br>${link('service/'+i.id,i.title+' →')}</article>`).join('')}</div>`)
+ if(view==='providers')return layout(`<div class="stack editorial"><h1>Our providers.</h1>${studio}</div><div class="profiles">${items.map(i=>`<article><p class="tags">${i.role}</p><h3><a class="pathway" href="#provider/${i.id}">${i.provider} →</a></h3><p>${i.bio}</p><br>${link('service/'+i.id,i.title+' →')}</article>`).join('')}</div>`)
  if(view==='visit')return layout(`<div class="stack"><p class="tags">Visit Veil</p><h1>By the canal.</h1><h3>22 Wisteria Lane</h3><p>Our fictional clinic is a five-minute walk from Willow Bridge tram stop. Take the towpath to the lilac door opposite the flower stall. The courtyard entrance is step-free.</p><p>Tuesday to Saturday · 10 am - 6 pm<br>Closed Sunday and Monday</p>${action('book','Find an appointment')}</div>${questions}`)
  return `<section class="hero">
  <img src="portrait.webp" fetchpriority="high" alt="Beauty portrait lit with blue and violet light">
@@ -168,4 +185,5 @@ function route(focus=true){
 window.addEventListener('hashchange',()=>route())
 route(false)
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foldline - Architectural practice | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Study three architectural projects, explore services and schedule a local demonstration consultation.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/foldline/">
 <meta property="og:title" content="Foldline - Architectural practice | OpenWebX">
@@ -62,6 +63,8 @@ aside p{margin:17px 0}aside .k{margin:0}
 footer{border-top:1px solid var(--rule);padding:27px 0;font-size:13px}
 @media(max-width:800px){header{padding:15px 0;gap:12px}nav{width:100%;justify-content:space-between;gap:8px;font-size:14px}.hero{grid-template-columns:1fr;gap:21px;padding:26px 0}.hero h1{font-size:clamp(55px,13vw,86px)}.cover img{height:55vh}.cover span{font-size:13px;gap:16px;padding:13px 13px 13px 0}.record{grid-template-columns:1fr;gap:13px}.list{grid-template-columns:1fr}.list a:last-child:nth-child(odd) img,.case{aspect-ratio:1.22}.page .actions .tag{padding:10px 12px;font-size:14px}.tag{gap:6px;padding:11px 15px}.hero p{font-size:16px}}
 @media(max-width:380px){nav{font-size:12px}.page .actions{gap:5px}.page .actions .tag{font-size:13px;padding:9px}}
+
+.scope{display:grid;gap:16px;align-content:start}.scope .cta{justify-self:start}.scope h3{margin-top:10px}.actions{gap:12px 16px;flex-wrap:wrap}.actions .tag,.back{display:inline-flex;align-items:center;min-height:44px}.record p{max-width:52ch}#check button{margin:8px 10px 8px 0}
 </style>
 <header class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 50 40" aria-hidden="true"><path d="M2 36V13L18 4V27L34 18V36M18 27V4L34 13V18L47 10V34" fill="none" stroke="currentColor" stroke-width="3"/></svg>Foldline</a><nav><a href="#projects">Projects</a><a href="#practice">Practice</a><a href="#consult">Book a call</a><a href="#visits">My visits</a></nav></header>
 <main></main>
@@ -88,7 +91,7 @@ function gallery(items){
  return `<div class="list">${items.map(p=>`<a href="#project/${p.id}"><figure>${photo(p)}</figure><div class="line"><h3>${p.name}</h3><span class="k">${p.type} / ${p.year} →</span></div></a>`).join('')}</div>`;
 }
 function serviceList(){
- return services.map(([name,text],i)=>`<a class="record" href="#consult/${i}"><span class="k">0${i+1} / Call</span><h3>${name} →</h3><p>${text}</p></a>`).join('');
+ return services.map(([name,text],i)=>`<a class="record" href="#service/${i}"><span class="k">0${i+1} / Service</span><h3>${name} →</h3><p>${text}</p></a>`).join('');
 }
 const band=`<section class="band"><div class="wrap split pad"><h2>What are you planning?</h2><div><p class="lead">Bring one question to a 30-minute introduction. Choose a project type, a day and a time.</p>${cta('Book a consultation')}</div></div></section>`;
 function home(){return `<div class="wrap"><section class="hero"><h1>Architecture<br>for daily life.</h1><div><p>Foldline is a small architectural practice working across homes, interiors and public spaces.</p>${cta('Explore projects','projects')}</div></section>
@@ -131,6 +134,17 @@ function view(focus=false){
  const types=['All',...projects.map(p=>p.type)];
  main.innerHTML=`<section class="wrap page">${back('Home','home')}<h1>Project index</h1><div class="actions">${types.map(t=>`<a class="tag" href="#projects/${t}" ${(id||'All')===t?'aria-current="page"':''}>${t}</a>`).join('')}</div>${gallery(projects.filter(p=>!types.includes(id)||id==='All'||p.type===id))}</section>${band}`;
  }else if(route==='project'&&p)main.innerHTML=detail(p);
+ else if(route==='service'&&/^[0-2]$/.test(id)){
+  const [name,scope]=services[id]
+  const [example,prep,outcome]=[
+   [1,'Bring a site sketch and a note on access. Mark the one constraint that could change your plans.','A list of site questions and a proposed order for the first surveys.'],
+   [0,'Choose two rooms and describe how you move between them on a typical morning.','An outline of the rooms, their connections and the first drawings to review.'],
+   [2,'List the materials worth keeping and identify one corner that feels too busy.','A room-by-room brief for storage, lighting and material samples.']
+  ][id]
+  const project=projects[example]
+  main.innerHTML=`<section class="wrap page">${back('Our practice','practice')}<h1>${name}</h1><article class="split pad"><div>${photo(project)}<a class="back" href="#project/${project.id}">${project.name} →</a></div>
+  <div class="scope"><p class="lead">${scope}</p><h3>Before the call</h3><p>${prep}</p><h3>Next step</h3><p>${outcome}</p>${cta('Choose a call time','consult/'+id)}</div></article></section>`
+ }
  else if(route==='practice')main.innerHTML=practice();
  else if(route==='consult'||route==='reschedule'&&c&&!c.cancelled){
    const current=route==='reschedule'?c:null;
@@ -138,7 +152,10 @@ function view(focus=false){
    const f=main.querySelector('form'),day=f.elements.day,slot=f.elements.slot;
    function availability(){
     slot.innerHTML=options(slots,current?.slot??0);
-    Array.from(slot.options).forEach((o,i)=>o.disabled=busy(+day.value,i,current?.id));
+    Array.from(slot.options).forEach((o,i)=>{
+     o.disabled=busy(+day.value,i,current?.id);
+     if(o.disabled)o.textContent+=' (Booked)';
+    });
     const open=Array.from(slot.options).some(o=>!o.disabled);
     if(!open||slot.selectedOptions[0]?.disabled)slot.selectedIndex=Array.from(slot.options).findIndex(o=>!o.disabled);
     f.querySelector('button').disabled=!open;
@@ -153,7 +170,7 @@ function view(focus=false){
     summary.outerHTML=overview(draft);
     f.hidden=true;
     const div=main.querySelector('.split');
-    div.insertAdjacentHTML('beforeend','<div><h2>Review your visit</h2><p class="lead">Only this browser saves the appointment.</p><button class="cta" id="book">Confirm visit</button> <button id="edit" class="tag">Change</button></div>');
+    div.insertAdjacentHTML('beforeend','<div><h2>Review your visit</h2><p class="lead">Only this browser saves the appointment.</p><div class="actions"><button class="cta" id="book">Confirm visit</button><button id="edit" class="tag">Change</button></div></div>');
     main.querySelector('#book').focus();
     main.querySelector('#edit').onclick=()=>{div.lastElementChild.remove();f.hidden=false;day.focus()};
     main.querySelector('#book').onclick=()=>{
@@ -175,4 +192,5 @@ function view(focus=false){
 }
 addEventListener('hashchange',()=>view(true));view();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

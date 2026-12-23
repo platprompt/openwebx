@@ -56,7 +56,7 @@ class WebStudio(unittest.TestCase):
 
 class SiteScope(unittest.TestCase):
     def test_scope(self):
-        for pages, count in [("full", 11), ("1", 1), ("5", 5), ("Home,Flowers,Delivery", 3)]:
+        for pages, count in [("full", 15), ("1", 1), ("5", 5), ("Home,Flowers,Delivery", 3)]:
             result = run(SKILL / "scripts/scope.py", "เว็บขายดอกไม้", "--kind", "shop", "--pages", pages)
             self.assertEqual(result.returncode, 0, result.stderr)
             draft = json.loads(result.stdout)

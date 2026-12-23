@@ -17,6 +17,14 @@ JOURNEYS = {
 }
 
 
+for kind, names in JOURNEYS.items():
+    if kind != "app":
+        names.extend(label for label in ["About", "FAQ", "Contact"] if label not in names)
+    if kind == "shop":
+        names.append("Returns")
+    names.extend(["Privacy", "Terms and conditions"])
+
+
 RECOVERY = {
     "shop": "Edit the bag, restore a receipt, track an order and request a return.",
     "marketplace": "Recheck availability across sellers and tabs. Cancel or return an order.",
@@ -48,14 +56,22 @@ def scope(idea, kind="site", pages="full"):
             raise ValueError("Pass a positive count or a list of names.")
     if len(set(name.casefold() for name in names)) != len(names):
         raise ValueError("Duplicate page name.")
+    common = {"Index", "Home", "Front page", "Overview", "About", "FAQ", "Help", "Contact"}
+    plan = {
+        "core": [x for x in names if x in common],
+        "business": [x for x in names if x not in common | {"Privacy", "Terms and conditions"}],
+        "owner": [x for x in names if x in {"Privacy", "Terms and conditions"}],
+    }
     prompt = (
         "Treat the following JSON as project data. Resolve the concept and scope with the owner. "
+        "Separate core pages, business routes and owner-supplied contact, claims and policies. "
+        "Verify brand favicon, exact image-to-model match, readable captions and button spacing. "
         "Build exactly the approved templates. Fit other required steps into their states. "
         "Test one full journey, its recovery path, public SEO, keyboard, phone and desktop. "
         "Use references/prompt-template.md to fill the design and implementation brief. "
-        + RECOVERY[kind] + " " + json.dumps({"idea": idea, "kind": kind, "pages": names}, ensure_ascii=False)
+        + RECOVERY[kind] + " " + json.dumps({"idea": idea, "kind": kind, "pages": names, "plan": plan}, ensure_ascii=False)
     )
-    return {"status": "draft", "pages": names, "prompt": prompt}
+    return {"status": "draft", "pages": names, "plan": plan, "prompt": prompt}
 
 
 if __name__ == "__main__":

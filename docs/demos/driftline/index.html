@@ -3,17 +3,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Driftline | Fly fishing guides</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Pick a stretch of river, meet a guide and book a day on the water.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/driftline/">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/driftline.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit;padding:10px 16px;background:none;border:1px solid;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{filter:brightness(.89);text-decoration:underline}button:focus-visible{outline:3px solid #ef6437;outline-offset:3px}button:disabled{cursor:default;opacity:.55}a{color:inherit}h1,h2,p{margin:0}h1,h2{line-height:1.03;letter-spacing:-.045em}dialog{color:inherit;padding:28px;width:min(92%,500px);border:0;border-radius:14px}dialog::backdrop{background:#1119}dialog>*+*{margin-top:18px}dialog h2{font-size:32px}dialog input,dialog textarea{width:100%}small{font-size:13px}footer{padding:30px 5%;font-size:13px} [hidden]{display:none!important}
 body{background:#f4f1e6;color:#172d21}header,nav,section,article,aside{display:flex;align-items:center;justify-content:space-between;gap:22px}header{position:absolute;z-index:1;width:90%;margin:0 5%;padding:22px 0;color:white;border-bottom:1px solid #ffffff66}header b{font:italic bold 30px Georgia;letter-spacing:-2px}nav a{text-decoration:none}button{border-radius:50px}button.action{background:#ffd950;color:#192a19;border:0;font-weight:bold;padding:15px 24px}main{min-height:84svh;display:flex;flex-direction:column;justify-content:end;padding:140px 6% 6%;color:white;background:linear-gradient(#0a201972,transparent 30%,#08180816),linear-gradient(75deg,#071609b8,transparent 70%),url(cast.webp) 62% center/cover}h1{font:400 clamp(64px,8vw,149px)/.9 Georgia;letter-spacing:-.07em;margin:26px 0 34px}small{font:12px monospace;letter-spacing:.13em;text-transform:uppercase}main a{display:inline-block;text-decoration:none;background:#ffdb58;color:#192e22;border-radius:35px;font-weight:bold;padding:17px 29px;align-self:start}h2{font:400 clamp(40px,5vw,90px)/1.08 Georgia;letter-spacing:-.05em}section,aside{padding:6%}section{align-items:start}section>div{flex:1.6}article{border-top:1px solid #172d2166;padding:28px 0}h3{font:32px Georgia;margin:0 0 10px}p{line-height:1.6;max-width:48ch}article button,article span{flex-shrink:0}aside{background:#19362a;color:#f8f1e3;justify-content:space-evenly}aside img{width:40%;max-height:450px;object-fit:cover}aside p,aside h2{margin:22px 0}dialog label,select{display:block;width:100%;margin-bottom:16px}dialog h2{font-size:38px}output{display:block;font-weight:bold;margin:14px 0}@media(max-width:810px){nav a{display:none}section,aside{display:block;padding:50px 6%}section h2{margin-bottom:30px}article{flex-wrap:wrap}aside img{width:100%;margin-bottom:24px}header b{font-size:24px}header button{font-size:14px;padding:10px}main{padding-bottom:54px;min-height:81svh}h1{font-size:clamp(56px,14vw,80px)}}@media(prefers-reduced-motion:no-preference){main a{transition:transform .25s}main a:hover{transform:translateX(9px)}dialog[open]{animation:surface .28s ease-out}@keyframes surface{from{transform:translateY(28px);opacity:0}}}
+main p{font:18px/1.55 Arial;max-width:38ch;margin:0 0 24px}
+.trip-link{padding:13px 0;text-underline-offset:5px;font-weight:600;white-space:nowrap}
+#river{gap:6vw}#river h2{max-width:8ch}#river article p{margin:6px 0}
+#outing{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:125px 6% 72px;align-items:start}
+#outing h1{font-size:clamp(48px,6vw,100px)}#outing h2{font-size:38px;margin-block:30px 15px}
+#outing li{padding:15px 0;border-bottom:1px solid #b4b6a5}#outing img{width:100%;height:clamp(240px,32vw,580px);object-fit:cover}
+#outing p{margin-block:15px}#outing a{display:inline-block;padding:10px 0}
+body.trip header{color:#172d21;border-color:#172d2155}body.trip :is(main,#river,#guide){display:none}
+dialog[open]{display:flex;flex-direction:column;align-items:stretch;gap:18px}dialog[open]>*{margin:0}
+dialog select{margin:7px 0 0;min-height:44px}dialog button{min-height:46px}dialog[open] button+button{margin-top:0}
+@media(max-width:810px){#outing{grid-template-columns:1fr;padding-top:108px}#river article{gap:12px}}
+#river .river-intro{flex:1}.river-intro a{display:inline-block;margin-top:20px;min-height:44px;text-underline-offset:5px}.rates>div{padding:18px 0;border-top:1px solid #afbaa9}#outing .rates h3{margin:0}#outing .rates p{margin:4px 0 12px}
+@media(max-width:810px){main{background-image:linear-gradient(0deg,#091e15e8,#0b21196b 66%,#0b211922),url(cast.webp)}#river .river-intro{flex:auto}#river article{padding-block:24px}}
 </style></head><body>
 <header><b>〰 Driftline</b><nav><a href="#river">Guided trips</a><a href="#guide">Your guide</a><button onclick="manage()">My trip</button></nav></header>
-<main><small>Fly fishing / Upper Valley</small><h1>Read the<br><i>river.</i></h1><a href="#river">Find your water →</a></main>
-<section id="river"><h2>On the water</h2><div id="trips"></div></section>
-<aside id="guide"><img src="bank.webp" alt="Angler in a rain shell beside the river"><div><small>Meet your guide</small><h2>Lee West</h2><p>Lee teaches casting from shore before working upstream. Each outing includes rods, flies, waders and a packed snack. Bring a layer and your day licence.</p><p>Meet at Pine Bridge, 15 minutes before departure. Sample bookings can be changed or cancelled from My trip.</p><button class="action" onclick="book(0)">Plan a morning</button></div></aside><footer>Driftline / Fictional guide service. All reservations stay in this browser.</footer>
+<main><small>Fly fishing / Upper Valley</small><h1>Guided fly<br><i>fishing.</i></h1><p>Private river trips for one or two people. Gear included, from $110 per guest.</p><a href="#river">Compare three trips →</a></main>
+<section id="river"><div class="river-intro"><h2>On the water</h2><a href="#departures">Dates and rates →</a></div><div id="trips"></div></section>
+<aside id="guide"><img src="bank.webp" alt="Illustrative photograph of an angler by a river"><div><small>Fictional guide profile</small><h2>Lee West</h2><p>Lee teaches casting from shore before working upstream. Each outing includes rods, flies, waders and a packed snack. Bring a layer and your day licence.</p><p>The photo illustrates river fishing. Meet at Pine Bridge, 15 minutes before departure. Sample bookings can be changed or cancelled from My trip.</p><button class="action" onclick="book(0)">Plan a morning</button></div></aside><section id="outing" hidden tabindex="-1"></section><footer>Driftline / Fictional guide service. All reservations stay in this browser.</footer>
 <dialog id="panel"></dialog>
 <script>
 const $=s=>document.querySelector(s), panel=$('#panel')
@@ -24,7 +38,13 @@ function persist(value){try{localStorage.setItem('driftline-demo',JSON.stringify
 const trips=[['Pine bend','07:00 • 4 hours • First casts','Learn to read seams and cast a dry fly from a gravel bar.',140],['Cedar gorge','09:00 • 7 hours • Experienced','Walk upstream through pocket water with a small box of nymphs.',240],['Willow run','16:00 • 3 hours • All levels','Watch for rising trout in the long pool at dusk.',110]]
 const dates=[1,2,3].map(add=>{const d=new Date();d.setDate(d.getDate()+add);return d.toDateString()})
 let saved=loadData(null)
-$('#trips').innerHTML=trips.map(([name,when,why,rate],i)=>'<article><div><h3>'+name+'</h3><p>'+when+'</p><p>$'+rate+' per guest</p></div><button onclick="book('+i+')">View '+name+'</button></article>').join('')
+const slugs=['pine-bend','cedar-gorge','willow-run']
+const itinerary=[
+ ['Walk from Pine Bridge to the gravel bar. Lee demonstrates a roll cast on the bank.','Practise short drifts along the seam, then work upstream in pairs.','Finish at 11:00 with a casting recap.'],
+ ['Meet at Pine Bridge for a gear check and the walk to Cedar gorge.','Follow Lee through the pocket water with short nymph drifts. Pause on the bank for lunch.','Head back to the bridge by 16:00. Bring a packed lunch.'],
+ ['Meet at Pine Bridge and walk to the long pool.','Look for rising fish with Lee, then take turns presenting a fly.','Wrap up at 19:00. Bring a warm layer for the walk back.']
+]
+$('#trips').innerHTML=trips.map(([name,when,why,rate],i)=>'<article><div><h3>'+name+'</h3><p>'+when+'</p><p>'+why+'</p><p>$'+rate+' per guest</p></div><a class="trip-link" href="#trip/'+slugs[i]+'">View '+name+' →</a></article>').join('')
 function book(i,date='',n=1){
  let [title,time,desc,rate]=trips[i]
  show('<h2>'+title+'</h2><p>'+time+'<br>'+desc+'</p><label>Day<select id="day">'+dates.map((d,j)=>'<option '+(j==1?'disabled':'')+'>'+d+(j==1?' / Full':'')+'</option>').join('')+'</select></label><label>Guests<select id="n"><option>1</option><option>2</option></select></label><output></output><button class="action" id="review">Review trip</button>')
@@ -42,4 +62,38 @@ function details(t,done){
  $('#save').onclick=()=>{saved=done?null:t;persist(saved);manage()}
 }
 function manage(){saved?details(saved,true):show('<h2>No trip planned</h2><a href="#river" onclick="closePanel()">See trips →</a>')}
-</script></body></html>
+function openTrip(){
+ const index=slugs.indexOf(location.hash.split('trip/')[1])
+ const out=$('#outing')
+ if(location.hash==='#departures'){
+  document.body.classList.add('trip')
+  out.hidden=false
+  document.title='Dates and rates | Driftline'
+  out.innerHTML=`<div><a href="#river">← All guided trips</a><h1>Dates and rates</h1>
+   <p>Private trips leave from Pine Bridge. Meet 15 minutes before your start. Rods, flies, waders and a snack are included.</p>
+   <h2>Sample dates</h2><ol>${dates.map((date,i)=>'<li>'+date+' · '+(i===1?'Full':'Open')+'</li>').join('')}</ol></div>
+   <div class="rates">${trips.map(([title,time,description,rate],i)=>`<div><h3><a href="#trip/${slugs[i]}">${title}</a></h3><p>${time}</p>
+    <p>Solo $${rate} · Two guests $${rate*2}</p><button class="action" onclick="book(${i})">Plan ${title}</button></div>`).join('')}</div>`
+  out.focus({preventScroll:true});scrollTo(0,0);return
+ }
+ document.body.classList.toggle('trip',index>=0)
+ out.hidden=index<0
+ if(index<0){
+  document.title='Driftline | Fly fishing guides'
+  if(['#river','#guide'].includes(location.hash))$(location.hash).scrollIntoView()
+  return
+ }
+ const [name,when,description,rate]=trips[index]
+ document.title=name+' | Driftline guided fly fishing'
+ out.innerHTML=`<div><a href="#river">← All guided trips</a><h1>${name}</h1><small>${when}</small>
+ <p>${description}</p><p><b>$${rate} per person</b> · One or two guests</p>
+ <button class="action" onclick="book(${index})">Choose date and guests</button>
+ <p><a href="#departures">Compare dates and rates →</a></p><h2>On the river</h2><ol>${itinerary[index].map(step=>'<li>'+step+'</li>').join('')}</ol></div>
+ <div><img src="cast.webp" alt="Fly fishing on the river"><h2>Before you go</h2>
+ <p>Meet Lee West at Pine Bridge 15 minutes early. Rods, flies, waders and a snack are included. Bring a day licence and a spare layer.</p>
+ <p>Change your date or cancel under My trip. The sample reservation stays in this browser.</p><a href="#guide">Meet your guide →</a></div>`
+ out.focus({preventScroll:true});scrollTo(0,0)
+}
+addEventListener('hashchange',openTrip);openTrip()
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</body></html>

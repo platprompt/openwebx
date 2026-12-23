@@ -2,12 +2,19 @@
 Create Stride, an original English run club.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Running routes, route maps, saved runs, pace and date options, bookings and club guide. Include #pace. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Keep distance, pace and date alongside the route diagram. Repeat the selected pace at registration. Use text cues as well as map colors.
 
 Start with Arial at weight 1000 for the main heading. Aim for 132px at 1440px and 60px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Set the heading in #F8F8EE against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Link to the #pace view. Build a course selector with pace groups. Calculate moving time for each distance from the listed minutes and seconds per kilometer. Pass the selected route and available pace into the booking form.
+
 Running routes, route maps, saved runs, pace and date options, bookings and club guide.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #list, #saved, #visit, #wallet, #book. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
@@ -27,9 +34,12 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: No GPS navigation, live route updates or attendance management.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep About, FAQ, Contact, Privacy and Terms available as guide.html hash views. Download the contact draft on the device. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
+- Open #pace through its visible link, reload it and follow the relevant action to #book/0/1. Verify state transfer and browser history.
 - Journey to reproduce: Save a route, change pace, confirm, reload, check conflicts, move a booking and cancel.
 - Change pace and try a conflicting booking. Preserve the initial run, then reschedule it and verify the updated date after reload.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

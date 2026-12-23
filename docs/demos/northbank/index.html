@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#033981">
 <title>Northbank - Hospital directory demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Find a department or physician, plan a hospital visit and manage a fictional appointment.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/northbank/">
 <meta property="og:title" content="Northbank - Hospital directory demo | OpenWebX">
@@ -71,6 +72,17 @@ footer{background:var(--navy);color:white;font-size:14px}footer .wrap{padding:28
 }
 @media(max-width:390px){header .btn{font-size:13px;padding-inline:9px}.brand{font-size:19px}.brand svg{width:32px}nav{font-size:12px;gap:6px}.actions{gap:14px}.hero .btn{font-size:14px}.hero .link{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.btn,.unit h3,.rail a,.slots a{transition:background .18s,color .18s}}
+
+.pathway{display:inline-flex;align-items:center;min-height:44px;margin-block:8px 14px;font-size:1rem;font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pathway:hover{text-decoration-thickness:2px}
+main :is(.actions,.controls){row-gap:12px}
+main :is(button,a.btn,a.button){min-height:44px}
+main a:focus-visible,main button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:720px){header nav a{display:inline-flex;align-items:center;min-height:42px}main h1{overflow-wrap:anywhere}main :is(.actions,.controls){flex-wrap:wrap}}
+.desk{background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;gap:14px}
+.desk strong{color:var(--blue);font-size:1.15rem}
+.desk .link{justify-self:start}
+.row{row-gap:14px}
 </style>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -150,6 +162,11 @@ const shortcuts=[
  ['visit','Plan your visit','<path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>']
 ]
 function page(view,i){
+ if(view==='desks')return `<section class="wrap inner stack"><p class="tags">Blue entrance / Outpatients</p><h1>Find your desk.</h1>
+  <p class="lead">Start on level 1. The blue lifts connect both outpatient floors.</p>
+  <div class="split">${[1,2].map(level=>`<div class="stack"><h2>Level ${level}</h2>
+  ${departments.filter(d=>d.desk.startsWith('Level '+level)).map(d=>`<article class="desk"><strong>${d.desk.split(' · ')[1]}</strong><h3>${d.title}</h3><p>${d.location}</p>${link('department/'+d.id,'Clinic and doctors →')}</article>`).join('')}</div>`).join('')}</div>
+  ${link('visit','Directions and hours →')}</section>`
  if(view==='doctors')return directory(false)
  if(view==='doctor'){
    if(!i)return directory(false)
@@ -162,7 +179,7 @@ function page(view,i){
   <div class="stack"><h3>Doctors in this department</h3>${items.filter(i=>i.department===dept).map(doctorCard).join('')}</div></div></section>`
  }
  if(view==='departments'||view==='department')return `<section class="wrap inner stack"><p class="tags">Outpatient building</p><h1>Departments.</h1><p class="lead">Find your reception desk, doctors and available clinic days.</p>${cards()}${link('doctors','See all doctors →')}</section>`
- if(view==='facilities')return `<section class="wrap inner stack"><p class="tags">Around Northbank</p><h1>Hospital facilities.</h1><div class="split">${building}<div class="stack">
+ if(view==='facilities')return `<section class="wrap inner stack"><p class="tags">Around Northbank</p><h1>Hospital facilities.</h1><a class="pathway" href="#desks">Desk directory →</a><div class="split">${building}<div class="stack">
  <h3>Main lobby · Level 1</h3><p>Pick up a printed floor guide at the information desk. The café overlooks the courtyard and opens from 8 am to 3 pm on clinic days.</p>
  <h3>Family room · Level 1</h3><p>A quiet space with seating and changing facilities sits beside the play area at Desk B.</p>
  <h3>River lounge · Level 2</h3><p>Turn left from the blue lifts for a seating area with charging points and space for mobility aids. Accessible restrooms are opposite Desk D.</p>
@@ -175,7 +192,7 @@ function page(view,i){
  <div class="rail"><div class="wrap">${shortcuts.map(([id,label,icon])=>`<a href="#${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${label}<span aria-hidden="true">→</span></a>`).join('')}</div></div>
  <section class="wrap stack"><p class="tags">Outpatient guide</p><div class="row"><h2>Our departments</h2>${link('departments','View directory →')}</div>${cards()}</section>
  <section class="soft"><div class="wrap split">${team}<div class="stack"><p class="tags">Meet the team</p><h2>Choose your doctor.</h2><p class="lead">Start with a name, a department or a language. Each profile includes the doctor’s clinic days, appointment times and location.</p>${action('doctors','Search the directory')}</div></div></section>
- <section class="wrap split start"><div class="stack"><p class="tags">Visitor information</p><h2>Before you arrive</h2><p>18 Northbank Quay · Blue entrance<br>Mon - Fri · 8 am - 5 pm<br>Sat · 8 am - 3 pm</p><div class="actions">${action('visit','Directions and hours')}${link('facilities','Find facilities')}</div></div>${questions}</section>`
+ <section class="wrap split start"><div class="stack"><p class="tags">Visitor information</p><h2>Before you arrive</h2><a class="pathway" href="#desks">Find your check-in desk →</a><p>18 Northbank Quay · Blue entrance<br>Mon - Fri · 8 am - 5 pm<br>Sat · 8 am - 3 pm</p><div class="actions">${action('visit','Directions and hours')}${link('facilities','Find facilities')}</div></div>${questions}</section>`
 }
 const main=document.querySelector('main')
 const today=new Date()
@@ -236,5 +253,6 @@ document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus()}
 window.addEventListener('hashchange',()=>route())
 route(false)
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

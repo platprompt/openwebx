@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claro - Personal loan simulator demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Compare example payments, explore a repayment schedule and save a fictional borrowing scenario.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/claro/">
 <meta property="og:title" content="Claro - Personal loan simulator demo | OpenWebX">
@@ -22,6 +23,15 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.amount{font-weight:500;line-height:1.03;letter-spa
   .bar i{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:scaleX(.55);transform-origin:left}}
 }
+
+.schedule-meta{margin:24px 0;background:#edf2ff;padding:12px 20px;border-radius:16px}
+.schedule-meta .bill,.bill b,.amount,td{font-variant-numeric:tabular-nums}
+.bill{gap:12px}
+.bill b{text-align:right}
+#copy-plan{margin:20px 0}
+.paper .row{gap:14px;flex-wrap:wrap}
+@media(max-width:520px){.schedule-meta{padding:10px 14px}.schedule-meta .bill{font-size:15px}.paper table :is(th,td){font-size:12px;padding:10px 4px}.paper .row{justify-content:start}}
+
 </style>
 <header><a class="logo" href="#home"><i></i>Claro</a><nav><a href="#loans">Loans</a><a href="#calculator">Calculator</a><a href="#guide">How it works</a><a href="#help">FAQ</a></nav><a class="btn outline" href="#plan">My plan</a></header>
 <main class="frame"><h1>Claro</h1><p>Compare example payments, explore a repayment schedule and save a fictional borrowing scenario.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/claro.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main><footer><small>Fictional lending simulator. No real applications, offers, credit checks or financial advice. All figures are illustrative.</small><a href="#help">Help &amp; privacy</a><a href="https://platprompt.github.io/work/claro/">Project notes →</a></footer>
@@ -45,7 +55,7 @@ function render(){
  else if(v==='purpose'&&/^[012]$/.test(id)){title=uses[id];body='<p>Start with this sample budget or set your own amount. Each example uses the same fictional fixed rate.</p>'+row('Sample budget',cash([12000,4500,8000][id]))+row('Sample term','36 months')+'<p><button id="choose">Use this example →</button></p><a href="#loans">See other purposes</a>'}
  else if(v==='guide'){title='How it works';body='<h3>01 / Pick a budget</h3><p>Start with a project example and adjust the amount. No name or income is needed.</p><h3>02 / Compare terms</h3><p>View the monthly estimate alongside the total cost, then inspect the month-by-month schedule.</p><h3>03 / Save a simulation</h3><p>Review the figures and save your sample in this browser tab.</p>'+link('calculator','Calculate payments')+faq}
  else if(v==='help'){title='Help & privacy';body=faq+'<p>'+link('plan','Manage my plan')+'</p>'}
- else if(v==='schedule'){title='Payment schedule';let balance=plan.amount;body='<a href="#calculator">← Edit terms</a><p>Fixed rate of 7.2% per year. Each month’s amounts are rounded for display.</p><div class="table"><table><tr><th>Month</th><th>Principal</th><th>Interest</th><th>Balance</th></tr>'+Array.from({length:plan.term},(_,i)=>{const interest=balance*.006,principal=payment(plan)-interest;balance-=principal;return '<tr><td>'+(i+1)+'</td><td>'+cash(principal)+'</td><td>'+cash(interest)+'</td><td>'+cash(Math.max(0,balance))+'</td></tr>'}).join('')+'</table></div><p>'+link('review','Review plan')+'</p>'}
+ else if(v==='schedule'){title='Payment schedule';let balance=plan.amount;body='<a href="#calculator">← Edit terms</a><div class="schedule-meta">'+row('Starting balance',cash(plan.amount))+row('Installments',plan.term+' months')+row('Estimated monthly payment',cash(payment(plan)))+'</div><p>Fixed rate of 7.2% per year. Each month’s amounts are rounded for display.</p><div class="table"><table><tr><th>Month</th><th>Principal</th><th>Interest</th><th>Balance</th></tr>'+Array.from({length:plan.term},(_,i)=>{const interest=balance*.006,principal=payment(plan)-interest;balance-=principal;return '<tr><td>'+(i+1)+'</td><td>'+cash(principal)+'</td><td>'+cash(interest)+'</td><td>'+cash(Math.max(0,balance))+'</td></tr>'}).join('')+'</table></div><p>'+link('review','Review plan')+'</p>'}
  else if(v==='review'){title='Review your plan';body='<a href="#calculator">← Edit amount and term</a><form class="calc"><label>What is it for?<select id="use">'+uses.map((u,i)=>'<option value="'+i+'" '+(plan.use===i?'selected':'')+'>'+u+'</option>').join('')+'</select></label><div id="summary">'+summary(plan)+'</div><p><a class="blue" href="#schedule">See payment schedule →</a></p><label><input type="checkbox" required> I understand this simulation does not apply for a loan.</label><button>Save sample plan</button></form>'}
  else if(v==='reset'){title='Reset this sample?';body='<p>This removes the saved scenario and restores the starting figures.</p><p class="row">'+link('plan','Keep scenario')+'<button id="clear-plan">Confirm reset</button></p>'}
  else if(v==='plan'){title=receipt?'Your saved plan':'No saved plan yet';body=(receipt?'<small>SIMULATION ONLY · FIXED RATE 7.2%</small>'+summary(receipt):'<p>Save a scenario from the review page to see its figures here.</p>')+'<p class="row">'+link('calculator','Explore terms')+'<button class="outline" id="reset">Reset demo</button></p>'}
@@ -65,9 +75,17 @@ function render(){
  if(v==='review'){term.onchange=()=>{plan.use=+term.value;save();main.querySelector('#summary').innerHTML=summary(plan)};main.querySelector('form').onsubmit=e=>{e.preventDefault();receipt={...plan};save();location.hash='plan'}}
  const choose=main.querySelector('#choose')
  if(choose)choose.onclick=()=>{plan={use:+id,amount:[12000,4500,8000][id],term:36};save();location.hash='calculator'}
+ if(v==='plan'&&receipt){
+  const restore=document.createElement('button')
+  restore.textContent='Edit a copy'
+  restore.id='copy-plan'
+  restore.onclick=()=>{plan={...receipt};save();location.hash='calculator'}
+  main.querySelector('#reset').parentElement.before(restore)
+ }
  if(v==='plan')main.querySelector('#reset').onclick=()=>{location.hash='reset'}
  if(v==='reset')main.querySelector('#clear-plan').onclick=()=>{plan={amount:12000,term:36,use:0};receipt=null;save();location.replace('#plan')}
  window.scrollTo(0,0)
 }
 onhashchange=render;render()
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

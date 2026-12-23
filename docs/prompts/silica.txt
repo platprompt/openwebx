@@ -1,17 +1,25 @@
 01 / Product
-Create Silica, an independent PC comparison lab with an original modular type system, charcoal equipment photography, vivid violet and cyan chart series, and an editorial lead comparing desktop GeForce RTX 4070 12 GB with RTX 4080 16 GB.
+Create Silica, an independent PC comparison lab with an original modular type system, transparent hardware illustrations, ink and orange chart series, and an editorial lead comparing desktop GeForce RTX 4070 12 GB with RTX 4080 16 GB.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Hardware directory, search, part details, GPU, CPU, RAM and SSD pairs, replacements, differences filter, share, saved pairs, invalid pair recovery and sources, plus pair-specific field guide. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
 
 02 / Visual composition
 Give both candidates equal width. Align each number with its unit and keep the comparison baseline visible on narrow screens. Distinguish measured figures from illustrative data in the row itself.
 
-Start with Arial at weight 700 for the main heading. Aim for 90px at 1440px and 45px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+Use an off-white comparison desk, black type and burnt orange accents. Place transparent product illustrations for both candidates at equal scale without coloured top borders. Use distinct art for every SKU, sync the image on swap or replacement and disclose that cooler designs are illustrative. Never put another model photograph beside an exact model claim.
 
 03 / Screen map
+Open pair-specific field guide at #fields/0-0-1-0. Use the existing hash navigation, support direct entry and keep browser Back usable.
 Hardware directory, search, part details, GPU, CPU, RAM and SSD pairs, replacements, differences filter, share, saved pairs, invalid pair recovery and sources.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #browse, #compare, #saved, #sources. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Link each comparison to a field guide keyed by category, left part, right part and filter. Explain how to read the fields with the actual pair values in order and matching units. Use an explicit missing value label. Return to the same pair and filter.
+
 Source GPU reference fields from NVIDIA's official GeForce comparison table, cite the URLs inside the site, distinguish SUPER variants, and clearly mark all invented CPU, memory and SSD fixtures. No estimated performance, affiliate fees, pricing or winner grades. Show matching units, raw differences, common-scale paired bars, ties, unreported values and a guide to the measurements. Include searchable categories, filters, single-part detail, same-category replacement, swap, saved pairs, differences-only mode and a shareable URL that reproduces the pair and filter. Handle no results, malformed URLs and clipboard denial. Respect reduced motion. Verify both numerical directions, missing values, link persistence, storage recovery and keyboard navigation.
 
 05 / Interaction and recovery
@@ -21,9 +29,11 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: Static NVIDIA desktop specifications and fictional CPU, RAM and SSD examples. No live prices, benchmark database or account sync.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return index.html with runnable CSS and JavaScript, a local favicon.svg and guide.html with links to #about, #faq, #contact, #privacy and #terms. The contact form prepares a local draft download. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
-- Journey to reproduce: 390 and 1440 px: compare RTX 4070 and RTX 4080, swap and check reversed delta, replace A and B, hide ties, save, reload, remove and reopen the shared URL. Exercise missing data, empty search and invalid pair recovery.
+- Journey to reproduce: Open the GPU field guide, return to comparison, swap RTX 4070 and RTX 4080 and save. Reload Saved and inspect the pair. Test replacement, missing data and invalid URLs.
 - Swap A and B and recompute the percentage with the new denominator. A zero or absent baseline must never render Infinity or a fabricated 0%. Reopen the share link with differences enabled.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

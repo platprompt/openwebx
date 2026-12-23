@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Neat - Home cleaning</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Choose rooms and extras, see a cleaning estimate and manage a visit.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/neat/">
 <meta property="og:title" content="Neat - Home cleaning">
@@ -28,6 +29,17 @@ body{font-family:Arial,sans-serif}header,.hero{background:#daeaff}.brand{font-si
   .list li{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:translateX(-6px)}}
 }
+
+.pathway{display:inline-flex;align-items:center;min-height:44px;margin-block:8px 14px;font-size:1rem;font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pathway:hover{text-decoration-thickness:2px}
+main :is(.actions,.controls){row-gap:12px}
+main :is(button,a.btn,a.button){min-height:44px}
+main a:focus-visible,main button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:720px){header nav a{display:inline-flex;align-items:center;min-height:42px}main h1{overflow-wrap:anywhere}main :is(.actions,.controls){flex-wrap:wrap}}
+.room{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:10px 17px;min-height:44px;font-weight:700}
+.room[aria-current],.room:hover{background:var(--action);color:white}
+.grid .box{display:flex;flex-direction:column;gap:14px}
+.grid .box .btn{margin-top:auto;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -60,16 +72,23 @@ const cards=()=>`<div class="grid">${services.map((s,i)=>`<a class="service" hre
 const checklist=i=>`<ul class="list">${services[i][4].map(t=>`<li>${t}</li>`).join('')}</ul>`;
 function view(route,id){
  if(route==='home')return `<section class="hero"><div class="wrap"><div><p class="tag">At-home cleaning / Weekdays</p><h1>Less mess.<br><i>More life.</i></h1><p class="lead">Pick the clean your space needs, see the price and leave the dusting to us.</p><div class="actions">${link('estimate','Get my estimate →')}${link('services','Browse services','text')}</div></div><figure><img src="lounge.webp" alt="Sunlit sitting room after a tidy-up"><b aria-hidden="true">✳</b></figure></div></section>
- <section class="section wrap"><p class="tag">01 / Pick your clean</p><h2>What kind of day is it?</h2>${cards()}</section>
+ <section class="section wrap"><p class="tag">01 / Pick your clean</p><h2>What kind of day is it?</h2><a class="pathway" href="#compare">Compare cost and time →</a>${cards()}</section>
  <section class="blue section"><div class="wrap split"><div><p class="tag">02 / Room by room</p><h2>A clean you can check.</h2><p class="lead">Every visit starts with a clear list. See exactly which surfaces are included before you book.</p>${link('checklist','View all checklists →')}</div><div><img src="space.webp" alt="Cleaning the window frame" loading="lazy" style="width:100%;height:210px;object-fit:cover;margin-bottom:18px"><h3>Inside the tidy-up</h3>${checklist(0)}</div></div></section>
  <section class="wrap section"><h2>Before we arrive.</h2><div class="narrow"><details open><summary>Do I need supplies?</summary><p>The fictional team brings tools and cleaning products. Clear the surfaces you want included.</p></details><details><summary>What affects the estimate?</summary><p>Each bedroom adds $15. The fridge adds $20 and the oven adds $25. The basic kitchen and one bathroom are included.</p></details><details><summary>Can I move my time?</summary><p>Open My visit to change your service, extras or arrival time.</p></details></div></section>`;
- if(route==='services')return page('Cleaning services',cards());
+ if(route==='services')return page('Cleaning services',link('compare','Compare cost and time →','pathway')+cards());
+ if(route==='compare'){
+  const rooms=/^[0-4]$/.test(id)?+id:0;
+  return page('Compare cleans',`<p class="lead">Pick the number of bedrooms. Compare sample visits before adding appliance cleaning.</p>
+   <div class="actions">${['Studio','1 bed','2 beds','3 beds','4 beds'].map((name,i)=>`<a href="#compare/${i}" class="room" ${rooms===i?'aria-current="page"':''}>${name}</a>`).join('')}</div>
+   <div class="grid">${services.map(([name,,,copy],choice)=>`<article class="box"><h3>${name}</h3><p>${copy}</p><p>${describe({choice,rooms,extra:0})}</p>${link('estimate/'+choice+'/'+rooms,'Customize →')}</article>`).join('')}</div>`);
+ }
  if(route==='service'&&/^[0-2]$/.test(id)){
   const s=services[id];return page(s[0],`<div class="split"><div><p class="lead">${s[3]}</p>${checklist(id)}</div><aside class="box"><h3>From $${s[1]} · ${s[2]} min</h3><p>Studio, one bathroom and kitchen included. Add rooms and extras to see your total.</p>${link('estimate/'+id,'Customize this clean →')}</aside></div>`);
  }
  if(route==='checklist')return page('Cleaning checklists',`<div class="grid">${services.map((s,i)=>`<div class="box"><h3>${s[0]}</h3>${checklist(i)}${link('estimate/'+i,'Estimate →')}</div>`).join('')}</div>`);
  if(route==='estimate'){
-  const b=state.draft||state.booking||{},choice=/^[0-2]$/.test(id)?+id:b.choice||0;
+  const preset=location.hash.split('/')[2];
+  const b=/^[0-4]$/.test(preset)?{rooms:+preset,extra:0}:state.draft||state.booking||{},choice=/^[0-2]$/.test(id)?+id:b.choice||0;
   return page('Your estimate',`<div class="split"><form id="estimate" class="box">${select('choice','Service',options,choice)}${fields(b)}<button class="btn">Choose a time →</button></form><aside><p class="tag">Sample cost / USD</p><div id="quote" aria-live="polite">${describe({...b,choice})}</div><p class="lead">All rates include supplies. A bedroom adds $15, the fridge adds $20 and the oven adds $25.</p></aside></div>`);
  }
  return appointment(route,id);
@@ -126,5 +145,6 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

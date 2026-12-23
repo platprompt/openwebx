@@ -3,12 +3,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rill | Mineral water studio</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Make a splash, compare still and sparkling water and build a delivery crate.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/rill/">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/rill.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit;padding:10px 16px;background:none;border:1px solid;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{filter:brightness(.89);text-decoration:underline}button:focus-visible{outline:3px solid #ef6437;outline-offset:3px}button:disabled{cursor:default;opacity:.55}a{color:inherit}h1,h2,p{margin:0}h1,h2{line-height:1.03;letter-spacing:-.045em}dialog{color:inherit;padding:28px;width:min(92%,500px);border:0;border-radius:14px}dialog::backdrop{background:#1119}dialog>*+*{margin-top:18px}dialog h2{font-size:32px}dialog input,dialog textarea{width:100%}small{font-size:13px}footer{padding:30px 5%;font-size:13px} [hidden]{display:none!important}
 body{background:#f1faff;color:#063979;font-family:Georgia,serif}header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{padding:15px 5%;position:relative;z-index:2}header b{font-size:40px;letter-spacing:-4px}button,small,select,footer{font-family:Arial,sans-serif}button{border-radius:36px;font-size:15px}button.primary,button[aria-pressed=true]{background:#073a82;color:white}button:hover{background:#fff;color:#073a82}#hero{position:relative;background:radial-gradient(ellipse at 62% 30%,#fcffff 2%,#dbf6ff 43%,#9bd8fc 76%,#58aceb);isolation:isolate}#visual{position:relative;width:94%;margin:auto;min-height:clamp(565px,49vw,745px);display:flex;align-items:center;padding-bottom:60px}.copy{width:42%;padding-left:2%;z-index:2;pointer-events:none}.copy button{pointer-events:auto}small{font-size:12px;letter-spacing:.13em}.copy p{font-size:20px;max-width:310px;margin:22px 0}h1{font-weight:400;font-size:clamp(80px,9vw,160px);letter-spacing:-.08em;line-height:.83;margin:22px 0}#water,#bottle{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}#bottle{left:47%;top:0;width:39%;height:95%}#visual nav{justify-content:flex-start}.row{padding:22px 5%;background:#09376e;color:#fff}.row button:hover{color:#09376e}#shop{width:min(1180px,90%);margin:68px auto;display:grid;grid-template-columns:1fr 1fr;gap:32px}h2{font-size:clamp(36px,4vw,64px);font-weight:400}#shop p,details{padding:20px 0;border-bottom:1px solid #aacbe3}summary{cursor:pointer}#shop button,dialog button{margin:14px 8px 0 0}dialog{background:#ecfaff}select{border-radius:16px}footer{border-top:1px solid #b5d4ef}@media(max-width:700px){#visual{display:block;min-height:690px;padding-top:14px}.copy{width:100%;text-align:center;padding:0}.copy p{font-size:16px;margin:10px auto 18px}.copy nav{justify-content:center!important}h1{font-size:68px;line-height:.94;margin:10px auto}h1 br{display:none}#bottle{inset:38% 20% auto;width:60%;height:60%}#shop{grid-template-columns:1fr}header button{padding:9px;font-size:13px}.row{justify-content:center}}
+
+ .record-index{padding:48px 6%;border-block:1px solid currentColor;line-height:1.5;text-align:left;max-width:100%}
+ .record-index h2{font-size:clamp(26px,3vw,46px);margin:0 0 24px;overflow-wrap:anywhere}
+ .record-index a{display:inline-block;margin:0 24px 12px 0;padding-block:10px;text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere;color:inherit}
+ .record-index p{margin:14px 0;max-width:60ch}.record-index button{margin:12px 0}
+ dialog button+button{margin-inline-start:10px}dialog button{margin-block:8px}
+ body.reading main,body.reading #counter,body.reading>aside{display:none}
+body.reading{display:flex;flex-direction:column}body.reading .record-index{order:-1;min-height:66vh;padding:clamp(30px,6vw,90px) 7%}
+.record-index h1{font:normal clamp(46px,7.2vw,106px)/1 Georgia;letter-spacing:-.055em;margin:20px 0}
+.record-index a,.record-index button{min-height:44px}.record-index p{font-size:19px;line-height:1.55}
+.record-index .record-action{display:block;width:fit-content;font-weight:700;margin-top:18px}
+dialog[open]{display:flex;flex-direction:column;gap:15px;align-items:stretch}dialog[open]>*{margin:0}dialog[open] button{min-height:46px}dialog[open] select{margin:8px 0;display:block;width:100%}
+.record-index{background:#e0f5ff}.record-index button{background:#063979;color:white}.copy p{text-shadow:0 1px 5px #0a2342}#shop a{color:inherit;text-underline-offset:4px;display:inline-block;padding:9px 0}
 </style><style>
 .pour{position:relative;display:flex;align-items:center;min-height:clamp(570px,51vw,840px);background:linear-gradient(90deg,#122534c7,transparent 72%),url(reference.webp) center 52%/cover;color:white}.pour .copy{padding:55px 0 90px 6%;width:52%}.pour button{color:white;background:#111a2666}.pour button[aria-pressed=true],.pour button:hover{background:white;color:#0c3458}.pour nav{justify-content:start}.motion{position:absolute;right:5%;bottom:6%}
 @media(max-width:680px){.pour{min-height:590px;background-position:42% center;box-shadow:inset 0 0 0 100vw #061b3147}.pour .copy{width:96%;padding:45px 5% 90px}.pour h1{font-size:24vw}.pour .copy p{font-size:18px}.pour .motion{right:auto;left:5%}}
@@ -29,8 +43,8 @@ body{background:#f1faff;color:#063979;font-family:Georgia,serif}header,nav,.row{
 <g id="print" fill="#063979" text-anchor="middle"><text x="160" y="354" font-family="Georgia" font-size="90" letter-spacing="-8">rill.</text><text id="kind" x="160" y="394" font-family="Arial" font-size="13" letter-spacing="4">STILL</text></g>
 <path d="M77 510V269Q77 235 110 211" fill="none" stroke="#fff" opacity=".45" stroke-width="7"/></g></svg>
 <canvas id="water" aria-hidden="true"></canvas></div>
-<div class="row"><button onclick="splash()">Make a splash</button><span id="caption">Still / Blue collection</span><button onclick="$('#shop').scrollIntoView()">Build a crate ↓</button></div></section>
-<section id="shop"><div><small>THE CRATE</small><h2>Pick your pour.</h2><p>Six bottles per crate. Mix to taste.</p><p><label>Sparkling bottles <select id="amount"></select></label></p><p id="total" role="status"></p><button class="primary" onclick="review()">Review delivery</button></div>
+<div class="row"><button onclick="splash()">Make a splash</button><button type="button" id="loop">Pause motion</button><span id="caption">Still / Blue collection</span><button onclick="$('#shop').scrollIntoView()">Build a crate ↓</button></div></section>
+<section id="shop"><div><small>THE CRATE</small><h2>Pick your pour.</h2><p>Six bottles per crate. Mix to taste. <a href="#entries">Compare waters →</a></p><p><label>Sparkling bottles <select id="amount"></select></label></p><p id="total" role="status"></p><button class="primary" onclick="review()">Review delivery</button></div>
 <div><h2>Good to know.</h2><details open><summary>Delivery</summary><p>Choose Tuesday or Friday for your fictional delivery. No payment or contact details are collected.</p></details><details><summary>Change a crate</summary><p>Open My crate to change the mix or cancel the demo order.</p></details><details><summary>Still or sparkling?</summary><p>Still has a smooth finish. Sparkling adds a crisp stream of bubbles.</p></details></div></section></main>
 <footer>Rill is an imaginary brand. This local demo does not sell or ship water.</footer>
 <dialog id="panel"></dialog>
@@ -39,7 +53,8 @@ const $=s=>document.querySelector(s), panel=$('#panel')
 const closePanel=()=>panel.close()
 function show(markup){panel.innerHTML=markup+'<button onclick="closePanel()">Close</button>';panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'Details');if(!panel.open)panel.showModal()}
 function loadData(fallback){try{return JSON.parse(localStorage.getItem('rill-demo'))??fallback}catch{return fallback}}
-function persist(value){try{localStorage.setItem('rill-demo',JSON.stringify(value))}catch{document.querySelector('footer').textContent='Storage unavailable. Changes last only for this session.'}}
+let savedCrate=loadData(null)
+function persist(value){savedCrate=value;try{localStorage.setItem('rill-demo',JSON.stringify(value))}catch{document.querySelector('footer').textContent='Storage unavailable. Changes last only for this session.'}}
 const canvas=$('#water'),ctx=canvas.getContext('2d'),media=matchMedia('(prefers-reduced-motion: reduce)')
 let W,H,cx,cy,unit,current=0,raf=0
 const drops=Array.from({length:92},(_,i)=>({v:61+236*Math.sin(i*83.173)**2,h:135+391*Math.cos(i*47.285)**2,side:i%2?1:-1,r:1.7+5.4*Math.sin(i*17)**4,delay:(i%8)*.026}))
@@ -80,7 +95,7 @@ function draw(t){
   if(a>0&&y<0)droplet(d.side*(92+d.v*a),y,d.r)
  }
  if(current)for(let i=0;i<42;i++){
-  const x=Math.cos(16*i)*132,age=(time*.57+i*.372)%1
+  const x=Math.cos(16*i)*132,age=(time/1.6+i*.372)%1
   if(Math.abs(x)>89)droplet(x,-age*300,1.5+(i%5)*.8)
  }
  ctx.restore()
@@ -88,15 +103,32 @@ function draw(t){
 function resize(){W=canvas.clientWidth;H=canvas.clientHeight
  const r=Math.min(2,devicePixelRatio)
  canvas.width=W*r;canvas.height=H*r;ctx.setTransform(r,0,0,r,0,0)
- cx=W*(innerWidth<=700?.5:.665);cy=H*(innerWidth<=700?.91:.88);unit=Math.min(W/620,H/600);draw(.54)}
-let staticPhase=false
-function splash(){
- cancelAnimationFrame(raf)
- if(media.matches){staticPhase=!staticPhase;draw(staticPhase?.76:.54);return}
- const start=performance.now()
- function next(n){const t=Math.min(2.12,(n-start)/1000);draw(t);if(t<2.12)raf=requestAnimationFrame(next)}
- raf=requestAnimationFrame(next)
+ cx=W*(innerWidth<=700?.5:.665);cy=H*(innerWidth<=700?.91:.88);unit=Math.min(W/620,H/600);draw(media.matches?.54:phase)}
+let phase=0,last=null,visible=false,paused=false
+const loop=$('#loop')
+function tick(now){
+ if(last!==null)phase=(phase+(now-last)/1000)%3.2
+ last=now
+ draw(phase)
+ raf=requestAnimationFrame(tick)
 }
+function syncMotion(){
+ cancelAnimationFrame(raf)
+ last=null
+ loop.hidden=media.matches
+ loop.textContent=paused?'Resume motion':'Pause motion'
+ if(media.matches){draw(.54);return}
+ if(visible&&!paused&&!document.hidden)raf=requestAnimationFrame(tick)
+}
+function splash(){
+ phase=0
+ draw(media.matches||paused?.54:phase)
+ syncMotion()
+}
+loop.onclick=()=>{paused=!paused;syncMotion()}
+media.addEventListener('change',syncMotion)
+document.addEventListener('visibilitychange',syncMotion)
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(canvas)
 function choose(n){
  current=n;$('#kind').textContent=n?'SPARKLING':'STILL';$('#paper').setAttribute('fill',n?'#083e7f':'#fffdf5');$('#print').setAttribute('fill',n?'white':'#063979')
  $('#line').textContent=n?'A bright pour with brisk, fine bubbles. Made for a long lunch.':'A quiet glass of still water. Soft on the palate, clean at the finish.'
@@ -109,9 +141,76 @@ amount.innerHTML=Array.from({length:7},(_,i)=>'<option>'+i+'</option>').join('')
 function total(n){return (6-n)+' still + '+n+' sparkling · $'+(18+n)}
 function update(){$('#total').textContent=total(+amount.value)}
 amount.onchange=update;update()
-function review(){show('<h2>Delivery preview</h2><p>'+total(+amount.value)+'</p><label>Day <select id="date"><option>Tuesday</option><option>Friday</option></select></label><p>Replaces your previous sample crate.</p><button onclick="confirmOrder()">Confirm demo</button>')}
+function review(){show('<h2>Delivery preview</h2><p>'+total(+amount.value)+'</p><label>Day <select id="date"><option>Tuesday</option><option>Friday</option></select></label><p>Replaces your previous sample crate.</p><button onclick="confirmOrder()">Confirm demo</button>');$('#date').selectedIndex=savedCrate?.[1]||0}
 function confirmOrder(){persist([+amount.value,$('#date').selectedIndex]);orders()}
-function orders(){const o=loadData(null);show('<h2>My crate</h2>'+(o?'<p>'+total(+o[0])+' · '+(o[1]?'Friday':'Tuesday')+'</p><button onclick="edit()">Change mix</button><button onclick="persist(null);orders()">Cancel order</button>':'<p>No active crate.</p>'))}
-function edit(){amount.value=loadData([0])[0];update();closePanel();$('#shop').scrollIntoView()}
-window.addEventListener('resize',resize);resize()
-</script><aside style="font:12px/1.6 system-ui;padding:14px 5%;background:#121514;color:#eee">Reference photography · <a style="color:inherit;text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Emptying_a_glass_bottle_%28Unsplash%29.jpg">Benjamin Voros</a> · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · WebP, responsive crop. Product designs are illustrative.</aside></body></html>
+function orders(){const o=savedCrate;show('<h2>My crate</h2>'+(o?'<p>'+total(+o[0])+' · '+(o[1]?'Friday':'Tuesday')+'</p><button onclick="edit()">Change mix</button><button onclick="cancelCrate()">Cancel order</button>':'<p>No active crate.</p>'))}
+function cancelCrate(){
+ show('<h2>Cancel this crate?</h2><p>'+total(savedCrate[0])+'</p><button onclick="persist(null);orders()">Confirm cancellation</button><button onclick="orders()">Keep crate</button>')
+}
+function edit(){amount.value=savedCrate[0];update();closePanel();$('#shop').scrollIntoView()}
+window.addEventListener('resize',resize);resize();syncMotion()
+</script><aside style="font:12px/1.6 system-ui;padding:14px 5%;background:#121514;color:#eee">Reference photography · <a style="color:inherit;text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Emptying_a_glass_bottle_%28Unsplash%29.jpg">Benjamin Voros</a> · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · WebP, responsive crop. Product designs are illustrative.</aside>
+<style>
+body.reading .record-index{background:linear-gradient(135deg,#e0f5ff,#f8feff)}
+.record-index:focus{outline:none}
+.record-index a.record-choice{display:grid;grid-template-columns:minmax(180px,.7fr) 1.5fr;align-items:center;gap:10px;max-width:920px;margin:0;border-top:1px solid currentColor;padding:19px 0;text-decoration:none;font:normal 26px Georgia}
+.record-choice span{font:16px/1.45 Arial,sans-serif}
+.record-choice:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:670px){.record-index a.record-choice{grid-template-columns:1fr}}
+</style>
+<div class="record-index" tabindex="-1"></div>
+<script>
+{
+ const root=document.querySelector('.record-index')
+ const records=[['Still','Soft on the palate. A quiet pour for the table.','$3'],['Sparkling','Fine bubbles and a brisk finish for a long lunch.','$4']]
+ const title=v=>v[0]
+ function readRecord(){
+  const route=location.hash.match(/^#entry-([0-9]+)$/)
+  const i=route?Number(route[1]):-1
+  const v=records[i]
+  root.replaceChildren()
+  const full=!!v||location.hash==='#entries'
+  document.body.classList.toggle('reading',full)
+  document.title=(v?title(v):full?'The two waters':'Mineral water')+' | Rill'
+  function add(tag,copy){
+   const node=document.createElement(tag)
+   node.textContent=copy
+   root.append(node)
+   return node
+  }
+  if(v){
+   add('a','← The two waters').href='#entries'
+   add('h1',title(v))
+   const lines=[v[1],v[2]+" / 750 ml","Build a crate of six. You can change the mix before confirming the delivery day."]
+   lines.forEach(line=>add('p',line))
+   add('p',i?'A sparkling crate costs $24. For a mix, three still and three sparkling cost $21.':'A still crate costs $18. Replace any still bottle with sparkling for $1 more.')
+   add('p','Choose Tuesday or Friday at review. The crate is a local simulation.')
+   add('button','View bottle').onclick=()=>{location.hash='visual';requestAnimationFrame(()=>choose(i))}
+   const mix=add('a','Build an all-'+(i?'sparkling':'still')+' crate →')
+   mix.className='record-action';mix.href='#shop'
+   mix.onclick=()=>{amount.value=i?'6':'0';update()}
+  }else{
+   if(full)add('a','← Back to Rill').href='#home'
+   add(full?'h1':'h2','The two waters')
+   if(full)add('p','Compare the two 750 ml bottles. Any mix of six makes a crate for Tuesday or Friday.')
+   records.forEach((item,j)=>{
+    const link=add('a',title(item)+' →')
+    link.href='#entry-'+j
+    if(full){
+     link.className='record-choice'
+     const note=document.createElement('span')
+     note.textContent=item[1]+' · '+item[2]+' per bottle'
+     link.append(note)
+    }
+   })
+  }
+  if(full){root.focus({preventScroll:true});scrollTo(0,0)}
+  else if(location.hash==='#home')scrollTo(0,0)
+  else if(['#counter','#visual','#shop'].includes(location.hash))document.querySelector(location.hash)?.scrollIntoView()
+ }
+ readRecord()
+ addEventListener('hashchange',readRecord)
+}
+</script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</body></html>

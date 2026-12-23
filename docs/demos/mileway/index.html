@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mileway - Car rental search and booking | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/mileway/">
 <meta name="description" content="Search three local rental desks by date and compare cars, cover and extras before saving a demo booking.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/mileway.webp">
@@ -45,6 +46,12 @@ details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}
 @media(max-width:990px){.finder{grid-template-columns:1fr 1fr}.hero{background-position:55% 58%}}
 @media(max-width:580px){.hero{min-height:465px;padding:30px 0 85px;align-items:start;background:#081b43 linear-gradient(180deg,#081b43 21%,#081b43ba 43%,transparent 64%) center/cover no-repeat;background-image:linear-gradient(180deg,#081b43 21%,#081b43ba 43%,transparent 64%),url(road.webp);background-position:center,69% bottom;background-size:cover,auto 360px}.hero .wrap{margin-block:16px 0}.hero h1{font-size:min(14vw,70px);line-height:.98;margin-top:13px}.hero .lead{display:none}.intro{margin-top:-48px}.finder{padding:15px;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.finder label:first-child,.finder .btn{grid-column:1/-1}.finder label{min-width:0}.finder input[type=date]{font-size:14px;padding:6px;min-width:0}.brand{font-size:26px}}
 
+.fleet-line{display:grid;grid-template-columns:minmax(110px,22%) 1fr auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid #c4cce0}
+.fleet-line img{width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:12px}
+.fleet-line strong{font-size:clamp(20px,3vw,42px);color:#1a39a6}
+.fleet-line:hover{background:#f5f8ff}.spaced{margin:0 16px 12px 0}
+@media(max-width:600px){.fleet-line{grid-template-columns:95px 1fr;gap:12px}.fleet-line strong{grid-column:2}.fleet-line img{aspect-ratio:1.2}}
+.actions{gap:14px 20px;flex-wrap:wrap}.actions a,.actions button{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <header><div class="wrap"><a href="#home" class="brand">mileway<b>»</b></a><nav><a href="#search">Find a car</a><a href="#locations">Locations</a><a href="#help">Rental guide</a></nav><a href="#manage" class="btn">My rental</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Mileway - Car rental search and booking</h1><p>Search three local rental desks by date and compare cars, cover and extras before saving a demo booking.</p><a class="link" href="../../prompts/mileway.txt">Read the prompt</a></section></main>
@@ -82,7 +89,7 @@ if(!valid(saved))saved=null
 const openCars=d=>cars.filter((_,i)=>!(d.desk===1&&i===2||d.desk===2&&i===0||i===1&&new Date(d.start+'T12:00').getDay()===0))
 const search=()=>`<form id="search" class="finder"><label>Pickup and return<select id="desk">${opts(desks.map(d=>d[0]),draft.desk)}</select></label><label>Pickup date<input type="date" id="start" min="${dateKey(0)}" max="${dateKey(364)}" value="${draft.start}" required></label><label>Return date<input type="date" id="end" min="${dateKey(1)}" max="${dateKey(365)}" value="${draft.end}" required></label><button class="btn">Search cars →</button><p role="alert" class="error" id="error"></p></form>`
 function fleet(list){
- return `<div class="cards">${list.map(([id,name,rate,seats,bags])=>`<article><a href="#car/${id}">${pic(id,name)}</a><div><h3>${name}</h3><p>${seats} seats · ${bags} bags · Automatic</p><p><b>${money(rate)}</b> per day</p><div class="actions">${button('car/'+id,'View car')}</div></div></article>`).join('')}</div>`
+ return `<div class="cards">${list.map(([id,name,rate,seats,bags])=>`<article><a href="#car/${id}">${pic(id,name)}</a><div><h3>${name}</h3><p>${seats} seats · ${bags} ${bags===1?'bag':'bags'} · Automatic</p><p><b>${money(rate)}</b> per day</p><div class="actions">${button('car/'+id,'View car')}</div></div></article>`).join('')}</div>`
 }
 const guide=`<div><details open><summary>When is pickup?</summary><p>All sample bookings start and end at noon, at the same desk. Book one to 30 days within the next year.</p></details><details><summary>Which cover can I select?</summary><p>Standard is included. Compare two example upgrades for your rental. These simulated options provide no real insurance or protection.</p></details><details><summary>What goes into the total?</summary><p>The vehicle, cover, an optional extra driver and a child seat are priced per day in USD. Fuel and tolls are outside this demo.</p></details><details><summary>Can I change my rental?</summary><p>Open My rental to adjust your booking or cancel. The last confirmed booking stays in this browser until you replace it.</p></details></div>`
 function summary(d){
@@ -90,16 +97,22 @@ function summary(d){
  return `<div class="panel stack"><p class="label">${desks[d.desk][0]} · Noon to noon</p><h3>${car[1]}</h3><p>${pretty(d.start)} to ${pretty(d.end)} · ${n} days</p>${parts.filter(([k,v])=>v||k==='Cover').map(([k,v])=>`<div class="line row"><span>${k} · ${n} × ${money(v)}</span><b>${money(n*v)}</b></div>`).join('')}<h3 id="total">Total ${money(n*parts.reduce((s,p)=>s+p[1],0))}</h3></div>`
 }
 function page(view,id){
+ if(view==='compare')return screen(`<p class="label">${desks[draft.desk][0]} · ${pretty(draft.start)} to ${pretty(draft.end)}</p>
+  <h1>Compare cars.</h1><p>${count(draft)} days at the base rate, before cover upgrades or extras.</p>
+  ${openCars(draft).map(([key,name,price,seats,bags])=>`<a class="fleet-line" href="#car/${key}">${pic(key,name)}
+    <div><h3>${name}</h3><p>${seats} seats · ${bags} ${bags===1?'bag':'bags'}</p></div><strong>${money(price*count(draft))} →</strong></a>`).join('')}
+  ${link('search','Change dates or location')}`)
+
  const car=cars.find(c=>c[0]===id),active=cars[draft.car]
  if(view==='locations')return pair('<h1>Find your desk.</h1><p>Daily opening hours. Pick up and return at noon.</p>',desks.map(([name,place,hours],i)=>`<article class="facility"><h3>${name}</h3><p>${place}<br>${hours}</p><button class="link" data-desk="${i}">Search this desk →</button></article>`).join(''))
  if(view==='help')return pair('<h1>Rental guide.</h1>'+button('search','Search cars'),guide)
  if(view==='search'||view==='car'&&!car)return screen('<h1>Find your ride.</h1>'+search()+'<p>Choose a desk and dates, then search for available cars. Pick up and return at noon.</p>')
- if(view==='results')return screen(`<h1>Available cars.</h1>${search()}<p class="lead">${desks[draft.desk][0]} · ${count(draft)} days · ${openCars(draft).length} sample vehicles</p>${fleet(openCars(draft))}`)
- if(view==='car')return pair(pic(car[0],car[1],'feature'),`<p class="label">${car[3]} seats / ${car[4]} bags / automatic</p><h1>${car[1]}</h1><p class="lead">${car[5]}</p><p>${desks[draft.desk][0]} · ${pretty(draft.start)} to ${pretty(draft.end)}</p>${openCars(draft).includes(car)?`<button id="choose" class="btn">Choose for ${money(count(draft)*car[2])} →</button>`:'<p>Unavailable here on these dates.</p>'}<br>${link('results','Change dates or car')}`)
+ if(view==='results')return screen(`<h1>Available cars.</h1>${search()}<p class="lead">${desks[draft.desk][0]} · ${count(draft)} days · ${openCars(draft).length} sample vehicles</p>${link('compare','Compare trip totals →')}${fleet(openCars(draft))}`)
+ if(view==='car')return pair(pic(car[0],car[1],'feature'),`<p class="label">${car[3]} seats / ${car[4]} ${car[4]===1?'bag':'bags'} / automatic</p><h1>${car[1]}</h1><p class="lead">${car[5]}</p><p>${desks[draft.desk][0]} · ${pretty(draft.start)} to ${pretty(draft.end)}</p>${openCars(draft).includes(car)?`<button id="choose" class="btn">Choose for ${money(count(draft)*car[2])} →</button>`:'<p>Unavailable here on these dates.</p>'}<br>${link('results','Change dates or car')}`)
  if(view==='extras'&&openCars(draft).includes(active))return pair(`<h1>Make it yours.</h1><label>Sample cover<select id="cover">${opts(cover,draft.cover)}</select></label><label>Additional driver<select id="driver">${opts(['No additional driver','Add for $8 per day'],draft.driver)}</select></label><label>Child seat<select id="chair">${opts(['No child seat','Add for $6 per day'],draft.chair)}</select></label><div class="actions">${button('review','Review rental')}${link('results','Change car')}</div>`,`<div aria-live="polite" id="summary">${summary(draft)}</div>`)
  if(view==='review'&&openCars(draft).includes(active))return pair('<h1>Ready to roll?</h1><p>Sample rental only. No payment, insurance or vehicle reservation. Confirming replaces the previous booking.</p><div class="actions"><button class="btn" id="confirm">Confirm demo rental</button>'+link('extras','Edit extras')+'</div>',summary(draft))
- if(view==='cancel'&&saved)return pair('<h1>Cancel rental?</h1><button id="remove" class="btn">Yes, cancel</button> '+link('manage','Keep rental'),summary(saved))
- if(view==='manage'||view==='cancel')return saved?pair('<p class="label">Demo rental MW-24</p><h1>You’re booked.</h1><p>'+desks[saved.desk][1]+' · Pickup at noon</p><div class="actions"><button class="btn" id="change">Edit rental</button>'+link('cancel','Cancel booking')+'</div>',summary(saved)):screen('<h1>No current rental.</h1>'+button('search','Search cars'))
+ if(view==='cancel'&&saved)return pair('<h1>Cancel rental?</h1><button id="remove" class="btn spaced">Yes, cancel</button> '+link('manage','Keep rental'),summary(saved))
+ if(view==='manage'||view==='cancel')return saved?pair('<p class="label">Demo rental MW-24</p><h1>Rental saved.</h1><p>'+desks[saved.desk][1]+' · Pickup at noon</p><div class="actions"><button class="btn" id="change">Edit rental</button>'+link('cancel','Cancel booking')+'</div>',summary(saved)):screen('<h1>No current rental.</h1>'+button('search','Search cars'))
  return `<section class="hero"><div class="wrap stack"><p class="label">Mileway / Car rentals</p><h1>Your keys.<br>Your plans.</h1><p class="lead">Pick up at the airport, station or seafront. Drop off where you started.</p></div></section><div class="wrap intro">${search()}</div>
  <section class="wrap"><div class="row"><h2>Room for the trip.</h2>${link('locations','Our locations →')}</div>${fleet(cars)}</section>
  <section class="soft"><div class="wrap split"><h2>Before you drive.</h2>${guide}</div></section>`
@@ -123,10 +136,13 @@ function bind(view,id){
 function render(focus=true){
  const [view,id]=location.hash.slice(1).split('/')
  main.innerHTML=page(view,id)
+ const heading=main.querySelector('h1')
+ if(heading)document.title='Mileway | '+heading.innerText.replaceAll('\n',' ')
  for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
  bind(view,id)
  if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

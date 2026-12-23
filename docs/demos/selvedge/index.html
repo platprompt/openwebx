@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Selvedge - Editorial fashion store | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Explore the quiet collection, compare sizes and manage a simulated fashion order.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/selvedge/">
 <meta property="og:title" content="Selvedge - Editorial fashion store | OpenWebX">
@@ -65,6 +66,15 @@ select{background:var(--paper);max-width:100%;min-width:0}
 figure img{aspect-ratio:3/4;object-fit:cover}.banner figure img{max-height:600px}
 .line>a.under{font-weight:500}.buy h1{font-size:clamp(46px,5vw,84px)}
 @media(max-width:730px){.campaign{height:66vh;min-height:490px;display:block}.campaign img:first-child{object-position:51% top}.campaign img:nth-child(2),.campaign aside{display:none}.campaign article{padding:38px 5%}.campaign h1{font-size:clamp(65px,15vw,90px)}.brand{font-size:36px}.filters{gap:6px}.filters a{padding:10px 12px;font-size:14px}.buy{padding-top:0}}
+.pick{grid-template-columns:50px 1fr auto}.pick:hover{background:#eae3d6}.pick b{font:25px Georgia}.campaign aside{padding:7px 10px;background:#251c16ad}
+.pick{display:grid;align-items:center;gap:14px;padding:19px 8px;border-top:1px solid currentColor;text-decoration:none}
+.option-link{display:inline-flex;width:fit-content;align-items:center;min-height:44px}
+#yes{margin:0 12px 12px 0}#no{min-height:44px}
+.qty{gap:12px}.qty button{min-height:42px;min-width:42px}
+.actions{column-gap:18px;row-gap:14px}
+@media(max-width:550px){.actions.filters{gap:12px}.buy .actions>*{min-height:44px}}
+
+h1[tabindex="-1"]:focus{outline:none}
 </style>
 <header class="wrap"><a href="#home" class="brand">Selvedge</a><nav><a href="#shop">Shop</a><a href="#guide">Fit guide</a><a href="#saved">Saved</a><a href="#orders">Orders</a><a href="#bag">Bag (<span id="count">0</span>)</a></nav></header>
 <main></main>
@@ -74,12 +84,12 @@ figure img{aspect-ratio:3/4;object-fit:cover}.banner figure img{max-height:600px
 const brand='Selvedge',variant='Size',guide='Fit and fabric',collection='The edit';
 const products=[
  ['dune','Dune knit','Oatmeal · Wool blend',128,'Layers','A loose crewneck with a dropped shoulder and a deep, ribbed hem. Tuck the front into a high waist for a shorter line.','Relaxed through the body. Wear your regular size for a roomy fit. Hand wash cold and dry flat.'],
- ['clay','Clay trench','Stone · Cotton twill',246,'Layers','A generous lapel frames a simple collarless layer. The soft stone color brings light to a dark base.','Room for a sweater underneath. Choose a size down for a sharper silhouette. Professional clean.'],
- ['ink','Ink dress','Black · Satin',190,'Dresses','Cut close through the bodice with a full skirt that opens as you move. Fine straps and a square neckline leave the shoulders bare.','Fitted waist with a soft satin sheen. Between sizes, choose the larger waist measurement. Professional clean.'],
+ ['clay','Clay trench','Stone · Cotton twill',246,'Layers','A generous lapel frames a softly draped front. The soft stone color brings light to a dark base.','Room for a sweater underneath. Choose a size down for a sharper silhouette. Professional clean.'],
+ ['ink','Ink dress','Black · Satin',190,'Dresses','Cut close through the bodice with a full skirt that opens as you move. Fine straps leave the shoulders bare.','Fitted waist with a soft satin sheen. Between sizes, choose the larger waist measurement. Professional clean.'],
  ['paper','Paper tee','Chalk · Cotton jersey',54,'Basics','Soft cotton with a narrow neckband and a straight hem. Wear under the Clay trench or on its own with tailored trousers.','A neat fit across the shoulders. Size up for a looser drape. Machine wash cool.']
 ].map(([id,name,note,price,group,copy,details],i)=>({id,name,note,group,copy,details,i,cost:Array(4).fill(price),options:['XS','S','M','L']}));
 const visual=p=>`<figure><img src="${p.i}.webp" alt="${p.name}, ${p.note}"></figure>`;
-function home(){return `<section class="campaign"><img src="0.webp" alt="Oatmeal sweater against warm timber"><img src="1.webp" alt="Detail of a stone trench coat"><article><div><span class="k">Collection 01 / Autumn</span><h1>Quiet<br><i>forms</i></h1>${link('Shop the collection')}</div></article><aside>01 / 04 &nbsp; DUNE KNIT</aside></section>
+function home(){return `<section class="campaign"><img src="0.webp" alt="Oatmeal sweater against warm timber"><img src="1.webp" alt="Stone outer layer with a wide lapel"><article><div><span class="k">Collection 01 / Autumn</span><h1>Quiet<br><i>forms</i></h1>${link('Shop the collection')}</div></article><aside>01 / 04 &nbsp; DUNE KNIT</aside></section>
 <section class="wrap pad"><div class="line"><h2>New arrivals</h2><a class="under" href="#shop">Shop all →</a></div>${cards()}</section>${extra()}
 <section class="wrap pad split"><h2>Made to layer</h2><div><p class="lead">Start with a tee close to the skin. Add a soft knit and a coat with enough space through the shoulders. Our fit guide gives each layer a little breathing room.</p>${link('Read the fit guide','guide')}</div></section>`}
 function extra(){return `<section class="banner"><div class="wrap split pad"><figure><svg role="img" aria-label="Lapel seam drawing" viewBox="0 0 400 380" fill="#b5a48e" stroke="#413425" stroke-width="2"><path d="M-5 105L234 15L300 389H-5Z"/><path d="M225 10L95 98L155 127L110 145L311 379Z" fill="#e9ddc9"/><path d="M205 34L109 97L170 125L123 149L282 334" stroke-dasharray="4 5" fill="none"/></svg></figure><article><span class="k">A closer look / 02</span><h2>The line of a lapel</h2><p class="lead">A fold of cotton twill catches the light. The Clay trench leaves the rest of the outfit simple, from a white tee in the morning to black satin after dusk.</p>${link('Shop the Clay trench','product/clay')}</article></div></section>`}
@@ -109,8 +119,18 @@ function sketch(i){
 function cards(list=products){
  return `<div class="cards">${list.map(p=>`<a class="card" href="#product/${p.id}">${p.i<2?sketch(p.i):visual(p)}<div class="line"><h3>${p.name}</h3><span>$${p.cost[0]}</span></div><p>${p.note}</p></a>`).join('')}</div>`;
 }
+function compareOptions(p){
+ const measure=p.id==='ink'?'Waist':'Chest'
+ const ranges=measure==='Waist'?['60 to 64','65 to 69','70 to 74','75 to 81']:['78 to 82','83 to 87','88 to 92','93 to 98']
+ return `<section class="wrap page">${back(p.name,'product/'+p.id)}<div class="split">${visual(p)}<div class="buy">
+ <span class="k">Fit room / ${p.name}</span><h1>Choose a size</h1>
+ <p>Measure your ${measure.toLowerCase()} with the tape level. Select a row to try that size.</p>
+ ${p.options.map((size,i)=>`<a class="pick" href="#product/${p.id}/${i}"><b>${size}</b><span>${measure} ${ranges[i]} cm</span><span>→</span></a>`).join('')}
+ <p>${p.details}</p><a href="#guide" class="under">Full fit guide →</a></div></div></section>`
+}
 function detail(p){
  return `<section class="wrap page">${back('Shop')}<div class="split">${visual(p)}<div class="buy"><span class="k">${p.note}</span><h1>${p.name}</h1><p class="lead">${p.copy}</p><strong class="price" id="unit">$${p.cost[0]}</strong>
+ <a class="under option-link" href="#options/${p.id}">Choose a size →</a>
  <label>${variant}<select id="variant">${options(p.options,0)}</select></label>
  <div class="actions"><button class="primary" id="add">Add to bag →</button><button class="under" aria-pressed="${saved.includes(p.id)}" id="save">${saved.includes(p.id)?'Remove from saved':'Save for later'}</button></div>
  <details open><summary>${guide}</summary><p>${p.details}</p></details>
@@ -119,7 +139,7 @@ function detail(p){
 }
 function browse(id){
  const groups=['All',...new Set(products.map(p=>p.group))];
- const n=Number(id)||0;
+ const n=groups[Number(id)]?Number(id):0;
  return `<section class="wrap pad"><h1>${collection}</h1><div class="actions filters">${groups.map((g,i)=>`<a class="${i===n?'primary':'secondary'}" href="#shop/${i}">${g}</a>`).join('')}</div>${cards(products.filter(p=>!n||p.group===groups[n]))}</section>${extra()}`;
 }
 const piece=t=>products.find(p=>p.id===t.id);
@@ -147,7 +167,8 @@ function historyPage(r){
 function view(focus=false){
  const [route,id]=location.hash.slice(1).split('/');
  const p=products.find(x=>x.id===id),order=orders.find(o=>o.id===id);
- if(route==='shop')main.innerHTML=browse(id);
+ if(route==='options'&&p)main.innerHTML=compareOptions(p);
+ else if(route==='shop')main.innerHTML=browse(id);
  else if(route==='product'&&p){
   main.innerHTML=detail(p);
   const opt=Number(location.hash.split('/')[2]??state.selections[p.id]??0);
@@ -206,4 +227,5 @@ main.addEventListener('click',e=>{
 addEventListener('hashchange',()=>view(true));
 save();view();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

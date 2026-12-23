@@ -3,14 +3,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rind | Artisan cheese counter</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Build a tasting box by milk and texture, then reserve a collection slot.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/rind/">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/rind.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit;padding:10px 16px;background:none;border:1px solid;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{filter:brightness(.89);text-decoration:underline}button:focus-visible{outline:3px solid #ef6437;outline-offset:3px}button:disabled{cursor:default;opacity:.55}a{color:inherit}h1,h2,p{margin:0}h1,h2{line-height:1.03;letter-spacing:-.045em}dialog{color:inherit;padding:28px;width:min(92%,500px);border:0;border-radius:14px}dialog::backdrop{background:#1119}dialog>*+*{margin-top:18px}dialog h2{font-size:32px}dialog input,dialog textarea{width:100%}small{font-size:13px}footer{padding:30px 5%;font-size:13px} [hidden]{display:none!important}
 body{background:#fbf5dd;color:#56210d}header,nav,article,.tray{display:flex;justify-content:space-between;align-items:center;gap:14px}header{padding:1.6% 5%;border-bottom:1px solid}header b{font:italic bold 42px/1 Georgia;letter-spacing:-4px}button{border-radius:0}button:hover,button.pick{background:#56210d;color:#fff8df}main{display:grid;grid-template-columns:53% 1fr;border-bottom:1px solid;background:#f6cd52}main img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}figure{position:relative;margin:0}main section{padding:10% 8%}h1{font:400 clamp(70px,8.3vw,154px)/.87 Georgia;letter-spacing:-.08em;margin:35px 0}main p{max-width:35ch;margin-bottom:28px;font-size:19px}main a{font-weight:bold;text-underline-offset:7px}small{font:13px monospace;letter-spacing:.08em;text-transform:uppercase}#counter{padding:5%}h2{font:normal clamp(40px,4.2vw,74px) Georgia;letter-spacing:-.06em}nav{flex-wrap:wrap;margin-bottom:35px}article{padding:20px 0;border-top:1px solid;flex-wrap:wrap}article h3{font:30px Georgia;margin:0}article>div{flex:1;min-width:175px}article span{min-width:75px;text-align:center}button{min-width:44px}.tray{background:#f6cd52;padding:18px;flex-wrap:wrap}dialog h2{font-size:35px}dialog select{display:block;margin:12px 0;width:100%}dialog p{white-space:pre-line}@media(max-width:740px){main{display:flex;flex-direction:column-reverse}figure{height:39svh}main section{padding:28px 6%}h1{margin:16px 0}header{padding:18px 5%}#counter{padding:32px 5%}article>div{flex-basis:100%}}@media(prefers-reduced-motion:no-preference){button{transition:background .22s,color .22s}.tray:has(button:enabled){animation:fill .36s ease-out}@keyframes fill{from{transform:translateY(8px)}}}
+
+ .record-index{padding:48px 6%;border-block:1px solid currentColor;line-height:1.5;text-align:left;max-width:100%}
+ .record-index h2{font-size:clamp(26px,3vw,46px);margin:0 0 24px;overflow-wrap:anywhere}
+ .record-index a{display:inline-block;margin:0 24px 12px 0;padding-block:10px;text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere;color:inherit}
+ .record-index p{margin:14px 0;max-width:60ch}.record-index button{margin:12px 0}
+ dialog button+button{margin-inline-start:10px}dialog button{margin-block:8px}
+ body.reading main,body.reading #counter,body.reading>aside{display:none}
+body.reading{display:flex;flex-direction:column}body.reading .record-index{order:-1;min-height:66vh;padding:clamp(30px,6vw,90px) 7%}
+.record-index h1{font:normal clamp(46px,7.2vw,106px)/1 Georgia;letter-spacing:-.055em;margin:20px 0}
+.record-index a,.record-index button{min-height:44px}.record-index p{font-size:19px;line-height:1.55}
+.record-index .record-action{display:block;width:fit-content;font-weight:700;margin-top:18px}
+dialog[open]{display:flex;flex-direction:column;gap:15px;align-items:stretch}dialog[open]>*{margin:0}dialog[open] button{min-height:46px}dialog[open] select{margin:8px 0;display:block;width:100%}
+.tasting-links{display:flex;flex-wrap:wrap;gap:14px 26px}.tasting-links a{padding:10px 0}#cheese h3 a{text-decoration-thickness:1px;text-underline-offset:6px}.record-index button{display:block;background:#56210d;color:#fff5dc}main p{text-wrap:pretty}
 </style></head><body>
-<header><b>Rind.</b><button onclick="order()">My pickup</button></header><main><section><small>Farmhouse cheese / By the wedge</small><h1>Milk in<br><i>slow time.</i></h1><p>Taste your way from a soft morning curd to a cave-aged blue. Every wedge weighs 150 g.</p><a href="#counter">Build your box →</a></section><figure><img src="board.webp" alt="Blue and bloomy rind cheeses on a tasting board"></figure></main>
+<header><b>Rind.</b><button onclick="order()">My pickup</button></header><main><section><small>Farmhouse cheese / By the wedge</small><h1>Milk in<br><i>slow time.</i></h1><p>Taste your way from a soft morning curd to a cave-aged blue. Every wedge weighs 150 g.</p><div class="tasting-links"><a href="#counter">Build your box →</a><a href="#entries">Tasting notes</a></div></section><figure><img src="board.webp" alt="Blue and bloomy rind cheeses on a tasting board"></figure></main>
 <section id="counter"><nav><h2>The counter</h2><label>Milk <select id="milk" onchange="render()"><option>All</option><option>Cow</option><option>Goat</option><option>Sheep</option></select></label></nav><div id="cheese"></div><div class="tray"><output aria-live="polite"></output><button class="pick" id="review" onclick="review()">Review box</button></div><p>Choose up to six wedges. Collect at Market Hall, stall 12. All varieties contain milk.</p></section><footer>Rind / Local shop demo. No order or payment leaves this screen.</footer>
 <dialog id="panel"></dialog>
 <script>
@@ -23,7 +37,7 @@ const list=[['Milkwood','Cow','Soft / Cultured butter, white mushroom',7],['Ston
 const state=loadData({qty:[0,0,0,0],saved:null})
 function render(){
  let n=state.qty.reduce((a,b)=>a+b,0)
- $('#cheese').innerHTML=list.map(([name,milk,info,rate],i)=>$('#milk').value==='All'||$('#milk').value===milk?'<article><div><h3>'+name+'</h3><p>'+milk+' • '+info+'</p></div><b>$'+rate+'</b>'+[-1,1].map(d=>'<button aria-label="'+(d<0?'Remove ':'Add ')+name+'" onclick="change('+i+','+d+')" '+((d>0?n===6:!state.qty[i])?'disabled':'')+'>'+(d<0?'−':'+')+'</button>').join('<span>'+state.qty[i]+' / 6</span>')+'</article>':'').join('')
+ $('#cheese').innerHTML=list.map(([name,milk,info,rate],i)=>$('#milk').value==='All'||$('#milk').value===milk?'<article><div><h3><a href="#entry-'+i+'">'+name+'</a></h3><p>'+milk+' • '+info+'</p></div><b>$'+rate+'</b>'+[-1,1].map(d=>'<button aria-label="'+(d<0?'Remove ':'Add ')+name+'" onclick="change('+i+','+d+')" '+((d>0?n===6:!state.qty[i])?'disabled':'')+'>'+(d<0?'−':'+')+'</button>').join('<span>'+state.qty[i]+' / 6</span>')+'</article>':'').join('')
  $('output').value=n+' of 6 • '+n*150+' g • $'+state.qty.reduce((s,q,i)=>s+q*list[i][3],0)
  $('#review').disabled=!n
 }
@@ -31,6 +45,70 @@ function change(i,d){state.qty[i]+=d;persist(state);render();let controls=$('#ch
 function bill(q){return q.map((v,i)=>v?v+' × '+list[i][0]+'  $'+v*list[i][3]:'').filter(Boolean).join('\n')+'\nTotal $'+q.reduce((a,n,i)=>a+n*list[i][3],0)}
 function review(){show('<h2>Your tasting box</h2><p>'+bill(state.qty)+'</p><label>Collect this Saturday<select id="slot"><option>10 am</option><option>2 pm</option></select></label><p>'+ (state.saved?'This replaces your previous pickup.':'No payment needed.')+'</p><button class="pick" onclick="reserve()">Reserve demo</button> <button onclick="closePanel()">Edit box</button>')}
 function reserve(){state.saved={qty:state.qty,time:$('#slot').value};state.qty=[0,0,0,0];persist(state);render();order()}
-function order(){const t=state.saved;if(!t)return show('<h2>No pickup reserved</h2>');show('<h2>Pickup saved</h2><p>Market Hall, stall 12 / Saturday '+t.time+'</p><p>'+bill(t.qty)+'</p><button id="edit">Change pickup</button> <button id="cancel">Cancel pickup</button>');$('#edit').onclick=()=>{if(state.qty.some(Boolean)&&!confirm('Replace your current box with this order?'))return;state.qty=t.qty.slice();persist(state);render();review();$('#slot').value=t.time};$('#cancel').onclick=()=>{state.saved=null;persist(state);order()}}
+function order(){const t=state.saved;if(!t)return show('<h2>No pickup reserved</h2>');show('<h2>Pickup saved</h2><p>Market Hall, stall 12 / Saturday '+t.time+'</p><p>'+bill(t.qty)+'</p><button id="edit">Change pickup</button> <button id="cancel">Cancel pickup</button>');$('#edit').onclick=()=>{if(state.qty.some(Boolean)&&!confirm('Replace your current box with this order?'))return;state.qty=t.qty.slice();persist(state);render();review();$('#slot').value=t.time};$('#cancel').onclick=()=>show('<h2>Cancel pickup?</h2><p>'+bill(t.qty)+'</p><button onclick="state.saved=null;persist(state);order()">Confirm cancellation</button><button onclick="order()">Keep pickup</button>')}
 render()
-</script></body></html>
+</script>
+<style>
+body.reading>header{order:-2}
+.record-index:focus{outline:none}
+.record-index a.record-choice{display:grid;grid-template-columns:minmax(180px,.7fr) 1.5fr;align-items:center;gap:10px;max-width:920px;margin:0;border-top:1px solid currentColor;padding:19px 0;text-decoration:none;font:normal 26px Georgia}
+.record-choice span{font:16px/1.45 Arial,sans-serif}
+.record-choice:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:670px){.record-index a.record-choice{grid-template-columns:1fr}}
+</style>
+<div class="record-index" tabindex="-1"></div>
+<script>
+{
+ const root=document.querySelector('.record-index')
+ const records=list
+ const title=v=>v[0]
+ function readRecord(){
+  const route=location.hash.match(/^#entry-([0-9]+)$/)
+  const i=route?Number(route[1]):-1
+  const v=records[i]
+  root.replaceChildren()
+  const full=!!v||location.hash==='#entries'
+  document.body.classList.toggle('reading',full)
+  document.title=(v?title(v):full?'Tasting notes':'Farmhouse cheese')+' | Rind'
+  function add(tag,copy){
+   const node=document.createElement(tag)
+   node.textContent=copy
+   root.append(node)
+   return node
+  }
+  if(v){
+   add('a','← Tasting notes').href='#entries'
+   add('h1',title(v))
+   const lines=[v[1]+" milk · $"+v[3]+" per wedge",v[2],"Choose up to six wedges for pickup."]
+   lines.forEach(line=>add('p',line))
+   const pairings=['Serve with crisp apple and flatbread. Try this soft cheese first, before the blue.','Pair the lemony curd with a spoonful of fig jam and a rye cracker.','Finish the board with a thin slice of blue, ripe pear and a drizzle of honey.','Set out firm slices with a tart apple and a few pickled onions.']
+   add('p',pairings[i])
+   add('p','150 g per wedge · Contains milk · Saturday pickup at Market Hall, stall 12.')
+   const action=add('button','Build a tasting box')
+   action.onclick=()=>{$('#milk').value=v[1];render();location.hash='counter'}
+   add('a','View all cheeses').href='#counter'
+  }else{
+   if(full)add('a','← Back to Rind').href='#home'
+   add(full?'h1':'h2','Tasting notes')
+   if(full)add('p','Every wedge weighs 150 g. Compare milk, texture and price, then open a cheese for pairing notes.')
+   records.forEach((item,j)=>{
+    const link=add('a',title(item)+' →')
+    link.href='#entry-'+j
+    if(full){
+     link.className='record-choice'
+     const note=document.createElement('span')
+     note.textContent=item[1]+' milk · '+item[2]+' · $'+item[3]
+     link.append(note)
+    }
+   })
+  }
+  if(full){root.focus({preventScroll:true});scrollTo(0,0)}
+  else if(location.hash==='#home')scrollTo(0,0)
+  else if(['#counter','#visual','#shop'].includes(location.hash))document.querySelector(location.hash)?.scrollIntoView()
+ }
+ readRecord()
+ addEventListener('hashchange',readRecord)
+}
+</script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</body></html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cleaver | Butcher's counter</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Choose a steak, set its thickness and reserve a butcher-wrapped order for pickup or local delivery.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/cleaver/">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/cleaver.webp">
@@ -31,6 +32,12 @@ body{--paper:#181915;--ink:#fff1d4;--accent:#ff6748;--button:#171913;--display:I
 .brand,h1,h2,h3,.cta{text-transform:uppercase}.brand{letter-spacing:.015em}.brand svg{color:var(--accent)}header{background:#151511}.cart-link b{background:var(--accent)}
 .hero{margin:0;padding:0 var(--edge);grid-template-columns:.78fr 1fr;background:#11120f;isolation:isolate;overflow:hidden;min-height:clamp(520px,45vw,780px)}.hero article{padding:60px 0}.hero h1{font-size:clamp(91px,10.25vw,180px);letter-spacing:.003em;line-height:.92;transform:scaleX(.98);transform-origin:left;width:132%;white-space:nowrap}.hero em{font-style:normal;color:var(--accent)}.hero figure{position:absolute;inset:0 0 0 33%;z-index:-1}.hero img{height:100%;object-position:50% 51%}.hero figure:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#11120f 0%,#11120f87 16%,transparent 42%),linear-gradient(0deg,#11120f50,transparent 28%)}.hero .seal{right:8%;z-index:1}.hero p{max-width:32ch}.hero small{margin-bottom:29px}small:before{border-radius:0;width:25px;height:2px}.cta{font-size:15px;font-weight:900;letter-spacing:.035em}.listing{padding-top:55px}.card h3{font-size:clamp(30px,2.8vw,49px)}.ruler{width:100%;height:30px;border-bottom:1px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10%) left bottom /100% 20px no-repeat,repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 2%) left bottom /100% 10px no-repeat;position:relative;margin-top:28px}.ruler i{display:block;width:100%;height:100%;transform:translateX(calc(var(--size)*20% + 50%));position:absolute}.ruler i:before{content:'';display:block;width:4px;height:100%;background:var(--accent)}#meter{overflow:hidden}.detail h1,.narrow h1{font-family:Arial,sans-serif;font-weight:1000}.detail .head h1{font-size:clamp(40px,4vw,68px)}.detail h1,.narrow h1{letter-spacing:-.045em}
 @media(max-width:760px){.hero{min-height:590px;display:flex;align-items:end;padding-bottom:0}.hero figure{inset:0;height:67%;margin:0}.hero figure:after{background:linear-gradient(0deg,#11120f 2%,#11120f8f 30%,transparent 63%)}.hero .seal{right:6%;top:8%;width:88px;font-size:14px}.hero article{padding:0 0 32px}.hero small{margin-bottom:14px;color:var(--ink);text-shadow:1px 1px 2px black}.hero h1{width:100%;font-size:clamp(64px,21vw,122px)}.hero p{max-width:36ch}.listing{padding-top:35px}.narrow h1{font-size:clamp(31px,9vw,58px)}}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(22px,3vw,46px);margin:36px 0}
+.specs article{border-top:4px solid #fa6944;padding:22px 0 8px}
+.specs h3{margin:12px 0}.specs dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #91847777;padding:12px 0}.specs dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.compare-link{margin:24px 0}.compare-link a,.specs .text{display:inline-flex;align-items:center;min-height:44px}
+#options>.text,.narrow .cta+.text{margin-inline-start:12px}.choices,.filters{gap:12px}.step button{min-width:42px;min-height:42px}
+@media(max-width:530px){#options>.text,.narrow .cta+.text{display:inline-flex;align-items:center;margin:12px 14px 0 0;min-height:44px}}
 </style>
 </head>
 <body>
@@ -49,7 +56,7 @@ const D={
  "guide": "Cut guide",
  "micro": "The butcher’s counter   /   No. 04",
  "hero": "Good<br>as <em>cut.</em>",
- "sub": "Thick ribs, lean centres and everything in between. Pick a cut and we’ll do the knife work.",
+ "sub": "Choose a rib, strip or fillet. Set the thickness and trim to suit your pan.",
  "cover": "board",
  "small": "Steak selection",
  "list": "On the block",
@@ -156,16 +163,27 @@ const D={
   return `<section class="faq"><h2>Counter notes</h2>${[[D.help,D.a],['Where can I collect?',D.address+'. Select a collection window during checkout. Our local delivery option costs '+money(D.fee)+' per order.'],['How can I change my order?','Open Orders to move a confirmed time or cancel before packing starts. Reorder a previous selection to edit the items in your '+D.bag.toLowerCase()+'.'],['Is this a real shop?','This is a fictional shop. Orders, times and status updates are simulated in this browser. No payments or personal information are collected.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
  }
  const indices=products.map((_,i)=>i);
+ function comparison(){
+  const rows=products.map((product,i)=>{
+   const entries=D.sizes.map((size,j)=>[size+' · '+product[5][j],money(product[4][j])]);
+   return `<article><small>${product[2]}</small><h3>${product[1]}</h3>
+    <dl>${entries.map(([name,cost])=>`<div><dt>${name}</dt><dd>${cost}</dd></div>`).join('')}</dl>
+    ${link('item/'+i,'Choose thickness →','text')}</article>`
+  }).join('');
+  return `<section class="comparison">${head(D.micro,'Compare cuts')}<p>Compare the approximate weight and fixed price for a single steak. Bone weight is included. Choose a cut to select thickness and trim.</p>
+
+   <div class="specs">${rows}</div>${link('shop',D.shop+' →')}</section>`
+ }
  function front(){
   return `<section class="hero"><article>${kicker(D.micro)}<h1>${D.hero}</h1><p>${D.sub}</p>${link('shop',D.button+' <span>→</span>')}</article><figure>${image(D.cover,box?'Lobsters on ice':fish?'A detail of fresh salmon':'Steaks, salt and a butcher knife',true)}<div class="seal">${box?'4 PACKS<br>YOUR MIX':fish?'NORTH<br>QUAY':'HAND<br>CUT'}</div></figure></section>
-  <section class="listing">${kicker(D.small)}<div class="inline"><h2>${D.list}</h2>${link('shop',D.shop+' →','text')}</div>${cards(indices)}</section>${guide()}${faq()}`
+  <section class="listing">${kicker(D.small)}<div class="inline"><h2>${D.list}</h2>${link('shop',D.shop+' →','text')}</div>${cards(indices)}<p class="compare-link">${link('cuts','Compare cuts →','text')}</p></section>${guide()}${faq()}`
  }
  const head=(caption,title)=>`<div class="head">${kicker(caption)}<h1>${title}</h1></div>`;
  const empty=(text,go='shop',label=D.shop)=>`<section class="empty"><p>${text}</p>${link(go,label)}</section>`;
  function shop(filter){
   const narrowed=D.filters.includes(filter)?filter:'All';
   const ids=filter==='Saved'?state.favorites:indices.filter(i=>narrowed==='All'||products[i][2]===filter);
-  return `<section>${head(D.small,D.list)}<nav class="filters">${['All',...D.filters,'Saved'].map(x=>link('shop/'+encodeURIComponent(x),x,'btn '+(x===(filter==='Saved'?filter:narrowed)?'active':''))).join('')}</nav>${ids.length?cards(ids):empty('Save an item at the counter to find it here.')}</section>${guide()}`
+  return `<section>${head(D.small,D.list)}<p class="compare-link">${link('cuts','Compare cuts →','text')}</p><nav class="filters">${['All',...D.filters,'Saved'].map(x=>link('shop/'+encodeURIComponent(x),x,'btn '+(x===(filter==='Saved'?filter:narrowed)?'active':''))).join('')}</nav>${ids.length?cards(ids):empty('Save an item at the counter to find it here.')}</section>${guide()}`
  }
  function choices(key,list,v){return `<div class="choices">${list.map((title,i)=>`<button data-action="${key}" data-n="${i}" aria-pressed="${i===v}" class="btn ${v===i?'active':''}">${title}</button>`).join('')}</div>`}
  function counter(kind,v,n,label,lo,hi){
@@ -244,8 +262,9 @@ const D={
   [route,a,b]=location.hash.slice(1).split('/');
   if(!keep&&b==='move')newslot=slots.findIndex(slot=>slot!==state.orders.find(o=>o.id===a)?.time);
   app.classList.toggle('intro',!keep);
-  app.innerHTML=route==='shop'?shop(a):route==='item'?item(+a,b):route==='cart'?basket(false):route==='checkout'?basket(true):route==='orders'?orders():route==='receipt'?receipt(a,b):route==='guide'?`<section>${head(D.micro,D.guide)}<p>${D.more}</p></section>${guide().replace(/<a class="text"[^>]+>.*?<\/a>/,link('shop',D.button))}${faq()}`:!route||route==='home'?front():missing();
+  app.innerHTML=route==='cuts'?comparison():route==='shop'?shop(a):route==='item'?item(+a,b):route==='cart'?basket(false):route==='checkout'?basket(true):route==='orders'?orders():route==='receipt'?receipt(a,b):route==='guide'?`<section>${head(D.micro,D.guide)}<p>${D.more}</p></section>${guide().replace(/<a class="text"[^>]+>.*?<\/a>/,link('shop',D.button))}${faq()}`:!route||route==='home'?front():missing();
   if($('#config'))config();
+  document.title=(route&&route!=='home'?app.querySelector('h1')?.innerText+' | ':'')+D.title;
   if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}
   save()
  }
@@ -294,5 +313,6 @@ const D={
  render()
 
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

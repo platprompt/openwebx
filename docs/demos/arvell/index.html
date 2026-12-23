@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arvell - Electric SUV studio | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/arvell/">
 <meta name="description" content="Explore the Arvell One electric SUV, compare trims, design a cabin, save a sample reservation and schedule a test drive in this fictional brand studio.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/arvell.webp">
@@ -45,6 +46,8 @@ h1,h2,h3,.btn{font-weight:400}.btn{border-radius:3px}.label{letter-spacing:.19em
 @media(prefers-reduced-motion:no-preference){.hero img{animation:zoom 1.7s ease-out}@keyframes zoom{from{transform:scale(1.05)}}.gallery{animation:appear .35s}}
 @media(max-width:840px){.hero{min-height:clamp(510px,110vw,680px);padding-top:48px}.hero img{height:auto;top:50%;transform:translateY(-50%);animation:none;mask-image:linear-gradient(transparent,#000 25% 77%,transparent)}.hero .btn{min-width:145px}.hero:before{background:linear-gradient(#080a09 12%,transparent 42%,transparent 62%,#080a09 89%)}.brand{font-size:16px}.gallery{aspect-ratio:1.15}.hero .actions{gap:8px}}
 
+
+.cards article{display:flex;flex-direction:column;align-items:stretch}.cards article .link{align-self:flex-start;margin-top:auto;padding-block:10px}.cards .btn{align-self:flex-start}.dots{gap:12px;flex-wrap:wrap}
 </style>
 <header><div class="wrap"><a class="brand" href="#home">ARVELL</a><nav><a href="#compare">Compare</a><a href="#interior">Interior</a><a href="#build">Configure</a><a href="#drive">Test drive</a></nav><a class="btn" href="#garage">My garage</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Arvell - Electric SUV studio</h1><p>Explore the Arvell One electric SUV, compare trims, design a cabin, save a sample reservation and schedule a test drive in this fictional brand studio.</p><a class="link" href="../../prompts/arvell.txt">Read the prompt</a></section></main>
@@ -85,21 +88,34 @@ function bill(c){
  return '<div>'+line('One '+trims[c.trim][0],money(trims[c.trim][1]))+line('<span class="swatch" style="background:'+p[2]+'"></span>'+p[0],money(p[1]))+line(cabins[c.cabin][0]+' cabin',money(cabins[c.cabin][1]))+line(wheels[c.wheel][0],money(wheels[c.wheel][1]))+line('Estimated USD','<span class="price">'+money(price(c))+'</span>')+'<p class="fine">Illustrative pricing excludes delivery and taxes. Photography shows reference finishes.</p></div>'
 }
 function compare(){
- return '<div class="cards">'+trims.map(([name,amount,range,drive,kit],i)=>`<article class="stack"><p class="label">One / 0${i+1}</p><h3>${name}</h3><p class="price">${money(amount)}</p><div>${line('Est. range',range+' mi')}${line('Powertrain',drive)}</div><p>${kit}</p><button class="btn" data-trim="${i}">Build ${name} →</button></article>`).join('')+'</div><p class="fine">Fictional specifications for comparison only.</p>'
+ return '<div class="cards">'+trims.map(([name,amount,range,drive,kit],i)=>`<article class="stack"><p class="label">One / 0${i+1}</p><h3>${name}</h3><p class="price">${money(amount)}</p><div>${line('Est. range',range+' mi')}${line('Powertrain',drive)}</div><p>${kit}</p><a class="link" href="#trim/${i}">Explore ${name} →</a><button class="btn" data-trim="${i}">Build ${name} →</button></article>`).join('')+'</div><p class="fine">Fictional specifications for comparison only.</p>'
 }
 function field(id,label,list,active){return '<label>'+label+'<select id="'+id+'">'+opts(list.map(x=>x[0]+' · '+(x[1]?money(x[1]):'Included')),active)+'</select></label>'}
 const schedule=t=>'<h3>One '+trims[t.trim][0]+'</h3><p>'+locations[t.place]+'<br>'+pretty(t.date)+' · '+slots[t.time]+' · 30 min</p>'
+function trimDetail(i){
+ const [name,amount,range,drive,kit]=trims[i]
+ const notes=[
+ 'The single motor and smaller standard wheels keep the entry price down. Compare the cabin options before adding a wheel upgrade.',
+ 'The longest estimated range in the lineup comes with two motors and a panoramic roof. It adds 59 miles over Core.',
+ 'Adaptive suspension and 21-inch wheels distinguish Sport. Its range estimate sits 31 miles below Touring.'
+ ]
+ return pair(pic('one','Silver SUV profile, illustrative across all trims','feature')+'<p class="fine">Reference vehicle in silver. Wheels and equipment vary by trim.</p>',
+ `<p class="label">Arvell One / 0${i+1}</p><h1 class="subhead">${name}</h1>
+ <p class="lead">${notes[i]}</p><div>${line('Starting price',money(amount))}${line('Estimated range',range+' mi')}${line('Drive',drive)}</div>
+ <p>${kit}</p><div class="actions"><button class="btn" data-trim="${i}">Build ${name} →</button>${link('compare','Compare all trims')}</div>`)
+}
 function page(v,id){
+ if(v==='trim'&&['0','1','2'].includes(id))return trimDetail(+id)
  if(v==='compare')return screen('<h1>Compare One</h1><p class="lead">Five seats, a flat floor and a rear cargo hatch come standard across the range.</p>'+compare()+button('drive','Book a test drive'))
  if(v==='interior'){
   const i=Math.max(0,gallery.findIndex(g=>g[0]===id)),g=gallery[i]
   return screen('<div class="row"><h1>Inside One</h1><div class="dots">'+gallery.map(([key,name],k)=>'<button aria-pressed="'+(i===k)+'" data-photo="'+key+'">'+name+'</button>').join('')+'</div></div>'+pic(g[0],g[1],'gallery')+'<div class="row"><div><div class="label">0'+(i+1)+' / 03</div><p class="lead">'+g[2]+'</p></div>'+button('build','Configure One')+'</div>')
  }
  if(v==='build')return pair(pic('one','One reference profile in silver','feature')+'<div id="quote" aria-live="polite">'+bill(car)+'</div>',`<h1 class="subhead">Build your One</h1>${field('trim','Trim',trims,car.trim)}${field('paint','Exterior',paints,car.paint)}${field('cabin','Interior',cabins,car.cabin)}${field('wheel','Wheels',wheels,car.wheel)}<p class="price" id="price" aria-live="polite">${money(price(car))}</p><div class="actions">${button('review','Review build')}${link('compare','Compare trims')}</div>`)
- if(v==='review')return pair('<h1 class="subhead">Your One</h1>'+pic('one','One in silver','feature'),bill(car)+'<p>Save this demo reservation on this device. No deposit or order is placed.'+(order?' This replaces your current reservation.':'')+'</p><div class="actions"><button class="btn" id="reserve">Reserve One</button>'+link('build','Edit build')+'</div>')
+ if(v==='review')return pair('<h1 class="subhead">Your One</h1>'+pic('one','One in silver','feature'),bill(car)+'<p>Save this demo reservation on this device. No deposit or order is placed.'+(order?' This replaces your current reservation.':'')+'</p><div class="actions"><button class="btn" id="reserve">Save demo reservation</button>'+link('build','Edit build')+'</div>')
  if(v==='drive')return pair(pic('journey','Evening traffic','feature'),`<h1 class="subhead">Drive One</h1><p>Choose a 30-minute studio visit. This fictional appointment replaces any earlier test drive on this device.</p><form class="stack" id="appointment"><label>Studio<select id="place">${opts(locations,test.place)}</select></label><label>Demo vehicle<select id="model">${opts(trims.map(t=>'One '+t[0]),test.trim)}</select></label><div class="layout"><label>Date<input required type="date" id="date" min="${dateKey(1)}" value="${test.date<dateKey(1)?dateKey(1):test.date}"></label><label>Local time<select id="time">${opts(slots,test.time)}</select></label></div><button class="btn">Confirm demo drive →</button></form>`)
  if(v==='cancel'&&((id==='drive'&&visit)||(id==='order'&&order)))return pair('<h1 class="subhead">Cancel '+(id==='drive'?'test drive':'reservation')+'?</h1><div class="actions"><button class="btn" id="remove">Yes, cancel</button>'+link('garage','Keep it')+'</div>',id==='drive'?schedule(visit):bill(order))
- if(v==='garage'||v==='cancel')return screen('<h1>My garage</h1><p>Local demo records. No order or appointment is sent.</p><div class="split"><div class="panel stack"><p class="label">Reservation</p>'+(order?'<h3>Reservation confirmed</h3>'+bill(order)+'<div class="actions"><button class="btn" id="edit">Change build</button>'+link('cancel/order','Cancel reservation')+'</div>':'<p>No reserved vehicle.</p>'+button('build','Configure One'))+'</div><div class="panel stack"><p class="label">Test drive</p>'+(visit?'<h3>Drive confirmed</h3>'+schedule(visit)+'<div class="actions"><button class="btn" id="reschedule">Reschedule</button>'+link('cancel/drive','Cancel drive')+'</div>':'<p>No upcoming test drive.</p>'+button('drive','Schedule a drive'))+'</div></div>')
+ if(v==='garage'||v==='cancel')return screen('<h1>My garage</h1><p>Local demo records. No order or appointment is sent.</p><div class="split"><div class="panel stack"><p class="label">Reservation</p>'+(order?'<h3>Saved reservation</h3>'+bill(order)+'<div class="actions"><button class="btn" id="edit">Change build</button>'+link('cancel/order','Cancel reservation')+'</div>':'<p>No reserved vehicle.</p>'+button('build','Configure One'))+'</div><div class="panel stack"><p class="label">Test drive</p>'+(visit?'<h3>Saved drive plan</h3>'+schedule(visit)+'<div class="actions"><button class="btn" id="reschedule">Reschedule</button>'+link('cancel/drive','Cancel drive')+'</div>':'<p>No upcoming test drive.</p>'+button('drive','Schedule a drive'))+'</div></div>')
  return `<section class="hero">${pic('one','Silver electric SUV in profile')}<div><div class="label">The all-electric SUV</div><h1>Arvell One</h1><p>From $42,900</p></div><div class="actions">${button('build','Configure')}${button('drive','Test drive')}</div></section>`+screen('<div class="label">01 / Range</div><h2>One in three trims</h2>'+compare())+'<div class="dark">'+pair(pic('cabin','Airy front cabin','feature'),'<div class="label">02 / Interior</div><h2>A little breathing room</h2><p class="lead">From the open console to the last line of stitching, explore the details of the cabin.</p>'+button('interior','Step inside'))+'</div>'+pair('<h2>See you at the studio</h2><p>Pick a trim and a half-hour slot at one of two sample locations.</p>'+button('drive','Schedule a test drive'),pic('journey','Rear lights on an evening drive','feature'))
 }
 function bind(v,id){
@@ -122,4 +138,5 @@ function render(focus=true){
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

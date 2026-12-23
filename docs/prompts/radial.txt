@@ -2,30 +2,40 @@
 Art-direct Radial as a performance wheel atelier with warm red details against charcoal.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Wheel photography, interactive detail study, assembly drawing, finish pricing, size comparison and saved fitment request, plus set pricing and local request detail. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
-Use the wheel center as the pivot. Hold the viewing angle while moving layers along the hub axis. Keep the tire and rim together unless the illustration explicitly shows a separate unmounted tire.
+Use the red wheel photograph as the visual reference. Zoom into physical details in the inspection view. Reserve the labeled component drawing for the separate assembly view.
 
 Start with system-ui at weight 650 for the main heading. Aim for 144px at 1440px and 80px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #ECF0F6 for the headline and #0D1014 for the page ground.
 
 03 / Screen map
+Open set pricing at #sizes and the saved fitment request at #request. Use the existing hash navigation, support direct entry and keep browser Back usable.
 Wheel viewer, prices and fitment enquiry.
 Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
-Use custom drilled rotor, caliper, tire grooves, metallic spoke layers and a branded hub. Let visitors expand the assembly along the axle, turn the wheel and return to the front view. Preserve functionality with reduced motion. Compare sizes and finishes including price changes. Support a reversible local fitment enquiry and avoid giving installation advice.
+Show two diameter columns and three finish rows with USD prices for four wheels. Price selection sets both diameter and finish on #details. After confirmation, #request shows the saved set, its price and edit and cancel actions. Keep the reference photograph distinct from the illustrative assembly.
+
+Lead with the red wheel photograph. Add a zoomable inspection of spokes, cap, brake and lip using the same photographic source. Keep the exploded assembly in its own technical drawing view, followed by finish swatches, per-wheel and four-wheel totals, a diameter table and fitment questions. Use a dimensionless engineering schematic with fixed caliper and coordinated hub geometry. Let visitors expand the assembly along the axle, turn the wheel and return to the front view. Preserve functionality with reduced motion. Compare sizes and finishes including price changes. Support a reversible local fitment enquiry and avoid giving installation advice.
 
 Lead with an original or licensed photograph of a red forged alloy wheel fitted to a car. Use a local asset, credit the photographer and test the crop on a narrow screen. Keep interactive illustrations for exploring the design below the opening photograph. Distinguish the fictional product from any real reference equipment.
 
 05 / Interaction and recovery
-Interaction cues: staged axial movement and radial caliper clearance.
+Interaction cues: photographic zoom, component inspection, separate drawing and immediate updates to the selected finish and price.
 Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
 
 Scope limits: Illustrative hub, disc and mounted wheel, no actual fitment verification.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return index.html with runnable CSS and JavaScript, a local favicon.svg and guide.html with links to #about, #faq, #contact, #privacy and #terms. The contact form prepares a local draft download. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
-- Journey to reproduce: Separate, return, rotate, change finish and size, edit and cancel.
+- Journey to reproduce: Select 19-inch Bronze, verify $635 per wheel and $2,540 for four, save locally, reload #request, edit and cancel.
 - Change diameter during inspection and reverse the separation. Check that the chosen finish, price and fitment enquiry all refer to the same wheel.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

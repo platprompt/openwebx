@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Silica - PC hardware comparison lab</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Compare desktop graphics cards using NVIDIA reference data, or try sample CPU, RAM and SSD comparisons with reversible, shareable pairs.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/silica/">
 <meta property="og:title" content="Silica - PC hardware comparison lab">
@@ -18,19 +19,42 @@ main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{disp
 @media(max-width:850px){.grid,.split{grid-template-columns:1fr;gap:18px}nav{gap:14px}.bar{gap:12px}.lead{font-size:16px}}
 @media(max-width:670px){.bar{display:block;padding:15px 0}.brand{width:max-content}nav{justify-content:space-between;gap:10px;margin-top:12px;font-size:13px}nav a{padding:6px 0}.row{gap:12px}.actions{gap:12px}.section{padding:37px 0}.grid{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-:root{--paper:#f5f6fb;--ink:#141526;--line:#d5d6e1;--dim:#53596d;--wash:#fff;--accent:#5230c6;--action:#5436da;--round:9px;--a:#5b3feb;--b:#007d79}
+:root{--paper:#f6f6f3;--ink:#141526;--line:#d5d6e1;--dim:#53596d;--wash:#fff;--accent:#a9320b;--action:#202325;--round:2px;--a:#212323;--b:#ac390d}
 body{font-family:Arial,Helvetica,sans-serif}header{background:white;border-bottom:1px solid var(--line)}.brand{font-size:35px}.bar{min-height:76px}nav a:hover,nav [aria-current]{color:var(--accent)}.wrap{width:min(1190px,91%)}.section{padding:58px 0}.tag,small,.stat{font:700 12px/1.6 Consolas,monospace;letter-spacing:.055em;text-transform:uppercase}h1,h2,h3{letter-spacing:-.055em}h1{font-size:clamp(45px,6vw,86px)}h2{font-size:clamp(32px,4.1vw,53px)}.box{border:1px solid var(--line);padding:23px}.btn,.chip,.text{transition:background .2s,color .2s}.btn:hover{background:#4223ac;filter:none}.ghost{background:#e8e5fc;color:#3d22a3}.ghost:hover{color:white}
 .feature{isolation:isolate;position:relative;background:#0d0e16;color:white;border-radius:19px;overflow:hidden;padding:clamp(35px,5vw,75px);margin:38px auto 0}.feature img{position:absolute;z-index:-1;inset:0 0 0 auto;height:100%;width:59%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 32%)}.feature .tag{color:#aeffba}.feature h1{font-size:clamp(51px,6.3vw,90px);line-height:.99}.feature i{font-style:normal;color:#b5aaff}.feature .lead{color:#c6cadc;max-width:36ch;font-size:17px}.feature .btn{background:#c0ffbf;color:#102116}.feature .btn:hover{background:white}.feature .text{padding:12px}.feature .actions{gap:14px}
 .four{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.tile{display:block;position:relative;background:white;border:1px solid var(--line);padding:22px;border-radius:14px;transition:transform .22s,border-color .2s}.tile:hover{transform:translateY(-4px);border-color:var(--a)}.tile small{color:var(--accent)}.tile h3{font-size:25px;margin:16px 0 10px}.tile p{font-size:15px;color:var(--dim)}.tile svg{display:block;margin:0 0 30px}.tile span{position:absolute;right:22px;top:18px;font-size:25px}.section+.section{border-top:1px solid var(--line)}.shot{width:100%;border-radius:15px}.split{align-items:center}.chip{display:inline-block;padding:9px 17px;background:white;border:1px solid var(--line);border-radius:24px;font-size:15px;font-weight:bold}.chip.on,.chip:hover{background:#24253c;color:white;border-color:#24253c}
-.legend{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin:26px 0 16px;align-items:center}.legend .box{border-top:4px solid var(--series)}.series{color:var(--series);font:700 14px Consolas,monospace}.legend .text{margin-top:12px}.legend h3{margin-top:7px}.legend .swap{padding:13px;color:var(--accent);font-weight:700}.metric{display:grid;grid-template-columns:1fr 1fr 1fr .75fr;align-items:center;gap:22px;padding:23px 0;border-top:1px solid var(--line);font-size:17px}.metric:first-child{border:0}.metric strong{font-size:15px}.metric span{display:block;color:var(--dim);font-size:13px;margin-top:6px}.metric:last-child{padding-bottom:4px}.track{height:7px;margin-top:10px;border-radius:3px;overflow:hidden;background:#edeff6}.track i{display:block;height:100%;background:var(--series);transform-origin:left;animation:grow .55s ease-out}.readout{font-weight:700;color:var(--series)}.delta{background:#f0f1f8;border-radius:8px;text-align:center;padding:9px 4px;font-size:15px}.tools{margin:20px 0}.tools .actions{margin:0;gap:15px}.tools input{accent-color:var(--a);width:18px;height:18px;vertical-align:middle}.refs a{text-decoration:underline;color:var(--accent)}#share{font-size:16px;border:1px solid var(--line);width:100%;padding:12px;margin:15px 0}.panel{margin:20px 0;padding:20px;background:#efedff;border-radius:10px}.panel .text{margin-left:12px}#results{margin-top:24px}#results .grid{margin-top:12px}.thumb{display:flex;gap:14px;align-items:center}.thumb h3{font-size:24px}.thumb svg{flex-shrink:0}
+.legend{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin:26px 0 16px;align-items:center}.legend .box{border:0}.series{color:var(--series);font:700 14px Consolas,monospace}.legend .text{margin-top:12px}.legend h3{margin-top:7px}.legend .swap{padding:13px;color:var(--accent);font-weight:700}.metric{display:grid;grid-template-columns:1fr 1fr 1fr .75fr;align-items:center;gap:22px;padding:23px 0;border-top:1px solid var(--line);font-size:17px}.metric:first-child{border:0}.metric strong{font-size:15px}.metric span{display:block;color:var(--dim);font-size:13px;margin-top:6px}.metric:last-child{padding-bottom:4px}.track{height:7px;margin-top:10px;border-radius:3px;overflow:hidden;background:#edeff6}.track i{display:block;height:100%;background:var(--series);transform-origin:left;animation:grow .55s ease-out}.readout{font-weight:700;color:var(--series)}.delta{background:#f0f1f8;border-radius:8px;text-align:center;padding:9px 4px;font-size:15px}.tools{margin:20px 0}.tools .actions{margin:0;gap:15px}.tools input{accent-color:var(--a);width:18px;height:18px;vertical-align:middle}.refs a{text-decoration:underline;color:var(--accent)}#share{font-size:16px;border:1px solid var(--line);width:100%;padding:12px;margin:15px 0}.panel{margin:20px 0;padding:20px;background:#efedff;border-radius:10px}.panel .text{margin-left:12px}#results{margin-top:24px}#results .grid{margin-top:12px}.thumb{display:flex;gap:14px;align-items:center}.thumb h3{font-size:24px}.thumb svg{flex-shrink:0}
 @keyframes grow{from{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){.track i{animation:none}.tile:hover{transform:none}}
 @media(max-width:910px){.four,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature img{width:67%;mask-image:linear-gradient(90deg,transparent,#000 65%)}.metric{gap:13px}.metric span{font-size:12px}.legend .box{padding:16px}.feature .lead{max-width:29ch}}
 @media(max-width:660px){.section{padding:36px 0}.feature{padding:0 22px 30px;margin-top:18px}.feature img{position:relative;display:block;width:calc(100% + 44px);height:220px;margin:0 -22px -14px;mask-image:linear-gradient(#000 68%,transparent)}.feature .lead{font-size:16px;max-width:none}.feature h1{font-size:clamp(43px,11.6vw,58px)}.feature .actions{gap:10px}.feature .text{padding:6px 0}.feature .btn{padding:11px 14px}.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile h3{font-size:22px}.tile{padding:16px}.tile span{right:14px;top:11px}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.legend .swap{grid-column:1/-1;grid-row:2;padding:4px}.legend .box{height:100%;padding:13px}.legend h3{font-size:21px}.box{padding:16px}.metric{grid-template-columns:repeat(2,minmax(0,1fr));font-size:16px}.metric strong{grid-column:1/-1;font-size:17px}.delta{grid-column:1/-1}.metric span{display:inline;margin-left:8px}.readout{align-self:start}.tools{gap:16px}.chip{font-size:14px;padding:8px 11px}.chips{gap:6px}.actions{gap:12px}.tools .actions{gap:14px}.tools .text{font-size:14px}.series{font-size:13px}nav{font-size:14px}}
 .feature figcaption{position:absolute;right:25px;bottom:16px;color:#dadbea;background:#121522d9;padding:4px 9px;font-size:12px;border-radius:4px}@media(max-width:660px){.feature figcaption{top:13px;bottom:auto;right:13px;font-size:11px}}
+
+.hardware{object-fit:contain;display:block;width:100%;height:clamp(150px,17vw,260px);margin-bottom:24px}
+.duel{display:grid;grid-template-columns:44% 56%;align-items:center;padding:5vw 0;border-bottom:1px solid var(--line)}
+.duel figure{position:relative;height:clamp(390px,38vw,620px)}
+.duel .hardware{position:absolute;right:0;width:76%;height:53%;filter:drop-shadow(0 18px 11px #2222)}
+.duel .hardware:nth-child(2){right:24%;top:42%}
+.duel figcaption{position:absolute;bottom:0;right:0;font-size:12px;color:var(--dim)}
+.duel h1{font-size:clamp(50px,6vw,88px);letter-spacing:-.065em}.duel i{font-size:.47em;color:#aa3810}
+.legend .box{background:none;text-align:center;padding:0;min-width:0}
+.legend .text{display:inline-block}.legend{margin:24px auto 14px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.legend h3{font-size:clamp(18px,2.4vw,34px)}
+.image-note{font-size:13px;color:var(--dim);text-align:center;margin:24px auto}
+.wrap:has(.legend) h1{font-size:clamp(34px,4vw,54px)}.wrap:has(.legend){padding-top:32px}
+.chip,.chip.on,.chip:hover{border-radius:0}.chip.on{background:#212323}
+.delta{background:#f1f1ec;border-radius:0}.track{border-radius:0;height:4px}
+@media(max-width:740px){
+ .duel{grid-template-columns:1fr;padding-block:32px}.duel figure{height:80vw}.duel .lead{font-size:16px}
+ .legend{gap:8px}.legend .swap{padding:6px;font-size:12px;align-self:center}.legend .text{font-size:13px}
+ .legend .hardware{height:24vw;margin-bottom:14px}.legend h3{line-height:1.2}
+ .legend .box{align-self:start}.chips{gap:6px}.chip{padding:8px 11px}
+}
+
+.measure-list{margin:24px 0;border-top:2px solid}.measure-list>div{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px;padding:20px 0;border-bottom:1px solid #ccc}.measure-list strong{text-align:right;font-variant-numeric:tabular-nums}.measure-list span{color:#616170}.tools .actions{gap:20px}@media(max-width:600px){.measure-list>div{grid-template-columns:1fr;gap:6px}.measure-list strong{text-align:left}}
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="#home"><svg aria-hidden="true" width="36" height="34" viewBox="0 0 36 34"><path fill="#563be0" d="M6 2H36L31 10H1ZM6 13H30L25 21H1ZM6 24H24L19 32H1Z"/></svg>silica</a><nav aria-label="Main"><a href="#browse">All parts</a><a href="#compare">Compare</a><a href="#saved">Saved</a><a href="#sources">Sources</a></nav></div></header>
+<header><div class="wrap bar"><a class="brand" href="#home"><svg aria-hidden="true" width="36" height="34" viewBox="0 0 36 34"><path fill="#d14213" d="M6 2H36L31 10H1ZM6 13H30L25 21H1ZM6 24H24L19 32H1Z"/></svg>silica</a><nav aria-label="Main"><a href="#browse">All parts</a><a href="#compare">Compare</a><a href="#saved">Saved</a><a href="#sources">Sources</a></nav></div></header>
 <main id="app"><h1>Silica</h1><p>Compare desktop graphics cards using NVIDIA reference data, or try sample CPU, RAM and SSD comparisons with reversible, shareable pairs.</p><noscript>Enable JavaScript to explore this local demo.</noscript></main>
 <footer><div class="wrap row"><span>Silica / Independent demo. No endorsements or paid rankings.</span><a href="../../">OpenWebX gallery →</a></div></footer>
 <script>
@@ -57,7 +81,7 @@ const groups=[
  [['Capacity','TB','Decimal terabytes'],['Read','MB/s','Sequential'],['Write','MB/s','Sequential'],['Endurance','TBW'],['Interface'],['Form factor']],
  [['Trace 1',1,5000,4000,600,'PCIe 4.0 x4','M.2 2280'],['Trace 2',2,7000,6000,1200,'PCIe 4.0 x4','M.2 2280'],['Trace 4',4,7000,6300,null,'PCIe 4.0 x4','M.2 2280']]]
 ];
-const symbol=g=>`<svg aria-hidden="true" width="48" height="42" viewBox="0 0 48 42"><path d="${groups[g][2]}" fill="none" stroke="#5230c6" stroke-width="2.4"/></svg>`;
+const symbol=g=>`<svg aria-hidden="true" width="48" height="42" viewBox="0 0 48 42"><path d="${groups[g][2]}" fill="none" stroke="#a9320b" stroke-width="2.4"/></svg>`;
 const origin=g=>g===0?'NVIDIA desktop reference':'Fictional sample data';
 const name=(g,n)=>groups[g][4][n][0]+(g===0?' '+groups[g][4][n][2]+' GB':'');
 const fmt=(v,u)=>v==null?'No data':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:3})+(u?' '+u:''):v;
@@ -78,7 +102,7 @@ function picker(g,mode='browse',id=''){
  <div class="narrow"><label>Search ${title.toLowerCase()}<input type="search" placeholder="Model or specification" id="search" oninput="filterParts()"></label></div>
  <div id="results"><p class="tag" id="matches" aria-live="polite">${rows.length} items / ${origin(g)}</p><div class="grid">${rows.map((p,n)=>{
  const locked=replace&&(a===n||b===n);
- return `<article class="box result" data-search="${[name(g,n),...p.slice(1).map((v,i)=>fmt(v,groups[g][3][i][1]))].join(' ').toLowerCase()}"><div class="thumb">${symbol(g)}<h3>${name(g,n)}</h3></div><p>${groups[g][3].slice(0,2).map(([key,u],i)=>key+' '+fmt(p[i+1],u)).join(' · ')}</p>${replace?locked?`<b>Already selected in ${a===n?'A':'B'}</b>`:link('compare/'+params(g,mode==='a'?n:a,mode==='b'?n:b,d),'Use this part'):link('part/'+g+'-'+n,'View specs →','text')}</article>`
+ return `<article class="box result" data-search="${[name(g,n),...p.slice(1).map((v,i)=>fmt(v,groups[g][3][i][1]))].join(' ').toLowerCase()}">${productImage(g,n)}<div class="thumb"><h3>${name(g,n)}</h3></div><p>${groups[g][3].slice(0,2).map(([key,u],i)=>key+' '+fmt(p[i+1],u)).join(' · ')}</p>${replace?locked?`<b>Already selected in ${a===n?'A':'B'}</b>`:link('compare/'+params(g,mode==='a'?n:a,mode==='b'?n:b,d),'Use this part'):link('part/'+g+'-'+n,'View specs →','text')}</article>`
  }).join('')}</div><div id="none" class="box" hidden><h3>No matching parts.</h3><button class="btn" onclick="document.querySelector('#search').value='';filterParts()">Clear search</button></div></div>`,cat+' / '+origin(g))
 }
 function filterParts(){
@@ -100,28 +124,45 @@ async function copyLink(){
  try{await navigator.clipboard.writeText(field.value);note.textContent='Link copied.'}
  catch{note.textContent='Select and copy the link manually.'}
 }
+function productImage(g,n){
+ return `<img class="hardware" alt="${name(g,n)}, illustrative design" src="${groups[g][0].toLowerCase()}-${n}.webp">`
+}
 function compare(id){
  const [g,a,b,d]=id.split('-').map(Number),[cat,,,spec,rows]=groups[g];
  state.last=id;save();
  return page('Compare '+cat+(cat==='RAM'?' kits.':'s.'),`<div class="actions chips">${groups.map(([key],i)=>link('compare/'+(g===i?id:params(i,0,1)),key,'chip'+(g===i?' on':''))).join('')}</div>
- <div class="legend">${[a,b].map((n,i)=>`<div class="box" style="--series:var(--${i?'b':'a'})"><div class="series">${i?'B':'A'} / ${cat}</div><h3>${name(g,n)}</h3>${link((i?'b':'a')+'/'+id,'Replace '+(i?'B':'A'),'text')}</div>`).join(link('compare/'+params(g,b,a,d),'Swap ⇄','swap'))}</div>
- <div class="row tools"><label><input type="checkbox" ${d?'checked':''} onchange="location.hash='compare/${params(g,a,b,1-d)}'"> Differences only</label><div class="actions"><button class="text" onclick="toggle('${id}')">${state.saved.includes(id)?'Remove saved pair':'Save pair'}</button><button class="text" onclick="document.querySelector('#sharing').hidden=false;document.querySelector('#share').select()">Share link</button>${link('sources','Method','text')}</div></div>
+ <div class="legend">${[a,b].map((n,i)=>`<div class="box" style="--series:var(--${i?'b':'a'})">${productImage(g,n)}<div class="series">${i?'B':'A'} / ${cat}</div><h3>${name(g,n)}</h3>${link((i?'b':'a')+'/'+id,'Replace '+(i?'B':'A'),'text')}</div>`).join(link('compare/'+params(g,b,a,d),'Swap ⇄','swap'))}</div>
+ <p class="image-note">Illustrative hardware designs. Board shape and cooler vary by manufacturer.</p><div class="actions">${link('fields/'+id,'Read the '+cat+' field guide →','text')}</div><div class="row tools"><label><input type="checkbox" ${d?'checked':''} onchange="location.hash='compare/${params(g,a,b,1-d)}'"> Differences only</label><div class="actions"><button class="text" onclick="toggle('${id}')">${state.saved.includes(id)?'Remove saved pair':'Save pair'}</button><button class="text" onclick="document.querySelector('#sharing').hidden=false;document.querySelector('#share').select()">Share link</button>${link('sources','Method','text')}</div></div>
  <div class="panel" id="sharing" hidden><label>Comparison link<input id="share" readonly value="${location.href.split('#')[0]}#compare/${id}"></label><button class="btn" onclick="copyLink()">Copy link</button><button class="text" onclick="document.querySelector('#sharing').hidden=true">Close</button><span id="note" role="status"></span></div>
  <div class="box"><div class="row"><small>${origin(g)}</small><small>Change from A to B</small></div>${spec.map((s,i)=>d&&rows[a][i+1]===rows[b][i+1]?'':metric(s,rows[a][i+1],rows[b][i+1])).join('')}</div>
  <p class="lead">Bars use a separate scale per row. A tie means equal listed values. Missing figures stay unranked. A larger value can also mean higher power use.</p>
  ${g===0?'<p class="refs">Desktop specifications from <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/compare/">NVIDIA</a>. Standard and SUPER editions are separate. These figures do not measure frame rates.</p>':'<p>All models and figures in this category are fictional.</p>'}
  <div class="actions">${link('browse/'+g,'All '+cat+' parts')}${link('saved','Saved pairs','text')}</div>`,cat+' / '+origin(g))
 }
+function fieldGuide(id){
+ const [g,a,b]=id.split('-').map(Number)
+ const [cat,title,,fields,rows]=groups[g]
+ const context=[
+  'Memory capacity and bus width describe different properties. Check graphics power alongside the cooler and power requirements of the exact board.',
+  'Compare core count alongside threads and clock frequency. A socket match alone cannot establish motherboard support.',
+  'Read total kit capacity alongside module count. Check the memory generation before comparing transfer rates.',
+  'Read the drive interface and form factor together. Sequential throughput describes large transfers, not every workload.'
+ ]
+ return page(`${cat} field guide`, `<p class="lead">${context[g]}</p>
+ <h3>${name(g,a)} / ${name(g,b)}</h3><div class="measure-list">${fields.map(([label,unit,description],i)=>`<div><b>${label}</b><span>${description||unit||'Specification'}</span><strong>${fmt(rows[a][i+1],unit)} / ${fmt(rows[b][i+1],unit)}</strong></div>`).join('')}</div>
+ <div class="actions">${link('compare/'+id,'Back to this pair →')}${link('browse/'+g,'Browse '+title.toLowerCase(),'text')}</div>`,origin(g))
+}
 function view(r,id){
- if(r==='home')return `<section class="wrap feature"><figure><img src="cards.webp" alt="Two graphics cards, illustrative hardware photograph"><figcaption>Archive photo · Other GPU models shown</figcaption></figure><p class="tag">Featured pair / Desktop GPU</p><h1>RTX 4070<br><i>vs</i> RTX 4080</h1><p class="lead">12 GB or 16 GB? Compare the original desktop cards, from CUDA cores to power draw.</p><div class="actions">${link('compare/0-0-1-0','Compare specs →')}${link('browse','Browse parts','text')}</div></section>
+ if(r==='fields'&&clean(id))return fieldGuide(id);
+ if(r==='home')return `<section class="wrap duel"><div><p class="tag">Featured pair / Desktop GPU</p><h1>RTX 4070<br><i>vs</i> RTX 4080</h1><p class="lead">12 GB or 16 GB? Compare the original desktop cards, from CUDA cores to power draw.</p><div class="actions">${link('compare/0-0-1-0','Compare specs →')}${link('browse','Browse parts','text')}</div></div><figure>${productImage(0,0)}${productImage(0,1)}<figcaption>GPU illustrations · Cooler designs vary</figcaption></figure></section>
  <section class="wrap section"><div class="row"><h2>Pick a component.</h2>${link('sources','How we compare','text')}</div><div class="grid four">${groups.map(([key,title,,,rows],i)=>`<a href="#browse/${i}" class="tile">${symbol(i)}<span>→</span><small>0${i+1} / ${key}</small><h3>${title}</h3><p>${rows.length} ${i?'sample parts':'reference cards'}</p></a>`).join('')}</div></section>
  <section class="wrap section"><p class="tag">Comparison desk</p><h2>More head-to-heads.</h2><ul class="list">${['0-0-2-0','0-1-3-0','2-1-2-0','3-0-1-0'].map(id=>`<li class="row"><div><small>${origin(+id[0])}</small><h3>${label(id)}</h3></div>${link('compare/'+id,'Compare →','text')}</li>`).join('')}</ul></section>
- <section class="wrap section"><div class="split"><img class="shot" src="socket.webp" alt="Processor seated on a motherboard, illustrative"><div><p class="tag">Reading a spec sheet</p><h2>What changes when you swap parts?</h2><p class="lead">Check the socket before comparing clock speeds. The sample Arcus 12 and 8 use different sockets, so the same motherboard cannot take both.</p>${link('compare/1-1-2-0','Explore sample CPUs →')}</div></div></section>`;
+ <section class="wrap section"><div class="split">${productImage(1,2)}<div><p class="tag">Reading a spec sheet</p><h2>What changes when you swap parts?</h2><p class="lead">Check the socket before comparing clock speeds. The sample Arcus 12 and 8 use different sockets, so the same motherboard cannot take both.</p>${link('compare/1-1-2-0','Explore sample CPUs →')}</div></div></section>`;
  if(r==='browse'&&(id===undefined||/^[0-3]$/.test(id)))return picker(+(id||0));
  if((r==='a'||r==='b')&&clean(id))return picker(+id[0],r,id);
  if(r==='part'&&/^[0-3]-[0-3]$/.test(id)){
  const [g,n]=id.split('-').map(Number),[key,title,,spec,rows]=groups[g];
- if(rows[n])return page(name(g,n),`<div class="split"><ul class="list">${spec.map(([label,u],i)=>`<li class="row"><b>${label}</b>${fmt(rows[n][i+1],u)}</li>`).join('')}</ul><div class="box">${symbol(g)}<h3>Compare with</h3>${rows.map((p,j)=>n===j?'':`<p>${link('compare/'+params(g,n,j),name(g,j)+' →','text')}</p>`).join('')}</div></div><div class="actions">${link('browse/'+g,'All '+title.toLowerCase())}${link('sources','Data source','text')}</div>`,key+' / '+origin(g))
+ if(rows[n])return page(name(g,n),`<div class="split"><ul class="list">${spec.map(([label,u],i)=>`<li class="row"><b>${label}</b>${fmt(rows[n][i+1],u)}</li>`).join('')}</ul><div class="box">${productImage(g,n)}<small>Illustration</small><h3>Compare with</h3>${rows.map((p,j)=>n===j?'':`<p>${link('compare/'+params(g,n,j),name(g,j)+' →','text')}</p>`).join('')}</div></div><div class="actions">${link('browse/'+g,'All '+title.toLowerCase())}${link('sources','Data source','text')}</div>`,key+' / '+origin(g))
  }
  if(r==='compare'){
  if(id===undefined)id=clean(state.last)?state.last:'0-0-1-0';
@@ -141,5 +182,6 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

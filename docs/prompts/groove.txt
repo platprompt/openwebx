@@ -2,22 +2,30 @@
 Art-direct Groove as a neighborhood vinyl exchange.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Album notes and edition review. Catalog, genre, pressings and pickups. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Pair sleeve art with artist, pressing and condition in a compact record-bin grid. Distinguish variants by text so a collector can compare editions.
 
 Start with Arial at weight 700 for the main heading. Aim for 150px at 1440px and 66px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #FF7541 for the headline and #171618 for the page ground.
 
 03 / Screen map
+Album notes and edition review
 Catalog, genre, pressings and pickups.
 Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Use #catalog, #entries and #entry-0 through #entry-2 for the shelf, index and album notes. Keep the sleeve identity stable when filtering. Show both sides of the LP, store, hours and two prices. Use #review/1/1 for the amber Club Soda pickup and #pickups for the local list.
+
 Use a full-width vinyl macro photograph with persimmon typography, then original typographic sleeves. Let visitors browse by genre, compare a standard and limited pressing, see the exact store and price, confirm a simulated pickup, and cancel later. Preserve selections locally, avoid duplicate holds and show the empty state. No account or payment services.
 
 Use a locally credited photograph of the grooves of a vinyl record.
 
 05 / Interaction and recovery
-Interaction cues: edition and pickup dialogs.
+Interaction cues: linked pressing notes, edition reviews and pickup history.
 Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
 
 Scope limits: No stock or shop connection.
@@ -25,7 +33,10 @@ Scope limits: No stock or shop connection.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Filter Disco, check the orange sleeve, reserve the amber edition for $27 and reload My pickups.
 - Journey to reproduce: Compare pressings, reserve Amber and cancel after reload.
 - Compare pressings and reserve Amber. After reload check the selected pressing before cancellation. Do not affect the availability of a different edition.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

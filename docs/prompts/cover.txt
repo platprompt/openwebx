@@ -2,12 +2,19 @@
 Build Cover, a fictional travel insurance simulator with deep blue typography, warm yellow and a real sunset photograph through an aircraft window.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Trip parameters, quote comparison, plan details, pass review, replacement and deletion. Include #breakdown. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Expose the travel assumptions next to the compared quotes. Keep duration and plan identity in the review so a traveler can trace a premium change.
 
 Start with Arial at weight 700 for the main heading. Aim for 121px at 1440px and 62px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #112E5B for the headline and #FFFEF9 for the page ground.
 
 03 / Screen map
+Link to the #breakdown view. Show the per-traveler, per-day arithmetic for all three plans from the current trip draft. Keep base and destination supplement separate and link totals to details and back to the quote editor.
+
 Trip parameters, quote comparison, plan details, pass review, replacement and deletion.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #quote, #plans, #help, #pass. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
@@ -23,9 +30,12 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: No live risk pricing, travel documents, policy issuance or claims processing.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep About, FAQ, Contact, Privacy and Terms available as guide.html hash views. Download the contact draft on the device. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
+- Open #breakdown for the default five-day city weekend, reload, verify $10, $20 and $35, then follow Plus to #plan/1. Verify state transfer and browser history.
 - Journey to reproduce: Verified $40 and $60 sample totals, edited the pass to $24 and deleted it after a keep check.
 - Reproduce the $40 and $60 sample comparison. Edit the pass to the $24 scenario. Dismiss deletion first and verify the edited pass survives.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

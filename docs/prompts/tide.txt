@@ -2,6 +2,11 @@
 Build Tide, a fictional three-suite island retreat on Koh Lanta.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Three suites, island itinerary, arrival guide, date picker, review and stay management. Stay total comparison. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Lead from the island setting to the individual suite. Show room capacity, dates and arrival details in the same reading order on every booking step.
 
@@ -11,7 +16,11 @@ Start with Georgia at weight 400 for the main heading. Aim for 144px at 1440px a
 Three suites, island itinerary, arrival guide, date picker, review and stay management.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #rooms, #island, #visit, #dates, #manage. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
+Add direct links for stay total comparison (#compare). Include a return path and a fallback for unavailable records.
+
 04 / Product requirements
+Use distinct coastal, garden path and pool photographs for Cove, Canopy and Horizon. Compare the three totals in baht using the current valid dates, night count and guests. Choosing a different suite keeps the dates. Include taxes, breakfast and transfer in these illustrative rates.
+
 Open on full-bleed aerial photography where palms meet the sand. Layer ivory type over a soft shade and a slow push in, still under reduced motion. Use three distinct views of the cove, garden and pool, with photo credits kept alongside the files. Pair a generous serif headline with small practical labels. Let visitors discover the island, compare suites and swap rooms without losing dates. Calculate nights and totals in baht. Reject past arrival and invalid departure. Let a guest choose an arrival window before seeing a local demo confirmation. Clearly distinguish this experience from a real reservation and take no payment. Never persist guest identity. Verify browser Back, editing dates, reload, keyboard and touch. Deliver static HTML that works without a network.
 
 Continue below the hero with three suite previews, an island itinerary feature and expandable questions. Provide separate detail links for Cove, Canopy and Horizon including access, amenities, rates and the correct booking action. Include a day on the island, an arrival guide with launch times and a way to reset the sample stay.
@@ -29,7 +38,9 @@ Scope limits: Tab-only booking. No live occupancy, cancellation policy enforceme
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
-- Journey to reproduce: Booked Canopy, retained a late arrival while changing party size, reconfirmed and cancelled after reload.
+- With two nights selected, verify ฿7,200 for Canopy. Keep the late arrival when changing the guest count and clear the stay after confirmation.
 - Choose Canopy with a late arrival. Change the party size and ensure the arrival selection survives review, confirmation and reload.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fcdbE1">
 <title>Posy - Flower delivery demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Choose a bouquet, select a size and follow a sample order from basket to collection.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/posy/">
 <meta property="og:title" content="Posy - Flower delivery demo | OpenWebX">
@@ -44,6 +45,7 @@ main{min-height:70vh}.hero{background:var(--pink);overflow:hidden}.spread{positi
   .steps li[aria-current]{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:translateX(-6px)}}
 }
+.size-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:36px;margin:36px 0}.size-guide section{border-top:2px solid #660e30;padding-top:22px}.size-guide a,.size-label{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.size-guide a{border-top:1px solid #ccacaf;padding:16px 0}.size-guide a:hover{background:#ffe7e7}.size-label a{padding-block:10px}.product .actions{gap:18px}
 </style>
 </head>
 <body>
@@ -54,7 +56,7 @@ main{min-height:70vh}.hero{background:var(--pink);overflow:hidden}.spread{positi
 <nav aria-label="Purchases"><a href="#orders">My orders</a><a class="bag" href="#basket"><svg viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h16l2 15H1L3 7Zm4 3V5a4 4 0 0 1 8 0v5"/></svg><span id="count">Basket (0)</span></a></nav>
 </div></header>
 <main id="app"><h1>Posy</h1><p>Choose a bouquet, select a size and follow a sample order from basket to collection.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/posy.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main>
-<footer><div class="wrap"><div class="pair"><a class="logo" href="#home">Posy</a><nav aria-label="Explore"><a href="#shop">Flowers</a><a href="#care">Care</a><a href="#delivery">Delivery</a><a href="#orders">Orders</a></nav></div>
+<footer><div class="wrap"><div class="pair"><a class="logo" href="#home">Posy</a><nav aria-label="Explore"><a href="#shop">Flowers</a><a href="#sizes">Size guide</a><a href="#care">Care</a><a href="#delivery">Delivery</a><a href="#orders">Orders</a></nav></div>
 <div class="pair"><span>Fictional flower studio · No real orders, deliveries or payments.</span><a class="text" href="https://platprompt.github.io/work/posy/">Posy project →</a></div></div></footer>
 <script>
 const flowers=[
@@ -103,9 +105,16 @@ function home(){
  <details><summary>Where do you deliver?</summary><p>Our sample delivery districts are Old Town and Garden Hill. You can also collect for free at our studio.</p></details>
  <div class="actions"><a class="text" href="#delivery">Delivery and pickup →</a></div></div></section>`;
 }
+function sizeGuide(){
+ const advice=['A narrow bud vase for a desk or bedside table.','A medium vase for a dinner table or sideboard.','A wide, weighted vase for an entryway arrangement.'];
+ return `<p class="kicker">Studio notes</p><h1>Size guide</h1><p class="lead">Choose a stem count, then open a bouquet in that size. Prices exclude delivery. Vases are for styling only.</p>
+ <div class="size-guide">${sizes.map((size,i)=>`<section><h3>${size}</h3><p>${counts[i]} stems · ${advice[i]}</p>
+ ${flowers.map(f=>`<a href="#flower/${f.id}/${i}"><span>${f.name}</span><span>$${f.price+extras[i]} →</span></a>`).join('')}</section>`).join('')}</div>
+ <div class="actions"><a class="text" href="#shop">Shop all flowers</a><a class="text" href="#delivery">Delivery options</a></div>`;
+}
 function shop(){
  const list=flowers.filter(f=>(occasion==='All'||f.for.includes(occasion))&&(!limit||f.price<=limit));
- return `<p class="kicker">${mark} The collection</p><h1>Shop flowers</h1>
+ return `<p class="kicker">${mark} The collection</p><h1>Shop flowers</h1><p><a class="text" href="#sizes">Compare stem counts and prices →</a></p>
  <div class="filters pair"><div class="chips" role="group" aria-label="Occasion">${['All','Birthday','Romance','Just because'].map(o=>`<button class="chip" data-occasion="${o}" aria-pressed="${o===occasion}">${o}</button>`).join('')}</div>
  <label>Starting price<select id="budget">${[0,50,60,70].map(p=>`<option value="${p}" ${p===limit?'selected':''}>${p?'Up to $'+p:'Any price'}</option>`).join('')}</select></label></div>
  <p role="status">${list.length} ${list.length===1?'arrangement':'arrangements'}</p>${list.length?cards(list):'<p class="lead">No flowers match both filters.</p><button class="btn" data-reset>Show all flowers</button>'}`;
@@ -113,7 +122,7 @@ function shop(){
 function product(f,size){
  return `<a class="text" href="#shop">← Shop all flowers</a><div class="product"><figure class="photo">${image(f)}</figure><div><p class="kicker">${f.tag}</p>
  <h1>${f.name}</h1><p class="lead">${f.desc}</p>
- <span class="label">Select a size</span><div class="sizes" role="group" aria-label="Arrangement size">${sizes.map((label,i)=>`<button class="size" data-size="${i}" data-id="${f.id}" aria-pressed="${size===i}"><strong>${label}</strong><small>${counts[i]} stems</small>$${f.price+extras[i]}</button>`).join('')}</div>
+ <div class="size-label"><span class="label">Select a size</span><a class="text" href="#sizes">Size guide</a></div><div class="sizes" role="group" aria-label="Arrangement size">${sizes.map((label,i)=>`<button class="size" data-size="${i}" data-id="${f.id}" aria-pressed="${size===i}"><strong>${label}</strong><small>${counts[i]} stems</small>$${f.price+extras[i]}</button>`).join('')}</div>
  <button class="btn" data-add="${f.id}" data-variant="${size}">Add to basket · $${f.price+extras[size]}</button>
  <p class="muted">${f.tip} Seasonal substitutions may vary. Vase excluded.</p><div class="actions"><a class="text" href="#care">Flower care</a><a class="text" href="#delivery">Pickup and delivery</a></div>
  </div></div>`;
@@ -190,6 +199,7 @@ function render(move=false){
  document.querySelector('#count').textContent='Basket ('+basket.reduce((n,l)=>n+l.qty,0)+')';
  let content;
  if(route==='home')content=home();
+ else if(route==='sizes')content=sizeGuide();
  else if(route==='shop')content=shop();
  else if(route==='flower'&&f)content=product(f,['0','1','2'].includes(variant)?Number(variant):0);
  else if(['care','delivery'].includes(route))content=notes(route==='care');
@@ -256,5 +266,6 @@ app.addEventListener('submit',e=>{
 });
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

@@ -2,17 +2,28 @@
 Design The Courier, a fictional local newspaper.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Sections, story, search, saved list and digest, search recovery and section preferences. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Let the city image span the lead column. Use a compact dateline on the front page and maintain the section color when opening a full article. Keep the article measure comfortable on desktop.
 
 Start with Georgia at weight 700 for the main heading. Aim for 62px at 1440px and 39px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #161713 for the headline and #FCFBF7 for the page ground.
 
+Underline the current section in red. Give each digest section a distinct checked state and a spacious label.
+
 03 / Screen map
 Sections, story, search, saved list and digest.
 Use real paths relative to the site root for about/, city/, coffee/, culture/, digest/, gallery/, library/, living/, park/, saved/, search/, street/, train/. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
+Create city/, culture/, living/, search/, saved/, digest/ and about/. Place each of the six reports on its own static path.
+
 04 / Product requirements
 Establish a cream paper ground, large black serif nameplate, precise rules and small red section accents. Build an asymmetric three-column front page with a city photograph, a lead headline, latest stories and weekend reading. Stack the photograph before the headline on mobile. Write six original fictional stories across City, Culture and Living with separate static URLs, unique metadata, bylines and related links. Label them as fictional. Include searchable archives, local bookmarks with removal and empty states, a persistent section digest and an About page. Use licensed local photography with credits. Test saved articles after refresh and a no-results query. No real subscriptions or external APIs.
+
+Let readers clear a query directly or browse City from empty results. Explain that selecting no sections includes the full edition. Store digest choices locally.
 
 05 / Interaction and recovery
 Interaction cues: page navigation.
@@ -23,7 +34,10 @@ Scope limits: Local digest without mail distribution.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Filter the digest to City, reload and confirm that two articles remain. Clear the selection to recover all six.
 - Journey to reproduce: Open a story, save and search including no matches.
 - Save a story, search for an absent term and recover through the section link. Open the saved URL in a fresh tab and verify the correct headline and article metadata.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

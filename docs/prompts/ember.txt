@@ -2,16 +2,24 @@
 Build Ember, a fictional wood-fired restaurant, as a static English-language site.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Menu, six dish pages, visit guide, table planner, review and booking management. Include Shared supper at #supper. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Lead with fire and the finished dish, followed by the menu and visit details. Keep table size, day and service together near the available times.
 
 Start with Georgia at weight 400 for the main heading. Aim for 107px at 1440px and 55px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #F6E8D4 for the headline and #15120F for the page ground.
 
 03 / Screen map
+Provide a direct link to Shared supper (#supper) and a clear path back into the main task.
 Menu, six dish pages, visit guide, table planner, review and booking management.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #menu, #visit, #reserve, #manage. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Give the existing three-plate supper its own linked page. Reuse live dish links and the computed pre-tax total. Explain that a table booking saves only the seating.
+
 Give the homepage a cinematic, edge-to-edge hero. Source a real close-up photograph of steak and vegetables over open flames, verify permission for web use and use a compressed local copy. Build a dark gradient along the photo to hold an oversized cream serif headline. Keep the interface charcoal, with restrained copper accents, square-corner actions and a compact dinner hours rail below the hero. On phones, put the photo above the headline and retain the focus of the crop. Feature three dishes immediately below the hours, using the same menu data as the full menu.
 
 Create category filters, individual dish views with prices, and a complete dinner reservation journey. Let visitors select 1 to 8 guests, a date within 30 days and a sample evening seating. Show the Monday closure. Include a review, edit, confirmation and reset. Keep the menu category, draft and confirmation in browser storage. Use hash navigation that supports direct links, reloads and browser history.
@@ -31,7 +39,10 @@ Scope limits: No live table allocation, waitlist, service notifications or resta
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Open the supper plan, check $59 before tax and tip, inspect a dish, then return to book.
 - Journey to reproduce: Selected a dinner seating, confirmed, reloaded, changed the time, reconfirmed and cancelled.
 - Select dinner, reload and move the time. Dismiss the cancellation review and make sure the new seating survives until explicit cancellation.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

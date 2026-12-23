@@ -2,12 +2,19 @@
 Build Kindred, a fictional neighborhood dental studio, as a responsive English-language site.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Three services, team profiles, arrival guide, clinician selector and appointment planner. Include #clinician/1. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Bind the provider list to the selected service before exposing times. Use a concise arrival guide and keep the dentist name above the appointment details.
 
 Start with Georgia at weight 400 for the main heading. Aim for 102px at 1440px and 52px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #20342B for the headline and #F6F4EE for the page ground.
 
 03 / Screen map
+Link to the #clinician/1 view. Give each team member a profile linked from Our team. Filter visit agendas and durations by clinician and preserve both the visit and selected host in the booking form.
+
 Three services, team profiles, arrival guide, clinician selector and appointment planner.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #services, #team, #visit, #book, #manage. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
@@ -31,9 +38,12 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: Sample slots are shared across clinicians. No live provider calendars, patient accounts or records.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep About, FAQ, Contact, Privacy and Terms available as guide.html hash views. Download the contact draft on the device. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
+- Open #clinician/1 through its visible link, reload it and follow the relevant action to #book/new/1. Verify state transfer and browser history.
 - Journey to reproduce: Checked the single cleaning provider, selected a dentist for a first visit, verified the name after reload, changed time and cancelled.
 - Choose the single-provider cleaning, switch to a first visit and choose another dentist. Verify review, reload and reschedule all show the correct name.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

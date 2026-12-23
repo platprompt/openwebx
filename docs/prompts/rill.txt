@@ -2,17 +2,25 @@
 Build Rill, a mineral water studio with an original fluted glass bottle in a soft blue pool.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Still and sparkling bottle pages, looping splash study, six-bottle mix, delivery and editable crate. Include Compare waters at #entries. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Use a low waterline and let highlights travel across the fluted glass. On a switch to sparkling, send droplets out and down before concentric ripples settle. Keep the bottle label and crate counter unobstructed.
 
 Start with Georgia at weight 400 for the main heading. Aim for 130px at 1440px and 94px at 390px. Set body copy in Georgia around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Provide a direct link to Compare waters (#entries) and a clear path back into the main task.
 Water styles, crate builder, delivery and order.
 Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
-On selecting sparkling water, change the label and simulate a short splash of transparent sheets, tiny droplets following gravity, expanding ripples and rising bubbles. Keep controls accessible throughout, with an instant static version for reduced motion. Let visitors compare bottles, mix a six-pack, preview a day, confirm and edit a fictional delivery locally. Never collect addresses or charge a customer.
+Provide standalone still and sparkling views with bottle and six-pack prices, a link to the bottle study and a prefilled crate action. Preserve the saved weekday during mix changes and require a second cancellation step.
+
+Loop the splash every 3.2 seconds while the bottle is visible. Provide pause and resume, suspend offscreen and on hidden tabs, and retain manual replay. On selecting sparkling water, change the label and simulate a short splash of transparent sheets, tiny droplets following gravity, expanding ripples and rising bubbles. Keep controls accessible throughout, with an instant static version for reduced motion. Let visitors compare bottles, mix a six-pack, preview a day, confirm and edit a fictional delivery locally. Never collect addresses or charge a customer.
 
 Lead with an original or licensed photograph of a bottle pouring water in sunlight. Use a local asset, credit the photographer and test the crop on a narrow screen. Keep interactive illustrations for exploring the design below the opening photograph. Distinguish the fictional product from any real reference equipment.
 
@@ -25,7 +33,10 @@ Scope limits: No fulfillment or fluid simulation of a real product.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Start from sparkling, check six bottles at $24, edit a Friday delivery and keep the weekday.
 - Journey to reproduce: Switch to sparkling, replay splash, choose mix and date, edit and cancel.
 - Replay the splash twice, then reduce motion and change the water style. The label must update without a running animation. Editing a crate must never leave more or fewer than six bottles at confirmation.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crumb - Bakery café | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/crumb/">
 <meta name="description" content="Choose fresh bakes, adjust the box and schedule café pickup. A fictional offline demo.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/crumb.webp">
@@ -40,6 +41,8 @@ nav a:hover,.link:hover{opacity:.78}.btn[disabled]{opacity:.45;cursor:default}
 h2,h3{font-family:Georgia}.dark{background:#612514;color:var(--bg)}.qty{padding:10px 0}
 @media(max-width:720px){.brand{font-size:33px}.hero{min-height:580px;background-image:linear-gradient(0deg,#270f06 0%,#260f06bf 40%,transparent 78%),url(bread.webp);background-position:64% center;align-items:end;padding-bottom:38px}.hero h1{font-size:19vw}.stripe .row{gap:7px}}
 
+.windows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:22px}.windows>div{border-top:3px solid #ed6338;padding-top:16px}.windows h3{margin:0}.stack .actions{gap:16px}
+@media(max-width:720px){.hero{background-image:linear-gradient(0deg,#270f06 4%,#260f06aa 64%,transparent 98%),url(bread.webp)}.hero .label{text-shadow:0 1px 5px #230e09}nav a{padding-block:10px}}
 </style>
 <header><div class="wrap"><a class="brand" href="#home">Crumb.</a><nav><a href="#menu">Bakes</a><a href="#visit">Visit</a><a href="#saved">My pickup</a></nav><a class="btn" href="#box">My box <span id="count"></span></a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Crumb - Bakery café</h1><p>Choose fresh bakes, adjust the box and schedule café pickup. A fictional offline demo.</p><a class="link" href="../../prompts/crumb.txt">Read the prompt</a></section></main>
@@ -82,9 +85,14 @@ let saved=read('saved'),draft=read('draft')
 if(!valid(saved))saved=null
 if(!valid(draft))draft=fresh()
 
-const menu=()=>`<div class="catalog">${products.map(([id,name,price])=>`<a href="#bake/${id}">${photo(id,name)}<h3>${name}</h3>${money(price)} / each · Add to box →</a>`).join('')}</div>`
+const menu=()=>`<p>${link('collection','Check collection times →')}</p><div class="catalog">${products.map(([id,name,price])=>`<a href="#bake/${id}">${photo(id,name)}<h3>${name}</h3>${money(price)} / each · Add to box →</a>`).join('')}</div>`
 const visit='<div><details open><summary>Where do I collect?</summary><p>6 Baker Lane, by the market. Use the side counter for preorders. The café opens Tuesday to Sunday from 7 am to 3 pm.</p></details><details><summary>How much can I order?</summary><p>Choose up to twelve of each bake and collect your box during one of three daily windows.</p></details><details><summary>Can I change my order?</summary><p>Open My pickup to adjust quantities or remove your demo order.</p></details></div>'
 function page(view,id){
+ if(view==='collection')return screen(`<p class="label">Side counter / 6 Baker Lane</p><h1>Collection times.</h1>
+ <p class="lead">Choose from the next seven café days. The bakery closes on Mondays.</p>
+ <div class="windows">${slots.map((time,i)=>'<div><h3>'+time+'</h3><p>'+['First collection after the ovens open.','Midmorning pickup before the lunch rush.','Last preorder collection. The café stays open until 3 pm.'][i]+'</p></div>').join('')}</div>
+ <p>Upcoming dates · ${dates.map(day=>day.label).join(' / ')}</p>
+ <div class="actions">${button('box','My box')}${link('menu','Choose bakes')}${link('saved','Change a pickup')}</div>`)
  const shared=savedPage(view);if(shared)return shared
  const p=products.find(p=>p[0]===id)
  if(view==='menu'||view==='bake'&&!p)return screen('<h1>Today’s bakes.</h1><p>Fresh from 7 am · Tuesday to Sunday</p>'+menu())
@@ -110,8 +118,10 @@ function render(focus=true){
  main.innerHTML=page(view,id)
  for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
  bind(view,id)
+ document.title=(main.querySelector('h1')?.innerText||'Bakery').replace(/\s+/g,' ')+' | Crumb';
  if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

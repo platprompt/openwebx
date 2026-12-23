@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loft - Apartment rentals</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Explore rental apartments, compare floor plans and reserve a tour.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/loft/">
 <meta property="og:title" content="Loft - Apartment rentals">
@@ -30,6 +31,8 @@ body{font-family:Arial,sans-serif}.brand{font-size:36px;letter-spacing:-.07em;ga
   .unit svg{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:scale(.96)}}
 }
+
+.rates{display:grid;grid-template-columns:1fr auto;gap:14px;border-block:1px solid;padding:22px 0;margin:20px 0;font-variant-numeric:tabular-nums}.rates dd{margin:0;font-weight:bold;text-align:right}.actions{gap:14px 20px;flex-wrap:wrap}.text{display:inline-flex;align-items:center;min-height:44px}.compare .text{min-height:38px}summary{padding-block:12px}.plan svg{max-width:100%}
 </style>
 </head>
 <body>
@@ -59,23 +62,29 @@ const floor=i=>`<figure class="plan"><svg viewBox="0 0 340 210" role="img" aria-
  <path d="M98 8h46M133 200h56M11 147v31" stroke="#fff" stroke-width="5"/></g></svg></figure>`;
 const unitsGrid=ids=>`<div class="grid">${ids.map(i=>`<a class="unit" href="#unit/${i}">${floor(i)}<h3>${options[i]}</h3><div class="row"><p>${units[i][2]} sq ft</p><p>$${units[i][1]} / month</p></div><span class="text">View apartment →</span></a>`).join('')}</div>`;
 const story=`<div class="wrap split"><img class="photo" src="exterior.webp" alt="Dark apartment facade with tall windows"><div><p class="tag">The building / North Wharf</p><h2>Life on seven floors.</h2><p class="lead">A shared reading room sits above the courtyard. Downstairs, a bicycle workshop opens onto the towpath. The rooftop garden overlooks the quay.</p>${link('book','Plan a visit →')}</div></div>`;
-let bedrooms=0,rent=0;
+let bedrooms=[1,2,3].includes(state.bedrooms)?state.bedrooms:0;
+let rent=[1,2,3].includes(state.rent)?state.rent:0;
 function view(route,id){
  const i=+id,u=units[i];
  if(route==='home')return `<section class="hero"><div class="wrap row"><div><p class="tag">Rental residences / North Wharf</p><h1>Space to<br>live well.</h1></div><div class="cta"><p>Three floor plans. Open interiors, generous light and a short walk to the water.</p>${link('homes','Explore apartments →')}</div></div></section>
  <section class="section wrap"><div class="row"><h2>The residences</h2>${link('compare','Compare layouts →','text')}</div>${unitsGrid([0,1,2])}</section>
  <section class="section property">${story}</section><section class="wrap section"><h2>Visiting Loft</h2><div class="narrow"><details open><summary>Where do tours start?</summary><p>Meet in the courtyard lobby at 7 North Wharf. All places are fictional. The virtual option saves a demo time without sending a link.</p></details><details><summary>What does the rent include?</summary><p>Sample monthly rents include access to shared spaces. Utilities are separate. The plans are illustrative and not drawn to scale.</p></details></div></section>`;
+ if(route==='costs'&&u)return page('Rent at a glance',`<div class="split"><div>${floor(i)}${link('unit/'+i,'← '+u[0],'text')}</div>
+ <div class="box"><h3>${u[0]}</h3><p>Base rent includes the reading room, bicycle workshop and shared garden. Utilities are separate.</p>
+ <dl class="rates"><dt>Monthly rent</dt><dd>$${u[1].toLocaleString('en')}</dd><dt>Per sq ft / month</dt><dd>$${(u[1]/u[2]).toFixed(2)}</dd><dt>12 months of rent</dt><dd>$${(u[1]*12).toLocaleString('en')}</dd></dl>
+ <p>Sample rent in USD. Deposits and moving costs are outside this calculation.</p>
+ <div class="actions">${link('book/'+i,'Tour this layout →')}${link('compare','All layouts','text')}</div></div></div>`,'North Wharf / Rental guide');
  if(route==='building')return page('Inside Loft',story);
  if(route==='homes'){
   const ids=[0,1,2].filter(n=>(!bedrooms||n===bedrooms-1)&&(!rent||units[n][1]<=[0,1700,2200,3000][rent]));
   return page('Apartments',`<div class="filter">${select('bed','Bedrooms',['Any','Studio','One','Two'],bedrooms)}${select('rent','Maximum rent',['Any price','$1,700','$2,200','$3,000'],rent)}</div><div class="row"><p role="status">${ids.length} layouts</p>${link('compare','Compare all →','text')}</div>${ids.length?unitsGrid(ids):'<p class="lead">No matching apartments.</p><button class="btn" data-reset>Clear filters</button>'}`);
  }
- if(route==='unit'&&u)return page(u[0],`<div class="split">${floor(i)}<div><h3>$${u[1]} / month</h3><p class="lead">${u[4]}</p><p>${u[2]} sq ft · ${u[3]} exposure · Illustrative layout</p><div class="actions">${link('book/'+i,'Tour this apartment →')}${link('compare','Compare','text')}</div></div></div>`);
+ if(route==='unit'&&u)return page(u[0],`<div class="split">${floor(i)}<div><h3>$${u[1]} / month</h3><p class="lead">${u[4]}</p><p>${u[2]} sq ft · ${u[3]} exposure · Illustrative layout</p>${link("costs/"+i,"See rent breakdown →","text")}<div class="actions">${link('book/'+i,'Tour this apartment →')}${link('compare','Compare','text')}</div></div></div>`);
  if(route==='compare')return page('Compare layouts',`<table class="compare"><thead><tr><th>Type</th><th>Sq ft</th><th>View</th><th>Rent / mo</th></tr></thead><tbody>${units.map((u,n)=>`<tr><td>${link('unit/'+n,u[0],'text')}</td><td>${u[2]}</td><td>${u[3]}</td><td>$${u[1]}</td></tr>`).join('')}</tbody></table>${unitsGrid([0,1,2])}`);
  return appointment(route,id);
 }
-app.onchange=e=>{if(!e.target.closest('.filter'))return;const key=e.target.name;if(key==='bed')bedrooms=+e.target.value;else rent=+e.target.value;render();app.querySelector('[name='+key+']').focus()};
-app.onclick=e=>{if(e.target.matches('[data-reset]')){bedrooms=rent=0;render(true)}};
+app.onchange=e=>{if(!e.target.closest('.filter'))return;const key=e.target.name;if(key==='bed')bedrooms=+e.target.value;else rent=+e.target.value;Object.assign(state,{bedrooms,rent});save();render();app.querySelector('[name='+key+']').focus()};
+app.onclick=e=>{if(e.target.matches('[data-reset]')){bedrooms=rent=0;Object.assign(state,{bedrooms,rent});save();render(true)}};
 const nextDays=[];
 for(let d=new Date();nextDays.length<6;){d.setDate(d.getDate()+1);if(d.getDay()%6)nextDays.push(d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric',year:'numeric'}))}
 const windows=['09:00','11:30','14:00','16:30'];
@@ -126,5 +135,6 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

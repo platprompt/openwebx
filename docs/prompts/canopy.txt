@@ -2,16 +2,24 @@
 Create Canopy, a fictional forest restoration nonprofit with a full-bleed mountain landscape, warm book typography and a light green sponsor action.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Project atlas, species selection, sponsorship preview, grove and growth stages. Include Species and costs at #species. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Connect the restoration map to a species profile, then a sponsorship estimate. Distinguish the simulated growth sequence from measured environmental impact.
 
 Start with Georgia at weight 400 for the main heading. Aim for 138px at 1440px and 59px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FEFFF1 against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Provide a direct link to Species and costs (#species) and a clear path back into the main task.
 Project atlas, species selection, sponsorship preview, grove and growth stages.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #sites, #process, #grove, #plant. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Compare the three nursery species using the site artwork. For each species show all four price levels calculated from its unit rate. Deep-link each level to the correct sponsorship preview.
+
 Pair project-specific tree symbols with a project atlas and an illustrated woodland that reflects the number, stage and species of sample trees chosen. Provide three project pages, an explanation of restoration stages, live sample totals and review before confirmation. A saved grove progresses through three illustrated phases only when the visitor chooses. Allow removal with confirmation. Never claim actual carbon offsets, tax receipts, donations or planting results.
 
 05 / Interaction and recovery
@@ -23,7 +31,10 @@ Scope limits: No actual sponsorship payment, planting records, tax receipts or m
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Choose 12 willows, verify the $72 example and follow the grove stages.
 - Journey to reproduce: Reviewed a $72 example, confirmed it, advanced the grove, reloaded and removed it.
 - Review the $72 example, confirm once and advance the grove. Reload before removal. Verify the stage persists and the sample total clears when removed.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kiln - Ceramic tile factory | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/kiln/">
 <meta name="description" content="Compare tile finishes, calculate coverage and prepare a sample order. A fictional offline demo.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/kiln.webp">
@@ -39,6 +40,11 @@ nav a:hover,.link:hover{opacity:.78}.btn[disabled]{opacity:.45;cursor:default}
 .hero .stack{padding:6vw}.hero h1{font-family:Georgia;font-weight:normal;font-size:clamp(65px,7.8vw,130px);line-height:.94}.hero i{color:#aa4622}.btn{border-radius:50px}.panel{background:#fff}.sample{aspect-ratio:1.75}.catalog a{background:white;padding:16px}.catalog img{aspect-ratio:1}.ribbon{background:#312f74;color:white;padding-block:18px}.ribbon .row{justify-content:space-around}.panel h2{font-size:clamp(34px,4.3vw,56px)}
 @media(max-width:840px){.hero{grid-template-columns:1fr}.hero>img{height:305px;order:2}.hero h1{font-size:15.8vw}.hero .stack{padding-block:37px}.ribbon .row{font-size:10px;gap:5px}.brand{font-size:30px}}
 
+
+.actions{align-items:center;gap:14px 20px;flex-wrap:wrap}.actions>a,.actions>button,.stack>a.link{display:inline-flex;align-items:center;min-height:44px}.stack,.split>*{min-width:0}.stack>h1{overflow-wrap:break-word}summary{padding-block:10px}
+@media(max-width:650px){.row{row-gap:12px}.stack>.btn{white-space:normal;max-width:100%;text-align:left}.actions{gap:12px 16px}}
+.catalog article{border-bottom:2px solid currentColor;padding-bottom:24px}.catalog article img{width:100%;height:clamp(185px,20vw,310px);object-fit:cover}.catalog article strong{font:25px Georgia}.catalog article .btn{align-self:start}
+.catalog article .btn{display:inline-flex;justify-self:start;background:var(--action);color:var(--fg);padding:14px 22px}.catalog article{display:flex;flex-direction:column;gap:14px}.catalog article h3{margin-block:4px}.catalog article strong{margin-top:auto}
 </style>
 <header><div class="wrap"><a class="brand" href="#home"><span class="logo">❖</span>Kiln</a><nav><a href="#tiles">Tiles</a><a href="#guide">Process</a><a href="#saved">Samples</a></nav><a class="btn" href="#plan">Coverage tool →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Kiln - Ceramic tile factory</h1><p>Compare tile finishes, calculate coverage and prepare a sample order. A fictional offline demo.</p><a class="link" href="../../prompts/kiln.txt">Read the prompt</a></section></main>
@@ -62,8 +68,9 @@ const days=(accept,count=14)=>Array.from({length:count},(_,n)=>{
 
 const tiles=[['blue','Porto','Gloss',20,25,68,'Cobalt brushwork on a milk-white glaze. Each carton contains 25 square tiles.'],['earth','Sienna','Satin',15,40,81,'A darker palette of earth and charcoal with a soft satin finish. Packed 40 per carton.'],['patch','Mosaic','Matt',25,16,74,'A mixed set of blue and terracotta geometric prints with a matt surface. Packed 16 per carton.']]
 const noun='sample request',start='plan',valid=d=>d&&[0,1,2].includes(d.index)&&Number.isFinite(d.area)&&d.area>=1&&d.area<=500&&Number.isInteger(d.area*10)&&[0,5,10,15].includes(d.extra),fresh=()=>({index:0,area:12,extra:10})
+const cartonCount=(d,coverage)=>Math.ceil(Math.round(d.area*(100+d.extra)*100)/(coverage*10000))
 function summary(d){
- const t=tiles[d.index],coverage=t[3]**2*t[4]/10000,cartons=Math.ceil(Math.round(d.area*(100+d.extra)*100)/(coverage*10000))
+ const t=tiles[d.index],coverage=t[3]**2*t[4]/10000,cartons=cartonCount(d,coverage)
  return `<div class="panel stack">${photo(t[0],t[1]+' patterned tiles','sample')}<h2>${cartons} cartons</h2><p>${t[1]} · ${t[2]} · ${cartons*t[4]} tiles<br>${d.area} m² + ${d.extra}% extra · ${(cartons*coverage).toFixed(2)} m² supplied</p><p class="line">Project estimate · ${money(cartons*t[5])} USD</p><b>Sample request · 1 tile only</b></div>`
 }
 function savedPage(view){
@@ -81,20 +88,26 @@ let saved=read('saved'),draft=read('draft')
 if(!valid(saved))saved=null
 if(!valid(draft))draft=fresh()
 
-const cards=`<div class="catalog">${tiles.map(([id,name,finish,cm])=>`<a href="#tile/${id}">${photo(id==='blue'?'styling':id,id==='blue'?'Ceramic vases, styling inspiration':name+' tiles')}<h3>${name} →</h3><p>${finish} · ${cm} × ${cm} cm</p></a>`).join('')}</div>`
+const cards=`<div class="catalog">${tiles.map(([id,name,finish,cm])=>`<a href="#tile/${id}">${photo(id,name+' patterned tiles')}<h3>${name} →</h3><p>${finish} · ${cm} × ${cm} cm</p></a>`).join('')}</div>`
 const guide='<div class="stack"><h2>From print to glaze.</h2><p>Our collection starts with small repeats drawn on paper. The factory transfers these patterns to ceramic squares before applying one of three glaze finishes.</p><details open><summary>How do we count cartons?</summary><p>Multiply your area by the chosen allowance, divide by the coverage per carton and round up. All figures are fictional examples.</p></details><details><summary>Do I need a full carton?</summary><p>The local sample request is for one reference tile only. The project estimate is shown separately.</p></details></div>'
 function page(view,id){
  const shared=savedPage(view);if(shared)return shared
  const t=tiles.find(o=>o[0]===id)
+ if(view==='coverage')return screen(`<p class="label">Technical sheet / Cartons</p><h1>Coverage by finish.</h1><p class="lead">For ${draft.area} m² with ${draft.extra}% extra. Estimates use full cartons. The sample request is for one tile.</p>
+ <div class="catalog">${tiles.map(([id,name,finish,cm,count,price])=>{
+   const coverage=cm*cm*count/10000
+   const boxes=cartonCount(draft,coverage)
+   return `<article class="stack">${photo(id,name+' tiles')}<h3>${name} / ${finish}</h3><p>${count} tiles · ${cm} × ${cm} cm<br>${coverage.toFixed(2)} m² per carton</p><strong>${boxes} cartons · ${money(boxes*price)}</strong>${button('plan/'+id,'Use '+name)}</article>`
+ }).join('')}</div>${link('plan','← Adjust area')}`)
  if(view==='guide')return pair('<h1>Factory notes.</h1>'+photo('earth','Ceramic surface','half'),guide)
  if(view==='tile'&&t)return pair(photo(id,t[1]+' patterned tile','half'),`<p class="label">${t[2]} / ${t[3]} cm square</p><h1>${t[1]}</h1><p class="lead">${t[6]}</p><p>${money(t[5])} per carton · ${t[3]**2*t[4]/10000} m²</p>${button('plan/'+id,'Calculate coverage')}<br>${link('tiles','All tiles')}`)
- if(view==='tiles'||view==='tile')return screen('<h1>Tile library.</h1>'+cards)
+ if(view==='tiles'||view==='tile')return screen('<h1>Tile library.</h1>'+link('coverage','Compare carton coverage →')+cards)
  if(view==='plan'){
  if(t){draft.index=tiles.indexOf(t);persist();history.replaceState(null,'','#plan')}
  return pair(`<h1>Tile calculator.</h1><form class="stack" id="calc">
  <label>Collection<select id="tile">${tiles.map((o,i)=>option(i,o[1]+' · '+o[2],draft.index)).join('')}</select></label>
  <label>Surface area in m²<input type="number" id="area" min="1" max="500" step="0.1" value="${draft.area}" required></label>
- <label>Extra tiles<select id="extra">${[0,5,10,15].map(v=>option(v,v+'%',draft.extra)).join('')}</select></label><button class="btn">Review sample request →</button></form>`,`<div id="display" aria-live="polite">${summary(draft)}</div>`)
+ <label>Extra tiles<select id="extra">${[0,5,10,15].map(v=>option(v,v+'%',draft.extra)).join('')}</select></label>${link("coverage","Compare all finishes for this area →")}<button class="btn">Review sample request →</button></form>`,`<div id="display" aria-live="polite">${summary(draft)}</div>`)
  }
  return `<div class="hero">${photo('blue','Blue and cream ceramic tiles')}<div class="stack"><p class="label">Patterned ceramics / Factory 01</p><h1>Made in<br><i>multiples.</i></h1><p class="lead">Explore repeating patterns, compare glazes and work out how many cartons fit your space.</p>${button('tiles','Explore the collection')}</div></div>
  <div class="ribbon"><div class="wrap row label"><span>01 · Gloss</span><span>02 · Satin</span><span>03 · Matt</span></div></div>
@@ -119,4 +132,5 @@ function render(focus=true){
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

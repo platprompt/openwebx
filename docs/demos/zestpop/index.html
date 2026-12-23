@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffbd50">
 <title>Zestpop - Fruit soda shop demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Switch flavors, build a mixed six-pack and check out in a motion-led soda shop.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/zestpop/">
 <meta property="og:title" content="Zestpop - Fruit soda shop demo | OpenWebX">
@@ -197,6 +198,8 @@ footer a{font-weight:bold}
  .nav nav{gap:8px;font-size:14px}.part-tags span:nth-child(even){left:2.5%}.part-tags span:nth-child(odd){right:2.5%}
 }
 @media(max-width:375px){.nav nav{font-size:12px}.part-tags span{font-size:10px;padding:5px}}
+
+.flight{display:grid;gap:20px;margin:30px 0}.flight article{display:grid;grid-template-columns:minmax(84px,21%) 1fr;align-items:center;gap:4%;background:var(--bg);border:2px solid;border-radius:24px;padding:clamp(16px,3vw,40px)}.flight article>.can{width:min(100%,105px);justify-self:center;pointer-events:none}.flight .can svg{display:block;width:100%;height:auto}.flight article{padding-block:34px}.flight p{max-width:54ch;margin:12px 0 22px}.flight .pill{white-space:normal;text-align:center}@media(max-width:540px){.flight article{grid-template-columns:1fr;gap:16px}.flight article>.can{width:86px}}
 </style>
 <header><div class="wrap nav">
 <a class="logo" href="#home">Zestpop<span>✳</span></a>
@@ -291,7 +294,7 @@ function hero(){
 }
 function products(shop=false){
  const tag=shop?'h1':'h2';
- return `<section class="wrap pad"><div class="line"><${tag}>Pick your fizz.</${tag}><span class="k">6 cans from $18</span></div>
+ return `<section class="wrap pad"><div class="line"><${tag}>Pick your fizz.</${tag}><a class="under" href="#flight">Tasting flight →</a></div>
  <div class="products">${flavors.map(f=>`<a href="#flavor/${f.id}" class="product" style="${theme(f)}">${can(f)}<h3>${f.name}</h3><p>${f.fruit}</p><span class="pill">Choose pack →</span></a>`).join('')}</div></section>`;
 }
 function feature(){
@@ -672,6 +675,12 @@ function product(f){
  <br><details open><summary>Serving suggestion</summary><p>${f.pair}</p></details>
  <div class="actions"><a class="under" href="#mix">Make a mixed six →</a><a class="under" href="#inside/${f.id}">Inside the can →</a></div></article></div></section>`;
 }
+function tasting(){
+ return `<section class="wrap page">${back('All flavors','shop')}<h1>Tasting flight.</h1>
+ <p class="lead">Start sweet, follow with grapefruit and finish on a sharp lime note. One mixed six serves two tasters a can of each flavor.</p>
+ <div class="flight">${flavors.map((f,i)=>`<article style="${theme(f)}">${can(f)}<div><span class="k">0${i+1} / ${f.fruit}</span><h3>${f.name}</h3><p>${f.pair}</p>${link('Choose a pack','flavor/'+f.id,false)}</div></article>`).join('')}</div>
+ <div class="actions">${link('Mix two of each · $20','mix/flight')}${link('All flavors','shop',false)}</div></section>`
+}
 function mixer(){
  const n=sum(draft.mix);
  return `<section class="wrap page">${edit>=0?back('Basket','basket'):back()}<h1>${edit>=0?'Edit your six.':'Mix your six.'}</h1><p class="lead">Choose six cans for $20 per box. Use the controls to set the number of each flavor.</p>
@@ -724,13 +733,14 @@ function render(focus=false){
  document.body.removeAttribute('data-home');
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('meta[name="theme-color"]').content='#fff7e3';
- if(route==='shop')main.innerHTML=products(true)+feature();
+ if(route==='flight')main.innerHTML=tasting();
+ else if(route==='shop')main.innerHTML=products(true)+feature();
  else if(route==='inside')main.innerHTML=study(flavors[flavor]||flavors[index]);
  else if(route==='flavor'&&flavor>=0){
   draft={flavor,size:6,qty:1};edit=-1;main.innerHTML=product(flavors[flavor]);
  }else if(route==='mix'){
   edit=state.basket[id]?.mix?+id:-1;
-  draft=edit>=0?structuredClone(state.basket[edit]):{mix:[0,0,0],qty:1};
+  draft=edit>=0?structuredClone(state.basket[edit]):{mix:id==='flight'?[2,2,2]:[0,0,0],qty:1};
   main.innerHTML=mixer();
  }else if(route==='basket'||(route==='checkout'&&!state.basket.length))main.innerHTML=basket();
  else if(route==='checkout'){method=0;main.innerHTML=checkout()}
@@ -798,4 +808,5 @@ addEventListener('hashchange',()=>{
 });
 save();render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf7ef"><title>Lilt - English school demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Take a short placement quiz, compare English courses and book a sample trial class.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/lilt/">
 <meta property="og:title" content="Lilt - English school demo | OpenWebX">
@@ -53,6 +54,9 @@ footer{border-top:2px solid;padding:28px 0;font-size:14px}.inner{min-height:73vh
 @media(prefers-reduced-motion:no-preference){.btn,.course .arrow{transition:all .17s}.course:hover .arrow{transform:translateX(-5px)}}
 .split>*{min-width:0}.inner h1{font-size:clamp(43px,6.7vw,105px)}.receipt h2{font-size:clamp(34px,4.55vw,74px)}
 @media(max-width:730px){.banner{display:grid;grid-template-columns:1fr 1fr;font-size:14px}.banner span:nth-child(4n+3){text-align:right}.inner h1{font-size:clamp(41px,13.2vw,65px)}}
+
+.warmup{background:#edf6c1;padding:clamp(24px,4vw,60px);border-radius:28px;align-self:start}.warmup .btn{align-self:start}.actions{gap:14px 20px;flex-wrap:wrap}.actions .link,.answers button{min-height:44px;display:inline-flex;align-items:center}.answers{gap:12px}#quiz .link{margin-top:14px}
+.warmup{display:flex;flex-direction:column;gap:18px}.warmup>*{margin:0}.warmup .link{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px}
 </style>
 <header class="wrap">
  <a href="#home" class="logo" aria-label="Lilt home"><svg viewBox="0 0 48 40" aria-hidden="true"><path fill="#ff633b" d="M1 15a14 14 0 0 1 28 0v4a14 14 0 0 1-14 14H9l-8 6z"/><path fill="#171711" d="M19 15a14 14 0 0 1 28 0v4l-1 19-8-5h-5a14 14 0 0 1-14-14z"/><circle cx="28" cy="17" r="2.6" fill="white"/><circle cx="38" cy="17" r="2.6" fill="white"/></svg>lilt</a>
@@ -109,9 +113,19 @@ document.addEventListener('click',e=>{
 function page(view,i){
  if(view==='test')return test()
  if(view==='courses'||(view==='course'&&!i))return `<section class="wrap inner stack"><p class="tags">English for adults · 8 learners per class</p><h1>Our courses.</h1>${list()}${action('test','Check my level','hot')}</section>`
- if(view==='course')return layout(`<div class="stack">${link('courses','← All courses')}<p class="tags">${i.level} · ${i.duration} weeks · $${i.fee} USD</p><h1>${i.title}</h1><p class="lead">${i.intro}</p>${action('book/'+i.id,'Try this class','hot')}</div><div class="stack">${group}<h3>A lesson with ${i.teacher}</h3><p>${i.task}</p><p class="block">${i.when} at ${i.time} · 60 minutes per lesson<br>Course fee covers all ${i.duration*2} sessions and materials.</p></div>`)
+ if(view==='course')return layout(`<div class="stack">${link('courses','← All courses')}<p class="tags">${i.level} · ${i.duration} weeks · $${i.fee} USD</p><h1>${i.title}</h1><p class="lead">${i.intro}</p>${action('book/'+i.id,'Try this class','hot')}</div><div class="stack">${group}<h3>A lesson with ${i.teacher}</h3>${link("teacher/"+i.id,"Try a warm-up →")}<p>${i.task}</p><p class="block">${i.when} at ${i.time} · 60 minutes per lesson<br>Course fee covers all ${i.duration*2} sessions and materials.</p></div>`)
  if(view==='schedule')return `<section class="wrap inner stack"><p class="tags">Weekly timetable · Local time</p><h1>Class times.</h1><p class="lead">Classes meet twice a week for one hour. Select a class for free 30-minute trial openings.</p>${list('book')}${link('visit','How to find the school')}</section>`
- if(view==='teachers')return layout(`<div class="stack"><h1>Meet the team.</h1>${group}</div><div class="stack">${items.map(i=>`<article class="block stack"><h3>${i.teacher}</h3><p>${i.bio}</p>${link('course/'+i.id,i.title+' →')}</article>`).join('')}</div>`)
+ if(view==='teacher'&&i){
+  const warmups={
+   everyday:['At the market','Take turns asking for a price and a quantity. Swap the fruit and try the exchange again without reading it.'],
+   conversation:['Make a case','Choose a place for a class outing. Give one reason, invite another view and suggest a compromise.'],
+   work:['The one-minute update','Describe a change to a deadline. Ask a colleague to confirm the next action and who will own it.']
+  }
+  const [topic,exercise]=warmups[i.id]
+  return layout(`<div class="stack">${link('teachers','← All teachers')}<p class="tags">${i.level} / ${i.title}</p><h1>${i.teacher}</h1><p class="lead">${i.bio}</p>${group}</div>
+  <div class="stack warmup"><p class="tags">In class / Pair exercise</p><h2>${topic}</h2><p>${exercise}</p><p class="block">${i.when} · ${i.time} · 60 minutes</p>${action('book/'+i.id,'Try this class','hot')}${link('course/'+i.id,'View course →')}</div>`)
+ }
+ if(view==='teachers')return layout(`<div class="stack"><h1>Meet the team.</h1>${group}</div><div class="stack">${items.map(i=>`<article class="block stack"><h3>${i.teacher}</h3><p>${i.bio}</p><div class="actions">${link('teacher/'+i.id,'Teacher profile →')}${link('course/'+i.id,i.title+' →')}</div></article>`).join('')}</div>`)
  if(view==='visit')return layout(`<div class="stack"><p class="tags">Visit & FAQ</p><h1>Find Lilt.</h1><h3>7 Atlas Row, Market Square</h3><p>Our fictional school sits above the bookshop, a three-minute walk from the square’s tram stop. Take the lift beside the orange door to level two. All three classrooms have level access.</p><p>Monday to Friday · 9 am - 7:30 pm<br>Closed on weekends</p>${action('book','Try a lesson')}</div>${questions}`)
  return `<section class="hero wrap">
  <div><p class="tags"><span class="dot"></span>English school for adults</p><h1>Speak up.<br>Join in.</h1>
@@ -182,4 +196,5 @@ function route(focus=true){
 window.addEventListener('hashchange',()=>route())
 route(false)
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

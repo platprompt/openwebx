@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orchard - Fruit picking visits | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/orchard/">
 <meta name="description" content="Check the harvest calendar and reserve a picking session for your group. A fictional offline demo.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/orchard.webp">
@@ -39,6 +40,10 @@ nav a:hover,.link:hover{opacity:.78}.btn[disabled]{opacity:.45;cursor:default}
 h1{font-size:clamp(42px,6vw,88px)}h2{font-size:clamp(38px,4.8vw,78px)}h3{font-size:clamp(24px,2vw,38px)}.season{background:#dce6ba}.half{border-radius:36% 36% 0 0}.panel{border-radius:20px;background:#f1f2d6}.season .row{align-items:start}.tag{border:1px solid;border-radius:50%;padding:12px 20px;text-align:center}
 @media(max-width:840px){.hero{grid-template-columns:1fr}.brand{font-size:28px}.hero img{aspect-ratio:1.35}.hero .stack>*+*{margin-top:18px}}
 
+
+.actions{align-items:center;gap:14px 20px;flex-wrap:wrap}.actions>a,.actions>button,.stack>a.link{display:inline-flex;align-items:center;min-height:44px}.stack,.split>*{min-width:0}.stack>h1{overflow-wrap:break-word}summary{padding-block:10px}
+@media(max-width:650px){.row{row-gap:12px}.stack>.btn{white-space:normal;max-width:100%;text-align:left}.actions{gap:12px 16px}}
+#receipt .panel,.panel.stack{border-radius:22px}.formgrid label{min-width:0}#reserve .link{align-self:start;text-decoration:underline;text-underline-offset:4px}
 </style>
 <header><div class="wrap"><a href="#home" class="brand">orchard<span>●</span></a><nav><a href="#calendar">Harvest calendar</a><a href="#visit">Visit</a><a href="#saved">My trip</a></nav><a class="btn" href="#book">Book picking →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Orchard - Fruit picking visits</h1><p>Check the harvest calendar and reserve a picking session for your group. A fictional offline demo.</p><a class="link" href="../../prompts/orchard.txt">Read the prompt</a></section></main>
@@ -84,7 +89,10 @@ function receipt(d){
 function page(view,id){
  const i=Number(id),product=services[i]
  if(view==='services'||view==='service'&&!product)return screen(`<h1>${heading}</h1><p>${copy}</p>${list()}${button('book','Choose a time')}`)
- if(view==='service')return pair(`<p class="label">${money(product[1])}${suffix}</p><h1>${product[0]}</h1><p class="lead">${product[2]}</p>${button('book/'+i,'Select a time')}<br>${link('services','Compare options')}`,photo('detail',photoAlt,'half'))
+ if(view==='service')return pair(`<p class="label">${money(product[1])}${suffix}</p><h1>${product[0]}</h1><p class="lead">${product[2]}</p>${button('book/'+i,'Select a time')}<br>${link('services','Compare options')}`,photo(['detail','trees','grove'][i],[photoAlt,'Red apples growing among leaves','Rows of apple trees at harvest'][i],'half'))
+ if(view==='picnic')return pair(`${link('book','← Picking options')}<h1>At the picnic tables.</h1><p class="lead">One basket for your group, collected at the press after the walk. The orchard tables overlook the lower rows.</p>
+ <p>Each basket has apple juice, bread, a wedge of cheese and fruit from the day’s picking. The basket costs ${money(extraCost)} once per booking.</p>
+ <div class="actions"><button class="btn" id="basket">${draft.extra?'Remove basket':'Add basket'} →</button>${link('visit','Visitor guide')}</div>`,receipt(draft))
  if(view==='visit')return pair(`<h1>Plan your visit.</h1><h3>${locationText}</h3><p>${hours}</p>${button('book','Find a slot')}`,faq)
  if(view==='book'){
  if(product){draft.index=i;write('draft',draft);history.replaceState(null,'','#book')}
@@ -92,7 +100,7 @@ function page(view,id){
  <div class="formgrid"><label>Date<select id="date">${planDays.map(o=>option(o.key,o.label,draft.date)).join('')}</select></label><label>Arrival<select id="time">${slots.map(s=>option(s,s,draft.time)).join('')}</select></label></div>
  <label>${unitLabel}<select id="qty">${Array.from({length:limit},(_,k)=>option(k+1,k+1,draft.qty)).join('')}</select></label>
  <label>${extraLabel}<select id="extra">${option(false,'Skip',draft.extra)}${option(true,'Add for '+money(extraCost),draft.extra)}</select></label>
- <button class="btn">Review booking →</button></form>`,`<div id="receipt" aria-live="polite">${receipt(draft)}</div>`)
+ ${link('picnic','What’s in the picnic basket? →')}<button class="btn">Review booking →</button></form>`,`<div id="receipt" aria-live="polite">${receipt(draft)}</div>`)
  }
  if(view==='review')return pair('<h1>Check the details.</h1><p>Confirming replaces any earlier booking saved here.</p><div class="actions"><button id="save" class="btn">Confirm demo booking</button>'+link('book','Edit details')+'</div>',receipt(draft))
  if(view==='cancel'&&saved)return pair('<h1>Cancel your visit?</h1><div class="actions"><button id="remove" class="btn">Cancel booking</button>'+link('saved','Keep booking')+'</div>',receipt(saved))
@@ -100,6 +108,7 @@ function page(view,id){
  return home()
 }
 function bind(){
+ if($('basket'))$('basket').onclick=()=>{draft.extra=!draft.extra;write('draft',draft);location.hash='book'}
  if($('reserve')){
  const update=()=>{draft={index:+$('pick').value,qty:+$('qty').value,extra:$('extra').value==='true',date:$('date').value,time:$('time').value};write('draft',draft);$('receipt').innerHTML=receipt(draft)}
  $('reserve').onchange=update;$('reserve').onsubmit=e=>{e.preventDefault();update();location.hash='review'}
@@ -117,4 +126,5 @@ function render(focus=true){
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

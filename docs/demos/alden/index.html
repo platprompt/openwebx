@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alden & Rowe - Independent law firm</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Explore three fictional legal practices, meet the partners and plan a sample introductory meeting with Alden and Rowe.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/alden/">
 <meta property="og:title" content="Alden & Rowe - Independent law firm">
@@ -31,6 +32,18 @@ header,.hero,.band{background:#102d37;color:#fcf6e8}.bar{border-bottom:1px solid
 }
 header{background:#0e2830}.brand{letter-spacing:-.052em}.bar{min-height:91px}nav{font-weight:500}.hero{position:relative;isolation:isolate;background:#0e2830}.hero .wrap{display:block}.hero .copy{position:relative;width:50%;padding:clamp(95px,9.1vw,145px) 0}.hero img{position:absolute;right:0;top:0;z-index:-1;width:61%;height:100%;object-fit:cover;object-position:60% 35%;mask-image:linear-gradient(to right,transparent,#000 37%)}.hero h1{font-size:clamp(60px,7.2vw,112px);line-height:1.02;letter-spacing:-.058em}.hero i{color:#e8c8a0}.hero .tag{margin-bottom:27px}.hero .lead{margin:23px 0 33px;max-width:37ch}.hero .btn{padding:15px 24px;background:#e6c49c}.hero .text{color:#faefda;font-weight:500}.band img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover}.band .split{align-items:center}.band h2{margin-bottom:22px}.band .lead{max-width:39ch}.band .btn{background:#e6c49c}.rule h3{font-size:clamp(26px,2.4vw,39px)}.mono{background:transparent}
 @media(max-width:800px){.hero .wrap{display:flex;align-items:stretch;flex-direction:column-reverse}.hero .copy{padding:0 0 42px;margin-top:-26px;width:auto}.hero img{position:static;width:100vw;height:clamp(245px,65vw,370px);margin-left:-5vw;mask-image:linear-gradient(to top,transparent,#000 32%);object-position:50% 36%}.hero h1{font-size:clamp(54px,13.8vw,80px)}.hero .lead{margin:17px 0 23px}.hero .tag{margin-bottom:16px}.hero .btn{padding:14px 17px}.hero .text{font-size:14px}.band img{order:2}.bar{min-height:0}.hero{overflow:hidden}}
+
+.pathway{display:inline-flex;align-items:center;min-height:44px;margin-block:8px 14px;font-size:1rem;font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pathway:hover{text-decoration-thickness:2px}
+main :is(.actions,.controls){row-gap:12px}
+main :is(button,a.btn,a.button){min-height:44px}
+main a:focus-visible,main button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:720px){header nav a{display:inline-flex;align-items:center;min-height:42px}main h1{overflow-wrap:anywhere}main :is(.actions,.controls){flex-wrap:wrap}}
+.directory{display:grid;grid-template-columns:1fr 1fr auto;gap:24px;align-items:center;padding:27px 0;border-top:1px solid var(--line)}
+.directory h3{font-family:Georgia,serif}
+.directory li{margin:7px 0}
+.directory .pathway{margin-bottom:0}@media(max-width:800px){.directory{grid-template-columns:1fr;gap:10px;justify-items:start}
+.directory ul{margin:0 0 12px}}
 </style>
 </head>
 <body>
@@ -60,10 +73,16 @@ const questions=`<details open><summary>What happens in the first meeting?</summ
 function view(route,id){
  const t=teams.find(t=>t[0]===id),v=state.visit;
  if(route==='home')return `<section class="hero"><div class="wrap"><div class="copy"><p class="tag">Independent counsel / Est. 1986</p><h1>Law for the<br><i>long term.</i></h1><p class="lead">A partner-led practice for businesses, property owners and the people behind creative work.</p><div class="actions">${link('meet','Arrange a consultation →')}${link('practice','Our practices','text')}</div></div>${art}</div></section>
- <section class="section wrap"><p class="tag">Our work</p><h2>Areas of practice</h2>${grid()}</section>
+ <section class="section wrap"><p class="tag">Our work</p><h2>Areas of practice</h2><a class="pathway" href="#introductions">Find a partner by topic →</a>${grid()}</section>
  <section class="band section"><div class="wrap split"><img src="library.webp" alt="Law books and marble busts in a quiet library" loading="lazy"><div><p class="tag">The firm</p><h2>One point of contact.</h2><p class="lead">A named partner leads each matter. When a project crosses practice areas, that partner brings the right colleagues to the table.</p>${link('people','Meet the partners →')}</div></div></section>
  <section class="wrap section"><div class="split"><h2>Your first meeting</h2><div>${questions}</div></div></section>`;
- if(route==='practice'&&!id)return page('Practices',grid());
+ if(route==='practice'&&!id)return page('Practices',link('introductions','Find a partner by topic →','pathway')+grid());
+ if(route==='introductions')return page('Who to meet',`<p class="lead">Choose the closest topic for a 30-minute introduction. You can compare partners without describing your matter.</p>
+  ${teams.map(([key,area,partner,role,,,topics])=>`<article class="directory">
+   <div><p class="tag">${role}</p><h3>${partner}</h3>${link('person/'+key,'Partner profile →','pathway')}</div>
+   <ul>${topics.map(topic=>`<li>${topic}</li>`).join('')}</ul>
+   ${link('meet/'+key,'Meet about '+area.toLowerCase()+' →')}</article>`).join('')}
+   <p class="lead">The office and video options are examples. Selecting a partner creates no professional relationship.</p>`);
  if(route==='people')return page('Our partners',grid(true));
  if(t&&['practice','person'].includes(route)){
   const profile=route==='person';
@@ -89,5 +108,6 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

@@ -2,25 +2,34 @@
 Build Pulse, a fictional energy analytics workspace for the operations team at Northline Studio.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Energy timeline, room breakdown, peak intervals, intensity, reports and settings, peak breakdown. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Use identical units and time boundaries in the headline, room view, timeline and CSV. Keep the comparison line distinct without relying solely on color.
 
-Use a #090e16 midnight canvas, dark #111b29 panels, #51f2cb mint accents and cool gray labels. Set Helvetica Neue with Arial fallback, a 45px desktop heading, 32px on phones and tabular readings. Begin with a waveform mark, Northline Studio, horizontal navigation and a sample-state selector. Put room and period controls next to the title. Show an integrated three-part summary with a small trace of the current readings. Prioritize the wide filled timeline and four room shares, followed by a full-width intensity matrix. On phones, stack the chart and room list, retain the full time axis and use two columns beneath the total.
+Set an open white canvas with a blue waveform, restrained navigation and tabular Helvetica Neue figures. Pair a dominant energy total with daily or hourly mean and the peak. Draw four cumulative blue bands (#294bff, #567cff, #80adff, #acdbff) at identical timestamps, a dashed ink comparison and a labelled peak. Link the legend to rooms. Place room shares and the intensity matrix below the chart. Stack them on phones.
+
+Use proportional blue rules and tabular energy values in the peak detail.
 
 03 / Screen map
 Energy reports, detail, settings and recovery.
 Implement these navigation targets with safe fallbacks when required data is missing: #dashboard, #rooms, #reports, #settings. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+Open #peak/{room}/{range} from the ranked intervals. Use all, led, camera, edit or sound and the numeric ranges 24, 7 or 30.
 
 04 / Product requirements
 The team should be able to tell which production room used the most electricity, when usage peaked, and how the selected period compares with the preceding one.
 
 Create the design, icons, data and implementation from scratch. Put the complete app in demos/pulse/index.html. It must open directly from disk with the network offline. Inline the HTML, CSS, JavaScript and SVG. Use system fonts, with no libraries, remote assets, APIs or backend. Use English throughout the interface.
 
-Use a mint gradient under the current line and a dashed gray comparison. The intensity matrix has one link per room and one cell per sample, scaled against the largest room reading across the range. Label its studio-wide scope even when a room is selected. Include a time and kWh value on each cell, and expose exact readings through keyboard navigation of the corresponding room timeline. Give each peak interval a shortcut to the chart.
+Use a stacked area chart with a dashed comparison. The intensity matrix has one link per room and one cell per sample, scaled against the largest room reading across the range. Label its studio-wide scope even when a room is selected. Include a time and kWh value on each cell, and expose exact readings through keyboard navigation of the corresponding room timeline. Give each peak interval a shortcut to the chart.
 
 Provide four destinations in the header. Use hash routing with browser Back and Forward, direct links and a visible current-page state.
 
-1. Dashboard at #dashboard. Show Energy overview, a room selector and a 24H / 7D / 30D selector. Start at All rooms and 30D. Show total electricity in kWh and its percentage change, mean usage per sample, and the peak sample with its timestamp. Draw an SVG timeline with a grid, units, time labels, a filled current-period line and a dashed comparison line. Let users inspect both values with pointer, touch or arrow keys. Show the four-room ranking beside the chart on desktop and below it on phones. Link each room to its detail view.
+1. Dashboard at #dashboard. Show Energy overview, a room selector and a 24H / 7D / 30D selector. Start at All rooms and 30D. Show total electricity in kWh and its percentage change, mean usage per sample, and the peak sample with its timestamp. Draw an SVG timeline with a grid, units, time labels, a filled current-period line and a dashed comparison line. Let users inspect both values with pointer, touch or arrow keys. Place the four-room ranking below the chart at all widths. Link each room to its detail view.
 2. Rooms at #rooms with details at #rooms/led, #rooms/camera, #rooms/edit and #rooms/sound. Name the rooms LED Stage, Camera Bay, Edit Suite and Sound Booth. Show the selected room's own metrics and timeline, and retain studio-wide room totals and shares for context. Let the room selector navigate between room detail views and the all-rooms view.
 3. Reports at #reports. Use the active time range and show every room's selected and previous totals, percentage change, and share of studio electricity. Link each row to its room. Download the report as a CSV generated locally in the browser.
 4. Settings at #settings. Let users select an opening time range and toggle the previous-period overlay on the timeline. Save preferences locally when storage is available and keep them for the session when it is unavailable.
@@ -35,6 +44,8 @@ Add empty and offline preview modes, suppress stale charts and provide a working
 
 Keep the credited turbine photograph local and confined to the settings panel.
 
+Identify the selected series maximum and compare all four rooms at that same timestamp. Link each contribution to its room. Preserve the full studio basis for the report and CSV.
+
 05 / Interaction and recovery
 Interaction cues: chart updates.
 Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
@@ -44,7 +55,10 @@ Scope limits: Synthetic meter readings.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Inspect a room peak from the hourly view. Reload its deep link and check the time and all four contributions.
 - Journey to reproduce: Change settings, check an empty state and restore data.
 - Select one room, change period and export. Reconcile the exported values with the visible range. Switch to empty data and ensure no stale peak remains.
 - Switch from 30D to 24H. Check for 24 cells per room. Open one room from the matrix and inspect its peak with the keyboard. Offline mode must hide the chart, matrix and intervals together.
