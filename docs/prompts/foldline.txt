@@ -1,5 +1,33 @@
-Create Foldline, a fictional architectural practice in English. Aim for a contemporary architectural monograph with a precise geometric wordmark, generous white space, a restrained olive and concrete palette, monospaced project notes and a large timber-screened residence as the lead image. Use locally licensed architectural images with source credits. Label the work as illustrative. Extend the homepage into two more featured projects, three service links and an invitation to an introduction.
+01 / Product
+Create Foldline, a fictional architectural practice in English.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Pair each project with a restrained typology caption. Carry the chosen project into the visit planner and distinguish unavailable times with explicit labels.
+
+Start with Arial at weight 400 for the main heading. Aim for 125px at 1440px and 55px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #242822 for the headline and #EEEEE9 for the page ground.
+
+03 / Screen map
+Project index, civic filter, project detail, practice profile, appointment review and visit management.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #projects, #practice, #consult, #visits. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Aim for a contemporary architectural monograph with a precise geometric wordmark, generous white space, a restrained olive and concrete palette, monospaced project notes and a large timber-screened residence as the lead image. Use locally licensed architectural images with source credits. Label the work as illustrative. Extend the homepage into two more featured projects, three service links and an invitation to an introduction.
 
 Create a filterable project index for homes, public space and interiors. Give each project a large image, title, location, scale, year, brief, material notes, next-project navigation and a route to the relevant consultation. Include a practice and services page. Build a sample appointment calendar with service, day and UTC time selection. Prevent double booking. Let visitors review and edit a choice before confirmation, see their appointment after a refresh, reschedule, keep a booking or confirm cancellation. Release cancelled time slots.
 
 Deliver one static HTML document with inline CSS and JavaScript, local WebP images and CREDITS.md. Use browser-local storage and hash routes. No external service, real booking, personal data collection or payment. Check desktop, phone and keyboard navigation. Link to the gallery in the footer and include a title, description, canonical and sharing preview.
+
+05 / Interaction and recovery
+Interaction cues: project photos zoom on hover.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No shared appointment calendar, meeting invitations or client messaging.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Filter projects, book and edit a visit, reload, verify a taken slot, reschedule and cancel.
+- Book a visit and revisit the same slot. Prevent a duplicate, then move the visit and make the old time available again.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

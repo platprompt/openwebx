@@ -4,11 +4,15 @@
 
 [Explore 80 live demos →](https://platprompt.github.io/openwebx/) · [Install](#install) · [Start from a brief](#start-from-a-brief) · [Export a website](#export-a-website) · [AI handoff](#cms-integration-prompt)
 
-Pick an example to try its main flow, open the original English prompt or inspect the source. Each demo runs in the browser. Sample orders, bookings and accounts are fictional.
+Pick an example to try its main flow, open its English build specification or inspect the source. Each demo runs in the browser. Sample orders, bookings and accounts are fictional.
 
 [Page and interaction audit](DEMO-AUDIT.md) lists the tested journeys and limits for each demo. [Photography credits](PHOTOGRAPHY.md)
 
 ## Project gallery
+
+These are English build specifications for recreating the current demos. Each covers the product, visual composition, screen map, functional requirements, interaction and recovery, delivery and acceptance checks.
+
+Paste the text directly into a coding assistant, or [install OpenWebX](#install) and prepend `$web-studio --full` in Codex or `/openwebx:web-studio --full` in Claude Code. Web Studio checks the brief, resolves missing decisions and plans verification. For an exact starting point, [copy the demo files](#start-from-a-demo).
 
 **Suggested settings for recreating all 80 demos** · Model **GPT-6.3 Astra** · Effort **High**
 
@@ -680,6 +684,19 @@ The same prompt can produce different layouts, motion and interactions across mo
 <td width="50%"><a href="https://platprompt.github.io/openwebx/demos/canopy/">Live demo →</a> · <a href="docs/prompts/canopy.txt">Prompt</a> · <a href="docs/demos/canopy/">Source</a></td>
 </tr>
 </table>
+
+## Start from a demo
+
+From a clean checkout of the chosen revision, run the following with Python 3.10 or newer. Use a new folder each time. Replace `vanta` with the directory name from the demo URL.
+
+```sh
+python scripts/copy_demo.py vanta ../vanta-preview
+python -m http.server 8000 --bind 127.0.0.1 --directory ../vanta-preview
+```
+
+Visit [the local preview](http://127.0.0.1:8000/). The helper verifies each file against the checkout, retains local credits and adds the repository license. Gallery navigation and SEO metadata still refer to the original host. Review them and all image rights before adapting the site for another domain.
+
+For visual parity, use a fresh browser profile, the same browser, fonts, viewport, pixel ratio and motion state. Compare the first screen, a detail and a completed action before asking Web Studio to change anything. Save a baseline and apply customizations in a separate folder. A generated build can differ even with identical settings.
 
 ## Install
 

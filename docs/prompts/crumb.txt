@@ -1,1 +1,29 @@
-Design Crumb, a warm bakery café with a full-bleed local pastry photograph, oversized buttery serif headline, orange and cream palette, shop hours and illustrated menu. Show three product details, live box count, quantity controls, remove-to-empty recovery, an order total, date and time selection excluding Mondays, pickup details and an editable saved order with confirmed removal. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+01 / Product
+Design Crumb, a warm bakery café with a full-bleed local pastry photograph, oversized buttery serif headline, orange and cream palette, shop hours and illustrated menu.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Use bakery photography at product scale and pair each pastry with a price and quantity. Keep pickup details beside the box subtotal on mobile.
+
+Start with Georgia at weight 900 for the main heading. Aim for 158px at 1440px and 74px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFF4DB against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Three bakery items, café information, editable box, collection windows and pickup management.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #menu, #visit, #saved, #box. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Show three product details, live box count, quantity controls, remove-to-empty recovery, an order total, date and time selection excluding Mondays, pickup details and an editable saved order with confirmed removal. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+
+05 / Interaction and recovery
+Interaction cues: static photography and direct quantity updates.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No live stock, allergen catalogue, point-of-sale integration or collection notifications.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Doubled the croissant quantity, verified a $9 total, selected pickup, saved, reloaded, edited and removed the order.
+- Double the croissants and verify a $9 subtotal. Reopen the pickup, edit the contents and remove the last item without leaving an active empty order.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

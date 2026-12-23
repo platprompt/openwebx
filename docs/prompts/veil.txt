@@ -1,3 +1,31 @@
-Build Veil, a fictional aesthetic and skin clinic. Use a full-width lilac hero with a local, cool-lit editorial portrait, oversized italic serif type, plum lettering and a warm second photograph of a facial appointment. Continue with a clinician introduction, interactive guide to arrival, meeting and questions, consultation menu, directions and expandable FAQs.
+01 / Product
+Build Veil, a fictional aesthetic and skin clinic.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Create detail pages for an in-person introductory visit, skin consultation and follow-up visit. Include fictional provider bios, roles, times, fees and a weekly timetable. Allow visitors to select a matching date within three weeks, review, confirm, reschedule and cancel a demo visit in this browser. Include direct hash links and keyboard, touch and reduced-motion support. Provide no medical advice, diagnoses or treatment claims. Collect no personal or health information and take no payments. Serve all files locally, credit photos in CREDITS.md and link to the local OpenWebX gallery at ../../.
+02 / Visual composition
+Use restrained skin photography with realistic texture. Distinguish what a first consultation involves from treatment information. Avoid outcome promises and artificial before-and-after claims.
+
+Start with "Times New Roman" at weight 400 for the main heading. Aim for 144px at 1440px and 64px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #241833 for the headline and #FCF8F5 for the page ground.
+
+03 / Screen map
+Three consultations, provider biographies, schedule, first visit stages, directions and appointment management.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #services, #providers, #schedule, #visit, #book, #manage. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use a full-width lilac hero with a local, cool-lit editorial portrait, oversized italic serif type, plum lettering and a warm second photograph of a facial appointment. Continue with a clinician introduction, interactive guide to arrival, meeting and questions, consultation menu, directions and expandable FAQs.
+
+Create detail pages for an in-person introductory visit, skin consultation and follow-up visit. Include fictional provider bios, roles, times, fees and a weekly timetable. Allow visitors to select a matching date within three weeks, review, confirm, reschedule and cancel a demo visit in this browser. Include direct hash links and keyboard, touch and reduced-motion support. Provide no medical advice, diagnoses or treatment claims. Collect no personal or health information and take no payments. Serve all files locally, credit photos in CREDITS.md and link to a supplied parent gallery if available.
+
+05 / Interaction and recovery
+Interaction cues: button colour transitions. The visit guide changes stages immediately.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No live clinic calendar, intake, consent, patient records or clinical advice.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Changed the introductory stage, opened a first visit, booked, reloaded, moved the date and cancelled.
+- Change the introductory phase, enter first-visit booking and move its date after confirmation. Check that the chosen visit type is retained.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

@@ -1,1 +1,29 @@
-Design Skerry, a private charter house with a sunset hero, ivory pages and a maritime serif wordmark. Make each vessel and route explorable with a timetable, capacity and fees. Link both into a crewed day planner with a future date, bounded party size, optional lunches and an itemized USD review. Include a pier guide and a saved charter with edits and reversible cancellation decisions. Build a self-contained fictional English demo using local photography with credits, hash navigation, visible keyboard focus, mobile layouts, reduced motion and local browser state. Provide clear recovery after reload or invalid input. Collect no private information or payments, make no external calls and place no real bookings.
+01 / Product
+Design Skerry, a private charter house with a sunset hero, ivory pages and a maritime serif wordmark.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Lead with the coast and follow with vessel capacity, departure times and route length. In the planner put the passenger count and meal charge together above the charter total.
+
+Start with Georgia at weight 400 for the main heading. Aim for 120px at 1440px and 62px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Fleet and yacht pages, route list and timetables, departure guide, trip planner, guest limit, cost review, booked charter, cancellation and empty state.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #fleet, #routes, #guide, #manage, #book. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Make each vessel and route explorable with a timetable, capacity and fees. Link both into a crewed day planner with a future date, bounded party size, optional lunches and an itemized USD review. Include a pier guide and a saved charter with edits and reversible cancellation decisions. Build a self-contained fictional English demo using local photography with credits, hash navigation, visible keyboard focus, mobile layouts, reduced motion and local browser state. Provide clear recovery after reload or invalid input. Collect no private information or payments, make no external calls and place no real bookings.
+
+05 / Interaction and recovery
+Interaction cues: sunset background movement, image zoom on hover and section transitions, disabled for reduced motion.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No berth calendars, crew dispatch, weather updates, passenger manifests, payments or actual vessel holds.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Selected Reef gardens, switched to a smaller yacht, verified six-guest cap and lunch total of $1,358, reloaded, changed to Island hours at $1,538, cancelled and started from a vessel.
+- Switch from a larger yacht to a six-guest vessel. Resolve an oversized party before confirming and recalculate lunch for the accepted party only.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

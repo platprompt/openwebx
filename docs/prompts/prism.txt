@@ -1,5 +1,33 @@
-Create Prism, an original English design conference. Explore talks, plan a day and reserve a sample conference pass.
+01 / Product
+Create Prism, an original English design conference.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Place talk time, speaker and room on a predictable schedule grid. Distinguish a bookmarked talk from a seat reserved for a workshop.
+
+Start with Arial at weight 700 for the main heading. Aim for 144px at 1440px and 70px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Use #FFF9EC for the headline and #0C0B11 for the page ground.
+
+03 / Screen map
+Conference program, talk detail, saved plan, workshop review, booking and venue guide.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #list, #saved, #visit, #wallet, #book. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Explore talks, plan a day and reserve a sample conference pass.
 
 Use an oversized acid-lime headline, a dark violet field and original iridescent SVG prisms built from repeated transparent outlines. Build a full talk schedule, speaker and workshop details, saved sessions, a venue guide and day-pass wallet. Let visitors register for one of two conference days with a specific afternoon workshop. Review and edit before confirmation. Block duplicate times and support rescheduling, keeping or cancelling a reservation.
 
-Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to the OpenWebX gallery. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.
+Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to a supplied parent gallery if available. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.
+
+05 / Interaction and recovery
+Interaction cues: static geometric artwork with instant control updates.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No shared seat allocation, payment or entry scanning.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Save a talk, edit a workshop date, book, reload, check duplicates, reschedule and cancel.
+- Save a talk, book a workshop and try the same booking again after reload. Show a single reservation and let the visitor reschedule it.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

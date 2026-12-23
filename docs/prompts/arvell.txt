@@ -1,1 +1,29 @@
-Create Arvell, a quiet monochrome direct-sales website for a single electric SUV. Open with a cinematic side profile, then compare three trims, inspect three interior photographs and choose trim, paint, upholstery and wheels. Show swatches, transparent option pricing, editable review and a simulated reservation. Let people separately schedule and reschedule a studio test drive. Keep both records independent in My garage with explicit cancellation checks. Build a self-contained fictional English demo using local photography with credits, hash navigation, visible keyboard focus, mobile layouts, reduced motion and local browser state. Provide clear recovery after reload or invalid input. Collect no private information or payments, make no external calls and place no real bookings.
+01 / Product
+Create Arvell, a quiet monochrome direct-sales website for a single electric SUV.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Pair a full-width exterior shot with tighter seat and seam crops. Carry the selected trim, wheel and finish names through the review. On phones put the new total next to the changed option.
+
+Start with Arial at weight 400 for the main heading. Aim for 101px at 1440px and 68px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Model home, trim comparison, interior gallery, configuration, itemized review, test drive, garage, cancellation and empty states.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #compare, #interior, #build, #drive, #garage. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Open with a cinematic side profile, then compare three trims, inspect three interior photographs and choose trim, paint, upholstery and wheels. Show swatches, transparent option pricing, editable review and a simulated reservation. Let people separately schedule and reschedule a studio test drive. Keep both records independent in My garage with explicit cancellation checks. Build a self-contained fictional English demo using local photography with credits, hash navigation, visible keyboard focus, mobile layouts, reduced motion and local browser state. Provide clear recovery after reload or invalid input. Collect no private information or payments, make no external calls and place no real bookings.
+
+05 / Interaction and recovery
+Interaction cues: desktop hero zoom, gallery and page transitions, button feedback. Reduced motion disables transitions.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No stock feed, precise finish renderer, financing, deposits, dealer calendars, delivery tracking or real orders.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Viewed seat and stitching, configured Touring at $52,700, edited finish and wheels, reserved and reloaded, rescheduled a test drive and cancelled each record independently.
+- Book a drive for a saved configuration. Cancel just the drive and reopen the garage. The saved car must remain editable and the old time must be released.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

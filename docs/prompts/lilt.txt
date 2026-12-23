@@ -1,3 +1,31 @@
-Build Lilt, a fictional English conversation school for adults. Give the homepage a bold compressed sans headline, warm paper background, orange announcement rail, lime speech sticker and local classroom and study group photographs. Continue with three course previews, a classroom story, teacher introduction, level check and arrival FAQ.
+01 / Product
+Build Lilt, a fictional English conversation school for adults.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Include individual course details, CEFR ranges, weekly schedule, fees, sample lessons and teachers. Offer a short three-question grammar check with previous and retry controls and a suggested course. Make clear this is an informal recommendation. Allow visitors to choose a free trial date from three weeks of matching weekdays, review, confirm, reschedule or cancel. Keep one sample booking in the browser. Use hash routes, keyboard-friendly controls, reduced motion and mobile layouts. Request no personal information or payment. Serve all assets locally, credit photos in CREDITS.md and link to /work/lilt/.
+02 / Visual composition
+Give each placement question a visible position. Show the rationale for the suggested level next to a course preview and the trial calendar.
+
+Start with Arial at weight 700 for the main heading. Aim for 138px at 1440px and 69px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Use #151511 for the headline and #FAF7EF for the page ground.
+
+03 / Screen map
+Level questions, recommendation, course detail, trial calendar, review and booking management.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #courses, #schedule, #teachers, #visit, #book, #manage, #test. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Give the homepage a bold compressed sans headline, warm paper background, orange announcement rail, lime speech sticker and local classroom and study group photographs. Continue with three course previews, a classroom story, teacher introduction, level check and arrival FAQ.
+
+Include individual course details, CEFR ranges, weekly schedule, fees, sample lessons and teachers. Offer a short three-question grammar check with previous and retry controls and a suggested course. Make clear this is an informal recommendation. Allow visitors to choose a free trial date from three weeks of matching weekdays, review, confirm, reschedule or cancel. Keep one sample booking in the browser. Use hash routes, keyboard-friendly controls, reduced motion and mobile layouts. Request no personal information or payment. Serve all assets locally, credit photos in CREDITS.md.
+
+05 / Interaction and recovery
+Interaction cues: short button hover effects.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No validated placement, live teacher calendar, messages or paid enrollment.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Revise an answer, confirm a trial, change dates, keep then cancel, reload and retry.
+- Revise an earlier answer and ensure the recommendation reflects the latest set. Keep a trial when dismissal is chosen, then cancel and retry.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

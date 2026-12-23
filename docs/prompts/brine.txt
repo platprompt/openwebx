@@ -1,7 +1,35 @@
-Build Brine as a responsive, interactive English shop with a single index.html. Create a seaside shellfish club with striped awnings, a hand-drawn scallop mark, high contrast navy and tomato lettering, a tilted lobster print and a bright yellow packing stamp. Use local credited food photography and original SVG artwork. No external scripts, fonts, APIs or payment forms.
+01 / Product
+Build Brine as a responsive, interactive English shop with a single index.html.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Present the seafood box as four visible places. Make every substitution update its own place and the itemized price. Keep the delivery slot below the completed box.
+
+Start with Georgia at weight 900 for the main heading. Aim for 121px at 1440px and 66px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #133068 for the headline and #FFF4DD for the page ground.
+
+03 / Screen map
+Box selection, shellfish filter, four-pack builder, saved box presets, cart, delivery windows, order tracking and guide.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #shop, #guide, #orders, #cart. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Create a seaside shellfish club with striped awnings, a hand-drawn scallop mark, high contrast navy and tomato lettering, a tilted lobster print and a bright yellow packing stamp. Use local credited food photography and original SVG artwork. No external scripts, fonts, APIs or payment forms.
 
 Start with a substantial homepage, then let visitors filter the selection and save favourites. Provide a useful buying guide and practical answers about collection and delivery. Add a custom four-pack builder for lobster, prawns and oysters. The shopper can start with a suggested mix, remove packs to make room, and add any combination that fills exactly four slots. Show thumbnails for the filled slots, unit prices, a live total, and a free choice of lemon wedges, chilli oil or herb vinegar. Explain the ingredients and packing.
 
 Show a separate product page for each choice. Preserve unfinished selections across refreshes and let the shopper change quantities, edit options or remove a line from the cart. Offer free collection at Pier 12 • Packing room, or simulated chilled delivery for $9 per order. Show six time windows, explicit fees and a final total. Store a receipt and an order history in this browser only. Let the customer change the time, keep or cancel an order, preview fulfilment progress and reorder without losing any existing items.
 
-Include direct hash links, browser Back, keyboard focus, clear empty states and recovery from missing pages. Honour reduced motion and keep every control usable at phone widths. Test the complete journey on desktop and mobile. This fictional demonstration must never request private data or take real payment. Link to ../../ from the footer.
+Include direct hash links, browser Back, keyboard focus, clear empty states and recovery from missing pages. Honour reduced motion and keep every control usable at phone widths. Test the complete journey on desktop and mobile. This fictional demonstration must never request private data or take real payment.
+
+05 / Interaction and recovery
+Interaction cues: box thumbnails appear as packs change. The hero stamp tilts into place and motion respects reduced preferences.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No harvest tracking, cold-chain telemetry, real delivery availability or payments.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Remove lobster, check incomplete mix protection, substitute oysters, change finish and verify $73 delivered. Move, cancel, reorder and simulate delivery.
+- Remove lobster and attempt to continue with a gap. Complete the box with oysters and change the finish. Verify the new price and the exact four selections on reorder.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

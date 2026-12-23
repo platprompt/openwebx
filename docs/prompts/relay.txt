@@ -1,11 +1,39 @@
-Create Relay, a fictional home repair booking service, as an offline static HTML demo with local assets. Use English. Give the home page the measured proportions of an editorial spread. Set an oversized serif headline in a narrow ivory column next to a larger, warm-toned photograph of a repair in progress. Choose a real, licensed photograph with a recognizable hand tool and a clear point of contact with the fitting. Use one, rounded corner to distinguish the image frame and stack the image under the primary action on mobile. Give service tiles clear starting prices and subtle hover and focus feedback. Use deep green for actions and brick red for price emphasis. Save responsive WebP copies and document their sources, photographer and license in CREDITS.md.
+01 / Product
+Create Relay, a fictional home repair booking service, as an offline static HTML demo with local assets.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Link the service illustration to a cost breakdown that separates district fees and labor. Keep the appointment reference visible throughout a change.
+
+Start with Georgia at weight 400 for the main heading. Aim for 88px at 1440px and 49px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #173934 for the headline.
+
+03 / Screen map
+Service guide, help, estimate, district fees, appointment review, rescheduling and cancellation.
+Implement these navigation targets with safe fallbacks when required data is missing: #services, #help, #visits, #service, #estimate, #visit. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use English. Give the home page the measured proportions of an editorial spread. Set an oversized serif headline in a narrow ivory column next to a larger, warm-toned photograph of a repair in progress. Choose a real, licensed photograph with a recognizable hand tool and a clear point of contact with the fitting. Use one, rounded corner to distinguish the image frame and stack the image under the primary action on mobile. Give service tiles clear starting prices and subtle hover and focus feedback. Use deep green for actions and brick red for price emphasis. Save responsive WebP copies and document their sources, photographer and license in CREDITS.md.
 
 Offer plumbing, electrical and handyman repair with a sample USD price range. Build a four-step flow for choosing a job, seeing the estimate, choosing an area and arrival window, and reviewing the appointment. Use fictional district names and show any area surcharge in the running estimate. Offer several upcoming weekdays and arrival windows. Make filled windows unavailable within the demo. Show a live visit summary beside the controls on wide screens and below them on mobile. Confirm the appointment, issue a sample reference and list confirmed appointments in My visits.
 
-Use hash routes with browser Back support, shareable internal destinations and sensible redirects when a required selection is missing. Save the draft and fictional appointment details locally so a reload preserves progress. Do not request an address, identity, contact details or payment and do not send data. Implement visible keyboard focus, clear selection states and descriptive button labels. Add a demo notice and a link to /work/relay/ in the footer.
+Use hash routes with browser Back support, shareable internal destinations and sensible redirects when a required selection is missing. Save the draft and fictional appointment details locally so a reload preserves progress. Do not request an address, identity, contact details or payment and do not send data. Implement visible keyboard focus, clear selection states and descriptive button labels. Add a demo notice in the footer.
 
 Extend the home page with a booking walkthrough, a district fee breakdown linked to the estimate and common booking questions. Include a service guide with separate pages for each repair, exclusions, preparation and an estimate action. Build a help center and a cancellation confirmation with an option to keep the visit. Release cancelled windows immediately. Use horizontal arrows and ordinary hyphens.
 
 Test the complete estimate, area, time and confirmation flow, including Back and reload, at 1440 × 960 and a mobile viewport. Verify that the file has no external runtime dependencies.
 
 Offer in-place rescheduling on every confirmed appointment. Keep the area and reference, skip taken slots, preserve the original until confirmation, and persist the new time.
+
+05 / Interaction and recovery
+Interaction cues: service cards lift on hover. Dates and arrival windows appear with a short rise.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No address intake, technician dispatch, real availability or billing.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Booked a repair, moved the window without changing its reference, reloaded and cancelled.
+- Move an appointment across windows, refresh and verify the same reference and one district fee. Cancelling must affect only that visit.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

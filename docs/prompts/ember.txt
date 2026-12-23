@@ -1,9 +1,37 @@
-Build Ember, a fictional wood-fired restaurant, as a static English-language site. Give the homepage a cinematic, edge-to-edge hero. Source a real close-up photograph of steak and vegetables over open flames, verify permission for web use and use a compressed local copy. Build a dark gradient along the photo to hold an oversized cream serif headline. Keep the interface charcoal, with restrained copper accents, square-corner actions and a compact dinner hours rail below the hero. On phones, put the photo above the headline and retain the focus of the crop. Feature three dishes immediately below the hours, using the same menu data as the full menu.
+01 / Product
+Build Ember, a fictional wood-fired restaurant, as a static English-language site.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Lead with fire and the finished dish, followed by the menu and visit details. Keep table size, day and service together near the available times.
+
+Start with Georgia at weight 400 for the main heading. Aim for 107px at 1440px and 55px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #F6E8D4 for the headline and #15120F for the page ground.
+
+03 / Screen map
+Menu, six dish pages, visit guide, table planner, review and booking management.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #menu, #visit, #reserve, #manage. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Give the homepage a cinematic, edge-to-edge hero. Source a real close-up photograph of steak and vegetables over open flames, verify permission for web use and use a compressed local copy. Build a dark gradient along the photo to hold an oversized cream serif headline. Keep the interface charcoal, with restrained copper accents, square-corner actions and a compact dinner hours rail below the hero. On phones, put the photo above the headline and retain the focus of the crop. Feature three dishes immediately below the hours, using the same menu data as the full menu.
 
 Create category filters, individual dish views with prices, and a complete dinner reservation journey. Let visitors select 1 to 8 guests, a date within 30 days and a sample evening seating. Show the Monday closure. Include a review, edit, confirmation and reset. Keep the menu category, draft and confirmation in browser storage. Use hash navigation that supports direct links, reloads and browser history.
 
-Use keyboard-accessible controls, clear focus states, subtle hover feedback and reduced-motion support. Keep the website fully usable offline. Include a fictional-demo footer with a link to the OpenWebX gallery at ../../ and credit the photographer, source and license in CREDITS.md. Collect no contact details and make no real reservations or payments. Check image loading, mobile crop and the full flow in headless Chromium at 1440 × 960 and on mobile.
+Use keyboard-accessible controls, clear focus states, subtle hover feedback and reduced-motion support. Keep the website fully usable offline. Include a fictional-demo footer with a link to a supplied parent gallery if available and credit the photographer, source and license in CREDITS.md. Collect no contact details and make no real reservations or payments. Check image loading, mobile crop and the full flow in headless Chromium at 1440 × 960 and on mobile.
 
 Extend the homepage with a suggested three-plate supper for two, linked to individual dishes with a total computed from the menu. Add a dining room introduction, practical service hours and a separate Visit page with fictional directions, step-free access, seating, walk-ins and booking changes. Show the final seating from the time picker and link back to the visit guide after confirmation.
 
 Let visitors manage a confirmed demo reservation separately from a draft. Keep it after reload, support changing the booking, and require a second step before cancellation. Show an empty state after cancellation and collect no personal data.
+
+05 / Interaction and recovery
+Interaction cues: menu and selection colour transitions with a small button press effect.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No live table allocation, waitlist, service notifications or restaurant system.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Selected a dinner seating, confirmed, reloaded, changed the time, reconfirmed and cancelled.
+- Select dinner, reload and move the time. Dismiss the cancellation review and make sure the new seating survives until explicit cancellation.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

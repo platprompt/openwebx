@@ -1,4 +1,18 @@
-Build Bayline, a responsive English e-commerce fulfillment dashboard. Deliver one self-contained offline HTML file with all CSS, JavaScript and original vector icons inline. Use a navy horizontal navigation bar, soft gray background, bright white tables, compact numerals and teal charts with orange highlights. Include a fictional depot identity and a footer link to /work/bayline/.
+01 / Product
+Build Bayline, a responsive English e-commerce fulfillment dashboard.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Line up SKU, available stock and inbound quantity in tabular figures. Distinguish receiving stock from reviewing an order. Make viewer permissions visible where changes would occur.
+
+Start with "Segoe UI" at weight 700 for the main heading. Aim for 68px at 1440px and 32px at 390px. Set body copy in "Segoe UI" around 15px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Inventory detail, receiving, orders, viewer mode and CSV.
+Implement these navigation targets with safe fallbacks when required data is missing: #overview, #orders, #inventory. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Deliver one self-contained offline HTML file with all CSS, JavaScript and original vector icons inline. Use a navy horizontal navigation bar, soft gray background, bright white tables, compact numerals and teal charts with orange highlights. Include a fictional depot identity.
 
 Create a useful overview with linked KPIs, clickable daily bars, a dispatch donut, recent orders, a restock watch list and local activity. Supply a consistent seven-day fictional dataset with three channels, six products and orders at different stages. Build filterable order and inventory pages. Keep search, stage, day, channel and stock health filters through drilldown, Back and reload. Let users export the visible rows to CSV.
 
@@ -6,4 +20,18 @@ Give every order a detail page with totals, product links and a workflow from Qu
 
 Offer a simulated read-only Viewer and a stock Operator. Block dispatch and inventory changes while viewing. Preserve navigation and the session role. Do not imply server-side access control.
 
-Use a unique, locally credited editorial photograph that shows a warehouse aisle. Keep the primary task visible and usable at phone width.
+Use a locally credited photograph of a warehouse aisle.
+
+05 / Interaction and recovery
+Interaction cues: table feedback.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No warehouse synchronization or server permissions.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Receive stock and exercise read-only controls and export.
+- Receive stock once, reload and compare the SKU total to the exported row. In viewer mode try to receive again and verify the quantity stays fixed.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

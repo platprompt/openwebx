@@ -1,1 +1,29 @@
-Build Apex, a fictional independent motorcycle workshop with a charcoal and acid-green identity, speed-inspired slanted typography, wide local motorcycle photo and workshop hours strip. Describe three service options, bike capacity, storage fees, workshop directions and pickup FAQ. Book one or two bikes into the next two weeks of Tuesday to Saturday slots, adjust the price for storage, review, confirm, edit and cancel with a second step. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+01 / Product
+Build Apex, a fictional independent motorcycle workshop with a charcoal and acid-green identity, speed-inspired slanted typography, wide local motorcycle photo and workshop hours strip.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Make the workshop photograph establish the service location. Align the inclusions of each service so a rider can compare them line by line. Keep dates next to the count of motorcycles.
+
+Start with Arial at weight 950 for the main heading. Aim for 127px at 1440px and 59px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #FAFAFA for the headline and #101112 for the page ground.
+
+03 / Screen map
+Service comparison, three workshop options, directions, storage add-on and booking management.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #services, #visit, #saved, #book. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Describe three service options, bike capacity, storage fees, workshop directions and pickup FAQ. Book one or two bikes into the next two weeks of Tuesday to Saturday slots, adjust the price for storage, review, confirm, edit and cancel with a second step. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+
+05 / Interaction and recovery
+Interaction cues: static photos and direct price updates.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No real bay capacity, bike history, parts inventory or work orders.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Selected touring service for two bikes, added storage, confirmed, reloaded, changed date and cancelled.
+- Compare the same service for one and two bikes. Toggle storage twice and confirm the original total returns. Changing a date must preserve the service.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

@@ -1,3 +1,31 @@
-Design Margin, a writing assistant interface with a restrained teal ink palette, serif drafting space, history rail and three muted sample cards. The AI interaction must be a transparent offline simulation. Turn input notes into a numbered outline, a short extract or checklist using local text rules. Include empty and storage errors, unsaved confirmation, editing, version history, previous version comparison, download, preferences and help. Use safe text rendering and keyboard controls. Test changes across reload, phone layouts and export. Never request credentials or call a model.
+01 / Product
+Design Margin, a writing assistant interface with a restrained teal ink palette, serif drafting space, history rail and three muted sample cards.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
-Use a unique, locally credited editorial photograph that shows a writing desk with a notebook. Keep the primary task visible and usable at phone width.
+02 / Visual composition
+Place the editable source and revision in a shared reading grid. On a phone use explicit original and revision labels. Keep export beside the selected version.
+
+Start with Georgia at weight 400 for the main heading. Aim for 63px at 1440px and 44px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #202C31 for the headline and #F6F5F2 for the page ground.
+
+03 / Screen map
+Draft editor, options, history, comparison and export.
+Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+The AI interaction must be a transparent offline simulation. Turn input notes into a numbered outline, a short extract or checklist using local text rules. Include empty and storage errors, unsaved confirmation, editing, version history, previous version comparison, download, preferences and help. Use safe text rendering and keyboard controls. Test changes across reload, phone layouts and export. Never request credentials or call a model.
+
+Use a locally credited photograph of a writing desk with a notebook.
+
+05 / Interaction and recovery
+Interaction cues: editor feedback.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No inference service.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Generate a local sample, compare revisions and export.
+- Create two sample revisions, return to the earlier one and export it. Verify the downloaded content matches the selected revision rather than the newest entry.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

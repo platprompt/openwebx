@@ -1,3 +1,31 @@
-Art-direct Radial as a performance wheel atelier with warm red details against charcoal. Use custom drilled rotor, caliper, tire grooves, metallic spoke layers and a branded hub. Let visitors expand the assembly along the axle, turn the wheel and return to the front view. Preserve functionality with reduced motion. Compare sizes and finishes including price changes. Support a reversible local fitment enquiry and avoid giving installation advice.
+01 / Product
+Art-direct Radial as a performance wheel atelier with warm red details against charcoal.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Use the wheel center as the pivot. Hold the viewing angle while moving layers along the hub axis. Keep the tire and rim together unless the illustration explicitly shows a separate unmounted tire.
+
+Start with system-ui at weight 650 for the main heading. Aim for 144px at 1440px and 80px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #ECF0F6 for the headline and #0D1014 for the page ground.
+
+03 / Screen map
+Wheel viewer, prices and fitment enquiry.
+Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Use custom drilled rotor, caliper, tire grooves, metallic spoke layers and a branded hub. Let visitors expand the assembly along the axle, turn the wheel and return to the front view. Preserve functionality with reduced motion. Compare sizes and finishes including price changes. Support a reversible local fitment enquiry and avoid giving installation advice.
 
 Lead with an original or licensed photograph of a red forged alloy wheel fitted to a car. Use a local asset, credit the photographer and test the crop on a narrow screen. Keep interactive illustrations for exploring the design below the opening photograph. Distinguish the fictional product from any real reference equipment.
+
+05 / Interaction and recovery
+Interaction cues: staged axial movement and radial caliper clearance.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: Illustrative hub, disc and mounted wheel, no actual fitment verification.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Separate, return, rotate, change finish and size, edit and cancel.
+- Change diameter during inspection and reverse the separation. Check that the chosen finish, price and fitment enquiry all refer to the same wheel.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

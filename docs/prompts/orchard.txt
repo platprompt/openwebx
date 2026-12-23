@@ -1,1 +1,29 @@
-Create Orchard, an English pick-your-own apple farm with a russet and meadow palette, arched orchard photography and large italic serif type. Give visitors an illustrative harvest calendar, a three-walk price comparison, individual route details, gate directions, picnic information and a sample weekend planner. Price a group of one to eight with an optional hamper, offer two weekends of arrival slots, and support confirmation, rescheduling and cancellation. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+01 / Product
+Create Orchard, an English pick-your-own apple farm with a russet and meadow palette, arched orchard photography and large italic serif type.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Use the harvest calendar as the entry to the walks. Display picking time, party size and picnic price where a visitor can compare weekends.
+
+Start with Georgia at weight 400 for the main heading. Aim for 127px at 1440px and 66px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #184223 for the headline and #FFFAE9 for the page ground.
+
+03 / Screen map
+Harvest calendar, three picking walks, weekend slots, picnic add-on and visit management.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #calendar, #visit, #saved, #book, #services. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Give visitors an illustrative harvest calendar, a three-walk price comparison, individual route details, gate directions, picnic information and a sample weekend planner. Price a group of one to eight with an optional hamper, offer two weekends of arrival slots, and support confirmation, rescheduling and cancellation. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+
+05 / Interaction and recovery
+Interaction cues: static orchard photography with immediate option changes.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No live harvest conditions, weather closures, ticket capacity or payments.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Booked two visitors and a picnic, checked the price, reloaded, moved the visit and cancelled.
+- Book for two with the picnic, move the weekend and verify the add-on is counted once. Cancelling must release the selected slot.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.
