@@ -1,4 +1,5 @@
 """Static release checks for the GitHub Pages gallery."""
+import hashlib
 import re
 import unittest
 from pathlib import Path
@@ -10,10 +11,34 @@ BASE = "https://platprompt.github.io/openwebx/"
 
 
 class Gallery(unittest.TestCase):
+    def test_photo_ownership(self):
+        owners = {}
+        root = DOCS / "demos"
+        for path in sorted(root.rglob("*")):
+            if not path.is_file():
+                continue
+            demo = path.relative_to(root).parts[0]
+            if path.suffix.lower() in {".webp", ".jpg", ".jpeg", ".png", ".avif"}:
+                keys = [hashlib.sha256(path.read_bytes()).hexdigest()]
+            elif path.name.lower() == "credits.md":
+                keys = re.findall(r"(?:photo-[0-9a-f-]{10,}|images.pexels.com/photos/\d+|unsplash.com/photos/[\w-]+)", path.read_text("utf-8"))
+            else:
+                continue
+            for key in keys:
+                self.assertEqual(owners.setdefault(key, demo), demo, f"Shared image {key} in {path}")
+
     def test_gallery(self):
         pages = {p.parent.name for p in (DOCS / "demos").glob("*/index.html")}
         self.assertEqual(pages, {p.stem for p in (DOCS / "prompts").glob("*.txt")})
         self.assertEqual(pages, {p.stem for p in (DOCS / "covers").glob("*.webp")})
+        audit = (ROOT / "DEMO-AUDIT.md").read_text(encoding="utf-8")
+        audited = re.findall(r"^\| \[.+?\]\(https://platprompt.github.io/openwebx/demos/([a-z0-9-]+)/\)", audit, re.M)
+        self.assertCountEqual(pages, audited)
+        for row in audit.splitlines():
+            if row.startswith("| ["):
+                cells = row.strip("|").split("|")
+                self.assertEqual(5, len(cells))
+                self.assertTrue(all(c.strip() for c in cells))
         locations = {n.text for n in ElementTree.parse(DOCS / "sitemap.xml").iterfind(".//{*}loc")}
         documents = list((DOCS / "demos").rglob("index.html"))
         public = set()

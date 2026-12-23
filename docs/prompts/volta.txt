@@ -1,1 +1,3 @@
 Build Volta One, an original fictional fastback configurator. Create a local, dependency-free 3D vehicle mesh with changing paint, glass, lamps, wheels, reflections and grounding shadow. Allow horizontal drag, touch, keyboard rotation, buttons and camera reset. Use a cool grey studio gradient, large light typography and a dark green spec rail. Offer two drivetrains and four paints, itemized prices, comparison, FAQ, separate draft and saved builds, reload, edit and confirmed removal. Keep all data fictional and local. No orders or private details. Include responsive layouts and clear keyboard focus.
+
+Add a one-revolution 360° studio tour with an immediate stop and manual takeover. Keep the manual controls available under reduced motion and hide the animated tour.

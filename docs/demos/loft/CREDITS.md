@@ -1,1 +1,3 @@
-The interior is a local copy of a Formwork gallery reference. [Original photograph](https://images.unsplash.com/photo-1600607687920-4e2a09cf159d) under the [Unsplash License](https://unsplash.com/license). Original inline SVG floor plans are illustrative.
+Illustrative interiors, exterior and original floor plans. [Unsplash License](https://unsplash.com/license).
+- [interior.webp](https://images.unsplash.com/photo-1600607687939-ce8a6c25118c)
+- [exterior.webp](https://images.unsplash.com/photo-1545324418-cc1a3fa10c00)

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arvell - Electric SUV studio | OpenWebX</title>
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/arvell/">
+<meta name="description" content="Explore the Arvell One electric SUV, compare trims, design a cabin, save a sample reservation and schedule a test drive in this fictional brand studio.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/arvell.webp">
+<meta property="og:title" content="Arvell - Electric SUV studio | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Explore the Arvell One electric SUV, compare trims, design a cabin, save a sample reservation and schedule a test drive in this fictional brand studio.">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}a,button,select,summary{cursor:pointer}
+button{padding:0;background:none;border:0}a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #ab61ed;outline-offset:5px}main:focus{outline:0}
+.wrap{width:min(89%,1380px);margin:auto}.row,nav,header .wrap,footer .wrap,.actions{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}header .wrap{padding-block:20px}nav{font-size:15px}
+footer{border-top:1px solid var(--rule);font-size:13px}footer .wrap{padding:24px 0}footer a,.link{text-decoration:underline;text-underline-offset:4px}
+main{min-height:74vh}section{padding-block:clamp(44px,6vw,104px)}.stack>*+*{margin-top:22px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(45px,6vw,94px)}h2{font-size:clamp(35px,4.6vw,72px)}h3{font-size:clamp(23px,2.1vw,35px)}
+p{max-width:50ch}.lead{font-size:clamp(17px,1.4vw,21px);max-width:39ch}.label{font:bold 12px/1.45 Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+img{display:block;width:100%;object-fit:cover}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.split>*{min-width:0}.actions{justify-content:flex-start;gap:14px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 23px;background:var(--action);color:var(--fg);font-weight:bold;font-size:15px;min-height:48px}.btn:hover{text-decoration:none;filter:brightness(.89)}
+label{display:block;font-weight:600;font-size:14px}input:not([type=range]),select{width:100%;min-width:0;padding:12px;border:1px solid var(--rule);color:var(--ink);background:var(--bg);margin-top:6px;min-height:48px;font-size:16px}
+details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}details p{padding-top:14px}
+@media(max-width:840px){header .wrap{padding:14px 0;gap:15px}nav{order:3;justify-content:space-between;width:100%;font-size:14px;gap:8px}.split{grid-template-columns:1fr}.btn{padding-inline:15px;font-size:14px}}
+
+.brand{font-weight:bold;letter-spacing:-.06em;font-size:30px}.stack>.link{display:inline-block}.line{border-top:1px solid var(--rule);padding-block:16px}.row.line{gap:12px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.layout>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:34px}.cards img{aspect-ratio:1.4}.cards h3{margin-top:18px}.cards p{margin-top:10px}
+.panel{padding:clamp(20px,3vw,48px);border:1px solid var(--rule)}.feature{aspect-ratio:1.16}.sub{padding-block:48px}
+@media(max-width:840px){.cards{grid-template-columns:1fr}.cards img{max-height:400px}.feature{aspect-ratio:1.34}.brand{font-size:22px}header .btn{font-size:14px;padding:11px 14px}.split{gap:28px}}
+@media(max-width:420px){.layout{grid-template-columns:1fr}nav{font-size:13px}.row.line{gap:8px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:filter .22s}main>section:first-child:not(.hero){animation:appear .33s ease-out}@keyframes appear{from{opacity:.8;transform:translateY(5px)}}}
+
+:root{--bg:#fafafa;--ink:#111518;--action:#192026;--fg:white;--rule:#ccd0d3}
+.brand{font-size:21px;letter-spacing:.28em}.brand:before{content:"";display:inline-block;width:32px;height:17px;margin-right:10px;background:currentColor;clip-path:polygon(0 100%,42% 0,59% 0,100% 100%,73% 100%,50% 39%,26% 100%)}
+header{background:#080a09;color:white}header .wrap{padding-block:13px}header .btn{background:transparent;border:1px solid #777;border-radius:3px;min-height:42px;padding:8px 18px}
+h1,h2,h3,.btn{font-weight:400}.btn{border-radius:3px}.label{letter-spacing:.19em;font:500 12px Arial;letter-spacing:.17em}
+.hero{position:relative;min-height:clamp(610px,58vw,90vh);color:white;text-align:center;padding:4vw 0 40px;display:flex;flex-direction:column;justify-content:space-between;background:#090b0a;overflow:hidden}
+.hero img{position:absolute;inset:0;height:100%;object-position:50% 52%}.hero:before{position:absolute;content:'';inset:0;z-index:1;background:linear-gradient(#080a09 0%,#080a0977 24%,transparent 48%,transparent 66%,#080a09d9)}.hero>div{position:relative;z-index:2}.hero h1{font-size:clamp(68px,7vw,118px);margin-top:6px}.hero p{margin:6px auto}.hero .actions{justify-content:center}.hero .btn{background:#fff;color:#090b0a;min-width:164px}.hero .btn+ a{color:white;background:#121719c9;border:1px solid white}
+.cards article{padding:28px;background:#edf0ef}.cards h3{font-size:40px}.price{font-size:26px;letter-spacing:-.03em}.dark{background:#121619;color:white}.dark .btn{color:#111;background:white}.feature{aspect-ratio:1.3}.swatch{display:inline-block;width:24px;height:24px;border-radius:100%;vertical-align:middle;margin-right:10px;border:1px solid #ddd}
+.gallery{aspect-ratio:1.98;max-height:60vh}.dots{display:flex;gap:12px;flex-wrap:wrap}.dots button{padding:10px 0;border-bottom:2px solid transparent}.dots button[aria-pressed=true]{border-color:currentColor}.fine{font-size:14px}.panel{background:white}.subhead{font-size:clamp(37px,4.4vw,72px)}
+@media(prefers-reduced-motion:no-preference){.hero img{animation:zoom 1.7s ease-out}@keyframes zoom{from{transform:scale(1.05)}}.gallery{animation:appear .35s}}
+@media(max-width:840px){.hero{min-height:clamp(510px,110vw,680px);padding-top:48px}.hero img{height:auto;top:50%;transform:translateY(-50%);animation:none;mask-image:linear-gradient(transparent,#000 25% 77%,transparent)}.hero .btn{min-width:145px}.hero:before{background:linear-gradient(#080a09 12%,transparent 42%,transparent 62%,#080a09 89%)}.brand{font-size:16px}.gallery{aspect-ratio:1.15}.hero .actions{gap:8px}}
+
+</style>
+<header><div class="wrap"><a class="brand" href="#home">ARVELL</a><nav><a href="#compare">Compare</a><a href="#interior">Interior</a><a href="#build">Configure</a><a href="#drive">Test drive</a></nav><a class="btn" href="#garage">My garage</a></div></header>
+<main tabindex="-1"><section class="wrap stack"><h1>Arvell - Electric SUV studio</h1><p>Explore the Arvell One electric SUV, compare trims, design a cabin, save a sample reservation and schedule a test drive in this fictional brand studio.</p><a class="link" href="../../prompts/arvell.txt">Read the prompt</a></section></main>
+<footer><div class="wrap"><span>Arvell · Fictional interactive demo</span><a href="#compare">One specifications</a><a href="#garage">My garage</a><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const main=document.querySelector('main'), $=id=>document.getElementById(id)
+const money=value=>'$'+value.toLocaleString('en-US',{maximumFractionDigits:2})
+const read=(key,fallback=null)=>{try{return JSON.parse(localStorage.getItem('arvell-'+key))??fallback}catch{return fallback}}
+function write(key,value){try{localStorage.setItem('arvell-'+key,JSON.stringify(value))}catch{}}
+function button(path,text){return '<a class="btn" href="#'+path+'">'+text+' →</a>'}
+function link(path,text){return '<a class="link" href="#'+path+'">'+text+'</a>'}
+function option(value,label,current){return '<option value="'+value+'"'+(value===current?' selected':'')+'>'+label+'</option>'}
+
+const dateKey=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const dated=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s
+const pretty=key=>new Date(key+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',weekday:'short'})
+const pic=(id,alt,cls='')=>'<img src="'+id+'.webp" class="'+cls+'" alt="'+alt+'">'
+const screen=s=>'<section class="wrap stack">'+s+'</section>'
+const pair=(a,b)=>'<section class="wrap split"><div class="stack">'+a+'</div><div class="stack">'+b+'</div></section>'
+const opts=(values,index)=>values.map((v,i)=>option(i,v,index)).join('')
+
+const trims=[['Core',42900,285,'Single motor','19-inch wheels · Six speakers'],['Touring',48500,344,'Dual motor','20-inch wheels · Panoramic roof'],['Sport',56400,313,'Dual motor','21-inch wheels · Adaptive suspension']]
+const paints=[['Silver mist',0,'#afb4b8'],['Midnight',950,'#171a24'],['Pine',1250,'#214638']]
+const cabins=[['Graphite',0],['Sand',1400]],wheels=[['Standard wheels',0],['Forged wheel upgrade',1850]]
+const gallery=[['cabin','Cockpit','A floating console leaves the floor open and puts everyday controls within easy reach.'],['trim','Stitching','Two lines of contrast thread trace the curve of each headrest.'],['seat','Seating','Perforated panels and deep side bolsters define the front seats.']]
+const locations=['Riverfront Studio','Highland Studio'],slots=['10:00','13:30','16:00']
+let car=read('build',{trim:0,paint:0,cabin:0,wheel:0}),order=read('order'),visit=read('visit'),test=read('test',{...car,place:0,time:1,date:dateKey(2)})
+const valid=c=>c&&trims[c.trim]&&paints[c.paint]&&cabins[c.cabin]&&wheels[c.wheel]
+const driveOK=c=>valid(c)&&locations[c.place]&&slots[c.time]&&dated(c.date)
+if(!valid(car))car={trim:0,paint:0,cabin:0,wheel:0}
+if(!driveOK(test))test={...car,place:0,time:1,date:dateKey(2)}
+if(!valid(order))order=null
+if(!driveOK(visit))visit=null
+const line=(k,val)=>'<div class="line row"><span>'+k+'</span><strong>'+val+'</strong></div>'
+const price=c=>trims[c.trim][1]+paints[c.paint][1]+cabins[c.cabin][1]+wheels[c.wheel][1]
+function bill(c){
+ const p=paints[c.paint]
+ return '<div>'+line('One '+trims[c.trim][0],money(trims[c.trim][1]))+line('<span class="swatch" style="background:'+p[2]+'"></span>'+p[0],money(p[1]))+line(cabins[c.cabin][0]+' cabin',money(cabins[c.cabin][1]))+line(wheels[c.wheel][0],money(wheels[c.wheel][1]))+line('Estimated USD','<span class="price">'+money(price(c))+'</span>')+'<p class="fine">Illustrative pricing excludes delivery and taxes. Photography shows reference finishes.</p></div>'
+}
+function compare(){
+ return '<div class="cards">'+trims.map(([name,amount,range,drive,kit],i)=>`<article class="stack"><p class="label">One / 0${i+1}</p><h3>${name}</h3><p class="price">${money(amount)}</p><div>${line('Est. range',range+' mi')}${line('Powertrain',drive)}</div><p>${kit}</p><button class="btn" data-trim="${i}">Build ${name} →</button></article>`).join('')+'</div><p class="fine">Fictional specifications for comparison only.</p>'
+}
+function field(id,label,list,active){return '<label>'+label+'<select id="'+id+'">'+opts(list.map(x=>x[0]+' · '+(x[1]?money(x[1]):'Included')),active)+'</select></label>'}
+const schedule=t=>'<h3>One '+trims[t.trim][0]+'</h3><p>'+locations[t.place]+'<br>'+pretty(t.date)+' · '+slots[t.time]+' · 30 min</p>'
+function page(v,id){
+ if(v==='compare')return screen('<h1>Compare One</h1><p class="lead">Five seats, a flat floor and a rear cargo hatch come standard across the range.</p>'+compare()+button('drive','Book a test drive'))
+ if(v==='interior'){
+  const i=Math.max(0,gallery.findIndex(g=>g[0]===id)),g=gallery[i]
+  return screen('<div class="row"><h1>Inside One</h1><div class="dots">'+gallery.map(([key,name],k)=>'<button aria-pressed="'+(i===k)+'" data-photo="'+key+'">'+name+'</button>').join('')+'</div></div>'+pic(g[0],g[1],'gallery')+'<div class="row"><div><div class="label">0'+(i+1)+' / 03</div><p class="lead">'+g[2]+'</p></div>'+button('build','Configure One')+'</div>')
+ }
+ if(v==='build')return pair(pic('one','One reference profile in silver','feature')+'<div id="quote" aria-live="polite">'+bill(car)+'</div>',`<h1 class="subhead">Build your One</h1>${field('trim','Trim',trims,car.trim)}${field('paint','Exterior',paints,car.paint)}${field('cabin','Interior',cabins,car.cabin)}${field('wheel','Wheels',wheels,car.wheel)}<p class="price" id="price" aria-live="polite">${money(price(car))}</p><div class="actions">${button('review','Review build')}${link('compare','Compare trims')}</div>`)
+ if(v==='review')return pair('<h1 class="subhead">Your One</h1>'+pic('one','One in silver','feature'),bill(car)+'<p>Save this demo reservation on this device. No deposit or order is placed.'+(order?' This replaces your current reservation.':'')+'</p><div class="actions"><button class="btn" id="reserve">Reserve One</button>'+link('build','Edit build')+'</div>')
+ if(v==='drive')return pair(pic('journey','Evening traffic','feature'),`<h1 class="subhead">Drive One</h1><p>Choose a 30-minute studio visit. This fictional appointment replaces any earlier test drive on this device.</p><form class="stack" id="appointment"><label>Studio<select id="place">${opts(locations,test.place)}</select></label><label>Demo vehicle<select id="model">${opts(trims.map(t=>'One '+t[0]),test.trim)}</select></label><div class="layout"><label>Date<input required type="date" id="date" min="${dateKey(1)}" value="${test.date<dateKey(1)?dateKey(1):test.date}"></label><label>Local time<select id="time">${opts(slots,test.time)}</select></label></div><button class="btn">Confirm demo drive →</button></form>`)
+ if(v==='cancel'&&((id==='drive'&&visit)||(id==='order'&&order)))return pair('<h1 class="subhead">Cancel '+(id==='drive'?'test drive':'reservation')+'?</h1><div class="actions"><button class="btn" id="remove">Yes, cancel</button>'+link('garage','Keep it')+'</div>',id==='drive'?schedule(visit):bill(order))
+ if(v==='garage'||v==='cancel')return screen('<h1>My garage</h1><p>Local demo records. No order or appointment is sent.</p><div class="split"><div class="panel stack"><p class="label">Reservation</p>'+(order?'<h3>Reservation confirmed</h3>'+bill(order)+'<div class="actions"><button class="btn" id="edit">Change build</button>'+link('cancel/order','Cancel reservation')+'</div>':'<p>No reserved vehicle.</p>'+button('build','Configure One'))+'</div><div class="panel stack"><p class="label">Test drive</p>'+(visit?'<h3>Drive confirmed</h3>'+schedule(visit)+'<div class="actions"><button class="btn" id="reschedule">Reschedule</button>'+link('cancel/drive','Cancel drive')+'</div>':'<p>No upcoming test drive.</p>'+button('drive','Schedule a drive'))+'</div></div>')
+ return `<section class="hero">${pic('one','Silver electric SUV in profile')}<div><div class="label">The all-electric SUV</div><h1>Arvell One</h1><p>From $42,900</p></div><div class="actions">${button('build','Configure')}${button('drive','Test drive')}</div></section>`+screen('<div class="label">01 / Range</div><h2>One in three trims</h2>'+compare())+'<div class="dark">'+pair(pic('cabin','Airy front cabin','feature'),'<div class="label">02 / Interior</div><h2>A little breathing room</h2><p class="lead">From the open console to the last line of stitching, explore the details of the cabin.</p>'+button('interior','Step inside'))+'</div>'+pair('<h2>See you at the studio</h2><p>Pick a trim and a half-hour slot at one of two sample locations.</p>'+button('drive','Schedule a test drive'),pic('journey','Rear lights on an evening drive','feature'))
+}
+function bind(v,id){
+ main.querySelectorAll('[data-trim]').forEach(el=>el.onclick=()=>{car.trim=+el.dataset.trim;write('build',car);location.hash='build'})
+ main.querySelectorAll('[data-photo]').forEach(el=>el.onclick=()=>location.hash='interior/'+el.dataset.photo)
+ if($('quote'))main.querySelectorAll('select').forEach(el=>el.onchange=()=>{car[el.id]=+el.value;write('build',car);$('quote').innerHTML=bill(car);$('price').textContent=money(price(car))})
+ if($('reserve'))$('reserve').onclick=()=>{order={...car};write('order',order);location.hash='garage'}
+ if($('edit'))$('edit').onclick=()=>{car={...order};write('build',car);location.hash='build'}
+ if($('appointment'))$('appointment').onsubmit=e=>{e.preventDefault();test={...car,trim:+$('model').value,place:+$('place').value,time:+$('time').value,date:$('date').value};visit={...test};write('visit',visit);write('test',test);location.hash='garage'}
+ if($('reschedule'))$('reschedule').onclick=()=>{test={...visit};write('test',test);location.hash='drive'}
+ if($('remove'))$('remove').onclick=()=>{if(id==='drive'){visit=null;write('visit',null)}else{order=null;write('order',null)}location.hash='garage'}
+}
+
+function render(focus=true){
+ const [view,id]=location.hash.slice(1).split('/')
+ main.innerHTML=page(view,id)
+ for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
+ bind(view,id)
+ if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
+}
+addEventListener('hashchange',()=>render())
+render(false)
+</script></html>

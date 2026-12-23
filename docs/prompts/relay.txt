@@ -7,3 +7,5 @@ Use hash routes with browser Back support, shareable internal destinations and s
 Extend the home page with a booking walkthrough, a district fee breakdown linked to the estimate and common booking questions. Include a service guide with separate pages for each repair, exclusions, preparation and an estimate action. Build a help center and a cancellation confirmation with an option to keep the visit. Release cancelled windows immediately. Use horizontal arrows and ordinary hyphens.
 
 Test the complete estimate, area, time and confirmation flow, including Back and reload, at 1440 × 960 and a mobile viewport. Verify that the file has no external runtime dependencies.
+
+Offer in-place rescheduling on every confirmed appointment. Keep the area and reference, skip taken slots, preserve the original until confirmation, and persist the new time.

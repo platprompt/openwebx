@@ -3,3 +3,6 @@ Design Dewpoint, a fictional color cosmetics shop in English. Create a soft pink
 Create Melt balm, Cloud blush and Glass oil, each in three shades. Give customers a finish and color-family finder that opens a recommended product in the matching shade. Repaint the package as the selected shade changes. Build a catalog with lips and cheeks filters, individual pages with finish and texture notes, a saved list and a bag with editable quantity and shade. Continue through pickup or sample delivery, a cost breakdown, simulated checkout and order history. Support cancellation before receipt, returns after receipt and reordering. Clearly distinguish a product preview from a real purchase.
 
 Deliver a single offline HTML file with inline CSS, SVG and JavaScript. Persist the bag, saved products and orders locally. Provide hash navigation, Back, reload, keyboard focus and useful empty states. Test at narrow mobile and wide desktop sizes. No external requests, personal information, real payment or medical claims. Include the gallery link and share metadata.
+
+
+Keep the selected product option in the URL on change. Restore it on reload and when returning from a saved collection or a bag line.

@@ -7,3 +7,5 @@ Offer a simulated checkout with free studio pickup or two fictional delivery dis
 From an order, let visitors choose an arrangement and a preset support topic, create a local request, reload it and close it. Never send a message.
 
 Make every page accessible through hash routes with browser history. Include keyboard focus, touch-friendly controls, reduced motion, ordinary hyphens, horizontal arrows, a demo notice and a link to /openwebx/. Request no names, addresses, account details or payment. Do not make external runtime requests. Test desktop and mobile filtering, sizing, basket changes, pickup, delivery fees, confirmation, status changes, browser Back and reload.
+
+Before fulfillment starts, include an order cancellation review with options to keep or remove the sample order and its support request. Hide cancellation once the order has advanced.

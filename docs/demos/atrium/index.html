@@ -92,7 +92,7 @@ function page(view,id){
  if(view==='brief')return valid(draft)?pair(`<h1>Shortlist.</h1><label>Project type<select id="use">${uses.map(o=>option(o,o,draft.use)).join('')}</select></label>${button('review','Review brief')}<br>${link('work','Add references')}`,selected(draft).map(p=>`<div class="line row"><h3>${p[1]}</h3><button class="link" data-remove="${p[0]}">Remove</button></div>`).join('')):screen('<h1>Your shortlist is empty.</h1>'+button('work','Explore projects'))
  filter='All'
  return `<section class="hero wrap"><div class="row"><h1>Atrium.</h1><p class="lead">Architecture and interiors.<br>Selected projects, 2023 - 25.</p>${link('work','View all work →')}</div><a href="#project/gallery">${photo('gallery',work[0][4],'wide')}</a></section>
-<section class="wrap"><div class="row"><h2>Selected works</h2>${link('brief','Build a project brief →')}</div>${gallery(1)}</section><section class="soft"><div class="wrap split">${studio}${photo('archive',work[3][4],'half')}</div></section>`
+<section class="wrap"><div class="row"><h2>Selected works</h2>${link('brief','Build a project brief →')}</div>${gallery(1)}</section><section class="soft"><div class="wrap split">${studio}${photo('studio','Material study in a spare white room','half')}</div></section>`
 }
 function bind(view,id){
  manage();$('count').textContent=draft.refs.length

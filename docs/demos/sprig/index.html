@@ -165,7 +165,7 @@ const guides=[
  ['Settle back in','Return the plant to a familiar light level. Check the mix before watering again because a larger pot may dry more slowly.']]}
 ];
 function guideList(){
- return '<div class="guide-list">'+guides.map((g,i)=>`<a href="#guide-${g.id}"><img loading="lazy" src="${g.image}.webp" alt=""><span class="eyebrow">Field note 0${i+1}</span><strong>${g.title} →</strong></a>`).join('')+'</div>';
+ return '<div class="guide-list">'+guides.map((g,i)=>`<a href="#guide-${g.id}"><img loading="lazy" src="${g.id}.svg" alt=""><span class="eyebrow">Field note 0${i+1}</span><strong>${g.title} →</strong></a>`).join('')+'</div>';
 }
 document.querySelector('#home-guides').innerHTML=guideList();
 const savedCount = document.querySelector('#saved-count');
@@ -188,7 +188,7 @@ function lightRange(plant) {
 }
 function row(plant, compact = false) {
   const traits = '<span class="row-traits"><span class="row-meta"><b>Light</b>' + lightRange(plant) + '</span><span class="row-meta"><b>Care</b>' + careLabel[plant.care] + '</span></span>';
-  return '<a class="row" href="#plant-' + plant.id + '" data-view="plant-' + plant.id + '"><span class="row-photo"><img src="' + plant.id + '-thumb.webp" alt="" width="116" height="90" style="--crop:' + plant.crop + '"></span><span><strong>' + plant.name + '</strong><em>' + plant.latin + '</em></span>' + (compact ? '' : traits) + '<span class="row-open" aria-hidden="true">→</span></a>';
+  return '<a class="row" href="#plant-' + plant.id + '" data-view="plant-' + plant.id + '"><span class="row-photo"><img src="' + (plant.id==='prayer'?'fold.svg':plant.id+'-thumb.webp') + '" alt="" width="116" height="90" style="--crop:' + plant.crop + '"></span><span><strong>' + plant.name + '</strong><em>' + plant.latin + '</em></span>' + (compact ? '' : traits) + '<span class="row-open" aria-hidden="true">→</span></a>';
 }
 function updateResults() {
   try { sessionStorage.setItem('sprig.filters',JSON.stringify({light:light.value,care:care.value})); } catch {}

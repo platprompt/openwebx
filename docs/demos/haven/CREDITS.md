@@ -9,3 +9,5 @@ The photos illustrate fictional listings. The listing names, locations, specific
 | `images/stone.webp` | SG Photography | [Stone house with large windows and manicured lawn](https://unsplash.com/photos/stone-house-with-large-windows-and-manicured-lawn-NT89OEkh-TI) |
 
 The original photo pages list each photograph under the [Unsplash License](https://unsplash.com/license). The demo serves resized WebP copies locally.
+
+- [Coast](https://images.unsplash.com/photo-1510414842594-a61c69b5ae57) and [sitting room](https://images.unsplash.com/photo-1554995207-c18c203602cb) under the [Unsplash License](https://unsplash.com/license).

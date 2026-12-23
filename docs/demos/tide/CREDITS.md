@@ -7,3 +7,6 @@ Antonio Araujo, [Unsplash License](https://unsplash.com/license).
 - [Palm](https://unsplash.com/photos/a-large-swimming-pool-next-to-a-beach-V0eVYkmdcqU)
 
 These images illustrate a fictional resort. They do not represent a specific listing.
+- [coast.webp](https://images.unsplash.com/photo-1507525428034-b723cf961d3e)
+
+[Beach detail](https://images.unsplash.com/photo-1500375592092-40eb2168fd21) under the [Unsplash License](https://unsplash.com/license).
