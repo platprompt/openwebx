@@ -1,8 +1,11 @@
 Create Bloom, an original English nail studio. Preview nail colors, choose a service and manage a sample appointment.
 
-Use a warm pink nail atelier identity with ivory, sage and berry accents, elegant serif type and custom SVG lacquer samples. Draw five glossy nails with highlights, a floral accent and colored tips. Give customers three interactive shade palettes. Include three service pages, fees, duration, a favorites list, a studio visit guide, optional appointment times and a booking wallet. Allow reviewing, editing, rescheduling and cancelling simulated appointments. Keep occupied time slots unavailable.
+Create the feel of a two-chair salon with restrained ivory, rose and berry tones, elegant serif type and a large editorial photo of a real manicure. Set a printed palette card over one corner. Three customer-selectable palettes update the name, number and sample colors while the photograph remains an honest example of past work. Use distinct manicure photos for three treatments and show an artist at the studio table. Include treatment details, fees, duration, favorites, a visit guide, available times and an appointment wallet. Support booking review, editing, rescheduling and cancellation. Keep occupied times unavailable.
 
 Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to the OpenWebX gallery. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.
 
 
 Carry the chosen homepage palette into booking. Let clients revise the shade before confirming or when rescheduling. Display it on their appointment.
+
+
+Use unique locally stored licensed photographs. Credit each image with the photographer and original source in credits.md. Keep photographs distinct within a page and use descriptive alternative text. Test the complete customer journey at 390 and 1440 pixels. Respect reduced motion.

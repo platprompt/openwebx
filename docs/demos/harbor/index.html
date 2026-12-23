@@ -35,12 +35,19 @@ nav a:hover,.link:hover{opacity:.78}.btn[disabled]{opacity:.45;cursor:default}
 
 :root{--bg:#f3f7f8;--ink:#042c3b;--action:#bfef3f;--fg:#052e3c;--rule:#b3c9cc}
 header{background:#042c3b;color:white}.brand{letter-spacing:-.045em}.brand b{color:var(--action);font-size:32px}
-.hero{background:linear-gradient(90deg,#022935f0 6%,#012a36ab 38%,transparent 82%),url(bow.webp) 50% 54%/cover;color:white;min-height:620px;display:grid;align-items:center}.hero h1{font-size:clamp(58px,7.8vw,120px);line-height:.99}.hero .label{color:#bdef48}.hero p{max-width:33ch}.hero .btn{padding-inline:28px}
-.port{padding:22px 0;border-bottom:1px solid var(--rule)}.port .label{color:#116274}.panel{background:white}.route{aspect-ratio:2}.schedule{background:white}.line b{color:#126477}.line:hover{text-decoration:none}.line:hover h3{text-decoration:underline}.line h3{font-size:26px}
-@media(max-width:780px){.hero{min-height:570px;background-position:49% center;background-image:linear-gradient(0deg,#042c3b 0%,#042c3be0 45%,#042c3ba8 63%,transparent 84%),url(bow.webp);align-items:end;padding-top:200px}.hero h1{font-size:14vw}.line{gap:8px}.line h3{font-size:23px}.brand{font-size:24px}.port .row{gap:9px}}
 
+.port{padding:22px 0;border-bottom:1px solid var(--rule)}.port .label{color:#116274}.panel{background:white}.route{aspect-ratio:2}.schedule{background:white}.line b{color:#126477}.line:hover{text-decoration:none}.line:hover h3{text-decoration:underline}.line h3{font-size:26px}
+
+
+
+:root{--action:#caf655;--ink:#082f3a;--bg:#f6f9f9}header{background:#052f38}header .wrap{padding-block:16px}.brand{display:inline-flex;align-items:center;gap:12px;letter-spacing:-.05em}.brand svg{width:39px;height:37px}nav{gap:34px}.btn{border-radius:3px}
+.hero{min-height:clamp(560px,45vw,750px);display:grid;align-items:center;color:white;background:#03343d;position:relative;overflow:hidden;padding-bottom:125px}.hero img{position:absolute;inset:0 0 0 auto;width:80%;height:100%;object-position:58% 59%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#022731 20%,#022731d6 36%,transparent 72%)}.hero .wrap{z-index:1;position:relative}.hero h1{font-size:clamp(60px,6.5vw,112px);font-weight:500;letter-spacing:-.06em;line-height:1}.hero .label{color:#d1fc63;font:600 12px Arial;letter-spacing:.15em}.hero p{max-width:34ch}.hero .actions{gap:24px;margin-top:32px}
+.quick{background:white;box-shadow:0 12px 44px #08394914;position:relative;margin-top:-68px;padding:28px clamp(22px,3vw,50px);border-top:4px solid #c9f454;display:grid;grid-template-columns:1.1fr 1fr 1fr 1.3fr auto;align-items:center;gap:18px}.quick h2{font-size:clamp(24px,2vw,38px)}.quick .btn{align-self:end;background:#063846;color:white}.quick select{background:white}.quick p{grid-column:1/-1}.quick p:empty{display:none}.schedule{margin-top:44px}
+@media(max-width:1020px){.quick{grid-template-columns:1fr 1fr}.quick h2{grid-column:1/-1}.hero .lead{max-width:28ch}.hero img{width:73%}.hero:after{background:linear-gradient(90deg,#03343d 27%,transparent 74%)}}
+@media(max-width:840px){nav{gap:10px}.hero{display:flex;flex-direction:column;padding:0;background:#02343e}.hero:after{display:none}.hero img{position:static;width:100%;height:245px;object-position:55% 40%;mask-image:linear-gradient(#000 63%,transparent)}.hero .wrap{margin:-20px auto 0;padding-bottom:66px}.hero h1{font-size:clamp(48px,12.3vw,74px);margin-top:14px}.hero .lead{max-width:36ch;margin-top:16px}.hero .actions{margin-top:22px;gap:16px}.quick{margin-top:-32px;gap:14px;padding:22px 18px}.quick label{min-width:0}.quick select{padding-inline:6px;font-size:14px}.quick label:nth-of-type(3),.quick .btn{grid-column:1/-1}.line{gap:8px}.line h3{font-size:23px}.brand{font-size:24px}.port .row{gap:9px}.schedule{margin-top:18px}}
+@media(prefers-reduced-motion:no-preference){.hero img{animation:sail 1.5s ease-out}@keyframes sail{from{object-position:22% 59%}}}
 </style>
-<header><div class="wrap"><a href="#home" class="brand"><b>≋</b> Harbor</a><nav><a href="#routes">Sailings</a><a href="#guide">Freight guide</a><a href="#saved">My route</a></nav><a class="btn" href="#plan">Plan freight →</a></div></header>
+<header><div class="wrap"><a href="#home" class="brand"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#caf655" d="M2 3h8v16H2zm13 6h8v10h-8zm13-6h8v16h-8zM0 23h44L33 34H10z"/></svg>Harbor</a><nav><a href="#routes">Sailings</a><a href="#guide">Freight guide</a><a href="#saved">My route</a></nav><a class="btn" href="#plan">Plan freight →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Harbor - Ocean freight planner</h1><p>Compare sailing schedules, price a container load and save a route. A fictional offline demo.</p><a class="link" href="../../prompts/harbor.txt">Read the prompt</a></section></main>
 <footer><div class="wrap"><span>Harbor · Fictional interactive demo</span><a href="#guide">Freight terms</a><a href="../../">OpenWebX gallery →</a></div></footer>
 <script>
@@ -69,7 +76,7 @@ const fresh=()=>({from:0,to:2,size:20,units:1,date:calendar[0].key})
 const rate=d=>Math.round((ship(d)[3]+Math.abs(d.to-d.from)*135)*(d.size===40?1.65:1))
 function summary(d){
  const vessel=ship(d),date=calendar.find(o=>o.key===d.date)
- return `<div class="panel stack">${photo('port','Container vessel at a port','route')}<p class="label">${vessel[0]} / ${date.label}</p><h3>${ports[d.from]} → ${ports[d.to]}</h3><p>${d.units} × ${d.size} ft · ${money(rate(d))} per container<br>${vessel[2]+Math.abs(d.to-d.from)} days in transit</p><h2>${money(rate(d)*d.units)} USD</h2><p>Fictional port-to-port estimate. Local fees and tax excluded.</p></div>`
+ return `<div class="panel stack">${photo('bow','Aerial view of a vessel at sea','route')}<p class="label">${vessel[0]} / ${date.label}</p><h3>${ports[d.from]} → ${ports[d.to]}</h3><p>${d.units} × ${d.size} ft · ${money(rate(d))} per container<br>${vessel[2]+Math.abs(d.to-d.from)} days in transit</p><h2>${money(rate(d)*d.units)} USD</h2><p>Fictional port-to-port estimate. Local fees and tax excluded.</p></div>`
 }
 function savedPage(view){
  if(view==='delete'&&saved)return screen('<h1>Remove this '+noun+'?</h1><div class="actions"><button id="delete" class="btn">Yes, remove</button>'+link('saved','Keep it')+'</div>')
@@ -94,7 +101,7 @@ const guide='<div><details open><summary>How is the rate calculated?</summary><p
 function page(view,id){
  const shared=savedPage(view);if(shared)return shared
  const date=calendar.find(o=>o.key===id),s=ship({date:id})
- if(view==='sailing'&&s)return pair(`<p class="label">${date.label} / Departure</p><h1>${s[0]}</h1><p class="lead">Base rate ${money(s[3])} · ${s[2]} days plus the selected route segments.</p>${button('plan/'+id,'Plan this sailing')}<br>${link('routes','All departures')}`,photo('port','Container ship at port','half'))
+ if(view==='sailing'&&s)return pair(`<p class="label">${date.label} / Departure</p><h1>${s[0]}</h1><p class="lead">Base rate ${money(s[3])} · ${s[2]} days plus the selected route segments.</p>${button('plan/'+id,'Plan this sailing')}<br>${link('routes','All departures')}`,photo('bow','Loaded ship moving through open water','half'))
  if(view==='routes'||view==='sailing')return screen('<p class="label">Three week outlook</p><h1>Departures.</h1>'+sailings(9))
  if(view==='guide')return pair('<h1>Freight guide.</h1>'+photo('yard','Freight containers viewed from above','half'),guide)
  if(view==='plan'){
@@ -104,13 +111,19 @@ function page(view,id){
  <div class="formgrid"><label>Container size<select id="size">${[20,40].map(v=>option(v,v+' ft',draft.size)).join('')}</select></label><label>Units<input type="number" required id="units" min="1" max="12" value="${draft.units}"></label></div>
  <button class="btn">Review route →</button></form>`,`<div id="estimate" aria-live="polite">${summary(draft)}</div>`)
  }
- return `<section class="hero"><div class="wrap stack"><p class="label">Harbor / Ocean freight</p><h1>Across<br>the water.</h1><p class="lead">Find a departure, compare vessel schedules and price your container load.</p>${button('plan','Calculate freight')}</div></section>
- <div class="port"><div class="wrap row label"><span>01 / Eastport</span><span>02 / Cape Bay</span><span>03 / Westhaven</span></div></div>
+ return `<section class="hero"><img src="port.webp" alt="Container ship berthed beneath the harbor cranes"><div class="wrap stack"><p class="label">Ocean freight / FCL</p><h1>Freight by sea.<br>Port to port.</h1><p class="lead">Compare weekly sailings and estimate what your cargo will cost before it leaves the quay.</p><div class="actions">${button('routes','View sailings')}${link('plan','Calculate freight')}</div></div></section>
+ <form class="wrap quick" id="quick"><h2>Plan a route</h2>${['from','to'].map(k=>`<label>${k==='from'?'Origin':'Destination'}<select id="${k}">${ports.map((p,n)=>option(n,p,draft[k])).join('')}</select></label>`).join('')}<label>Departure<select id="date">${calendar.map(o=>option(o.key,o.label+' · '+ship({date:o.key})[0],draft.date)).join('')}</select></label><button class="btn">Get estimate →</button><p role="alert" id="error"></p></form>
  <section class="schedule"><div class="wrap stack"><div class="row"><h2>Next departures</h2>${link('routes','All sailings →')}</div>${sailings(3)}</div></section>
  <section class="wrap split">${photo('yard','Shipping containers at the terminal','half')}<div class="stack"><h2>From port to port.</h2>${guide}</div></section>`
 }
 function bind(){
  manage()
+ if($('quick'))$('quick').onsubmit=e=>{
+  e.preventDefault()
+  const d={...draft,from:+$('from').value,to:+$('to').value,date:$('date').value}
+  if(!valid(d)){$('error').textContent='Select two different ports.';return}
+  draft=d;persist();location.hash='plan'
+ }
  if($('price')){
  const update=()=>{const d={from:+$('from').value,to:+$('to').value,date:$('date').value,units:+$('units').value,size:+$('size').value}
  if(!valid(d)){$('estimate').textContent=d.from===d.to?'Select two different ports.':'Choose 1 to 12 whole containers.';return false}
