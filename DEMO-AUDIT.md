@@ -114,8 +114,8 @@ These are interactive frontends with sample data. A saved order, appointment or 
 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
-| [Bayline](https://platprompt.github.io/openwebx/demos/bayline/) | Inventory detail, receiving, orders, viewer mode and CSV | Receive stock and exercise read-only controls and export | Table feedback | No warehouse synchronization or server permissions |
-| [Pulse](https://platprompt.github.io/openwebx/demos/pulse/) | Energy reports, detail, settings and recovery | Change settings, check an empty state and restore data | Chart updates | Synthetic meter readings |
+| [Bayline](https://platprompt.github.io/openwebx/demos/bayline/) | Inventory detail, receiving, orders, viewer mode and CSV | Receive stock and exercise read-only controls and export | Clickable bin map and dispatch ring | No warehouse synchronization or server permissions |
+| [Pulse](https://platprompt.github.io/openwebx/demos/pulse/) | Energy reports, detail, settings and recovery | Change settings, check an empty state and restore data | Timeline, room matrix and linked peaks | Synthetic meter readings |
 
 ## Web utilities
 

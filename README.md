@@ -12,7 +12,7 @@ Pick an example to try its main flow, open its English build specification or in
 
 Choose **Read prompt** under any preview to open its [PlatPrompt project page](https://platprompt.github.io/work/vanta/?lang=en#prompt). The same controls are available [in Thai](https://platprompt.github.io/work/vanta/?lang=th#prompt).
 
-1. **Start from** defaults to **Build specification**. Change the brand, pages and features freely. No demo download is required. Choose **Original source files** to start from the [pinned revision](https://github.com/platprompt/openwebx/tree/73ebf018f7de3fa39afe7dc666b6443ac665870f) and [verify the copied files](#start-from-a-demo).
+1. **Start from** defaults to **Build specification**. Change the brand, pages and features freely. No demo download is required. Choose **Original source files** to start from the revision pinned on that project page and [verify the copied files](#start-from-a-demo).
 2. Under **Copy as**, keep **Plain text** for any assistant. With [OpenWebX installed](#install), select **Codex · Web Studio** or **Claude Code · Web Studio** to add `$web-studio --full` or `/openwebx:web-studio --full` respectively.
 3. Choose **Copy prompt**. Only the displayed instructions and your selected command are copied. Model suggestions and notes stay on the page.
 
@@ -307,8 +307,8 @@ These settings are recommendations. The specifications describe the current demo
 
 <table>
 <tr>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/bayline/"><img src="docs/previews/bayline-81844f6c396c.jpg" width="600" alt="Bayline · Order operations"></a></td>
-<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/pulse/"><img src="docs/previews/pulse-4cfa97ff7a29.jpg" width="600" alt="Pulse · Energy dashboard"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/bayline/"><img src="docs/previews/bayline-a1f315c1b052.jpg" width="600" alt="Bayline · Order operations"></a></td>
+<td width="50%" align="center"><a href="https://platprompt.github.io/openwebx/demos/pulse/"><img src="docs/previews/pulse-c8942e875f88.jpg" width="600" alt="Pulse · Energy dashboard"></a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><strong>Bayline</strong> · Order operations<br>Inspect order status, receive inventory and export filtered fulfillment records.</td>
@@ -715,7 +715,9 @@ For Codex, open the [plugin directory](plugins/openwebx/) and use the [Web Studi
 
 ## Start from a brief
 
-Web Studio 0.4.0 plans pages, product motion and recovery from the same brief. Create handles immersive scenes. For physical products, specify component groups, travel axes, order and omitted constraints. For comparison sites, separate measured values from fictional samples and explain every delta. Test the main task with motion disabled.
+For dashboards, use [Bayline](docs/prompts/bayline.txt) to plan a warehouse receiving task or [Pulse](docs/prompts/pulse.txt) to plan a time series investigation. Each prompt describes its data, layout, interaction and recovery checks.
+
+Web Studio 0.4.1 plans pages, product motion and recovery from the same brief. Create handles immersive scenes. For physical products, specify component groups, travel axes, order and omitted constraints. For comparison sites, separate measured values from fictional samples and explain every delta. Test the main task with motion disabled.
 
 ```text
 /openwebx:web-studio Build a flower shop with same-day delivery. --full
@@ -828,7 +830,7 @@ python -m unittest discover -s tests -v
 
 Keep one source photo exclusive to one site. Give each visible placement on a page its own image. Keep the same product identifiable across list, detail and receipt states. A responsive file set is one placement.
 
-Run `python -B -m unittest discover -s tests` to check exact image hashes and shared photo references. For the visual pass install Pillow, Playwright and its Chromium browser, then run `python scripts/check_demo_photos.py`. Set BROWSER_CHANNEL to chrome to use an installed Chrome. It checks the entry state of each HTML document at 320, 390 and 1440 CSS pixels plus near-duplicate photos. Inspect crops and interactive states manually too.
+Run `python -B -m unittest discover -s tests` to check exact image hashes and shared photo references. For the visual pass install `pyvips[binary]`, Playwright and its Chromium browser, then run `python scripts/check_demo_photos.py`. Set BROWSER_CHANNEL to chrome to use an installed Chrome. It checks the entry state of each HTML document at 320, 390 and 1440 CSS pixels plus near-duplicate photos. Inspect crops and interactive states manually too.
 
 ## Credits
 

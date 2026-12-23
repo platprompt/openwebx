@@ -19,7 +19,7 @@
     color-scheme: light;
     --ink: #111c30;
     --muted: #4d5e77;
-    --blue: #174bf5;
+    --blue: #51f2cb;
     --wash: #eaf0ff;
     --line: #dae3f1;
     --paper: #f4f7fd;
@@ -88,11 +88,11 @@
   .legend { display: flex; flex-wrap: wrap; gap: 9px 14px; padding-top: 6px; font: 11px var(--mono); color: var(--muted); }
   .legend span { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
   .legend i { width: 15px; border-top: 2px solid var(--blue); }
-  .legend .comparison-key i { border-top: 2px dashed #7285ad; }
+  .legend .comparison-key i { border-top: 2px dashed #95a9c4; }
   .plot { position: relative; margin-top: 13px; border-radius: 3px; }
   .plot > svg { display: block; width: 100%; height: 256px; overflow: visible; }
   .chart-label { fill: var(--muted); font: 11px var(--mono); }
-  .chart-rule { stroke: #e0e7f4; stroke-width: 1; }
+  .chart-rule { stroke: #304253; stroke-width: 1; }
   .cursor { stroke: #748bbb; stroke-dasharray: 3 4; }
   .tooltip { position: absolute; display: grid; gap: 5px; background: var(--ink); color: white; padding: 8px 11px; border-radius: 5px; font: 12px var(--mono); pointer-events: none; white-space: nowrap; }
   .tooltip[hidden] { display: none; }
@@ -195,8 +195,34 @@
     .metric dd strong { font-size: 28px; }
   }
 .interval{display:grid;grid-template-columns:minmax(95px,1fr) 2fr minmax(85px,1fr);align-items:center;width:100%;background:none;border:none;text-align:left;color:inherit;gap:12px;padding:13px 0;cursor:pointer;font:inherit;font-size:14px}.interval:hover{text-decoration:underline}.interval b{text-align:right}.interval i{display:block;height:6px;background:#328a71;border-radius:6px}@media(max-width:540px){.interval{grid-template-columns:1fr auto;font-size:12px}.interval i{grid-row:2;grid-column:1/-1}}
-.intro>div:first-child{position:relative;width:100%;padding:36px 4%;background:linear-gradient(90deg,#10162fd9,transparent 100%),url(context.webp) center 61%/cover;color:#fff;min-height:255px;display:flex;flex-direction:column;justify-content:end;border-radius:10px}.intro>div:first-child .eyebrow,#page-description{color:#f4f6ff}#page-title{font-size:clamp(39px,4.2vw,65px);color:white;letter-spacing:-.048em;line-height:1.03}.intro{flex-direction:column;align-items:start;gap:16px}.intro .filters{align-self:start}@media(max-width:660px){.intro>div:first-child{padding:24px;background-position:30% 60%}}
-</style>
+
+:root{color-scheme:dark;--paper:#090e16;--ink:#eff8ff;--white:#111b29;--muted:#a1b4c9;--blue:#51f2cb;--wash:#1a3040;--line:#263748}
+body{background:radial-gradient(ellipse at 28% 0%,#102533 0%,transparent 55%);min-height:100vh}
+.masthead{background:#0b121d}.brand-mark{background:none;color:var(--blue);width:36px}.brand-mark svg{height:36px;width:36px;stroke-width:2.2}
+.navigation a[aria-current="page"],.navigation a:hover,.room:hover,.room.is-selected,.segments button:hover{background:#1a3040;color:var(--blue)}
+.demo{border:none;background:transparent;color:var(--muted);padding:0}.demo select{min-width:0;width:auto;padding:4px 7px;height:35px;appearance:auto}
+.eyebrow,.room.is-selected .room-name,.room-icon,.table-link,.settings .settings-status,footer a{color:var(--blue)}
+select,.panel,.room,.segments{color:var(--ink);background:var(--white)}.room{background:transparent}.room-list li+li{border-color:var(--line)}
+.action,.segments button[aria-pressed="true"],#retry-data{background:var(--blue);color:#071921}
+.action:hover{background:#9dffea}#retry-data{border:0;padding:12px 16px;border-radius:5px;cursor:pointer;margin-top:16px}
+h1{font-weight:550;letter-spacing:-.045em;font-size:clamp(32px,3.1vw,46px)}h2{font-weight:550;letter-spacing:-.025em}
+main.wrap{padding-top:34px}.intro{align-items:center}
+.summary{gap:0;background:linear-gradient(105deg,#123239,#102030 48%,#121c2b);border:1px solid #254051;border-radius:12px;overflow:hidden}
+.metric,.metric:first-child{background:transparent;border:none;border-radius:0;min-height:0;padding:22px 25px}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric dt,.metric:first-child :is(.unit,p){color:#b7cad8}.metric dt svg,.metric:first-child dt svg,.metric:first-child dd strong{color:var(--blue)}
+.metric dd strong{font-size:clamp(30px,3vw,44px);font-weight:500;letter-spacing:-.055em}
+.spark{position:absolute;width:30%;right:6%;top:32%;height:40%;color:var(--blue)}
+.panel{border-radius:12px}.panel .bar,.comparison-key{color:#c0cbe0}.bar{background:#263748}
+.chart-grid{stroke:#2a394a}.tooltip{background:#08101c;box-shadow:0 0 0 1px #4d6577}.interval i{background:var(--blue)}
+.heat{grid-column:1/-1}.heat a{display:grid;grid-template-columns:130px repeat(var(--count),minmax(0,1fr));gap:4px;align-items:center;min-height:36px;color:var(--ink);text-decoration:none;font-size:14px}
+.heat i{height:25px;border-radius:3px;background:var(--blue)}.heat a:hover{text-decoration:underline}.heat i:hover{outline:2px solid white}
+.scale{display:flex;align-items:center;gap:5px;font:12px var(--mono);color:var(--muted)}.scale i{height:12px;width:12px}
+.settings .panel:last-child{background:linear-gradient(90deg,#111b29fa,#111b29df),url(context.webp) center/cover}
+@media(max-width:1100px){.spark{display:none}.intro{align-items:start}.metric,.metric:first-child{padding:18px}.masthead .wrap{gap:12px}}
+@media(max-width:810px){.intro{flex-direction:column;gap:16px}.panels{grid-template-columns:minmax(0,1fr)}.heat a{grid-template-columns:96px repeat(var(--count),minmax(0,1fr));gap:2px;min-height:44px;font-size:13px}.heat i{border-radius:1px}.metric dd strong{font-size:27px}}
+@media(max-width:600px){main.wrap{padding-top:22px}.metric,.metric:first-child{padding:15px 12px}.metric:first-child{border-bottom:1px solid var(--line)}.metric:first-child .spark{display:block}.metric:first-child dd strong{font-size:36px}.metric:nth-child(2){border:0}.demo{font-size:10px;gap:4px}.demo select{font-size:11px}.heat a{grid-template-columns:80px repeat(var(--count),minmax(0,1fr));font-size:11px}.panel{padding:16px}.heat .panel-head{flex-wrap:wrap}.metric .unit{font-size:11px}}
+@media(max-width:540px){.workspace{display:none}.masthead .wrap{gap:5px}} .metric .spark{pointer-events:none}</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -253,9 +279,7 @@
   </section>
   <dl class="summary" id="summary" aria-label="Energy metrics">
     <div class="metric">
-      <svg class="contours" viewBox="0 0 220 146" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" fill="none" stroke="#a6bdff" stroke-opacity=".46">
-        <path d="M3 146C42 146 49 74 93 74s56 37 83 26 23-90 68-97M16 152c37 0 47-68 81-68s57 38 86 25 26-91 65-95M34 152c28-5 40-57 65-57 29 0 55 39 90 23s27-88 62-92M53 152c20-9 28-47 49-47 22 0 56 40 93 22s26-79 57-87M72 152c11-9 20-37 33-37 20 0 51 40 95 22 23-10 25-68 53-82M91 152c8-14 11-27 18-27 18 0 53 39 96 21 24-10 27-65 48-73M113 140c19 1 40 25 70 20"/>
-      </svg>
+      <svg id="trace" class="spark" viewBox="0 0 120 44" aria-hidden="true"></svg>
       <dt><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#icon-spark"/></svg>Total energy</dt>
       <dd><strong id="total"></strong><span class="unit">kWh</span></dd>
       <p id="change"></p>
@@ -290,6 +314,11 @@
       <div class="panel-head"><div><h2 id="rooms-title">Room breakdown</h2><p>Share of total studio energy</p></div></div>
       <ul class="room-list" id="room-list"></ul>
       <p class="rooms-note">Select a room to open its detail view.</p>
+    </section>
+    <section class="panel heat" aria-labelledby="intensity">
+      <div class="panel-head"><div><h2 id="intensity">Room intensity</h2><p id="scale-note"></p></div>
+      <div class="scale">Low <i style="opacity:.16"></i><i style="opacity:.38"></i><i style="opacity:.55"></i><i style="opacity:.78"></i><i></i> High</div></div>
+      <div id="matrix"></div>
     </section>
   </div>
   <section class="panel" id="readings" style="margin-top:20px">
@@ -343,10 +372,10 @@
 <div id="announcement" class="sr-only" role="status"></div>
 <script>
   const rooms = [
-    { name: "LED Stage", icon: "led", color: "#174bf5", base: 123, variation: 16, phase: 0 },
-    { name: "Camera Bay", icon: "camera", color: "#4168ee", base: 83, variation: 13, phase: 1 },
-    { name: "Edit Suite", icon: "edit", color: "#587bed", base: 57, variation: 9, phase: 2 },
-    { name: "Sound Booth", icon: "sound", color: "#728ade", base: 42, variation: 8, phase: 3 }
+    { name: "LED Stage", icon: "led", color: "#51f2cb", base: 123, variation: 16, phase: 0 },
+    { name: "Camera Bay", icon: "camera", color: "#54caff", base: 83, variation: 13, phase: 1 },
+    { name: "Edit Suite", icon: "edit", color: "#b59cff", base: 57, variation: 9, phase: 2 },
+    { name: "Sound Booth", icon: "sound", color: "#ffb97a", base: 42, variation: 8, phase: 3 }
   ];
   const element = (id) => document.getElementById(id);
   const filter = element("room-filter");
@@ -374,7 +403,7 @@
   };
   const headings = { dashboard: "Energy overview", rooms: "Studio rooms", reports: "Energy reports", settings: "Workspace settings" };
   const preferencesKey = "pulse-demo-preferences";
-  let preferences = { range: 7, comparison: true };
+  let preferences = { range: 30, comparison: true };
   try {
     const saved = JSON.parse(localStorage.getItem(preferencesKey));
     if ([7, 24, 30].includes(saved?.range) && typeof saved.comparison === "boolean") preferences = saved;
@@ -455,6 +484,16 @@
     element("interval-rows").querySelectorAll("button").forEach(button => {
       button.onclick = () => {plot.focus();showPoint(Number(button.dataset.point), true);};
     });
+    const maxRoom = Math.max(...allCurrent.flat());
+    element("scale-note").textContent = `All rooms · ${hourly ? "Hourly" : "Daily"} use up to ${reading.format(maxRoom)} kWh`;
+    element("matrix").style.setProperty("--count", current.length);
+    element("matrix").innerHTML = allCurrent.map((series, r) =>
+      `<a href="#rooms/${rooms[r].icon}">${rooms[r].name}${series.map((value,i) =>
+        `<i title="${pointLabel(i)} · ${reading.format(value)} kWh" style="opacity:${.12+.88*value/maxRoom}"></i>`).join("")}</a>`
+    ).join("");
+    const minUse = Math.min(...current);
+    const points = current.map((v,i) => `${2+i*116/(current.length-1)},${40-36*(v-minUse)/(peak-minUse||1)}`).join(" ");
+    element("trace").innerHTML = `<polyline points="${points}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`;
     element("total").textContent = reading.format(total);
     element("change").textContent = `${percentChange(total, sum(previous))} vs. previous period`;
     element("average-label").textContent = hourly ? "Hourly average" : "Daily average";
@@ -538,25 +577,25 @@
       return `<text class="chart-label" x="${x(index)}" y="${height - 7}" text-anchor="${first ? "start" : last ? "end" : "middle"}">${label}</text>`;
     }).join("");
     const markers = current.length === 7 ? current.map((value, index) =>
-      `<circle cx="${x(index)}" cy="${y(value)}" r="3.5" fill="#fff" stroke="#174bf5" stroke-width="2"/>`
+      `<circle cx="${x(index)}" cy="${y(value)}" r="3.5" fill="#102232" stroke="#51f2cb" stroke-width="2"/>`
     ).join("") : "";
     chart.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const comparisonPath = preferences.comparison ?
-      `<path d="${line(previous)}" fill="none" stroke="#7285ad" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round"/>` : "";
+      `<path d="${line(previous)}" fill="none" stroke="#95a9c4" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round"/>` : "";
     const chartTitle = preferences.comparison ? "Selected and previous period" : "Selected period";
     chart.innerHTML = `<title id="svg-title">${chartTitle} electricity consumption in kilowatt-hours</title>
       <defs><linearGradient id="energy-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-        <stop stop-color="#3462ff" stop-opacity=".24"/><stop offset="1" stop-color="#3462ff" stop-opacity=".025"/>
+        <stop stop-color="#21eac6" stop-opacity=".42"/><stop offset="1" stop-color="#21eac6" stop-opacity=".025"/>
       </linearGradient></defs>
       <text class="chart-label" x="${left}" y="13">kWh</text>
       ${grid}
       <path d="${path} L${right},${bottom} H${left} Z" fill="url(#energy-fill)"/>
       ${comparisonPath}
-      <path d="${path}" fill="none" stroke="#174bf5" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${path}" fill="none" stroke="#51f2cb" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
       ${markers}${labels}
       <g id="chart-cursor" visibility="hidden">
         <line class="cursor" y1="${top}" y2="${bottom}"/>
-        <circle r="5" fill="#174bf5" stroke="white" stroke-width="2"/>
+        <circle r="5" fill="#51f2cb" stroke="white" stroke-width="2"/>
       </g>`;
     geometry = { left, right, width, x, y };
     if (activePoint >= 0) showPoint(activePoint);
@@ -621,7 +660,7 @@
     if(unavailable){
       msg.querySelector('h2').textContent=sampleState.selectedIndex===1?'No readings yet':'Room connection offline'
       msg.querySelector('p').textContent='No measurements are shown. Restore the local sample to continue.'
-      for(const id of ['summary','analytics','reports-view','filters'])element(id).hidden=true
+      for(const id of ['summary','analytics','reports-view','filters','readings'])element(id).hidden=true
     }
     if (focusHeading) {
       window.scrollTo(0, 0);

@@ -87,7 +87,7 @@ new affordance ("hold to kindle the ember"). Teach one new interaction at a
 time, and teach the most important one in the hero.
 
 ## Images from the content
-- Referenced images are copied to `media/` (converted to WebP when Pillow is
+- Referenced images are copied to `media/` (converted to WebP when `pyvips[binary]` is
   installed) and keep their alt text.
 - Unreferenced images in the content folder can become scene textures or
   cards: list them in `brief.assets` with a `role`.
