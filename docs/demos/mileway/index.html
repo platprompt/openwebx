@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mileway - Car rental search and booking | OpenWebX</title>
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/mileway/">
+<meta name="description" content="Search three local rental desks by date and compare cars, cover and extras before saving a demo booking.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/mileway.webp">
+<meta property="og:title" content="Mileway - Car rental search and booking | OpenWebX">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Search three local rental desks by date and compare cars, cover and extras before saving a demo booking.">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}a,button,select,summary{cursor:pointer}
+button{padding:0;background:none;border:0}a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #ab61ed;outline-offset:5px}main:focus{outline:0}
+.wrap{width:min(89%,1380px);margin:auto}.row,nav,header .wrap,footer .wrap,.actions{display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}header .wrap{padding-block:20px}nav{font-size:15px}
+footer{border-top:1px solid var(--rule);font-size:13px}footer .wrap{padding:24px 0}footer a,.link{text-decoration:underline;text-underline-offset:4px}
+main{min-height:74vh}section{padding-block:clamp(44px,6vw,104px)}.stack>*+*{margin-top:22px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(45px,6vw,94px)}h2{font-size:clamp(35px,4.6vw,72px)}h3{font-size:clamp(23px,2.1vw,35px)}
+p{max-width:50ch}.lead{font-size:clamp(17px,1.4vw,21px);max-width:39ch}.label{font:bold 12px/1.45 Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+img{display:block;width:100%;object-fit:cover}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.split>*{min-width:0}.actions{justify-content:flex-start;gap:14px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 23px;background:var(--action);color:var(--fg);font-weight:bold;font-size:15px;min-height:48px}.btn:hover{text-decoration:none;filter:brightness(.89)}
+label{display:block;font-weight:600;font-size:14px}input:not([type=range]),select{width:100%;min-width:0;padding:12px;border:1px solid var(--rule);color:var(--ink);background:var(--bg);margin-top:6px;min-height:48px;font-size:16px}
+details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}details p{padding-top:14px}
+@media(max-width:840px){header .wrap{padding:14px 0;gap:15px}nav{order:3;justify-content:space-between;width:100%;font-size:14px;gap:8px}.split{grid-template-columns:1fr}.btn{padding-inline:15px;font-size:14px}}
+
+.brand{font-weight:bold;letter-spacing:-.06em;font-size:30px}.stack>.link{display:inline-block}.line{border-top:1px solid var(--rule);padding-block:16px}.row.line{gap:12px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.layout>*{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:34px}.cards img{aspect-ratio:1.4}.cards h3{margin-top:18px}.cards p{margin-top:10px}
+.panel{padding:clamp(20px,3vw,48px);border:1px solid var(--rule)}.feature{aspect-ratio:1.16}.sub{padding-block:48px}
+@media(max-width:840px){.cards{grid-template-columns:1fr}.cards img{max-height:400px}.feature{aspect-ratio:1.34}.brand{font-size:22px}header .btn{font-size:14px;padding:11px 14px}.split{gap:28px}}
+@media(max-width:420px){.layout{grid-template-columns:1fr}nav{font-size:13px}.row.line{gap:8px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:filter .22s}main>section:first-child:not(.hero){animation:appear .33s ease-out}@keyframes appear{from{opacity:.8;transform:translateY(5px)}}}
+
+:root{--bg:#fff;--ink:#152449;--action:#ffdb3e;--fg:#172034;--rule:#cfd5e2}
+.brand{font:bold italic 32px Arial;color:#163abd;letter-spacing:-.075em}.brand b{color:#f0b503}.btn,select,input{border-radius:10px}.btn{font-size:16px}
+.hero{position:relative;min-height:540px;display:flex;align-items:center;background:linear-gradient(90deg,#081b43f5 2%,#081b43c2 28%,transparent 66%),url(road.webp) 59% 57%/cover;color:white;padding:52px 0 130px}
+.hero h1{font-size:clamp(64px,7.6vw,118px);letter-spacing:-.08em;line-height:.91}.hero .lead{max-width:29ch}.hero .label{color:#ffdb3e}
+.finder{background:#ffdb3e;border-radius:20px;padding:25px;display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:14px;align-items:end}.finder .btn,.cards .btn,.panel .btn{background:#1537ba;color:white}.finder input,.finder select{border:none;width:100%;min-height:51px}
+.finder .error{grid-column:1/-1;color:#840e11;font-weight:600}.error:empty{display:none}.intro{position:relative;margin-top:-82px}
+.cards article{border:1px solid var(--rule);border-radius:18px;overflow:hidden;background:white}.cards article>div{padding:18px 21px 24px}.cards article h3{margin:0}.cards article .actions{margin-top:22px}.cards img{aspect-ratio:1.65}.cards img:hover{filter:brightness(.95)}
+.soft,.panel{background:#eff4ff}.panel,.feature{border-radius:16px}.facility{border-top:1px solid var(--rule);padding-block:20px}.facility h3{margin-bottom:9px}
+@media(max-width:990px){.finder{grid-template-columns:1fr 1fr}.hero{background-position:55% 58%}}
+@media(max-width:580px){.hero{min-height:465px;padding:30px 0 85px;align-items:start;background:#081b43 linear-gradient(180deg,#081b43 21%,#081b43ba 43%,transparent 64%) center/cover no-repeat;background-image:linear-gradient(180deg,#081b43 21%,#081b43ba 43%,transparent 64%),url(road.webp);background-position:center,69% bottom;background-size:cover,auto 360px}.hero .wrap{margin-block:16px 0}.hero h1{font-size:min(14vw,70px);line-height:.98;margin-top:13px}.hero .lead{display:none}.intro{margin-top:-48px}.finder{padding:15px;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.finder label:first-child,.finder .btn{grid-column:1/-1}.finder label{min-width:0}.finder input[type=date]{font-size:14px;padding:6px;min-width:0}.brand{font-size:26px}}
+
+</style>
+<header><div class="wrap"><a href="#home" class="brand">mileway<b>»</b></a><nav><a href="#search">Find a car</a><a href="#locations">Locations</a><a href="#help">Rental guide</a></nav><a href="#manage" class="btn">My rental</a></div></header>
+<main tabindex="-1"><section class="wrap stack"><h1>Mileway - Car rental search and booking</h1><p>Search three local rental desks by date and compare cars, cover and extras before saving a demo booking.</p><a class="link" href="../../prompts/mileway.txt">Read the prompt</a></section></main>
+<footer><div class="wrap"><span>Mileway · Fictional interactive demo</span><a href="#locations">Pickup desks</a><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const main=document.querySelector('main'), $=id=>document.getElementById(id)
+const money=value=>'$'+value.toLocaleString('en-US',{maximumFractionDigits:2})
+const read=(key,fallback=null)=>{try{return JSON.parse(localStorage.getItem('mileway-'+key))??fallback}catch{return fallback}}
+function write(key,value){try{localStorage.setItem('mileway-'+key,JSON.stringify(value))}catch{}}
+function button(path,text){return '<a class="btn" href="#'+path+'">'+text+' →</a>'}
+function link(path,text){return '<a class="link" href="#'+path+'">'+text+'</a>'}
+function option(value,label,current){return '<option value="'+value+'"'+(value===current?' selected':'')+'>'+label+'</option>'}
+
+const dateKey=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const dated=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s
+const pretty=key=>new Date(key+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',weekday:'short'})
+const pic=(id,alt,cls='')=>'<img src="'+id+'.webp" class="'+cls+'" alt="'+alt+'">'
+const screen=s=>'<section class="wrap stack">'+s+'</section>'
+const pair=(a,b)=>'<section class="wrap split"><div class="stack">'+a+'</div><div class="stack">'+b+'</div></section>'
+const opts=(values,index)=>values.map((v,i)=>option(i,v,index)).join('')
+
+const desks=[['Airport','Terminal 2 · Arrivals Hall','6 am to 11 pm'],['Central Station','Platform 4 · West exit','8 am to 8 pm'],['Seafront','12 Bay Promenade','9 am to 6 pm']]
+const cars=[
+ ['city','City mini',39,4,1,'A compact runabout for short city hops. One carry-on fits behind the rear seats.'],
+ ['tour','Touring sedan',62,5,2,'Longer drives with an enclosed boot and space for two medium cases.'],
+ ['suv','Family SUV',89,7,3,'Three rows of seats and room for a family weekend on the coast.']
+]
+const cover=['Standard · included','Plus · $14 per day','Max · $22 per day'],rates=[0,14,22]
+const fresh=()=>({desk:0,start:dateKey(1),end:dateKey(4),car:0,cover:0,driver:0,chair:0})
+const count=d=>(Date.parse(d.end)-Date.parse(d.start))/86400000
+const valid=d=>d&&[d.desk,d.car,d.cover].every(v=>[0,1,2].includes(v))&&[d.driver,d.chair].every(v=>v===0||v===1)&&dated(d.start)&&dated(d.end)&&d.start>=dateKey(0)&&d.end<=dateKey(365)&&count(d)>=1&&count(d)<=30
+let draft=read('draft'),saved=read('booking')
+if(!valid(draft))draft=fresh()
+if(!valid(saved))saved=null
+const openCars=d=>cars.filter((_,i)=>!(d.desk===1&&i===2||d.desk===2&&i===0||i===1&&new Date(d.start+'T12:00').getDay()===0))
+const search=()=>`<form id="search" class="finder"><label>Pickup and return<select id="desk">${opts(desks.map(d=>d[0]),draft.desk)}</select></label><label>Pickup date<input type="date" id="start" min="${dateKey(0)}" max="${dateKey(364)}" value="${draft.start}" required></label><label>Return date<input type="date" id="end" min="${dateKey(1)}" max="${dateKey(365)}" value="${draft.end}" required></label><button class="btn">Search cars →</button><p role="alert" class="error" id="error"></p></form>`
+function fleet(list){
+ return `<div class="cards">${list.map(([id,name,rate,seats,bags])=>`<article><a href="#car/${id}">${pic(id,name)}</a><div><h3>${name}</h3><p>${seats} seats · ${bags} bags · Automatic</p><p><b>${money(rate)}</b> per day</p><div class="actions">${button('car/'+id,'View car')}</div></div></article>`).join('')}</div>`
+}
+const guide=`<div><details open><summary>When is pickup?</summary><p>All sample bookings start and end at noon, at the same desk. Book one to 30 days within the next year.</p></details><details><summary>Which cover can I select?</summary><p>Standard is included. Compare two example upgrades for your rental. These simulated options provide no real insurance or protection.</p></details><details><summary>What goes into the total?</summary><p>The vehicle, cover, an optional extra driver and a child seat are priced per day in USD. Fuel and tolls are outside this demo.</p></details><details><summary>Can I change my rental?</summary><p>Open My rental to adjust your booking or cancel. The last confirmed booking stays in this browser until you replace it.</p></details></div>`
+function summary(d){
+ const car=cars[d.car],n=count(d),parts=[['Car',car[2]],['Cover',rates[d.cover]],['Extra driver',8*d.driver],['Child seat',6*d.chair]]
+ return `<div class="panel stack"><p class="label">${desks[d.desk][0]} · Noon to noon</p><h3>${car[1]}</h3><p>${pretty(d.start)} to ${pretty(d.end)} · ${n} days</p>${parts.filter(([k,v])=>v||k==='Cover').map(([k,v])=>`<div class="line row"><span>${k} · ${n} × ${money(v)}</span><b>${money(n*v)}</b></div>`).join('')}<h3 id="total">Total ${money(n*parts.reduce((s,p)=>s+p[1],0))}</h3></div>`
+}
+function page(view,id){
+ const car=cars.find(c=>c[0]===id),active=cars[draft.car]
+ if(view==='locations')return pair('<h1>Find your desk.</h1><p>Daily opening hours. Pick up and return at noon.</p>',desks.map(([name,place,hours],i)=>`<article class="facility"><h3>${name}</h3><p>${place}<br>${hours}</p><button class="link" data-desk="${i}">Search this desk →</button></article>`).join(''))
+ if(view==='help')return pair('<h1>Rental guide.</h1>'+button('search','Search cars'),guide)
+ if(view==='search'||view==='car'&&!car)return screen('<h1>Find your ride.</h1>'+search()+'<p>Choose a desk and dates, then search for available cars. Pick up and return at noon.</p>')
+ if(view==='results')return screen(`<h1>Available cars.</h1>${search()}<p class="lead">${desks[draft.desk][0]} · ${count(draft)} days · ${openCars(draft).length} sample vehicles</p>${fleet(openCars(draft))}`)
+ if(view==='car')return pair(pic(car[0],car[1],'feature'),`<p class="label">${car[3]} seats / ${car[4]} bags / automatic</p><h1>${car[1]}</h1><p class="lead">${car[5]}</p><p>${desks[draft.desk][0]} · ${pretty(draft.start)} to ${pretty(draft.end)}</p>${openCars(draft).includes(car)?`<button id="choose" class="btn">Choose for ${money(count(draft)*car[2])} →</button>`:'<p>Unavailable here on these dates.</p>'}<br>${link('results','Change dates or car')}`)
+ if(view==='extras'&&openCars(draft).includes(active))return pair(`<h1>Make it yours.</h1><label>Sample cover<select id="cover">${opts(cover,draft.cover)}</select></label><label>Additional driver<select id="driver">${opts(['No additional driver','Add for $8 per day'],draft.driver)}</select></label><label>Child seat<select id="chair">${opts(['No child seat','Add for $6 per day'],draft.chair)}</select></label><div class="actions">${button('review','Review rental')}${link('results','Change car')}</div>`,`<div aria-live="polite" id="summary">${summary(draft)}</div>`)
+ if(view==='review'&&openCars(draft).includes(active))return pair('<h1>Ready to roll?</h1><p>Sample rental only. No payment, insurance or vehicle reservation. Confirming replaces the previous booking.</p><div class="actions"><button class="btn" id="confirm">Confirm demo rental</button>'+link('extras','Edit extras')+'</div>',summary(draft))
+ if(view==='cancel'&&saved)return pair('<h1>Cancel rental?</h1><button id="remove" class="btn">Yes, cancel</button> '+link('manage','Keep rental'),summary(saved))
+ if(view==='manage'||view==='cancel')return saved?pair('<p class="label">Demo rental MW-24</p><h1>You’re booked.</h1><p>'+desks[saved.desk][1]+' · Pickup at noon</p><div class="actions"><button class="btn" id="change">Edit rental</button>'+link('cancel','Cancel booking')+'</div>',summary(saved)):screen('<h1>No current rental.</h1>'+button('search','Search cars'))
+ return `<section class="hero"><div class="wrap stack"><p class="label">Mileway / Car rentals</p><h1>Your keys.<br>Your plans.</h1><p class="lead">Pick up at the airport, station or seafront. Drop off where you started.</p></div></section><div class="wrap intro">${search()}</div>
+ <section class="wrap"><div class="row"><h2>Room for the trip.</h2>${link('locations','Our locations →')}</div>${fleet(cars)}</section>
+ <section class="soft"><div class="wrap split"><h2>Before you drive.</h2>${guide}</div></section>`
+}
+function bind(view,id){
+ if($('search'))$('search').onsubmit=e=>{
+ e.preventDefault()
+ const d={...draft,desk:+$('desk').value,start:$('start').value,end:$('end').value}
+ if(!valid(d)){$('error').textContent='Choose a return date 1 to 30 days after pickup.';return}
+ draft=d;write('draft',draft)
+ if(view==='results')render();else location.hash='results'
+ }
+ main.querySelectorAll('[data-desk]').forEach(b=>b.onclick=()=>{draft.desk=+b.dataset.desk;write('draft',draft);location.hash='search'})
+ if($('choose'))$('choose').onclick=()=>{draft.car=cars.findIndex(c=>c[0]===id);write('draft',draft);location.hash='extras'}
+ if($('summary'))main.querySelectorAll('select').forEach(el=>el.onchange=()=>{draft[el.id]=+el.value;write('draft',draft);$('summary').innerHTML=summary(draft)})
+ if($('confirm'))$('confirm').onclick=()=>{saved={...draft};write('booking',saved);location.hash='manage'}
+ if($('change'))$('change').onclick=()=>{draft={...saved};write('draft',draft);location.hash='results'}
+ if($('remove'))$('remove').onclick=()=>{saved=null;write('booking',null);location.hash='manage'}
+}
+
+function render(focus=true){
+ const [view,id]=location.hash.slice(1).split('/')
+ main.innerHTML=page(view,id)
+ for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
+ bind(view,id)
+ if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
+}
+addEventListener('hashchange',()=>render())
+render(false)
+</script></html>

@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facet - Interactive phone assembly</title>
+<meta name="description" content="Separate and reassemble a fictional phone in an interactive 3D viewer. Compare models, configure a finish and try the demo checkout.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/facet/">
+<meta property="og:title" content="Facet - Interactive phone assembly">
+<meta property="og:description" content="Separate and reassemble a fictional phone in an interactive 3D viewer. Compare models, configure a finish and try the demo checkout.">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/facet.webp">
+<meta property="og:url" content="https://platprompt.github.io/openwebx/demos/facet/">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0}h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(45px,6.5vw,92px)}h2{font-size:clamp(35px,4.4vw,66px)}h3{font-size:clamp(23px,2vw,32px)}a,button,input,select{color:inherit;font:inherit}a{text-decoration:none}button,select{cursor:pointer}button{padding:0;background:none;border:none}button:disabled{opacity:.5;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bd520d;outline-offset:4px}
+.wrap{width:min(1260px,90%);margin:auto}.bar,.row,.actions,nav,.brand{display:flex;align-items:center;gap:17px;flex-wrap:wrap}.bar,.row{justify-content:space-between}.bar{min-height:83px;padding:16px 0}.brand{font-size:29px;letter-spacing:-.065em;font-weight:800;gap:9px}nav{font-weight:650;font-size:14px;gap:28px}nav a:hover,nav [aria-current],.text,footer a{text-decoration:underline;text-underline-offset:5px}.text{font-weight:650;font-size:15px}.actions{margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:700;min-height:48px;padding:12px 22px;background:var(--action);color:var(--button,white);border-radius:var(--round,0)}.btn:hover{filter:brightness(1.14)}.tag{text-transform:uppercase;font:750 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);margin-bottom:15px}.lead{max-width:53ch;color:var(--dim);font-size:18px;line-height:1.58;margin:20px 0 26px}
+main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}.split{grid-template-columns:1fr 1fr;gap:6vw;align-items:start}.box{background:var(--wash);padding:clamp(22px,2.3vw,34px);border-radius:var(--round,0)}.box p:not(.tag){margin:14px 0;color:var(--dim)}.box .btn{margin-top:16px}.narrow{max-width:740px;margin-top:28px}.list{list-style:none;padding:0;margin:24px 0}.list li,details{padding:18px 0;border-top:1px solid var(--line)}.list li p,details p{margin-top:8px;color:var(--dim)}summary{cursor:pointer;font-weight:700}select,input[type=search]{display:block;width:100%;min-width:0;background:white;border:1px solid #92989c;font-size:16px;font-weight:400;padding:11px;margin-top:6px;color:var(--ink);border-radius:4px}label{font-size:14px;font-weight:650;display:block}label+label{margin-top:15px}footer{font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
+@media(max-width:850px){.grid,.split{grid-template-columns:1fr;gap:18px}nav{gap:14px}.bar{gap:12px}.lead{font-size:16px}}
+@media(max-width:670px){.bar{display:block;padding:15px 0}.brand{width:max-content}nav{justify-content:space-between;gap:10px;margin-top:12px;font-size:13px}nav a{padding:6px 0}.row{gap:12px}.actions{gap:12px}.section{padding:37px 0}.grid{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--ink:#141a23;--paper:#f8f9fb;--line:#cbd1da;--action:#184ce5;--accent:#1647c6;--dim:#4f5969;--wash:#eaedf1;--round:16px}
+body{font-family:Arial,sans-serif}.wrap{width:min(1420px,91%)}header{position:relative;z-index:1;background:#f8f9fb;border-bottom:1px solid #dae0e7}.bar{min-height:75px}.brand{display:flex;align-items:center;gap:10px;letter-spacing:-.055em;font-weight:700;font-size:26px}.brand svg{display:block;width:30px;height:30px}nav{font-size:14px;gap:34px}nav a:last-child,.btn{border-radius:36px}nav a:last-child{padding:10px 20px;background:var(--ink);color:white}nav a:hover{color:var(--action)}nav a:last-child:hover{background:var(--action);color:white}.btn{min-height:49px;gap:14px;font-weight:650;padding-inline:25px}.text:hover{color:var(--action)}.btn.alt{background:transparent;color:var(--ink);border:1px solid #adb5c0}
+h1,h2,h3{font-weight:550;line-height:1.02;letter-spacing:-.065em}h1{font-size:clamp(51px,6.1vw,98px)}.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase}.hero{background:radial-gradient(ellipse at 68% 34%,#fbfcfe 0%,#e5ebf3 50%,#e0e6ef 85%);overflow:hidden}
+.stage{display:grid;grid-template-columns:.46fr 1fr;align-items:center;position:relative;padding:18px 0 26px}
+.intro{position:relative;z-index:1;padding-top:28px;pointer-events:none}.intro a{pointer-events:auto}.intro h1{font-size:clamp(75px,8.15vw,140px);line-height:.87;letter-spacing:-.085em;font-weight:500}.intro h1 span{font-weight:400;color:#38516f}.intro .tag{display:flex;gap:11px;align-items:center;margin-bottom:28px}.intro .tag:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--action)}.intro .lead{max-width:31ch;margin:26px 0;color:#39475b}.intro .actions{gap:19px}
+.stage canvas{display:block;width:105%;margin-left:-4%;height:clamp(500px,44vw,730px);cursor:grab;touch-action:none}.stage canvas:active{cursor:grabbing}.stage canvas:focus-visible{outline-offset:-9px}.caption{grid-column:2;display:flex;align-items:center;gap:20px;justify-content:space-between;font:11px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#3d536c;padding-bottom:18px}.caption button{font-weight:bold;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.deck{grid-column:1/-1;padding:20px 0 0;border-top:1px solid #afbbc9;display:grid;grid-template-columns:auto minmax(210px,1fr) auto;gap:28px;align-items:center}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.controls button,.chips button{border-radius:32px;border:1px solid #aab5c3;font-size:13px;min-height:42px;padding:10px 17px;font-weight:650}.controls button:hover,.chips button:hover{background:#ffffffc2}.controls #play,.chips button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.controls #play{min-width:140px}.controls #play:hover{background:var(--action)}
+.slider{display:flex;gap:15px;align-items:center;font-size:13px;font-weight:550}.slider input{width:100%;min-width:70px;accent-color:var(--action);cursor:ew-resize;height:38px;touch-action:pan-y}.slider output{font:700 14px ui-monospace,monospace;min-width:40px;text-align:right}.chips{display:flex;flex-wrap:wrap;gap:5px}.chips button{padding-inline:13px}
+.lab{display:grid;grid-template-columns:.75fr 1fr;gap:6vw}.lab h2{max-width:14ch}.explainer{border-top:1px solid var(--line)}.explainer article{border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:24px;padding:22px 0}.explainer .tag{margin-top:4px}.explainer h3{font-size:24px}.explainer p{color:var(--dim);margin-top:10px;max-width:58ch}.lab .lead{max-width:38ch}.night{background:#0a111e;color:#f2f6ff}.night .tag,.night .lead{color:#aec5f3}.night .row{align-items:end}.night .btn{background:white;color:var(--ink)}.night .text:hover{color:#b6ccff}.night h2{max-width:16ch}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:55px}.stats strong{display:block;font-size:clamp(32px,4.1vw,72px);font-weight:400;letter-spacing:-.07em;margin:12px 0 5px}.stats article{border-top:1px solid #4d5662}.stats p{color:#b6c2d4}.info{max-width:1170px}.info>.lead{margin-bottom:42px}.info .btn{margin-top:14px}.feature-table{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:stretch;margin-top:25px}.feature-table>*{border-bottom:1px solid var(--line);padding:19px 14px 19px 0}.feature-table strong{color:var(--dim);font-weight:500}.feature-table h3{font-size:26px}.feature-table .btn{margin:0}
+.purchase{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}.preview{background:radial-gradient(ellipse at center,#f7faff,#dfe5ee);border-radius:25px;overflow:hidden}.preview canvas{width:100%;height:clamp(375px,39vw,630px);display:block}.order-info .price{font-size:36px;letter-spacing:-.06em}.order-info h1{font-size:clamp(47px,5vw,80px);line-height:1.05}.order-info h3{font-size:26px}.option{display:flex;flex-wrap:wrap;gap:8px}.option button{padding:10px 18px;border:1px solid #c3cad5;border-radius:10px;display:flex;gap:9px;align-items:center;min-height:49px;justify-content:center}.option button[aria-pressed=true]{background:#e6ecff;border:2px solid var(--action);padding:9px 17px;color:#103fac}.dot{width:18px;height:18px;border-radius:50%;border:1px solid #14234222}.order-info fieldset{padding:0;margin:22px 0;border:none}.order-info legend{font-size:14px;font-weight:bold;margin-bottom:8px}.order-info .actions{gap:15px}.order-info .tag{margin-bottom:12px}.lines{margin:22px 0}.lines div{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.lines dd{text-align:right}.note{font-size:14px;color:var(--dim);margin:18px 0}.box .actions .btn{margin:0}.receipt{max-width:770px}.receipt .box{margin:20px 0 35px}.section h1{overflow-wrap:anywhere}.statusline{display:flex;gap:5px;margin:24px 0}.statusline i{height:5px;border-radius:3px;flex:1;background:#bbc5d5}.statusline i.on{background:var(--action)}
+@media(max-width:1220px){.deck{gap:18px;grid-template-columns:1fr 1.2fr}.chips{grid-column:1/-1}.stage canvas{height:clamp(475px,48vw,650px)}.intro .actions{gap:13px}.intro .lead{max-width:25ch}.intro .btn{padding-inline:19px}.caption{gap:10px}.intro h1{font-size:8vw}}
+@media(max-width:900px){.stage{grid-template-columns:1fr;padding-top:25px}.intro{padding:0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.intro .tag{grid-column:1/-1;margin:0}.intro h1{font-size:clamp(55px,9.2vw,80px);line-height:.96}.intro .lead{grid-column:1/-1;grid-row:3;max-width:46ch;margin:0}.intro .actions{grid-column:2;grid-row:2;margin:0}.stage canvas{width:100%;margin:0;height:clamp(365px,79vw,565px)}.caption{grid-column:1}.controls #play{min-width:auto}.deck{grid-template-columns:auto 1fr}.controls button{padding-inline:13px}.lab,.purchase{grid-template-columns:1fr}.purchase{gap:26px}.preview canvas{height:385px}.stats{gap:15px}.brand{font-size:24px}nav{gap:16px}.hero .intro .lead{font-size:17px}.bar{gap:12px}nav a:last-child{padding:9px 14px}}
+@media(max-width:720px){.wrap{width:90%}nav{gap:13px;font-size:13px;justify-content:space-between}.bar{display:block}.intro .text{display:none}.stage canvas{height:clamp(290px,82vw,470px);width:109%;margin-left:-4.5%}.stage{padding-bottom:17px}.intro .actions .btn{min-height:40px;font-size:14px;padding:9px 15px}.intro h1{font-size:clamp(42px,10vw,66px)}.intro .lead{font-size:15px!important;max-width:39ch}.caption{font-size:10px;letter-spacing:0;padding-bottom:10px}.caption button{min-height:35px}.deck{padding-top:13px;display:flex;flex-direction:column;align-items:stretch;gap:8px}.controls{justify-content:space-between;gap:4px}.controls button,.chips button{font-size:12px;padding:8px 12px}.chips{gap:6px}.chips button{font-size:12px;min-height:37px;padding:7px 11px}.slider{gap:10px}.lab h2{margin:15px 0}.stats{grid-template-columns:1fr;margin-top:27px}.stats strong{font-size:41px}.feature-table>*{font-size:13px;min-width:0;overflow-wrap:anywhere;padding:14px 4px 14px 0}.feature-table h3{font-size:19px}.feature-table .btn{font-size:13px;padding:10px 8px;min-height:40px}.section{padding:42px 0}.order-info h1{font-size:43px}.preview canvas{height:320px}.option button{font-size:14px}.order-info .actions{gap:14px}.hero figure{margin:0}}
+@media(max-width:425px){nav{gap:7px;font-size:12px}nav a:last-child{padding:7px 11px}.chips{justify-content:space-between;gap:3px}.chips button{font-size:11px;padding-inline:8px}.controls button{padding-inline:11px}.intro h1{font-size:clamp(35px,10.3vw,46px)}}
+@media(prefers-reduced-motion:no-preference){.controls button,.btn,.chips button,.option button{transition:background-color .2s,color .2s}.statusline i.on{animation:fill .32s both;transform-origin:left}@keyframes fill{from{transform:scaleX(.25)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 31 9v14l-15 9L1 23V9Z" fill="#131b2a"/><path d="m16 0 15 9-15 8L1 9Z" fill="#5883ff"/><path d="M16 17 31 9v14l-15 9Z" fill="#1a48d4"/></svg>Facet</a><nav aria-label="Main"><a href="#home">Overview</a><a href="#specs">Specs</a><a href="#compare">Compare</a><a href="#orders">Orders</a><a href="#configure">Configure</a></nav></div></header>
+<main id="app"><h1>Facet</h1><p>Separate and reassemble a fictional phone in an interactive 3D viewer. Compare models, configure a finish and try the demo checkout.</p><noscript>Enable JavaScript to explore this local demo.</noscript></main>
+<footer><div class="wrap row"><span>Facet is a fictional product. All specifications, prices and orders are illustrative.</span><a href="../../">OpenWebX gallery →</a></div></footer>
+<script>
+const app=document.getElementById('app'),storageKey='facet-demo-1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(storageKey))||{}}catch{}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
+const link=(href,text,style='btn')=>`<a class="${style}" href="#${href}">${text}</a>`;
+const page=(title,body,tag='')=>`<section class="wrap section">${tag?`<p class="tag">${tag}</p>`:''}<h1>${title}</h1>${body}</section>`;
+function select(name,title,options,current=0){
+ return `<label>${title}<select name="${name}">${options.map((label,i)=>`<option value="${i}" ${i===current?'selected':''}>${label}</option>`).join('')}</select></label>`;
+}
+// An orthographic 3D assembly. Each component has its own local XY face,
+// physical depth along the normal and an independent offset during inspection.
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const radians=a=>a*Math.PI/180;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let cleanup=()=>{};
+function phone(canvas,config,interactive){
+ const ctx=canvas.getContext('2d'),screen=document.createElement('canvas'),g=screen.getContext('2d');
+ const finish=finishes[config.finish],plus=config.model===1;
+ const stage=canvas.parentElement,range=stage.querySelector('#separate'),play=stage.querySelector('#play');
+ let t=interactive ? .92 : 0,yaw=interactive?53:30,pitch=interactive?15:10,roll=interactive?-10:-8;
+ let running=0,drag=null,selected=-1,paused=null,timeline=null;
+ let U,V,N,scale,origin;
+ const W=plus?225:213,H=plus?437:421;
+ screen.width=660;screen.height=1330;
+ // Luminous wallpaper, drawn once to an offscreen surface.
+ const sky=g.createLinearGradient(40,1200,560,60);
+ ['#040b25',finish.deep,'#799fe3','#daeeff'].forEach((c,i)=>sky.addColorStop(i/3,c));
+ g.fillStyle=sky;g.fillRect(0,0,660,1330);
+ for(let i=0;i<116;i++){
+  const v=i/115;
+  g.beginPath();g.moveTo(-10,1350);g.bezierCurveTo(40+v*130,870-v*730,490-v*80,1040-v*850,770,300-v*430);
+  g.lineTo(760,1400);g.closePath();
+  const glow=g.createLinearGradient(-50,180,640,990);
+  glow.addColorStop(0,finish.deep);glow.addColorStop(.4,'#bce7ff');glow.addColorStop(1,finish.hue);
+  g.globalAlpha=.075;g.fillStyle=glow;g.fill();
+  g.globalAlpha=.12;g.strokeStyle='#f0faff';g.lineWidth=3;g.stroke();
+ }
+ g.globalAlpha=1;
+ for(let i=0;i<10;i++){
+  const glow=g.createLinearGradient(0,430+i*46,580,1060+i*30);
+  glow.addColorStop(0,'#dffcfe');glow.addColorStop(.12,finish.hue);glow.addColorStop(.58,finish.deep);glow.addColorStop(.88,'#0b1231');glow.addColorStop(1,'#7b92be');
+  g.beginPath();g.moveTo(-18,375+i*79);g.bezierCurveTo(198+i*12,1070+i*30,440,250+i*140,696,385+i*67);g.lineTo(684,1380);g.lineTo(-18,1380);g.closePath();g.fillStyle=glow;g.fill();
+  g.strokeStyle='#e0ffffaa';g.lineWidth=1.5;g.stroke();
+ }
+ function plane(z){
+  ctx.setTransform(scale*U[0],scale*U[1],scale*V[0],scale*V[1],origin[0]+scale*N[0]*z,origin[1]+scale*N[1]*z);
+ }
+ const rect=(x,y,w,h,r,fill,stroke,width=1)=>{
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+ };
+ const circle=(x,y,r,fill,stroke,width=1)=>{
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+ };
+ function metal(x,y,w,h,colors){
+  const l=ctx.createLinearGradient(x,y,x+w,y+h);
+  colors.forEach((color,i)=>l.addColorStop(i/(colors.length-1),color));return l;
+ }
+ const silver=['#495165','#f3f7ff','#7b8496','#b4bdd1','#515772','#f1f6ff','#6b7995'];
+ const graphite=['#0b101b','#434851','#161d25','#48515d','#161922'];
+ function plate(z,d,x,y,w,h,r,surface,chrome=silver){
+  const edge=metal(0,y,0,h,chrome);
+  for(let k=0;k<d;k+=.65){
+   plane(z+k);rect(x,y,w,h,r,k<1?'#1c2432':edge);
+  }
+  plane(z+d);
+  rect(x,y,w,h,r,surface,metal(0,y,w,h,chrome),1.4);
+ }
+ function screw(x,y){
+  circle(x,y,3.2,'#78828c','#101827');circle(x,y,1.8,'#232b3b');rect(x-1.7,y-.4,3.4,.8,.4,'#bec4ce');
+ }
+ function circuit(x,y,w,h,rows=6){
+  rect(x,y,w,h,6,'#192927','#576557');
+  for(let j=0;j<rows;j++){
+   for(let i=0;i<Math.floor(w/10)-1;i++){
+    const a=x+5+i*10,b=y+6+j*(h-10)/rows,n=i*23+j*47;
+    rect(a,b,3+n%6,3+n%5,1,['#cda26b','#080e16','#797b77','#282e37'][n%4]);
+    if(n%4===1)rect(a,b+1,2,3,0,'#b4b6b7');
+   }
+  }
+ }
+ function lens(z,x,y,r){
+  for(let k=0;k<11;k++){plane(z+k);circle(x,y,r,'#232c3e')}
+  plane(z+11);
+  circle(x,y,r,metal(x-r,y-r,2*r,2*r,silver),'#080f18',1.6);
+  circle(x,y,r*.89,'#080d19','#cad0d9',1.25);
+  circle(x,y,r*.72,'#18213a','#415672',.8);
+  const glass=ctx.createRadialGradient(x-r*.17,y+r*.12,0,x,y,r*.63);
+  ['#0a0c1e','#090c15','#0f2657','#3284ab','#121936'].forEach((v,i)=>glass.addColorStop(i/4,v));
+  circle(x,y,r*.64,glass);circle(x,y,r*.32,'#020711','#316391',.6);
+  circle(x+r*.22,y-r*.25,r*.12,'#a5e9ff90');circle(x+r*.05,y-r*.32,r*.055,'#e9f8ffec');
+ }
+ function component(k,z){
+  const a=-W/2,b=-H/2;
+  switch(k){
+   case 0:{
+    plate(z,5,a,b,W,H,34,metal(a,b,W,H,[finish.deep,finish.hue,finish.light,finish.hue]),[finish.deep,finish.light,finish.hue,finish.deep]);
+    rect(a+7,b+7,W-14,H-14,29,'#0c111f40',finish.light,1);
+    rect(-89,b+18,107,113,26,'#232d39','#d6e0eb',1.4);
+    for(const [x,y] of [[-56,51],[-56,98],[-9,74]])circle(x,b+y,20,'#080e15','#8d98a1',2);
+    circle(0,28,79,'#272f3a','#989fa7',1);
+    for(let n=0;n<17;n++)circle(0,28,73-n*1.65,'transparent',n%2?'#f8ae62':'#a75322',1.3);
+    circle(0,28,39,'#171f29','#566570',4);rect(-19,115,38,52,8,'#c09556');
+    for(let n=0;n<8;n++)rect(-15+n*4,119,1,40,0,'#592d19');
+    break;
+   }
+   case 1:{
+    plate(z,12,a,b,W,H,34,metal(a,b,W,H,graphite));
+    rect(a+7,b+7,W-14,H-14,27,'#0c1018','#b4beca',1.2);
+    rect(a+15,b+20,W-30,110,15,'#373d45','#696c71');
+    rect(a+16,b+140,W-32,207,10,metal(0,b,30,H,['#858995','#333b42','#b6b6b6']));
+    for(let i=0;i<5;i++)rect(-78,-51+i*36,155,26,3,'#121820c4');
+    for(let y=-131;y<180;y+=49){screw(a+11,y);screw(-a-11,y)}
+    for(let x=-65;x<80;x+=29){screw(x,b+12);screw(x,-b-12)}
+    circuit(-88,145,176,44,3);rect(-27,162,54,24,5,'#08090b','#777c86');
+    plate(z+5,6,a-4,-108,7,47,3,'#bcc4cc');
+    plate(z+5,6,a-4,-50,7,38,3,'#bec3cf');
+    break;
+   }
+   case 2:{
+    plate(z,9,-81,-64,161,213,10,metal(-80,-80,100,210,['#414751','#121823','#31363d']),graphite);
+    rect(-75,-57,148,198,8,'transparent','#545a68');
+    rect(-50,-78,28,17,2,'#c79854');
+    ctx.fillStyle='#e0e4ec';ctx.font='bold 16px Arial';ctx.fillText('FACET',-59,-22);
+    ctx.fillStyle='#a9b1bd';ctx.font='8px monospace';ctx.fillText('CELL   /   F-01',-59,-5);
+    ctx.font='bold 12px monospace';ctx.fillText((plus?'5100':'4500')+' mAh',-59,61);
+    for(let i=0;i<6;i++)rect(-59,78+i*5,106-(i%3)*20,1,0,'#a0a4ac80');
+    for(let i=0;i<24;i++)rect(-59+i*4.1,118,i%3+1,9,0,'#a0a4ac');
+    break;
+   }
+   case 3:{
+    plane(z);
+    rect(32,-91,21,254,4,'#a45b23','#d69246');
+    for(let x=34;x<52;x+=3)rect(x,-90,1,250,0,'#f3b966');
+    plate(z,4,-92,-188,185,111,14,'#1c242c',graphite);
+    circuit(-88,-184,175,103,8);
+    rect(26,-172,58,48,5,metal(15,-185,55,65,silver));
+    rect(40,-112,38,22,2,'#171a23','#8b8773');
+    rect(-72,-192,40,6,2,'#c69a67');
+    for(const [x,y] of [[-58,-157],[-58,-107],[-7,-131]])lens(z+4,x,y,24);
+    plane(z+6);circle(-3,-169,8,'#fff2b6','#828282',1);
+    plate(z,3,-84,155,168,33,5,'#181d25',graphite);
+    circuit(-81,156,160,26,2);
+    rect(-23,162,46,23,4,'#111625','#b5c0c5',1.5);
+    break;
+   }
+   case 4:{
+    plate(z,6,a,b,W,H,34,'#05070d',silver);
+    rect(a+5,b+5,W-10,H-10,29,'#07090f','#313649');
+    ctx.save();rect(a+7,b+7,W-14,H-14,27);ctx.clip();
+    ctx.drawImage(screen,a+7,b+7,W-14,H-14);
+    const reflected=metal(a,b,W,H,['#ffffff40','#ffffff00','#ffffff13','#ffffff00']);ctx.fillStyle=reflected;ctx.fillRect(a,b,W,H);
+    ctx.restore();
+    rect(-24,b+12,48,12,7,'#06080d');circle(14,b+18,3,'#20334a');circle(13,b+17,1,'#495c83');
+   }
+  }
+ }
+ function draw(){
+  const ratio=Math.min(window.devicePixelRatio||1,2),cw=Math.round(canvas.clientWidth*ratio),ch=Math.round(canvas.clientHeight*ratio);
+  if(cw<2||ch<2)return;
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+  ctx.resetTransform();ctx.clearRect(0,0,cw,ch);
+  const cy=Math.cos(radians(yaw)),sy=Math.sin(radians(yaw)),cp=Math.cos(radians(pitch)),sp=Math.sin(radians(pitch)),c=Math.cos(radians(roll)),s=Math.sin(radians(roll));
+  const rotate=(x,y)=>[x*c-y*s,x*s+y*c];
+  U=rotate(cy,sy*sp);V=rotate(0,cp);N=rotate(sy,-cy*sp);
+  const gap=144*t;
+  // Hardware nests in the frame cavity during the final part of assembly.
+  const lift=clamp(t/.15,0,1);
+  const depths=[-12-11*lift-2*gap,-7-11*lift-gap,-5-lift,-4+7*lift+gap,5+14*lift+2*gap];
+  const extent=axis=>Math.abs(U[axis])*W+Math.abs(V[axis])*H+Math.abs(N[axis])*(48+4*gap);
+  scale=.919*Math.min(cw/extent(0),ch/extent(1));origin=[cw*.5,ch*.49];
+  ctx.save();ctx.translate(cw/2,ch*.919);ctx.scale(cw*(.33+.14*t),ch*.055);
+  const shadow=ctx.createRadialGradient(0,0,0,0,0,1);shadow.addColorStop(0,'#13244135');shadow.addColorStop(1,'#13244100');ctx.fillStyle=shadow;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  if(t>.25){
+   ctx.save();ctx.strokeStyle='#3140504a';ctx.lineWidth=ratio*.7;ctx.setLineDash([5*ratio,6*ratio]);
+   for(const x of [-74,74])for(const y of [-164,165]){
+    ctx.beginPath();depths.forEach(z=>ctx.lineTo(origin[0]+scale*(U[0]*x+V[0]*y+N[0]*z),origin[1]+scale*(U[1]*x+V[1]*y+N[1]*z)));ctx.stroke();
+   }
+   ctx.restore();
+  }
+  depths.forEach((z,i)=>{
+   ctx.globalAlpha=selected<0||i===selected?1:.235;
+   component(i,z);
+  });
+  ctx.globalAlpha=1;ctx.resetTransform();
+  if(range){range.value=Math.round(t*100);stage.querySelector('output').textContent=range.value+'%'}
+ }
+ function stop(){cancelAnimationFrame(running);running=0;paused=null;timeline=null;if(play)play.textContent='Play sequence'}
+ function clearSelection(){selected=-1;stage.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed','false'))}
+ function animate(target,cycle=false,resume=null){
+  stop();clearSelection();
+  if(reduce.matches&&!cycle){t=target;draw();return}
+  const from=resume?.from??t,base=resume?.base??yaw,then=performance.now()-(resume?.elapsed||0);
+  const motionAtStart=reduce.matches;
+  timeline={target,cycle,from,base,then};
+  if(play)play.textContent='Pause';
+  function tick(now){
+   if(reduce.matches!==motionAtStart||document.hidden){stop();return}
+   const q=clamp((now-then)/(cycle?6600:1550),0,1);
+   const eased=x=>.5-.5*Math.cos(Math.PI*x);
+   if(cycle){
+    t=q<.38?from*(1-eased(q/.38)):q<.5?0:eased((q-.5)*2);
+    if(!reduce.matches)yaw=base+(26-base)*Math.sin(q*Math.PI);
+   }else t=from+(target-from)*eased(q);
+   draw();
+   if(q<1)running=requestAnimationFrame(tick);else stop();
+  }
+  running=requestAnimationFrame(tick);
+ }
+ const resize=new ResizeObserver(draw);resize.observe(canvas);draw();
+ if(interactive){
+  range.oninput=()=>{stop();clearSelection();t=Number(range.value)/100;draw()};
+  play.onclick=()=>{
+   if(running){
+    const interrupted={...timeline,elapsed:performance.now()-timeline.then};
+    stop();paused=interrupted;play.textContent='Resume';return;
+   }
+   if(paused){animate(paused.target,paused.cycle,paused);return}
+   animate(1,true);
+  };
+  stage.querySelector('#back').onclick=()=>animate(0);
+  stage.querySelector('#explode').onclick=()=>animate(1);
+  stage.querySelector('#reset').onclick=()=>{stop();clearSelection();yaw=53;pitch=15;roll=-10;t=.92;draw()};
+  stage.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{
+   stop();const choice=+b.dataset.part,next=selected===choice?-1:choice;
+   clearSelection();selected=next;b.setAttribute('aria-pressed',String(selected>=0));t=1;draw();
+  });
+  canvas.onpointerdown=e=>{stop();drag=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{if(!drag)return;yaw=clamp(drag[2]+(e.clientX-drag[0])*.24,8,76);pitch=clamp(drag[3]-(e.clientY-drag[1])*.15,-16,36);draw()};
+  canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null};
+  canvas.onkeydown=e=>{
+   if(e.key.startsWith('Arrow')){
+    e.preventDefault();stop();
+    yaw=clamp(yaw+(e.key==='ArrowLeft'?-5:e.key==='ArrowRight'?5:0),8,76);
+    pitch=clamp(pitch+(e.key==='ArrowUp'?4:e.key==='ArrowDown'?-4:0),-16,36);draw();
+   }else if(e.key===' '){e.preventDefault();play.click()}
+  };
+ }
+ const pause=()=>{if(document.hidden)stop()};
+ document.addEventListener('visibilitychange',pause);
+ reduce.addEventListener('change',stop);
+ return ()=>{stop();resize.disconnect();document.removeEventListener('visibilitychange',pause);reduce.removeEventListener('change',stop)};
+}
+const models=[
+ {name:'Facet 01',price:699,display:'6.2 in',resolution:'2480 × 1120',battery:'4,500 mAh',weight:'179 g',memory:'8 GB'},
+ {name:'Facet 01 Plus',price:849,display:'6.7 in',resolution:'2820 × 1280',battery:'5,100 mAh',weight:'202 g',memory:'12 GB'}
+];
+const finishes=[
+ {name:'Glacier',light:'#d4edff',hue:'#5689c5',deep:'#143269'},
+ {name:'Carbon',light:'#c0c9cc',hue:'#687883',deep:'#171f2b'},
+ {name:'Ember',light:'#ffd9b4',hue:'#e97b53',deep:'#65213c'}
+];
+const capacity=['128 GB','256 GB','512 GB'],extra=[0,80,180],delivery=['Studio pickup','Local delivery'],places=['North Arcade','Harbor Hall'],times=['Thursday · 10:00 - 12:00','Friday · 14:00 - 16:00','Saturday · 11:00 - 13:00'];
+const parts=[
+ ['Shell','Ceramic back','The colored outer shell holds a copper induction coil and the camera surround.'],
+ ['Frame','Machined chassis','A metal perimeter supports the assembly. Buttons, board mounts and the charging connector sit along its edges.'],
+ ['Cell','Battery pack','The cell occupies the central cavity. The larger Plus uses a different frame to hold an extra 600 mAh.'],
+ ['Optics','Camera and board','Three optical modules share the upper circuit board. A flexible ribbon connects to the lower board.'],
+ ['OLED','Edge display','A thin front panel carries the display and front camera behind a continuous glass surface.']
+];
+const valid=c=>c&&[0,1].includes(c.model)&&[0,1,2].includes(c.finish)&&[0,1,2].includes(c.size);
+const cost=c=>models[c.model].price+extra[c.size];
+const total=o=>cost(o)+(o.method===1?12:0);
+const complete=o=>valid(o)&&[0,1].includes(o.method)&&[0,1].includes(o.place)&&[0,1,2].includes(o.time);
+if(!valid(state.config))state.config={model:0,finish:0,size:0};
+state.orders=Array.isArray(state.orders)?state.orders.filter(o=>complete(o)&&/^FC[0-9]+$/.test(o.id)&&[0,1,2].includes(o.stage)):[];
+const home=()=>`<section class="hero"><div class="wrap stage">
+ <div class="intro"><p class="tag">Product study / 01</p><h1>Facet <span>01.</span></h1><p class="lead">Five layers, one phone. Separate the parts and turn the assembly to see how they fit.</p><div class="actions">${link('configure','Build yours →')}${link('compare','Compare','text')}</div></div>
+ <canvas id="phone" tabindex="0" aria-label="Interactive three-dimensional phone assembly. Drag or use arrow keys to rotate. Press space to play or pause."></canvas>
+ <div class="caption"><span>Drag to rotate · Arrow keys to turn</span><button id="reset">Reset view</button></div>
+ <div class="deck"><div class="controls"><button id="play">Play sequence</button><button id="back">Assemble</button><button id="explode">Explode</button></div>
+ <label class="slider">Separation <input id="separate" type="range" min="0" max="100" value="92"><output for="separate">92%</output></label>
+ <div class="chips" role="group" aria-label="Isolate a part. Press again to show all.">${parts.map(([name],i)=>`<button data-part="${i}" aria-pressed="false">${name}</button>`).join('')}</div></div>
+ </div></section>
+ <section class="wrap section lab"><div><p class="tag">Exploded view / anatomy</p><h2>Built from the inside out.</h2><p class="lead">Select a component above to isolate it. Select it again to restore the complete view.</p><p class="note">Concept geometry for a fictional device. Positions and spacing are illustrative.</p>${link('specs','Technical specifications →','text')}</div>
+ <div class="explainer">${parts.map(([,title,body],i)=>`<article><span class="tag">0${i+1}</span><div><h3>${title}</h3><p>${body}</p></div></article>`).join('')}</div></section>
+ <section class="section night"><div class="wrap"><div class="row"><div><p class="tag">Beyond the surface</p><h2>A wider canvas.<br>Facet 01 Plus.</h2></div>${link('compare','Compare models →')}</div>
+ <div class="stats"><article><strong>6.7 in</strong><p>OLED display</p></article><article><strong>12 GB</strong><p>Unified memory</p></article><article><strong>5,100 mAh</strong><p>Cell capacity</p></article></div></div></section>
+ <section class="wrap section lab"><div><p class="tag">Studio shop</p><h2>Choose your finish.</h2></div><div><p class="lead">Start with Glacier, Carbon or Ember. Try different storage sizes and review a complete sample order from $699.</p>${link('configure','Configure Facet →')}</div></section>`;
+function compare(){
+ const rows=[['Model','name'],['Display','display'],['Resolution','resolution'],['Memory','memory'],['Battery','battery'],['Weight','weight'],['From','price']];
+ return page('Compare models',`<p class="lead">Both editions have a 120 Hz OLED display and three rear cameras. Select a model to start your configuration.</p>
+ <div class="feature-table">${rows.map(([title,field],i)=>`<strong>${title}</strong>${models.map(m=>i===0?`<h3>${m.name}</h3>`:`<span>${field==='price'?'$':''}${m[field]}</span>`).join('')}`).join('')}<span></span>${models.map((m,i)=>`<div>${link('configure/'+i,'Choose →')}</div>`).join('')}</div><div class="actions">${link('specs','See full specifications →','text')}</div>`,'Facet 01 / 01 Plus');
+}
+function specs(){
+ return page('Specifications',`<div class="grid">${[
+ ['Display','Flat OLED · 120 Hz','6.2 in or 6.7 in, with an edge-to-edge glass cover.'],
+ ['Optics','Three rear modules','50 MP wide, 12 MP ultra-wide and 10 MP telephoto. A 12 MP front camera sits in the display.'],
+ ['Construction','Ceramic and aluminum','Three finish studies share a narrow metal frame and ceramic rear panel.'],
+ ['Power','USB-C and induction','4,500 mAh on 01 and 5,100 mAh on Plus. Both support a fictional wireless charging dock.'],
+ ['Storage','128, 256 or 512 GB','8 GB of memory on 01. The larger Plus includes 12 GB.'],
+ ['In the box','Device and cable','The sample configuration includes a woven USB-C cable and a printed setup card.']
+ ].map(([title,item,copy])=>`<article class="box"><p class="tag">${title}</p><h3>${item}</h3><p>${copy}</p></article>`).join('')}</div><div class="actions">${link('compare','Compare models →')}${link('home','Return to the assembly','text')}</div>`,'Illustrative hardware / Concept only');
+}
+function group(c,key,title,labels){
+ return `<fieldset><legend>${title}</legend><div class="option">${labels.map((name,i)=>`<button data-field="${key}" data-value="${i}" aria-pressed="${i===c[key]}">${key==='finish'?`<i class="dot" style="background:${finishes[i].hue}"></i>`:''}${name}</button>`).join('')}</div></fieldset>`;
+}
+function summary(c,full=false){
+ const fields=[['Model',models[c.model].name],['Finish',finishes[c.finish].name],['Storage',capacity[c.size]],['Phone','$'+cost(c)]];
+ if(full)fields.push([delivery[c.method],c.method?'$12':'Included'],[c.method?'District':'Studio',places[c.place]],['Window',times[c.time]],['Total','$'+total(c)+' USD']);
+ return `<dl class="lines">${fields.map(([title,value])=>`<div><dt>${title}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+}
+function preview(panel){
+ return `<section class="wrap section purchase info"><div class="preview"><canvas id="phone" aria-label="Assembled rendering of the selected phone and finish"></canvas></div><div class="order-info">${panel}</div></section>`;
+}
+function view(route,id){
+ const c=state.config,bag=state.bag,o=state.orders.find(o=>o.id===id);
+ if(route==='home')return home();
+ if(route==='compare')return compare();
+ if(route==='specs')return specs();
+ if(route==='configure'){
+  if(['0','1'].includes(id)){c.model=Number(id);save()}
+  return preview(`<p class="tag">Studio shop / Customize</p><h1>Build yours.</h1>
+  ${group(c,'model','01 / Edition',models.map(m=>m.name))}${group(c,'finish','02 / Finish',finishes.map(f=>f.name))}${group(c,'size','03 / Storage',capacity.map((v,i)=>v+(i?' +$'+extra[i]:'')))}
+  <div class="row"><strong class="price" aria-live="polite">$${cost(c)}</strong><button class="btn" data-add>${valid(bag)?'Update bag':'Add to bag'} →</button></div>
+  <p class="note">One sample device per order. ${link('bag','View bag','text')}</p>`);
+ }
+ if(['bag','checkout','review'].includes(route)&&!valid(bag))return page('Your bag',`<p class="lead">No device selected yet.</p>${link('configure','Build your phone →')}`);
+ if(route==='bag')return preview(`<p class="tag">Studio shop / 01 device</p><h1>Your bag</h1>${summary(bag)}<p class="note">Pickup is free. Local delivery adds $12.</p><div class="actions">${link('checkout','Checkout →')}<button class="text" data-edit>Edit device</button><button class="text" data-remove>Remove</button></div>`);
+ if(route==='checkout'){
+  return preview(`<p class="tag">Simulated purchase</p><h1>Checkout</h1><p class="note">Choose a fictional location and collection time. No personal information or real payment is required.</p>
+  <form id="checkout">${select('method','Method',delivery,bag.method)}${select('place',bag.method?'Sample district':'Pickup studio',places,bag.place)}${select('time','Time window',times,bag.time)}
+  <div class="lines"><div><strong>Sample total</strong><strong>$${total(bag)} USD</strong></div></div><div class="actions"><button class="btn">Review order →</button>${link('bag','Back to bag','text')}</div></form>`);
+ }
+ if(route==='review'&&complete(bag))return preview(`<p class="tag">Studio shop / Final review</p><h1>Review order</h1>${summary(bag,true)}<p class="note">Your sample receipt will be stored in this browser. No money will be taken or devices shipped.</p><div class="actions"><button class="btn" data-place>Place demo order →</button>${link('checkout','Change method','text')}</div>`);
+ if(route==='orders')return `<section class="wrap section receipt"><p class="tag">Studio shop / Order history</p><h1>My orders</h1>${state.orders.length?state.orders.map(item=>`<div class="box"><p class="tag">${item.id}</p><h3>${models[item.model].name} / ${finishes[item.finish].name}</h3><p>${capacity[item.size]} · $${total(item)} · ${statusLabels(item)[item.stage]}</p>${link('receipt/'+item.id,'View receipt →','text')}</div>`).join(''):'<p class="lead">There are no saved orders.</p>'}<div class="actions">${link('bag','View bag →')}${link('configure','Configure a phone','text')}</div></section>`;
+ if(route==='receipt'&&o){
+  const status=statusLabels(o);
+  return preview(`<p class="tag">Sample receipt / ${o.id}</p><h1>${status[o.stage]}</h1><div class="statusline" aria-hidden="true">${status.map((_,i)=>`<i class="${i<=o.stage?'on':''}"></i>`).join('')}</div>${summary(o,true)}
+  <p class="note">Stage ${o.stage+1} of 3 · Demo only. No real purchase.</p><div class="actions">${o.stage<2?`<button class="btn" data-next="${o.id}">Simulate next stage →</button>`:''}${link('orders','My orders','text')}${link('remove/'+o.id,o.stage?'Clear receipt':'Cancel order','text')}</div>`);
+ }
+ if(route==='remove'&&o)return page(o.stage?'Clear this receipt?':'Cancel this demo order?',`<p class="lead">${o.id} · ${models[o.model].name} · $${total(o)}</p><div class="actions">${link('receipt/'+o.id,'Keep order')}<button class="text" data-delete="${o.id}">Confirm removal</button></div>`);
+}
+function statusLabels(o){return ['Order confirmed',o.method?'Out for delivery':'Ready for pickup',o.method?'Delivered':'Collected']}
+app.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.field){
+  state.config[d.field]=+d.value;save();
+  if(d.field==='model')history.replaceState(null,'','#configure/'+d.value);
+  render();app.querySelector(`[data-field="${d.field}"][data-value="${d.value}"]`).focus({preventScroll:true});
+ }
+ if('add'in d){state.bag={method:0,place:0,time:0,...state.bag,...state.config};save();location.hash='bag'}
+ if('edit'in d){const {model,finish,size}=state.bag;state.config={model,finish,size};save();location.hash='configure'}
+ if('remove'in d){delete state.bag;save();render(true)}
+ if('place'in d&&complete(state.bag)){
+  const id='FC'+Date.now();state.orders.unshift({...state.bag,id,stage:0});delete state.bag;save();location.replace('#receipt/'+id);
+ }
+ if(d.next){const o=state.orders.find(item=>item.id===d.next);if(o&&o.stage<2){o.stage++;save();render(true)}}
+ if(d.delete){state.orders=state.orders.filter(o=>o.id!==d.delete);save();location.replace('#orders')}
+};
+app.onchange=e=>{
+ if(!e.target.closest('#checkout'))return;
+ const name=e.target.name;state.bag[name]=+e.target.value;save();render();
+ app.querySelector(`[name="${name}"]`).focus({preventScroll:true});
+};
+app.onsubmit=e=>{e.preventDefault();if(e.target.id==='checkout'&&complete(state.bag))location.hash='review'};
+
+function render(move=false){
+ cleanup();cleanup=()=>{};
+ const [route,id]=(location.hash.slice(1)||'home').split('/');
+ app.innerHTML=view(route,id)||page('Page unavailable','<div class="actions"><a class="btn" href="#home">Back home →</a></div>');
+ document.querySelectorAll('header a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const canvas=app.querySelector('#phone');
+ if(canvas){
+  const config=route==='receipt'?state.orders.find(o=>o.id===id):route==='home'?{model:0,finish:0,size:0}:route==='configure'?state.config:state.bag;
+  cleanup=phone(canvas,config,route==='home');
+ }
+ const heading=app.querySelector('h1');
+ document.title=route==='home'?'Facet - Interactive phone assembly':'Facet - '+heading.textContent;
+ if(move){scrollTo(0,0);heading.tabIndex=-1;heading.focus({preventScroll:true})}
+}
+addEventListener('hashchange',()=>render(true));render();
+</script>
+</body>
+</html>

@@ -23,6 +23,13 @@ body{font-family:Arial,sans-serif}h1,h2,h3,.brand{font-family:Georgia,serif;font
 @media(max-width:800px){.hero{min-height:700px;padding-bottom:40px;background-position:53% center}.hero h1{font-size:15vw}.hero .row{gap:8px}.hero .lead{margin:10px 0 20px}.hero .tag{font-size:10px}.brand{font-size:30px}nav a:last-child{padding:7px 11px}.bar{padding-top:11px}nav{font-size:13px}}
 .hero{background-image:linear-gradient(#092114c4,#0b201e66 35%,#071a0bde),url(range.webp)}
 .hero h1,.hero p{text-shadow:0 2px 16px #08180670}
+
+@media(prefers-reduced-motion:no-preference){
+  .site{transition:transform .22s ease}
+  @media(hover:hover){.site:hover{transform:translateY(-4px)}}
+  .grove .trees{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateY(5px) scale(.97)}}
+}
 </style>
 </head>
 <body>

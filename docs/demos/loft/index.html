@@ -23,6 +23,13 @@ body{font-family:Arial,sans-serif}.brand{font-size:36px;letter-spacing:-.07em;ga
 @media(max-width:700px){.hero{margin:0;min-height:590px;padding:35px 0;background-position:49% center}.hero .wrap{width:89%}.hero h1{font-size:16vw}.hero .cta{margin-top:12px}.hero .cta p{font-size:15px}.compare th,.compare td{padding:12px 2px;font-size:13px}.compare .text{font-size:13px}nav{gap:9px}.filter{gap:10px}.filter label{min-width:130px}}
 .hero{background-image:linear-gradient(0deg,#0a0906cf,#0a090688 50%,#0a090615 100%),url(interior.webp)}
 .hero p,.hero h1{text-shadow:0 1px 15px #15120d52}
+
+@media(prefers-reduced-motion:no-preference){
+  .unit .plan{transition:transform .22s ease}
+  @media(hover:hover){.unit .plan:hover{transform:translateY(-3px)}}
+  .unit svg{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:scale(.96)}}
+}
 </style>
 </head>
 <body>
@@ -51,7 +58,7 @@ const floor=i=>`<figure class="plan"><svg viewBox="0 0 340 210" role="img" aria-
  ${i?'<path d="M164 9v90h25m28 0h54"/>':''}<rect x="${i?190:121}" y="19" width="57" height="68" stroke-width="1.5" fill="#dbd3bf"/>${i===2?'<path d="M242 200v-69m0-32V82h89"/><rect x="259" y="112" width="58" height="75" stroke-width="1.5" fill="#dbd3bf"/>':''}
  <path d="M98 8h46M133 200h56M11 147v31" stroke="#fff" stroke-width="5"/></g></svg></figure>`;
 const unitsGrid=ids=>`<div class="grid">${ids.map(i=>`<a class="unit" href="#unit/${i}">${floor(i)}<h3>${options[i]}</h3><div class="row"><p>${units[i][2]} sq ft</p><p>$${units[i][1]} / month</p></div><span class="text">View apartment →</span></a>`).join('')}</div>`;
-const story=`<div class="wrap split"><img class="photo" src="interior.webp" alt="Open kitchen, dining table and stairs in a light-filled apartment"><div><p class="tag">The building / North Wharf</p><h2>Life on seven floors.</h2><p class="lead">A shared reading room sits above the courtyard. Downstairs, a bicycle workshop opens onto the towpath. The rooftop garden overlooks the quay.</p>${link('book','Plan a visit →')}</div></div>`;
+const story=`<div class="wrap split"><img class="photo" src="exterior.webp" alt="Dark apartment facade with tall windows"><div><p class="tag">The building / North Wharf</p><h2>Life on seven floors.</h2><p class="lead">A shared reading room sits above the courtyard. Downstairs, a bicycle workshop opens onto the towpath. The rooftop garden overlooks the quay.</p>${link('book','Plan a visit →')}</div></div>`;
 let bedrooms=0,rent=0;
 function view(route,id){
  const i=+id,u=units[i];

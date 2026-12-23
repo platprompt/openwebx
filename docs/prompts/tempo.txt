@@ -7,3 +7,6 @@ Use hash routes for navigation, direct links and browser history. Persist only s
 Give the homepage a working seven-day timetable preview using the same sessions as Schedule. Link each coach to their profile. Create a contrasting club feature with a custom inline SVG floor plan of the three training rooms, then a full visitor guide with studio hours, arrival instructions, sample pricing, equipment and cancellation guidance. Use horizontal arrows and plain hyphens.
 
 Run the complete browse, book, reload and cancel flow in headless Chromium at 1440 × 960 and a mobile viewport. Verify that the HTML opens without a server and without external network requests.
+
+
+Add a Change route for each booking. Keep the original reservation during selection and review. Only swap it for an available session after explicit confirmation. Let the visitor keep the original instead.

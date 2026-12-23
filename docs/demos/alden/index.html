@@ -22,6 +22,13 @@ main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{disp
 header,.hero,.band{background:#102d37;color:#fcf6e8}.bar{border-bottom:1px solid #ffffff40}.brand,h1,h2,h3{font-family:Georgia,serif;font-weight:400}.brand{font-size:31px}.brand i,.hero i,.band .tag,.hero .tag{color:#ecc799}.hero h1{font-size:clamp(56px,6.55vw,106px);letter-spacing:-.065em}.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;align-items:end;gap:3vw}.hero .copy{align-self:center;padding:72px 0}.hero .lead,.band .lead{color:#d2dbdc;max-width:40ch}.hero .btn,.band .btn{background:#ebc492;color:#102d37}.hero svg{width:100%;display:block}.rule{display:block;padding:21px 0;border-top:1px solid var(--line)}.rule:hover h3,.text:hover{color:var(--accent)}.rule p{margin:14px 0;color:var(--dim)}.rule strong{font-weight:500}.mono{display:grid;place-items:center;border:1px solid var(--accent);width:72px;height:72px;border-radius:50%;font:italic 28px Georgia;color:var(--accent);margin-bottom:21px}.band .split{margin-top:0}.band .lead{margin-top:0}header nav a:hover{color:#ecc799}.intro{margin-top:35px}
 @media(max-width:800px){.hero .wrap{grid-template-columns:1fr;gap:0}.hero .copy{padding:42px 0 0}.hero svg{max-width:460px;margin:auto}.hero h1{font-size:clamp(51px,11.5vw,78px)}nav{font-size:12px;gap:8px}.brand{font-size:27px}}
 .band .wrap.split,.feature .wrap.split{margin-inline:auto}
+
+@media(prefers-reduced-motion:no-preference){
+  .rule,.mono{transition:transform .22s ease}
+  @media(hover:hover){.rule:hover,.mono:hover{transform:translateY(-4px)}}
+  .hero svg{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateY(8px)}}
+}
 </style>
 </head>
 <body>

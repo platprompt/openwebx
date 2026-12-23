@@ -37,6 +37,13 @@ main{min-height:70vh}.hero{background:var(--pink);overflow:hidden}.spread{positi
 @media(max-width:780px){header .wrap{grid-template-columns:auto 1fr;gap:14px}.logo{font-size:46px;justify-self:start}nav:first-child{grid-row:2;grid-column:1/-1;justify-content:space-between;padding-inline:4px}nav:last-child{gap:20px}.hero figcaption a{font-size:12px}.two,.product,.article{grid-template-columns:1fr;gap:32px}.article{gap:0}.article figure{min-height:0;aspect-ratio:1.25}.product .photo{aspect-ratio:1.2}.grid{gap:14px}.card p{font-size:14px}.card .price{font-size:14px}.card .pair{margin-top:13px}.card h3{font-size:29px}.line img{width:110px;height:136px}.hero .kicker{letter-spacing:.08em}.hero .lead{padding-right:8px}}
 @media(max-width:620px){.wrap{width:89%}.strip{font-size:10px;letter-spacing:.04em}header .wrap{padding:11px 0;gap:12px}nav{font-size:13px}.spread{grid-template-columns:1fr}.spread>div{text-align:center;padding:30px 0 0}.hero h1{font-size:clamp(65px,17vw,93px);line-height:.83;margin:15px 0 20px}.hero .kicker{justify-content:center;margin-bottom:12px}.hero .lead{padding:0;margin:12px auto 17px;font-size:15px}.hero .btn{min-height:44px}.hero figure{aspect-ratio:1.16}.hero img{object-position:center 91%}.hero figcaption{bottom:14px}.hero figcaption a{padding:9px 12px}.grid{grid-template-columns:1fr;gap:36px}.card .photo{aspect-ratio:1.05}.card h3{font-size:36px}.card .pair{align-items:center}.card p{font-size:16px}.article>div{padding:40px 5.5%}.article figure{aspect-ratio:1}.line{gap:13px}.line img{width:80px;height:110px}.line h3{font-size:26px}.stepper button{width:32px}.line .text{font-size:13px}.chip{padding-inline:13px}.box{padding:18px}.product .photo{aspect-ratio:1}.actions{gap:12px}.order .row{align-items:start}footer .pair{justify-content:start}footer nav{font-size:14px}.steps{gap:6px}.steps li{padding:7px 9px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(prefers-reduced-motion:no-preference){
+  .hero figcaption a{transition:transform .22s ease}
+  @media(hover:hover){.hero figcaption a:hover{transform:translateX(-3px)}}
+  .steps li[aria-current]{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateX(-6px)}}
+}
 </style>
 </head>
 <body>
@@ -83,13 +90,13 @@ try{
 function store(){try{localStorage.setItem(key,JSON.stringify({basket,orders,draft}))}catch{}}
 const image=f=>`<img src="${f.id}.webp" alt="${f.alt}">`;
 const mark=`<svg class="flower" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${Array.from({length:7},(_,i)=>`<ellipse cx="16" cy="8" rx="3.7" ry="6.6" transform="rotate(${360*i/7} 16 16)"/>`).join('')}<circle cx="16" cy="16" r="3" fill="currentColor"/></svg>`;
-const cards=list=>`<div class="grid">${list.map(f=>`<article class="card"><a href="#flower/${f.id}"><figure class="photo">${image(f)}</figure><div class="pair"><h3>${f.name}</h3><span class="price">From $${f.price}</span></div><p>${f.tag}</p></a></article>`).join('')}</div>`;
+const cards=list=>`<div class="grid">${list.map(f=>`<article class="card"><a href="#flower/${f.id}"><figure class="photo">${f.id==="stems"?'<img src="spring.webp" alt="Seasonal blossom palette">':image(f)}</figure><div class="pair"><h3>${f.name}</h3><span class="price">From $${f.price}</span></div><p>${f.tag}</p></a></article>`).join('')}</div>`;
 function home(){
  return `<section class="hero"><div class="wrap spread"><div><p class="kicker">${mark} The seasonal collection</p>
  <h1>Love,<br><em>in bloom.</em></h1><p class="lead">Hand-tied flowers for big occasions and the pleasure of an ordinary Tuesday.</p>
  <a class="btn" href="#shop">Shop flowers →</a></div><figure>${image(flowers[0])}<figcaption><a href="#flower/stems">Bonbon · From $48 →</a></figcaption></figure></div></section>
  <section class="wrap block"><div class="row"><div><p class="kicker">Fresh from the studio</p><h2>Our signature bunches</h2></div><a class="text" href="#shop">Shop the collection →</a></div>${cards(flowers)}</section>
- <section class="article"><figure>${image(flowers[2])}</figure><div><p class="kicker">${mark} In the spotlight</p><h2>One color.<br><em>All heart.</em></h2><p class="lead">A deep red rose, repeated. We wrap Rouge in soft cream paper and let the velvety petals do the talking.</p><a class="btn" href="#flower/roses">Discover Rouge →</a></div></section>
+ <section class="article"><figure><img src="single.webp" alt="A rose in a tall glass vase"></figure><div><p class="kicker">${mark} In the spotlight</p><h2>One color.<br><em>All heart.</em></h2><p class="lead">A deep red rose, repeated. We wrap Rouge in soft cream paper and let the velvety petals do the talking.</p><a class="btn" href="#flower/roses">Discover Rouge →</a></div></section>
  <section class="wrap block two"><div><p class="kicker">Studio notes</p><h2>From our hands<br>to your vase.</h2><div class="actions"><a class="text" href="#care">Read our care guide →</a></div></div>
  <div><details open><summary>How do I choose a size?</summary><p>Petite brings eight stems to a bedside table. Classic has fourteen for a dining table. Grand makes a statement with twenty-two.</p></details>
  <details><summary>Will my flowers match the picture?</summary><p>We follow the palette and shape of the arrangement. Individual stems can vary with the season.</p></details>
@@ -163,7 +170,7 @@ function orderPage(o){
  return `<p class="kicker">Demo order / ${o.ref}</p><h1>${o.stage?labels[o.stage]:'Order confirmed'}</h1>
  <p class="lead">${when(o)}</p><ol class="steps">${labels.map((s,i)=>`<li ${i===o.stage?'aria-current="step"':''}>${i+1}. ${s}</li>`).join('')}</ol>
  <p class="muted">This is a simulation. No flowers will be sent and no money was taken.</p>
- <div class="actions">${o.stage<2?`<button class="btn" data-progress="${o.ref}">Simulate next step →</button>`:'<a class="btn" href="#shop">Continue shopping →</a>'}<a class="text" href="#orders">My orders</a></div>
+ <div class="actions">${o.stage<2?`<button class="btn" data-progress="${o.ref}">Simulate next step →</button>`:'<a class="btn" href="#shop">Continue shopping →</a>'}<a class="text" href="#orders">My orders</a>${o.stage===0?`<a class="text" href="#cancel/${o.ref}">Cancel order</a>`:''}</div>
  <div class="two basket"><div>${lines(o.lines)}</div><aside class="box"><h3>Order summary</h3>${totals(o.lines,o)}<div class="actions"><a class="text" href="#support/${o.ref}">${o.help?'View support request':'Get order support'} →</a></div></aside></div>`;
 }
 const issues=['Arrangement quality','Incorrect order','Pickup or delivery'];
@@ -190,6 +197,7 @@ function render(move=false){
  else if(route==='checkout')content=checkout();
  else if(route==='orders')content=historyPage();
  else if(route==='order'&&order)content=orderPage(order);
+ else if(route==='cancel'&&order&&order.stage===0)content=`<h1>Cancel this order?</h1><div class="two basket"><div>${lines(order.lines)}</div><aside class="box"><h3>${order.ref}</h3><p>${when(order)}</p><p>Remove this order and any linked support request from your local history?</p><button class="btn" data-cancel="${order.ref}">Confirm cancellation</button><a class="text" href="#order/${order.ref}">Keep order</a></aside></div>`;
  else if(route==='support'&&order)content=support(order);
  else content='<h1>Page unavailable</h1>'+empty('Return to the flower collection.');
  app.innerHTML=route==='home'?content:`<section class="wrap block ${route==='orders'?'narrow':''}">${content}</section>`;
@@ -218,6 +226,8 @@ app.addEventListener('click',e=>{
   refresh(`[data-index="${d.index}"][data-qty="${d.qty}"]:not(:disabled),[data-index="${d.index}"]:only-child`);
  }else if(d.remove!==undefined){
   basket.splice(Number(d.remove),1);store();refresh('[data-remove]');
+ }else if(d.cancel){
+  orders=orders.filter(o=>o.ref!==d.cancel||o.stage!==0);store();location.replace('#orders');
  }else if(d.close){
   delete orders.find(o=>o.ref===d.close).help;store();location.hash='order/'+d.close;
  }else if(d.progress){

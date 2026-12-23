@@ -3,3 +3,5 @@ Build Tide, a fictional three-suite island retreat on Koh Lanta. Open on full-bl
 Continue below the hero with three suite previews, an island itinerary feature and expandable questions. Provide separate detail links for Cove, Canopy and Horizon including access, amenities, rates and the correct booking action. Include a day on the island, an arrival guide with launch times and a way to reset the sample stay.
 
 Let visitors manage a confirmed demo reservation separately from a draft. Keep it after reload, support changing the booking, and require a second step before cancellation. Show an empty state after cancellation and collect no personal data.
+
+Let guests pause the shore photo movement and keep their arrival window when returning to edit a saved stay.

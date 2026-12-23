@@ -1,1 +1,2 @@
-[Mountain and valley image source](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b) under the [Unsplash License](https://unsplash.com/license), local copy from the Ridgeline project. Original SVG grove and project emblems.
+Illustrative forest landscape and original project emblems. [Unsplash License](https://unsplash.com/license).
+- [range.webp](https://images.unsplash.com/photo-1473448912268-2022ce9509d8)

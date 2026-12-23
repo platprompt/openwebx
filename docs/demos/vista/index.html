@@ -21,6 +21,13 @@ main{min-height:76vh}.section{padding:clamp(45px,5.4vw,80px) 0}.grid,.split{disp
 :root{--paper:#fffefa;--ink:#241f20;--dim:#5e5353;--line:#dccfc9;--wash:#f5efeb;--accent:#9a2c0e;--action:#281f1f}
 body{font-family:Arial,sans-serif}.brand{font-size:46px;letter-spacing:-.08em;line-height:1;font-weight:900;gap:3px}.brand span{color:#d84013}.hero{background:#ffaf8e;overflow:hidden;position:relative}.hero .wrap{position:relative;min-height:clamp(565px,46vw,780px);display:flex;align-items:center}.hero h1{font:500 clamp(81px,9.9vw,154px)/.82 Arial;letter-spacing:-.095em}.hero h1 i{font:italic 1.1em/.83 Georgia;letter-spacing:-.09em}.hero .tag{color:#4b2f27}.hero .lead{max-width:28ch;color:#42261d}.hero .copy{z-index:1;padding:65px 0}.hero figure{position:absolute;width:69%;right:-6%;top:50%;transform:translateY(-51%) rotate(-13deg)}.hero svg{display:block;width:100%}.hero .featured{position:absolute;right:0;bottom:39px;font-weight:bold}.btn{border-radius:40px}.photo{aspect-ratio:1.28;display:grid;align-items:center;background:#efebe5}.photo svg{width:100%;transition:transform .3s}.photo:hover svg{transform:scale(1.05)}.frame h3{margin:16px 0 6px}.frame .row{gap:5px}.frame p{color:var(--dim)}.notes{background:#eceeee}.notes .split{margin-top:0}.notes h2{font:italic 58px Georgia}.detail h3{margin-top:20px}.list p{max-width:50ch}.box .actions .btn{margin-top:0}.text:hover{color:#a02900}.box .text{margin-top:13px}.wrap.section h2{letter-spacing:-.075em}#live p{margin-top:14px}
 @media(max-width:850px){.hero .wrap{display:block;min-height:0}.hero .copy{padding:38px 0 0}.hero h1{font-size:clamp(65px,15vw,100px)}.hero figure{position:relative;transform:rotate(-12deg);top:auto;right:auto;width:113%;margin:-4% -6% 0}.hero .featured{position:relative;padding:0 0 24px;text-align:right;bottom:auto}.photo{aspect-ratio:1.7}.notes h2{font-size:39px}.hero .lead{max-width:31ch}.hero .btn{position:relative;z-index:2}}
+
+@media(prefers-reduced-motion:no-preference){
+  .frame .text{transition:transform .22s ease}
+  @media(hover:hover){.frame .text:hover{transform:translateY(-2px)}}
+  .detail .actions{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
+  @keyframes arrive{from{opacity:.65;transform:translateY(6px)}}
+}
 </style>
 </head>
 <body>
