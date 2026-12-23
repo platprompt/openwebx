@@ -490,14 +490,20 @@ def copy_media(path: Path, media: Path) -> str:
     ext = path.suffix.lower()
     if ext in (".jpg", ".jpeg", ".png"):
         try:
-            from PIL import Image  # optional
-            img = Image.open(path)
-            img.thumbnail((2000, 2000))
-            name = f"{stem}-{digest}.webp"
-            img.save(media / name, "WEBP", quality=82, method=6)
-            return name
-        except Exception:
-            pass
+            import pyvips
+        except (ImportError, OSError):
+            pyvips = None
+        if pyvips and path.stat().st_size <= 20 * 1024 * 1024:
+            try:
+                loader = pyvips.Image.pngload_buffer if ext == ".png" else pyvips.Image.jpegload_buffer
+                img = loader(path.read_bytes(), fail_on="error")
+                if img.width * img.height <= 40_000_000 and max(img.width, img.height) <= 8000:
+                    name = f"{stem}-{digest}.webp"
+                    thumb = img.autorot().thumbnail_image(2000, height=2000, size="down")
+                    (media / name).write_bytes(thumb.webpsave_buffer(Q=82, strip=True))
+                    return name
+            except pyvips.Error:
+                pass
     name = f"{stem}-{digest}{ext}"
     shutil.copy2(path, media / name)
     return name

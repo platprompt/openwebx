@@ -1,21 +1,22 @@
-"""Optional browser and photo checks. Requires Pillow, Playwright and Chromium."""
+"""Optional browser and photo checks. Requires pyvips[binary], Playwright and Chromium."""
 from itertools import combinations
 from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 import os
-from PIL import Image
+from pyvips import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1] / "docs" / "demos"
 
 
 def fingerprint(path):
-    with Image.open(path) as image:
-        tile = image.convert("L").resize((17, 16))
-        return sum((tile.getpixel((x, y)) > tile.getpixel((x + 1, y))) << (y * 16 + x)
-                   for x in range(16) for y in range(16))
+    image = Image.new_from_file(str(path), access="sequential").colourspace("b-w")[0]
+    tile = image.resize(17 / image.width, vscale=16 / image.height, kernel="cubic")
+    pixels = bytes(tile.cast("uchar").write_to_memory())
+    return sum((pixels[y * 17 + x] > pixels[y * 17 + x + 1]) << (y * 16 + x)
+               for x in range(16) for y in range(16))
 
 
 class Quiet(SimpleHTTPRequestHandler):

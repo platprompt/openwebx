@@ -5,14 +5,16 @@ Build the full working English frontend. Confirm any missing business decision b
 02 / Visual composition
 Line up SKU, available stock and inbound quantity in tabular figures. Distinguish receiving stock from reviewing an order. Make viewer permissions visible where changes would occur.
 
-Start with "Segoe UI" at weight 700 for the main heading. Aim for 68px at 1440px and 32px at 390px. Set body copy in "Segoe UI" around 15px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+Use Segoe UI and tabular figures on a cool #f1f3f5 canvas. Set a 44px desktop title, 30px on phones. Frame the workspace with a fixed 216px #101f30 left rail, a slashed white and orange mark, three navigation links and a Pier 04 depot footer. Collapse to top navigation at 1020px. Put demo access above the heading. Follow with a single divided KPI strip for order value, to pack, ready to ship and low stock. Reflow it to two columns on phones.
+
+Make a white warehouse floor diagram the dominant panel. Draw a fine isometric grid, dashed aisle markings, stacked blue-gray crates for healthy bins and single orange crates for low bins. Show bin codes next to each stack. Pair this with a narrower dark navy panel containing a dispatch ring and three linked counts. Below, place latest orders beside incoming volume, then restock and local activity. Stack panels on phones.
 
 03 / Screen map
 Inventory detail, receiving, orders, viewer mode and CSV.
 Implement these navigation targets with safe fallbacks when required data is missing: #overview, #orders, #inventory. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
-Deliver one self-contained offline HTML file with all CSS, JavaScript and original vector icons inline. Use a navy horizontal navigation bar, soft gray background, bright white tables, compact numerals and teal charts with orange highlights. Include a fictional depot identity.
+Deliver an offline HTML file with inline CSS, JavaScript and original vector icons. Put all six bins A01, A02, B04, B07, C02 and C03 in the map. Include a text link for every bin with its free count. Both links open the same SKU. Use five free units or fewer as the low-stock boundary. Draw the ring from shipped, packed and queued counts.
 
 Create a useful overview with linked KPIs, clickable daily bars, a dispatch donut, recent orders, a restock watch list and local activity. Supply a consistent seven-day fictional dataset with three channels, six products and orders at different stages. Build filterable order and inventory pages. Keep search, stage, day, channel and stock health filters through drilldown, Back and reload. Let users export the visible rows to CSV.
 
@@ -20,7 +22,7 @@ Give every order a detail page with totals, product links and a workflow from Qu
 
 Offer a simulated read-only Viewer and a stock Operator. Block dispatch and inventory changes while viewing. Preserve navigation and the session role. Do not imply server-side access control.
 
-Use a locally credited photograph of a warehouse aisle.
+Keep the credited warehouse photograph local and confined to the depot footer.
 
 05 / Interaction and recovery
 Interaction cues: table feedback.
@@ -34,4 +36,5 @@ Return runnable HTML, CSS and JavaScript with local assets and a short launch gu
 07 / Acceptance checks
 - Journey to reproduce: Receive stock and exercise read-only controls and export.
 - Receive stock once, reload and compare the SKU total to the exported row. In viewer mode try to receive again and verify the quantity stays fixed.
+- Open a low bin from the diagram, receive enough stock to exceed five free units, then return. Confirm the stack, text count, low-stock KPI and restock list all agree.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.
