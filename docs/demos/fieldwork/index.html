@@ -52,6 +52,7 @@
  .sheet{grid-template-columns:28px 1fr auto;gap:6px}.sheet b{grid-area:1/3/3}.sheet span:nth-child(3){grid-column:2;font-size:13px}
  .foot .shell{flex-wrap:wrap}
 }
+.hero-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.hero-art{margin:0}.hero-art figcaption{font:13px monospace;position:absolute;right:16px;bottom:16px;background:#fff;color:#161719;padding:10px 16px}
 </style>
 <header class="top"><div class="shell bar"><a href="#" class="brand" aria-label="Fieldwork home">
 <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M13 0h6v11l8-8 4 4-8 8h9v5H21l8 8-4 4-8-8v8h-5V21l-8 8-4-4 8-8H0v-5h11L3 4l4-4 6 7z"/></svg>fieldwork.</a>
@@ -111,7 +112,7 @@ function courseCards(){
  return courses.filter(c=>state.filter==='All'||c.category===state.filter).map(c=>`<article class="card"><a href="#course/${c.id}"><figure class="card-art">${art(c)}</figure><div class="card-info"><span class="mono">${c.category} / ${c.level}</span><h3>${c.name}</h3><p>${c.lessons.length} lessons</p><span class="jump" aria-hidden="true">→</span></div></a></article>`).join('');
 }
 function catalog(home){
- return `${home?`<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="mono">An independent design school</span><h1>Make good<br><span>work.</span></h1><p>Hands-on courses in typography, visual identity and editorial design.</p><div class="hero-actions">${link('Browse courses','#courses','yellow')}<a class="lab-link" href="#type-lab">Try the type lab →</a></div></div><figure class="hero-art">${poster}</figure></div></section>
+ return `${home?`<section class="hero"><div class="shell hero-grid"><div class="hero-copy"><span class="mono">An independent design school</span><h1>Make good<br><span>work.</span></h1><p>Hands-on courses in typography, visual identity and editorial design.</p><div class="hero-actions">${link('Browse courses','#courses','yellow')}<a class="lab-link" href="#type-lab">Try the type lab →</a></div></div><figure class="hero-art"><img src="context.webp" alt="Hands-on print and color studies"><figcaption>01 / Color in print</figcaption></figure></div></section>
  <div class="ribbon"><div class="shell mono"><span>✳ &nbsp; Learn by making</span><span>Self-paced · Studio exercises</span></div></div>`:''}
  <section class="shell catalog"><div class="heading"><div><${home?'h2':'h1'}>The course catalog</${home?'h2':'h1'}></div><div class="filters" role="group" aria-label="Filter courses">${['All',...courses.map(c=>c.category)].map(f=>`<button class="filter" type="button" data-filter="${f}" aria-pressed="${state.filter===f}">${f}</button>`).join('')}</div></div><div class="cards" id="catalog-results">${courseCards()}</div></section>`;
 }

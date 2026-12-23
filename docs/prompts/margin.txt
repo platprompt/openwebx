@@ -1,1 +1,3 @@
 Design Margin, a writing assistant interface with a restrained teal ink palette, serif drafting space, history rail and three muted sample cards. The AI interaction must be a transparent offline simulation. Turn input notes into a numbered outline, a short extract or checklist using local text rules. Include empty and storage errors, unsaved confirmation, editing, version history, previous version comparison, download, preferences and help. Use safe text rendering and keyboard controls. Test changes across reload, phone layouts and export. Never request credentials or call a model.
+
+Use a unique, locally credited editorial photograph that shows a writing desk with a notebook. Keep the primary task visible and usable at phone width.

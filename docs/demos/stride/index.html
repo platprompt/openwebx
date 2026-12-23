@@ -11,6 +11,7 @@
 <meta property="og:description" content="Compare running routes, choose a pace and reserve a group run.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/stride.webp">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="group.webp">
 <style>
 *{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button,input,select,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;padding:0;background:none}button:disabled{cursor:default;opacity:.45}img,svg{display:block;width:100%}main{min-height:74vh}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cd5222;outline-offset:4px}
 .wrap{width:min(90%,1350px);margin:auto}.line,nav,header,footer,.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.line,header,footer{justify-content:space-between}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}.pad{padding:clamp(38px,6vw,92px) 0}
@@ -62,10 +63,21 @@ label{display:grid;gap:8px;font-size:15px;font-weight:600;margin:20px 0}
 .facts{background:#98e8d1}.facts .wrap{padding:24px 0}.facts strong{font-size:24px;letter-spacing:-.055em}
 @media(max-width:730px){.hero .wrap{grid-template-columns:1fr}.hero article{padding:35px 0 8px}.hero h1{font-size:18vw}.facts strong{font-size:17px}.facts .line{gap:12px}.hero .lead{margin:20px 0}}
 
+
+:root{--ink:#12292b;--button:#ff794a;--soft:#e6eeea;--bg:#fafaf6}
+.hero{isolation:isolate;position:relative;background:#261812}.hero .wrap{grid-template-columns:1fr;gap:0}.hero article{padding:clamp(68px,6vw,117px) 0;position:relative;z-index:2}
+.hero .track{position:absolute;inset:0;z-index:-1}.hero .track:after{position:absolute;content:'';inset:0;background:linear-gradient(90deg,rgba(11,20,21,.91),rgba(17,20,21,.55) 34%,transparent 73%),linear-gradient(0deg,#260f0852,transparent 55%)}
+.track img{height:100%;object-fit:cover;object-position:50% 40%}.hero h1{font-size:clamp(88px,9.2vw,158px);line-height:.86;letter-spacing:-.078em;max-width:10ch}.hero h1 em{color:#ff875f}
+.hero .k{font:700 12px/1.3 Arial;letter-spacing:.14em}.hero .k:before{content:"";width:29px;height:3px;display:inline-block;margin-right:12px;background:#ff8055;vertical-align:middle}
+.hero .lead{max-width:37ch;margin:25px 0 31px}.hero .btn{border-color:transparent}.hero .alt{background:#191b1a30}.hero .alt:hover{background:white;color:var(--ink)}
+.facts{background:#bceecf}.facts .wrap{padding:20px 0}.facts strong{font-weight:700;letter-spacing:-.045em}
+.grid figure{aspect-ratio:1.36}.page .split>.course{aspect-ratio:1}.course img,.club img{height:100%;object-fit:cover}.course img{transition:transform .44s}.grid a:hover img{transform:scale(1.045)}.club{background:#e6eeea}.club figure{aspect-ratio:1.5}.map figure{margin-top:16px;max-width:470px}.map p{font-size:14px}.grid .k{color:#a63512}
+@media(max-width:730px){.hero .wrap{display:block}.hero article{padding:172px 0 32px}.hero .track:after{background:linear-gradient(0deg,#091718f2 1%,#10151191 53%,transparent 95%)}.hero h1{font-size:clamp(54px,15.5vw,96px);margin-top:18px}.hero .lead{margin:17px 0 22px;font-size:16px;max-width:35ch}.hero .k{font-size:11px}.hero .actions{gap:9px}.hero .actions a{font-size:14px;padding:11px 15px}.facts strong{font-size:17px}.facts .wrap{gap:8px;padding:17px 0}.track img{object-position:62% 50%}.page .split>.course{aspect-ratio:1.48}}
+
 </style>
 <header class="wrap"><a href="#home" class="brand">/// STRIDE</a><nav><a href="#list">Routes</a><a href="#saved">Saved</a><a href="#visit">Club</a><a href="#wallet">My runs</a><a href="#book">Join</a></nav></header>
 <main></main>
-<footer class="wrap"><a href="#home">Stride</a><span>Fictional demo · Saved on this device</span><a href="../../">OpenWebX gallery →</a></footer>
+<footer class="wrap"><a href="CREDITS.md">Photography</a><a href="#home">Stride</a><span>Fictional demo · Saved on this device</span><a href="../../">OpenWebX gallery →</a></footer>
 <script>
 const main=document.querySelector('main');
 const project='Stride';
@@ -95,6 +107,15 @@ const entries=[
  ['Ridge return','12 km · Hills','A long climb to the overlook followed by a sweeping descent through the pines.','A mix of gravel and tarmac. The group pauses at the overlook before the return leg.','Meet at North Gate kiosk.']
 ].map(([name,meta,copy,detail,meet],i)=>({i,name,meta,copy,detail,meet,slots:['07:00 · 5:15 min/km','07:15 · 6:00 min/km','07:30 · 6:45 min/km']}));
 const questions=[['Which group should I choose?','Each group follows the pace on its booking. Pick the one that matches your preferred speed. A lead and a sweep stay with each group.'],['What does it cost?','Sample runs are free. The club meets on Saturday mornings and each route has three pace groups.'],['Can I change my route?','Open My runs and choose a booking. You can change the course, pace and day, or cancel and free the spot.']];
+
+function routePhoto(e){
+ const [src,alt]=[
+ ['canal','Runners following a shaded park path'],
+ ['market','A group running through the city'],
+ ['ridge','A runner climbing along a wooded trail']
+ ][e.i];
+ return '<figure class="course"><img src="'+src+'.webp" alt="'+alt+'"></figure>'
+}
 function art(e){
  const routes=['M99 346L83 284L178 107L389 90L497 201L428 330L238 419Z','M99 346L140 213L210 214L255 88L448 151L486 322L360 301L283 414Z','M99 346Q72 268 217 232L142 135L307 91L470 196L388 298L499 378L310 421L200 338Z'];
  return `<figure><svg viewBox="0 0 570 510" role="img" aria-label="Illustrative ${e.name} course">
@@ -104,13 +125,13 @@ function art(e){
  <g fill="none" stroke-linejoin="round"><path d="${routes[e.i]}" stroke="#131f27" stroke-width="23"/><path d="${routes[e.i]}" stroke="#ff6a36" stroke-width="15"/><path d="${routes[e.i]}" stroke="#ffce71" stroke-width="3" stroke-dasharray="2 9"/></g>
  <circle cx="99" cy="346" r="13" fill="#142f35" stroke="white" stroke-width="5"/>
  <text x="102" y="390" fill="white" font-family="monospace" font-size="16" text-anchor="middle">START</text>
- <g transform="translate(233 187) rotate(-9)"><rect width="148" height="125" fill="#abf7de"/><text x="74" y="40" fill="#152e36" text-anchor="middle" font-weight="bold" font-size="17">ROUTE 0${e.i+1}</text><text x="74" y="91" fill="#152e36" text-anchor="middle" font-size="44" font-style="italic" font-weight="900">${e.meta.split(' ·')[0]}</text></g>
+
  <text x="20" y="35" fill="#b4e9df" font-size="15" font-family="monospace">STRIDE / ${e.name.toUpperCase()}</text></svg></figure>`;
 }
-function home(){return `<section class="hero"><div class="wrap split"><article><span class="k">Saturday morning run club</span><h1>Find your<br><em>pace.</em></h1><p class="lead">From canal paths to hill repeats. Pick a route and run it with people at your speed.</p><div class="actions">${link('Choose a route','list')}${link('Join a run','book',true)}</div></article>${art(entries[0])}</div></section>
+function home(){return `<section class="hero"><div class="wrap split"><article><span class="k">Saturday morning run club</span><h1>Find your<br><em>pace.</em></h1><p class="lead">From canal paths to hill repeats. Pick a route and run it with people at your speed.</p><div class="actions">${link('Choose a route','list')}${link('Join a run','book',true)}</div></article><figure class="track"><img src="group.webp" alt="Morning light on a group running a road race"></figure></div></section>
  <section class="facts"><div class="wrap line"><strong>3 routes</strong><strong>5 - 12 km</strong><strong>Free to join</strong></div></section>
  <section class="wrap pad"><h2>Where we run</h2>${listView(entries)}</section>
- <section class="panel"><div class="wrap pad split"><h2>Saturday starts here.</h2><div><p class="lead">Three groups set out fifteen minutes apart. Meet the crew at your route’s starting point and return together.</p>${link('Read the club guide','visit')}</div></div></section>${faq()}`}
+ <section class="club"><div class="wrap pad split"><figure><img src="club.webp" alt="Running together on an early city morning"></figure><div><h2>Saturday starts here.</h2><p class="lead">Three groups set out fifteen minutes apart. Meet the crew at your route’s starting point and return together.</p>${link('Read the club guide','visit')}</div></div></section>${faq()}`}
 
 const booked=(d,s,id)=>state.bookings.some(b=>b.id!==id&&!b.cancelled&&b.day===d&&b.slot===s);
 function booking(current,n){
@@ -174,17 +195,17 @@ function display(route,id){
  if(route==='book'||route==='change'&&r&&!r.cancelled)booking(route==='change'?r:null,e?.i);
  else if(['wallet','ticket','change'].includes(route))wallet(r);
  else if(route==='item'&&e){
-  main.innerHTML=`<section class="wrap page">${back(title,'list')}<div class="split">${art(e)}<article><span class="k">${e.meta}</span><h1>${e.name}</h1><p class="lead">${e.copy}</p><p>${e.detail}</p><p class="lead">${e.meet}</p><div class="actions">${link(action,'book/'+id)}<button class="under" id="save"></button></div></article></div></section>${faq()}`;
+  main.innerHTML=`<section class="wrap page">${back(title,'list')}<div class="split">${routePhoto(e)}<article><span class="k">${e.meta}</span><h1>${e.name}</h1><p class="lead">${e.copy}</p><p>${e.detail}</p><p class="lead">${e.meet}</p><details class="map"><summary>Course diagram · ${e.meta}</summary>${art(e)}<p>Illustrative route for this fictional club.</p></details><div class="actions">${link(action,'book/'+id)}<button class="under" id="save"></button></div></article></div></section>${faq()}`;
   const b=main.querySelector('#save');
   const update=()=>{b.textContent=state.saved.includes(e.i)?'Remove from '+savedTitle:'Save to '+savedTitle};
   update();b.onclick=()=>{toggle(e.i);update()};
  }else if(route==='list'||route==='saved'){
   const saved=route==='saved',list=saved?entries.filter(e=>state.saved.includes(e.i)):entries;
   main.innerHTML=`<section class="wrap page">${back()}<h1>${saved?savedTitle:title}</h1><p class="lead">${saved?'Keep your picks here. Booking is separate.':intro}</p>${list.length?listView(list):link('Browse '+title,'list')}</section>${faq()}`;
- }else if(route==='visit')main.innerHTML='<section class="wrap page narrow">'+back()+'<h1>'+guideTitle+'</h1><p class="lead">'+guideText+'</p>'+faq()+'<div class="actions">'+link(action,'book')+'</div></section>';
+ }else if(route==='visit')main.innerHTML='<section class="wrap page narrow">'+back()+'<h1>'+guideTitle+'</h1><figure style="margin-top:24px"><img src="run.webp" alt="Runners on a rust-red track"></figure><p class="lead">'+guideText+'</p>'+faq()+'<div class="actions">'+link(action,'book')+'</div></section>';
  else main.innerHTML=home();
 }
-function listView(list){return `<div class="grid">${list.map(e=>`<a href="#item/${e.i}">${art(e)}<span class="k">${e.meta}</span><h3>${e.name} →</h3><p>${e.copy}</p></a>`).join('')}</div>`}
+function listView(list){return `<div class="grid">${list.map(e=>`<a href="#item/${e.i}">${routePhoto(e)}<span class="k">${e.meta}</span><h3>${e.name} →</h3><p>${e.copy}</p></a>`).join('')}</div>`}
 function faq(){return '<div class="wrap pad split"><h2>'+faqTitle+'</h2><article>'+questions.map(([q,a],i)=>'<details '+(i?'':'open')+'><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</article></div>'}
 render();
 </script>

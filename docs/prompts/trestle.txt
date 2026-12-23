@@ -1,7 +1,9 @@
-Create Trestle, a fictional project management SaaS for creative studios. Deliver one offline HTML file with inline CSS, original SVG and JavaScript. Use English, cream paper, indigo, peach, compact black type and a large italic serif accent. Give the opening a layered festival poster with review cards. Extend the homepage with a three-step illustrated workflow, live project progress, pricing and common questions.
+Create Trestle, a fictional project management SaaS for creative studios. Deliver one offline HTML file with inline CSS, original SVG and JavaScript. Use English, cream paper, indigo, peach, compact black type and a large italic serif accent. Give the opening a photograph of a team discussing work in a real studio. Extend the homepage with a three-step illustrated workflow, live project progress, pricing and common questions.
 
 Build dedicated Features and Pricing pages with working monthly and annual rate comparisons. All calls to action should open the same clearly labeled free demo. Give Studio Alder three sample projects, four fictional creatives and a Kanban board with Brief, In progress, In review and Delivered stages. Include filters by owner and project. Enable creating, dragging, editing, reassigning and deleting tasks with confirmation. Support dates and production notes. Allow mobile and keyboard users to change stages in the editor. Link workload totals and project progress back to filtered cards.
 
 Use local browser storage with safe text rendering. No external assets, live accounts, invitations or real billing. Support hash links, browser Back, reload, narrow screens and visible focus. Link back to /work/trestle/ in the footer. Test the whole task lifecycle on desktop and mobile. Use regular hyphens and horizontal arrows only.
 
 Add a clearly simulated account area with sample sign-in and onboarding, workspace roles, invite and revoke, plan changes and sign-out. Keep the guest board available. Never send email or collect credentials.
+
+Use a unique, locally credited editorial photograph that shows a team gathering around a work table. Keep the primary task visible and usable at phone width.

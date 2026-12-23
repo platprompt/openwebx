@@ -19,7 +19,7 @@ These are interactive frontends with sample data. A saved order, appointment or 
 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
-| [Volta](https://platprompt.github.io/openwebx/demos/volta/) | Car studio, two drivetrains, four paints, comparison, guide and saved build | Rotated the model, stopped and completed a 360° tour, checked the $48,350 build, reloaded, edited and removed it. | Original 3D model with drag, turn buttons, keyboard steps and a stoppable single-turn tour. Reduced motion keeps manual controls. | No live vehicle inventory, financing, test drive booking or dealer order. |
+| [Volta](https://platprompt.github.io/openwebx/demos/volta/) | Car studio, two drivetrains, four paints, comparison, guide and saved build | Rotated the model, stopped and completed a 360° tour, checked the $48,350 build, reloaded, edited and removed it. | Road photography, separate 3D studio and motion controls | No live vehicle inventory, financing, test drive booking or dealer order. |
 | [Apex](https://platprompt.github.io/openwebx/demos/apex/) | Service comparison, three workshop options, directions, storage add-on and booking management | Selected touring service for two bikes, added storage, confirmed, reloaded, changed date and cancelled. | Static photos and direct price updates. | No real bay capacity, bike history, parts inventory or work orders. |
 | [Arvell](https://platprompt.github.io/openwebx/demos/arvell/) | Model home, trim comparison, interior gallery, configuration, itemized review, test drive, garage, cancellation and empty states. | Viewed seat and stitching, configured Touring at $52,700, edited finish and wheels, reserved and reloaded, rescheduled a test drive and cancelled each record independently. | Desktop hero zoom, gallery and page transitions, button feedback. Reduced motion disables transitions. | No stock feed, precise finish renderer, financing, deposits, dealer calendars, delivery tracking or real orders. |
 | [Mileway](https://platprompt.github.io/openwebx/demos/mileway/) | Rental search, pickup locations, guide, date error, available cars, vehicle details, cover and extras, review, booking and cancellation. | Rejected equal pickup and return dates, selected a car and three extras, confirmed $201, reloaded, updated to $225, kept then cancelled the rental and checked location filtering. | Section entrance and button transitions with reduced-motion support. | Sample inventory and cover only. No driver verification, insurance contract, live availability, payments or pickup operations. |
@@ -107,7 +107,7 @@ These are interactive frontends with sample data. A saved order, appointment or 
 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
-| [Trestle](https://platprompt.github.io/openwebx/demos/trestle/) | Workspace, invites, roles, plans and sign-out | Invite, change access, revoke and review plan | Form feedback | Browser-only identity and billing |
+| [Trestle](https://platprompt.github.io/openwebx/demos/trestle/) | Workspace, invites, roles, plans and sign-out | Invite, change access, revoke and review plan | Studio photography and board controls | Browser-only identity and billing |
 | [Dock](https://platprompt.github.io/openwebx/demos/dock/) | Board, creation, edit and archive | Create, rename, move, reload, archive and restore | Task dialog | Single browser without team sync |
 
 ## Dashboards
@@ -180,7 +180,7 @@ These are interactive frontends with sample data. A saved order, appointment or 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
 | [Tempo](https://platprompt.github.io/openwebx/demos/tempo/) | Class filters, coach and session details, booking review and schedule management | Reserve a class, review a replacement while retaining the original, confirm, reload, keep and cancel | Brief button hover and press transitions | No live capacity, waiting list, reminders or check-in |
-| [Stride](https://platprompt.github.io/openwebx/demos/stride/) | Running routes, route maps, saved runs, pace and date options, bookings and club guide | Save a route, change pace, confirm, reload, check conflicts, move a booking and cancel | Static map contours and immediate selection updates | No GPS navigation, live route updates or attendance management |
+| [Stride](https://platprompt.github.io/openwebx/demos/stride/) | Running routes, route maps, saved runs, pace and date options, bookings and club guide | Save a route, change pace, confirm, reload, check conflicts, move a booking and cancel | Route photo hover and optional detail diagram | No GPS navigation, live route updates or attendance management |
 
 ## Restaurants
 
@@ -193,8 +193,8 @@ These are interactive frontends with sample data. A saved order, appointment or 
 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
-| [Dewpoint](https://platprompt.github.io/openwebx/demos/dewpoint/) | Finish and color finder, product shades, saved cosmetics, bag, delivery and order history | Find a berry blush, change the shade, reload, edit the bag, check totals, return and cancel a reorder | Product hover zoom and immediate shade redraw | No calibrated try-on, live stock, payment processing or refund service |
-| [Bloom](https://platprompt.github.io/openwebx/demos/bloom/) | Shade selector, favorites, service details, timetable, appointment review and visit guide | Select a color, reload, carry the shade into confirmation, reschedule and cancel | Nail illustrations refresh immediately on shade changes | No shared technician calendar, deposits or reminders |
+| [Dewpoint](https://platprompt.github.io/openwebx/demos/dewpoint/) | Finish and color finder, product shades, saved cosmetics, bag, delivery and order history | Find a berry blush, change the shade, reload, edit the bag, check totals, return and cancel a reorder | Swatch bar and card scale | No calibrated try-on, live stock, payment processing or refund service |
+| [Bloom](https://platprompt.github.io/openwebx/demos/bloom/) | Shade selector, favorites, service details, timetable, appointment review and visit guide | Select a color, reload, carry the shade into confirmation, reschedule and cancel | Shade selection and photo zoom | No shared technician calendar, deposits or reminders |
 
 ## Architecture
 
@@ -221,21 +221,21 @@ These are interactive frontends with sample data. A saved order, appointment or 
 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
-| [Alden](https://platprompt.github.io/openwebx/demos/alden/) | Firm FAQ, practice and partner profiles, appointment editor, saved visit and cancellation | Selected a partner, changed the weekday and slot, reloaded, used Back and cancelled. | The engraved colonnade rises into view. Practice and partner links lift on hover. | No staff calendar sync, secure intake, conflict check or live meetings. |
+| [Alden](https://platprompt.github.io/openwebx/demos/alden/) | Firm FAQ, practice and partner profiles, appointment editor, saved visit and cancellation | Selected a partner, changed the weekday and slot, reloaded, used Back and cancelled. | Practice and enquiry transitions | No staff calendar sync, secure intake, conflict check or live meetings. |
 | [Accord](https://platprompt.github.io/openwebx/demos/accord/) | Mediator profiles, service details, call selection, appointment review and management | Followed the selected mediator into a matching service, scheduled, edited and cancelled a meeting. | The paired line engraving settles into place. Service links move on hover. | No confidential case intake, identity checks, invitations or mediation sessions. |
 
 ## Insurance
 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
-| [Shelter](https://platprompt.github.io/openwebx/demos/shelter/) | Monthly and annual plans, plan detail, account selection, sample claim review and status | Compared totals, saved a plan, edited an incident, advanced its review and cleared the example. | Plan cards lift. The selected rate period and review action ease in. | No underwriting, issued policy, document upload, adjudication or payment. |
-| [Cover](https://platprompt.github.io/openwebx/demos/cover/) | Trip parameters, quote comparison, plan details, pass review, replacement and deletion | Verified $40 and $60 sample totals, edited the pass to $24 and deleted it after a keep check. | The specimen pass settles with a short tilt and lift. Quote actions lift on hover. | No live risk pricing, travel documents, policy issuance or claims processing. |
+| [Shelter](https://platprompt.github.io/openwebx/demos/shelter/) | Monthly and annual plans, plan detail, account selection, sample claim review and status | Compared totals, saved a plan, edited an incident, advanced its review and cleared the example. | Coverage choice feedback | No underwriting, issued policy, document upload, adjudication or payment. |
+| [Cover](https://platprompt.github.io/openwebx/demos/cover/) | Trip parameters, quote comparison, plan details, pass review, replacement and deletion | Verified $40 and $60 sample totals, edited the pass to $24 and deleted it after a keep check. | Plan selection and trip details | No live risk pricing, travel documents, policy issuance or claims processing. |
 
 ## Logistics
 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
-| [Waypoint](https://platprompt.github.io/openwebx/demos/waypoint/) | Tracking, three sample codes, three services, rate calculator, estimate review and saved shipment | Recovered from an unknown code and identical hubs. Saved a label, advanced through delivery, reloaded, restarted, edited and deleted it. | A truck marker and progress line advance on request. Reduced motion switches immediately between checkpoints. | No carrier connection, address validation, dispatch, printable postage or live scans. |
+| [Waypoint](https://platprompt.github.io/openwebx/demos/waypoint/) | Tracking, three sample codes, three services, rate calculator, estimate review and saved shipment | Recovered from an unknown code and identical hubs. Saved a label, advanced through delivery, reloaded, restarted, edited and deleted it. | Shipment progress and route selection | No carrier connection, address validation, dispatch, printable postage or live scans. |
 | [Harbor](https://platprompt.github.io/openwebx/demos/harbor/) | Nine departures, three vessels, sailing details, port planner, freight guide and route review | Selected a sailing, rejected identical ports, priced two containers and saved, reopened, edited and deleted the route. | Static cargo photography and direct estimate updates. | No carrier allocation, customs paperwork, live sailing changes or freight booking. |
 
 ## News
@@ -243,21 +243,21 @@ These are interactive frontends with sample data. A saved order, appointment or 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
 | [The Courier](https://platprompt.github.io/openwebx/demos/courier/) | Sections, story, search, saved list and digest | Open a story, save and search including no matches | Page navigation | Local digest without mail distribution |
-| [Dispatch](https://platprompt.github.io/openwebx/demos/dispatch/) | News archive, search, line filters, story, bookmarks, read status and followed lines | Reset search, save a story, undo read status, follow Blue, reload two matching stories and unfollow | Static transit graphics and immediate filter changes | No live operator feeds, newsroom verification or push alerts |
+| [Dispatch](https://platprompt.github.io/openwebx/demos/dispatch/) | News archive, search, line filters, story, bookmarks, read status and followed lines | Reset search, save a story, undo read status, follow Blue, reload two matching stories and unfollow | Story photo zoom | No live operator feeds, newsroom verification or push alerts |
 
 ## Recruitment
 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
-| [Shortlist](https://platprompt.github.io/openwebx/demos/shortlist/) | Role and employer search, filters, favorites, application review, progress and withdrawal | Filtered roles, recovered from no matches, saved a job, submitted a sample CV and withdrew. | Employer marks lift, saved states and current application steps scale into view. | No employer portal, CV upload, account verification or external applicant tracking. |
-| [Crew](https://platprompt.github.io/openwebx/demos/crew/) | Team filters, roles, application and tracker | Apply with sample profile, reload and withdraw | Review dialog | No employer inbox or applicant accounts |
+| [Shortlist](https://platprompt.github.io/openwebx/demos/shortlist/) | Role and employer search, filters, favorites, application review, progress and withdrawal | Filtered roles, recovered from no matches, saved a job, submitted a sample CV and withdrew. | Job filters and application progress | No employer portal, CV upload, account verification or external applicant tracking. |
+| [Crew](https://platprompt.github.io/openwebx/demos/crew/) | Team filters, roles, application and tracker | Apply with sample profile, reload and withdraw | Application feedback and job details | No employer inbox or applicant accounts |
 
 ## Marketplace
 
 | Demo | Views and states | Tested journey | Motion or feedback | Limits |
 |---|---|---|---|---|
 | [Loop Market](https://platprompt.github.io/openwebx/demos/loopmarket/) | Listings, filters, saved items, bag, checkout and orders | Recover from empty search, save, edit pickup and cancel | Page navigation | No marketplace accounts, charges or messages |
-| [Groove](https://platprompt.github.io/openwebx/demos/groove/) | Catalog, genre, pressings and pickups | Compare pressings, reserve Amber and cancel after reload | Record hover and pickup dialog | No stock or shop connection |
+| [Groove](https://platprompt.github.io/openwebx/demos/groove/) | Catalog, genre, pressings and pickups | Compare pressings, reserve Amber and cancel after reload | Edition and pickup dialogs | No stock or shop connection |
 
 ## Nonprofit
 

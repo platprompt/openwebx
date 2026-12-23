@@ -9,3 +9,5 @@ Build an interactive Type Lab linked from the homepage and the first typography 
 Use hash navigation for the catalog, course details, lessons and My Studio. Support deep links, Back, reload and a clear route for enrolling when an unopened lesson is requested. Add keyboard focus states and make the poster, catalog and lessons read well on mobile. Put a fictional demo label and a link to /work/fieldwork/ in the footer. Verify the preview, enrollment, lesson completion and resume flow in a 1440×960 headless browser and on a mobile viewport.
 
 Extend the homepage below the catalog with a full-width photographic Type Lab feature, a practice archive and an invitation to meet the tutors. Give the school a page with three fictional tutors, preparation and study questions. Give every course its own linked project brief with a local, persistent self-critique checklist. Make briefs reachable from the homepage, catalog, course, school and studio. Use only standard hyphens and horizontal arrows.
+
+Use a unique, locally credited editorial photograph that shows a designer checking print colors. Keep the primary task visible and usable at phone width.
