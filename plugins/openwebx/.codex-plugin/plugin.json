@@ -24,7 +24,7 @@
     ],
     "defaultPrompt": [
       "Use $create to build a showcase in an epic fantasy theme from ./content.",
-      "Use $grill-me to deepen the art direction of openwebx-out/my-site.",
+      "Use $web-studio to plan a photography magazine with an archive and a reading list.",
       "Use $web-studio to build a booking app and verify recovery when a slot expires."
     ]
   }

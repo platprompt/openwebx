@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "openwebx"
 SCRIPTS = PLUGIN / "skills" / "create" / "scripts"
-EXAMPLES = PLUGIN / "examples" / "content"
+EXAMPLES = ROOT / "tests" / "fixtures" / "content"
 sys.path.insert(0, str(SCRIPTS))
 
 import bundle  # noqa: E402
@@ -271,7 +271,7 @@ class Scaffold(unittest.TestCase):
             self.assertTrue(any(p.suffix == ".svg" for p in (site / "media").iterdir()))
             # snapshots shipped with the site never hold absolute machine paths
             snap = (site / "_openwebx" / "content.json").read_text(encoding="utf-8")
-            self.assertNotIn(str(EXAMPLES.parent.parent), snap)
+            self.assertNotIn(str(ROOT), snap)
             self.assertNotRegex(snap, r'"(path|file|source)": "([A-Za-z]:\\\\|/)')
             # refresh keeps builder-owned files and still resolves content images
             (site / "css" / "theme.css").write_text("/* mine */", encoding="utf-8")

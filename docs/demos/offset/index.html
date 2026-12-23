@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offset Studio | Selected work</title>
+<meta name="description" content="Browse four identities for music, publishing and culture. Explore the studio process and draft a project brief.">
+<link rel="canonical" href="https://platprompt.github.io/openwebx/demos/offset/">
+<meta property="og:type" content="website"><meta property="og:title" content="Offset Studio | Selected work">
+<meta property="og:description" content="Browse four identities for music, publishing and culture. Explore the studio process and draft a project brief."><meta property="og:url" content="https://platprompt.github.io/openwebx/demos/offset/">
+<meta property="og:image" content="https://platprompt.github.io/openwebx/covers/offset.webp">
+<link rel="stylesheet" href="./style.css">
+</head><body><nav><a href="./" class="logo"><i></i>Offset</a><div><a href="./">Work</a><a href="./studio/">Studio</a><a href="./brief/">Start a project →</a></div></nav><main><header class="lead"><h1>Selected work<span>.</span></h1><p>Independent graphic design for music, publishing and culture.</p></header><div class="filters" role="group" aria-label="Show work by field"><button aria-pressed="true">All</button><button aria-pressed="false">Music</button><button aria-pressed="false">Publishing</button><button aria-pressed="false">Culture</button></div><div class="grid"><a class="work" href="phase/" data-tag="Music"><figure><img alt="Phase Shift artwork" src="phase.svg"></figure><div class="meta"><strong>Phase Shift →</strong><span>Music / 01</span></div></a><a class="work" href="form/" data-tag="Publishing"><figure><img alt="Forma Press artwork" src="form.svg"></figure><div class="meta"><strong>Forma Press →</strong><span>Publishing / 02</span></div></a><a class="work" href="loop/" data-tag="Culture"><figure><img alt="Loop Week artwork" src="loop.svg"></figure><div class="meta"><strong>Loop Week →</strong><span>Culture / 03</span></div></a><a class="work" href="rise/" data-tag="Music"><figure><img alt="Night Index artwork" src="rise.svg"></figure><div class="meta"><strong>Night Index →</strong><span>Music / 04</span></div></a></div><h2>Have a project in mind?</h2><a class="cta" href="brief/">Draft a brief →</a></main><script>
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button))
+ for(const a of document.querySelectorAll('.work'))a.hidden=button.textContent!=='All'&&a.dataset.tag!==button.textContent
+}
+</script><footer><a href="./">Offset Studio</a><span>Fictional design portfolio</span><a href="./brief/">Project brief →</a></footer></body></html>
