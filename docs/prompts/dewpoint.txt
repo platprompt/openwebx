@@ -1,11 +1,35 @@
+01 / Product
 Design Dewpoint, a fictional English cosmetics brand, using art-directed beauty photography, tight editorial crops, warm cream and plum tones, and expressive serif type.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+02 / Visual composition
+Use consistent lighting for shade samples. Show a text label and selected indicator for every swatch. Retain the exact finish in the shopping bag.
+
+Start with Georgia at weight 400 for the main heading. Aim for 112px at 1440px and 62px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #341828 for the headline and #FCF9F6 for the page ground.
+
+03 / Screen map
+Finish and color finder, product shades, saved cosmetics, bag, delivery and order history.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #shop, #guide, #saved, #orders, #bag. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
 Use an original editorial layout with a close photograph of glossy lips alongside the collection headline. Give Melt balm, Cloud blush and Glass oil their own product and finish photographs, with a real three-shade swatch strip over each image. Selecting a finish and color family in the finder should open the right product in that shade. Update the swatch and shade name while keeping the photograph unchanged. Use compact color chips in the bag. Add a separate texture photograph for the finder. Include a catalog with lip and cheek filters, individual product pages, saved products and a bag with editable quantity and shade. Continue through pickup or sample delivery, a cost breakdown, simulated checkout and order history. Support cancellation before receipt, returns after receipt and reordering. Clearly distinguish a demo preview from a real purchase.
 
-Deliver a single offline HTML page with inline CSS and JavaScript and locally stored photos. Persist the bag, saved products and orders locally. Provide hash navigation, Back, reload, keyboard focus and useful empty states. Test at narrow mobile and wide desktop sizes. No external requests, personal information, real payment or medical claims. Include the gallery link and share metadata.
-
+Deliver a single offline HTML page with inline CSS and JavaScript and locally stored photos. Persist the bag, saved products and orders locally. Provide hash navigation, Back, reload, keyboard focus and useful empty states. Test at narrow mobile and wide desktop sizes. No external requests, personal information, real payment or medical claims. Include share metadata.
 
 Keep the selected product option in the URL on change. Restore it on reload and when returning from a saved collection or a bag line.
 
-
 Use unique locally stored licensed photographs. Credit each image with the photographer and original source in credits.md. Keep photographs distinct within a page and use descriptive alternative text. Test the complete customer journey at 390 and 1440 pixels. Respect reduced motion.
+
+05 / Interaction and recovery
+Interaction cues: swatch bar and card scale.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No calibrated try-on, live stock, payment processing or refund service.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Find a berry blush, change the shade, reload, edit the bag, check totals, return and cancel a reorder.
+- Find berry blush and change the shade. Verify it after reload, then return the order and cancel a reorder without changing the first receipt.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

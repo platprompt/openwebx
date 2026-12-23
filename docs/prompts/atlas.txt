@@ -1,1 +1,29 @@
-Create Atlas, an independent art walk directory on warm paper with a large italic serif title and a strict three-column photo grid. Provide a district filter, a free-admission toggle and exhibition detail sheets with hours. Save an ordered walk, restore it after reload and remove stops with an explicit empty state. Avoid a live location service. Use fictional venues and keep all photos local and credited.
+01 / Product
+Create Atlas, an independent art walk directory on warm paper with a large italic serif title and a strict three-column photo grid.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Let the exhibition photograph lead each column. Put the venue, district, admission and hours beneath it in the same order. Collapse to one column on a phone. In My walk, number the stops by visit order and keep the hours visible.
+
+Start with Georgia at weight 400 for the main heading. Aim for 130px at 1440px and 60px at 390px. Set body copy in Georgia around 16px. Allow for font fallback and zoom. Use #24231C for the headline and #F5F3E9 for the page ground.
+
+03 / Screen map
+District, admission, venues and walking list.
+Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Provide a district filter for Old Town and Harbour, a free-admission toggle and exhibition detail sheets with hours. Save an ordered walk, restore it after reload and remove stops with an explicit empty state. Avoid a live location service. Use fictional venues and keep all photos local and credited.
+
+05 / Interaction and recovery
+Interaction cues: dialog entry.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No directions or venue feed.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Filter, add, reorder and remove stops after reload.
+- Add Old Town and Harbour stops, move the second one earlier, reload and filter to free admission. The saved walk must keep both stops in the new order. Remove the final stop and show a route back to discovery.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

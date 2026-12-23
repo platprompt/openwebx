@@ -1,5 +1,33 @@
-Build Commonplace, a fictional English coworking directory that runs as a static HTML file with inline styles and JavaScript. Store three licensed local interior photographs and document their sources in CREDITS.md. Use a vivid cobalt and butter yellow palette, a custom flower mark, an oversized two-line headline with a serif italic accent, and a white search panel crossing into a sunny workspace photograph. Carry the design through a three-space directory, a riverside lounge feature and a day pass guide.
+01 / Product
+Build Commonplace, a fictional English coworking directory that runs as a static HTML file with inline styles and JavaScript.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Align day-pass prices and seat availability for comparing spaces. Show per-seat pricing, selected day and the total together before commitment.
+
+Start with Arial at weight 700 for the main heading. Aim for 114px at 1440px and 55px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Space finder, saved spaces, feature comparison, day pass reservation and edits.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #spaces, #saved, #compare, #guide, #bookings. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Store three licensed local interior photographs and document their sources in CREDITS.md. Use a vivid cobalt and butter yellow palette, a custom flower mark, an oversized two-line headline with a serif italic accent, and a white search panel crossing into a sunny workspace photograph. Carry the design through a three-space directory, a riverside lounge feature and a day pass guide.
 
 Let visitors search by name or district, filter seating and maximum price, save spaces and compare day rates, hours, seating and facilities together. Provide individual workspace pages with a photo and arrival instructions. Let visitors choose a weekday and one to four seats with an updated total, then confirm a fictional day pass. Prevent duplicate reservations at the same space on the same day. Give each pass a reference and let visitors view, edit, keep or cancel it. Include helpful empty states.
 
-Use hash navigation and browser history. Keep only preset selections and sample passes in local storage. Never ask for personal details or payment. Include a clear demo label and a link to /work/commonplace/. Use keyboard-visible focus, accessible toggles, responsive layouts, reduced motion, horizontal arrows and ordinary hyphens. Verify search, comparison, booking, reload, editing and cancellation on desktop and mobile without external network requests.
+Use hash navigation and browser history. Keep only preset selections and sample passes in local storage. Never ask for personal details or payment. Include a clear demo label. Use keyboard-visible focus, accessible toggles, responsive layouts, reduced motion, horizontal arrows and ordinary hyphens. Verify search, comparison, booking, reload, editing and cancellation on desktop and mobile without external network requests.
+
+05 / Interaction and recovery
+Interaction cues: images and bookmark buttons scale on hover. Comparison rows ease into view.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No venue calendar, live capacity, ticket scanning or payment.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Compared spaces, selected seats, changed the day and quantity, verified totals and cancelled.
+- Switch the day after selecting multiple seats. Revalidate capacity, change the count and check the saved total against the chosen rate.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

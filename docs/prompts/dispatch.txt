@@ -1,8 +1,35 @@
-Create Dispatch, an original English transit news desk. Follow transit reports by line and build a personalized briefing.
+01 / Product
+Create Dispatch, an original English transit news desk.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Use route color alongside line names and an explicit read marker. Keep followed routes visually distinct from individual bookmarks.
+
+Start with Georgia at weight 600 for the main heading. Aim for 74px at 1440px and 46px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Use #0B2236 for the headline and #FCFBF8 for the page ground.
+
+03 / Screen map
+News archive, search, line filters, story, bookmarks, read status and followed lines.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #archive, #about, #saved. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Follow transit reports by line and build a personalized briefing.
 
 Make a sharp blue and white transit news desk with a heavy masthead, a yellow service bulletin and compact serif headlines. Lead with a large night photograph of a city train. Give every report a different relevant railway, station or bicycle photograph. Write six original fictional reports on three rail lines. Include publication times, bylines, full articles, line filters, search, bookmarks, read status and no-results recovery. Let readers follow or unfollow lines to build a personal briefing. Label the city and schedules as fictional. Keep selections local.
 
-Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to the OpenWebX gallery. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.
-
+Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to a supplied parent gallery if available. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.
 
 Use unique locally stored licensed photographs. Credit each image with the photographer and original source in credits.md. Keep photographs distinct within a page and use descriptive alternative text. Test the complete customer journey at 390 and 1440 pixels. Respect reduced motion.
+
+05 / Interaction and recovery
+Interaction cues: story photo zoom.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No live operator feeds, newsroom verification or push alerts.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Reset search, save a story, undo read status, follow Blue, reload two matching stories and unfollow.
+- Follow Blue, reload the matching stories and reverse the read status of one. Unfollow Blue without deleting a bookmark.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

@@ -1,1 +1,29 @@
-Create Harbor as an ocean freight company site with an original shipping mark, deep teal, lime accents and distinct credited aerial vessel and port photography. Offer a working departure and port selector on the homepage, a three-week sailing board with individual details, and a full route planner with container type, quantity and live rate. Reject identical ports and invalid quantities. Explain pricing and transit estimates and support review, saving, local reload, editing and deletion with confirmation. Support keyboard, touch and reduced motion. No private details, external runtime or real shipments.
+01 / Product
+Create Harbor as an ocean freight company site with an original shipping mark, deep teal, lime accents and distinct credited aerial vessel and port photography.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Use the aerial photograph to lead into a compact sailing board. Align departure, arrival and vessel on a shared grid. Carry the sailing into the planner and expose the container rate before the total.
+
+Start with Arial at weight 500 for the main heading. Aim for 94px at 1440px and 48px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Nine departures, three vessels, sailing details, port planner, freight guide and route review.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #routes, #guide, #saved, #plan. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Offer a working departure and port selector on the homepage, a three-week sailing board with individual details, and a full route planner with container type, quantity and live rate. Reject identical ports and invalid quantities. Explain pricing and transit estimates and support review, saving, local reload, editing and deletion with confirmation. Support keyboard, touch and reduced motion. No private details, external runtime or real shipments.
+
+05 / Interaction and recovery
+Interaction cues: static cargo photography and direct estimate updates.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No carrier allocation, customs paperwork, live sailing changes or freight booking.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Selected a sailing, rejected identical ports, priced two containers and saved, reopened, edited and deleted the route.
+- Try the same origin and destination, then correct the destination. Compare one and two containers. Reopen a saved route and verify the ports, ship and quantity before editing.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

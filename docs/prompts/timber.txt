@@ -1,1 +1,29 @@
-Design Timber, a cabin builder with forest greens, golden buttons and local A-frame photography. Compare three cabins with increasing floor areas, base costs and living layouts. Take a chosen model to the configurator, switch wood finishes, add an optional deck, and update an itemized estimate with the matching model photo. Include a build guide, pricing exclusions, review and an editable saved plan with confirmed removal. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+01 / Product
+Design Timber, a cabin builder with forest greens, golden buttons and local A-frame photography.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Align plan, finish sample and deck choice with a persistent itemized estimate. Use the cabin photograph for context and the plan to explain layout.
+
+Start with Georgia at weight 400 for the main heading. Aim for 104px at 1440px and 55px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFF9E2 against a contrasting hero panel or photo overlay. Verify contrast at both crops.
+
+03 / Screen map
+Three cabin pages, layout and finish controls, deck option, cost breakdown and guide.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #models, #guide, #saved, #configure. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Compare three cabins with increasing floor areas, base costs and living layouts. Take a chosen model to the configurator, switch wood finishes, add an optional deck, and update an itemized estimate with the matching model photo. Include a build guide, pricing exclusions, review and an editable saved plan with confirmed removal. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
+
+05 / Interaction and recovery
+Interaction cues: static photos switch with the cabin model. Totals update immediately.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No measured plans, site-specific permits, transport pricing or contractor booking.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Selected Ridge with cedar and a deck, verified $101,000, then saved, edited and deleted the plan.
+- Select Ridge with cedar and a deck. Verify $101,000, then toggle the deck off and on. The first amount must return without a duplicate charge.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

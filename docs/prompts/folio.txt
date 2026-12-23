@@ -1,5 +1,33 @@
-Create Folio, an original English print design journal. Read illustrated essays, explore the archive and save a reading list.
+01 / Product
+Create Folio, an original English print design journal.
+Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
+
+02 / Visual composition
+Set a regular issue grid with an editorial hierarchy for title, subject and issue number. Use distinct controls for saving an article and marking it read.
+
+Start with Georgia at weight 400 for the main heading. Aim for 112px at 1440px and 60px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Use #17281F for the headline and #F1EDDD for the page ground.
+
+03 / Screen map
+Issue archive, search and topic filters, articles, bookmarks, reading status and team.
+Implement these navigation targets with safe fallbacks when required data is missing: #home, #archive, #saved, #about. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+04 / Product requirements
+Read illustrated essays, explore the archive and save a reading list.
 
 Create a small quarterly publication rooted in printmaking. Use cream paper, ink green, a quiet serif masthead and bold original two-ink SVG prints with registration marks. Pair each illustration with a complete original essay, a byline and an issue number. Include previous issues, an editorial team page, an archive filtered by subject, keyword search with an empty-state reset, linked next articles, bookmarks, read markers and an unread filter.
 
-Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to the OpenWebX gallery. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.
+Deliver a single HTML document with inline CSS and JavaScript. Keep any assets local and credit all photography. Design a complete responsive homepage and every linked screen. Include direct hash links, browser Back and reload, local persistence, empty-state recovery, visible keyboard focus and reduced motion support. Label fictional content clearly and collect no personal data or payment. Include title, description, canonical, preview image metadata and a footer link to a supplied parent gallery if available. Test primary actions, changes and recovery offline in Chrome at 390 and 1440 pixels.
+
+05 / Interaction and recovery
+Interaction cues: static ink illustrations with immediate filtering.
+Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
+
+Scope limits: No publishing backend, subscription handling or reader sync.
+
+06 / Delivery
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+07 / Acceptance checks
+- Journey to reproduce: Recover from no results, filter a subject, save, mark read, reload and undo the read state.
+- Save an unread article, mark it read and undo that change after refresh. It should still be bookmarked. Recover from an empty topic search.
+- Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.
