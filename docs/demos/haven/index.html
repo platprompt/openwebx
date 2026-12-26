@@ -86,7 +86,7 @@ const app=document.querySelector('#app');
 const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
 const slots=['Saturday · 10:00 AM','Saturday · 2:30 PM','Sunday · 11:30 AM'];
 function saveButton(h){const saved=state.saved.includes(h.id);return `<button type="button" class="save" data-save="${h.id}" aria-label="${saved?'Remove from saved homes:':'Save home:'} ${h.name}" aria-pressed="${saved}">${saved?'♥':'♡'}</button>`;}
-function cards(list){return list.map(h=>`<article class="card"><a class="thumb" href="#home/${h.id}" aria-label="View ${h.name}">${photo(h,'card')}</a>${saveButton(h)}<div class="card-body"><div class="card-row"><span class="eyebrow">${h.area}</span><span class="price">${money(h.price)}</span></div><h3><a href="#home/${h.id}">${h.name}</a></h3><p>${h.beds} beds · ${h.baths} baths · ${h.size} sq ft</p></div></article>`).join('');}
+function cards(list){return list.map(h=>`<article class="card"><a class="thumb" href="#home/${h.id}" aria-label="View ${h.name}">${photo(h,h.id==='alder'&&document.querySelector('.hero-art')?'interior':'card')}</a>${saveButton(h)}<div class="card-body"><div class="card-row"><span class="eyebrow">${h.area}</span><span class="price">${money(h.price)}</span></div><h3><a href="#home/${h.id}">${h.name}</a></h3><p>${h.beds} beds · ${h.baths} baths · ${h.size} sq ft</p></div></article>`).join('');}
 function matches(){return homes.filter(h=>h.price<=state.budget&&(state.area==='All areas'||state.area===h.area));}
 function results(){
  const list=matches();

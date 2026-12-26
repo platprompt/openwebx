@@ -45,6 +45,7 @@ nav a:hover,.link:hover{opacity:.78}.btn[disabled]{opacity:.45;cursor:default}
 @media(max-width:650px){.row{row-gap:12px}.stack>.btn{white-space:normal;max-width:100%;text-align:left}.actions{gap:12px 16px}}
 .catalog article{border-bottom:2px solid currentColor;padding-bottom:24px}.catalog article img{width:100%;height:clamp(185px,20vw,310px);object-fit:cover}.catalog article strong{font:25px Georgia}.catalog article .btn{align-self:start}
 .catalog article .btn{display:inline-flex;justify-self:start;background:var(--action);color:var(--fg);padding:14px 22px}.catalog article{display:flex;flex-direction:column;gap:14px}.catalog article h3{margin-block:4px}.catalog article strong{margin-top:auto}
+@media(min-width:841px){.catalog.collection-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header><div class="wrap"><a class="brand" href="#home"><span class="logo">❖</span>Kiln</a><nav><a href="#tiles">Tiles</a><a href="#guide">Process</a><a href="#saved">Samples</a></nav><a class="btn" href="#plan">Coverage tool →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Kiln - Ceramic tile factory</h1><p>Compare tile finishes, calculate coverage and prepare a sample order. A fictional offline demo.</p><a class="link" href="../../prompts/kiln.txt">Read the prompt</a></section></main>
@@ -88,7 +89,7 @@ let saved=read('saved'),draft=read('draft')
 if(!valid(saved))saved=null
 if(!valid(draft))draft=fresh()
 
-const cards=`<div class="catalog">${tiles.map(([id,name,finish,cm])=>`<a href="#tile/${id}">${photo(id,name+' patterned tiles')}<h3>${name} →</h3><p>${finish} · ${cm} × ${cm} cm</p></a>`).join('')}</div>`
+const tileCards=(home=false)=>`<div class="catalog${home?" collection-pair":""}">${tiles.slice(home?1:0).map(([id,name,finish,cm])=>`<a href="#tile/${id}">${photo(id,name+' patterned tiles')}<h3>${name} →</h3><p>${finish} · ${cm} × ${cm} cm</p></a>`).join('')}</div>`
 const guide='<div class="stack"><h2>From print to glaze.</h2><p>Our collection starts with small repeats drawn on paper. The factory transfers these patterns to ceramic squares before applying one of three glaze finishes.</p><details open><summary>How do we count cartons?</summary><p>Multiply your area by the chosen allowance, divide by the coverage per carton and round up. All figures are fictional examples.</p></details><details><summary>Do I need a full carton?</summary><p>The local sample request is for one reference tile only. The project estimate is shown separately.</p></details></div>'
 function page(view,id){
  const shared=savedPage(view);if(shared)return shared
@@ -101,7 +102,7 @@ function page(view,id){
  }).join('')}</div>${link('plan','← Adjust area')}`)
  if(view==='guide')return pair('<h1>Factory notes.</h1>'+photo('earth','Ceramic surface','half'),guide)
  if(view==='tile'&&t)return pair(photo(id,t[1]+' patterned tile','half'),`<p class="label">${t[2]} / ${t[3]} cm square</p><h1>${t[1]}</h1><p class="lead">${t[6]}</p><p>${money(t[5])} per carton · ${t[3]**2*t[4]/10000} m²</p>${button('plan/'+id,'Calculate coverage')}<br>${link('tiles','All tiles')}`)
- if(view==='tiles'||view==='tile')return screen('<h1>Tile library.</h1>'+link('coverage','Compare carton coverage →')+cards)
+ if(view==='tiles'||view==='tile')return screen('<h1>Tile library.</h1>'+link('coverage','Compare carton coverage →')+tileCards())
  if(view==='plan'){
  if(t){draft.index=tiles.indexOf(t);persist();history.replaceState(null,'','#plan')}
  return pair(`<h1>Tile calculator.</h1><form class="stack" id="calc">
@@ -111,7 +112,7 @@ function page(view,id){
  }
  return `<div class="hero">${photo('blue','Blue and cream ceramic tiles')}<div class="stack"><p class="label">Patterned ceramics / Factory 01</p><h1>Made in<br><i>multiples.</i></h1><p class="lead">Explore repeating patterns, compare glazes and work out how many cartons fit your space.</p>${button('tiles','Explore the collection')}</div></div>
  <div class="ribbon"><div class="wrap row label"><span>01 · Gloss</span><span>02 · Satin</span><span>03 · Matt</span></div></div>
- <section class="wrap"><div class="row"><h2>Tile library.</h2>${link('plan','Plan a surface →')}</div>${cards}</section><section class="wrap split">${guide}${photo('grout','Grout lines on a kitchen wall','half')}</section>`
+ <section class="wrap"><div class="row"><h2>More patterns.</h2>${link('tile/blue','View featured Porto tile')}${link('plan','Plan a surface →')}</div>${tileCards(true)}</section><section class="wrap split">${guide}${photo('grout','Grout lines on a kitchen wall','half')}</section>`
 }
 function bind(){
  manage()
