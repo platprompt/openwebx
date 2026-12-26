@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harbor - Ocean freight planner | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/harbor/">
 <meta name="description" content="Compare sailing schedules, price a container load and save a route. A fictional offline demo.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/harbor.webp">
@@ -46,6 +47,10 @@ header{background:#042c3b;color:white}.brand{letter-spacing:-.045em}.brand b{col
 @media(max-width:1020px){.quick{grid-template-columns:1fr 1fr}.quick h2{grid-column:1/-1}.hero .lead{max-width:28ch}.hero img{width:73%}.hero:after{background:linear-gradient(90deg,#03343d 27%,transparent 74%)}}
 @media(max-width:840px){nav{gap:10px}.hero{display:flex;flex-direction:column;padding:0;background:#02343e}.hero:after{display:none}.hero img{position:static;width:100%;height:245px;object-position:55% 40%;mask-image:linear-gradient(#000 63%,transparent)}.hero .wrap{margin:-20px auto 0;padding-bottom:66px}.hero h1{font-size:clamp(48px,12.3vw,74px);margin-top:14px}.hero .lead{max-width:36ch;margin-top:16px}.hero .actions{margin-top:22px;gap:16px}.quick{margin-top:-32px;gap:14px;padding:22px 18px}.quick label{min-width:0}.quick select{padding-inline:6px;font-size:14px}.quick label:nth-of-type(3),.quick .btn{grid-column:1/-1}.line{gap:8px}.line h3{font-size:23px}.brand{font-size:24px}.port .row{gap:9px}.schedule{margin-top:18px}}
 @media(prefers-reduced-motion:no-preference){.hero img{animation:sail 1.5s ease-out}@keyframes sail{from{object-position:22% 59%}}}
+.manifest{display:grid;grid-template-columns:1fr 1fr .7fr .7fr;gap:16px;align-items:center;border-top:1px solid #94b8b7;padding:22px 8px;font-variant-numeric:tabular-nums}
+.manifest b{justify-self:end}.manifest:hover{background:#ebf7dc}
+@media(max-width:650px){.manifest{grid-template-columns:1fr 1fr;gap:8px}.manifest strong{justify-self:end}}
+.actions{gap:14px 20px;flex-wrap:wrap}.actions a,.actions button{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <header><div class="wrap"><a href="#home" class="brand"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#caf655" d="M2 3h8v16H2zm13 6h8v10h-8zm13-6h8v16h-8zM0 23h44L33 34H10z"/></svg>Harbor</a><nav><a href="#routes">Sailings</a><a href="#guide">Freight guide</a><a href="#saved">My route</a></nav><a class="btn" href="#plan">Plan freight →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Harbor - Ocean freight planner</h1><p>Compare sailing schedules, price a container load and save a route. A fictional offline demo.</p><a class="link" href="../../prompts/harbor.txt">Read the prompt</a></section></main>
@@ -99,17 +104,29 @@ const sailings=limit=>calendar.slice(0,limit).map(d=>{
 }).join('')
 const guide='<div><details open><summary>How is the rate calculated?</summary><p>The base price covers one 20 ft container. Add $135 per route segment. A 40 ft container costs 1.65 times this amount, rounded to the nearest dollar.</p></details><details><summary>Which ports are connected?</summary><p>Each fictional service links Eastport, Cape Bay and Westhaven in both directions. Add one day per segment to the vessel’s base transit time.</p></details><details><summary>Can I reserve space?</summary><p>This tool compares sample routes only. My route keeps a local estimate without contacting a carrier.</p></details></div>'
 function page(view,id){
+ if(view==='compare'){
+  const gap=Math.abs(draft.to-draft.from)
+  return screen(`<p class="label">${ports[draft.from]} → ${ports[draft.to]} / ${draft.units} × ${draft.size} ft</p>
+  <h1>Compare sailings.</h1><p>Estimated freight for this load, excluding local fees and tax. Choose a row to change the planner departure.</p>
+  ${calendar.map(date=>{
+    const option={...draft,date:date.key}
+    const vessel=ship(option)
+    return `<a class="manifest" href="#plan/${date.key}"><span>${date.label}</span><strong>${vessel[0]}</strong>
+    <span>${vessel[2]+gap} days</span><b>${money(rate(option)*draft.units)} →</b></a>`
+  }).join('')}${link('plan','Return to planner')}`)
+ }
+
  const shared=savedPage(view);if(shared)return shared
  const date=calendar.find(o=>o.key===id),s=ship({date:id})
- if(view==='sailing'&&s)return pair(`<p class="label">${date.label} / Departure</p><h1>${s[0]}</h1><p class="lead">Base rate ${money(s[3])} · ${s[2]} days plus the selected route segments.</p>${button('plan/'+id,'Plan this sailing')}<br>${link('routes','All departures')}`,photo('bow','Loaded ship moving through open water','half'))
- if(view==='routes'||view==='sailing')return screen('<p class="label">Three week outlook</p><h1>Departures.</h1>'+sailings(9))
+ if(view==='sailing'&&s)return pair(`<p class="label">${date.label} / Departure</p><h1>${s[0]}</h1><p class="lead">Base rate ${money(s[3])} · ${s[2]} days plus the selected route segments.</p><div class="actions">${button('plan/'+id,'Plan this sailing')}${link('routes','All departures')}</div>`,photo('bow','Loaded ship moving through open water','half'))
+ if(view==='routes'||view==='sailing')return screen('<p class="label">Three week outlook</p><h1>Departures.</h1>'+link('compare','Compare estimated totals →')+sailings(9))
  if(view==='guide')return pair('<h1>Freight guide.</h1>'+photo('yard','Freight containers viewed from above','half'),guide)
  if(view==='plan'){
  if(date){draft.date=id;persist();history.replaceState(null,'','#plan')}
  return pair(`<h1>Route planner.</h1><form id="price" class="stack"><div class="formgrid">${['from','to'].map(k=>`<label>${k==='from'?'Origin':'Destination'}<select id="${k}">${ports.map((p,n)=>option(n,p,draft[k])).join('')}</select></label>`).join('')}</div>
  <label>Departure<select id="date">${calendar.map(o=>option(o.key,o.label+' · '+ship({date:o.key})[0],draft.date)).join('')}</select></label>
  <div class="formgrid"><label>Container size<select id="size">${[20,40].map(v=>option(v,v+' ft',draft.size)).join('')}</select></label><label>Units<input type="number" required id="units" min="1" max="12" value="${draft.units}"></label></div>
- <button class="btn">Review route →</button></form>`,`<div id="estimate" aria-live="polite">${summary(draft)}</div>`)
+ <button class="btn">Review route →</button><a class="link" href="#compare">Compare departures for this load →</a></form>`,`<div id="estimate" aria-live="polite">${summary(draft)}</div>`)
  }
  return `<section class="hero"><img src="port.webp" alt="Container ship berthed beneath the harbor cranes"><div class="wrap stack"><p class="label">Ocean freight / FCL</p><h1>Freight by sea.<br>Port to port.</h1><p class="lead">Compare weekly sailings and estimate what your cargo will cost before it leaves the quay.</p><div class="actions">${button('routes','View sailings')}${link('plan','Calculate freight')}</div></div></section>
  <form class="wrap quick" id="quick"><h2>Plan a route</h2>${['from','to'].map(k=>`<label>${k==='from'?'Origin':'Destination'}<select id="${k}">${ports.map((p,n)=>option(n,p,draft[k])).join('')}</select></label>`).join('')}<label>Departure<select id="date">${calendar.map(o=>option(o.key,o.label+' · '+ship({date:o.key})[0],draft.date)).join('')}</select></label><button class="btn">Get estimate →</button><p role="alert" id="error"></p></form>
@@ -126,6 +143,7 @@ function bind(){
  }
  if($('price')){
  const update=()=>{const d={from:+$('from').value,to:+$('to').value,date:$('date').value,units:+$('units').value,size:+$('size').value}
+ $('price').querySelector('[href="#compare"]').hidden=!valid(d)
  if(!valid(d)){$('estimate').textContent=d.from===d.to?'Select two different ports.':'Choose 1 to 12 whole containers.';return false}
  draft=d;persist();$('estimate').innerHTML=summary(draft);return true}
  $('price').oninput=update;$('price').onsubmit=e=>{e.preventDefault();if(update())location.hash='review'}
@@ -135,10 +153,13 @@ function bind(){
 function render(focus=true){
  const [view,id]=location.hash.slice(1).split('/')
  main.innerHTML=page(view,id)
+ const heading=main.querySelector('h1')
+ if(heading)document.title='Harbor | '+heading.innerText.replaceAll('\n',' ')
  for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
  bind(view,id)
  if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

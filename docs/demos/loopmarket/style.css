@@ -21,3 +21,15 @@ small{font-size:13px;letter-spacing:.08em;font-weight:bold;text-transform:upperc
 .price{font-size:30px;display:block;margin:18px 0}.panel{max-width:790px;margin:50px auto}
 .panel p,.panel h3{margin:18px 0}.panel h1{font-size:clamp(45px,6vw,73px)}a.back{display:inline-block;margin:12px 0;text-decoration:underline}
 @media(max-width:780px){.hero,.product{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.hero img{min-height:0;aspect-ratio:1.75;height:auto}.hero article{padding:26px}.product{gap:10px}nav{gap:16px}nav div{gap:14px}h3{font-size:18px}.grid{gap:28px 12px}small{font-size:11px}}
+
+.panel :is(button,.btn,select),.product button{margin:12px 12px 0 0;max-width:100%}
+.pickup-info{border-block:1px solid #c6cabe;margin:18px 0 4px;padding-block:13px}
+.pickup-info summary{cursor:pointer;font-weight:bold}
+.pickup-info p{margin-top:12px;font-size:16px}
+.grid a:hover img{box-shadow:0 0 0 3px #315639}
+.grid img[src$="bike.webp"],.product img[src$="bike.webp"]{aspect-ratio:1.5}
+.product h1{font-size:clamp(42px,5.6vw,88px)}
+#lines h2{font-size:clamp(30px,4vw,48px);margin-top:32px}
+#lines .receipt-link{display:block;width:fit-content;padding-block:12px;text-decoration:underline}
+#lines h2:not(:first-child){border-top:1px solid #83937c;padding-top:25px}
+@media(max-width:600px){nav div{width:100%;justify-content:space-between;gap:10px;font-size:14px}.grid img[src$="bike.webp"]{aspect-ratio:1.25;object-fit:contain;background:#20272c}.panel button,.panel .btn{padding-inline:16px}}

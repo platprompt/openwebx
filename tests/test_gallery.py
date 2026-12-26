@@ -28,6 +28,24 @@ class Gallery(unittest.TestCase):
                 self.assertNotIn(checks[1], cases)
                 cases.add(checks[1])
 
+    def test_demo_entry_icons_and_support(self):
+        for page in (DOCS / "demos").rglob("*.html"):
+            source = page.read_text(encoding="utf-8")
+            icons = re.findall(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)"', source)
+            self.assertEqual(len(icons), 1, page)
+            icon = (page.parent / icons[0]).resolve()
+            self.assertTrue(icon.is_relative_to((DOCS / "demos").resolve()), page)
+            self.assertEqual(ElementTree.parse(icon).getroot().get("viewBox"), "0 0 32 32")
+            for target in ("about", "faq", "contact", "privacy", "terms"):
+                if page.name == "guide.html":
+                    self.assertIn(f'id="{target}"', source, page)
+                else:
+                    self.assertIn("guide.html#" + target, source, page)
+        for spec in (DOCS / "prompts").glob("*.txt"):
+            content = spec.read_text(encoding="utf-8")
+            for token in ("Core pages:", "Business pages and states:", "Owner input:", "favicon"):
+                self.assertIn(token, content, spec)
+
     def test_photo_ownership(self):
         owners = {}
         root = DOCS / "demos"

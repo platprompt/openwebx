@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shelter - Home insurance simulator</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Compare fictional home plans, save an example selection and practice filing a sample claim with Shelter.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/shelter/">
 <meta property="og:title" content="Shelter - Home insurance simulator">
@@ -31,6 +32,18 @@ header,.hero{background:#d4edf4}.hero{border-radius:0 0 50px 50px;overflow:hidde
 }
 header{background:#fffcf7;border-bottom:1px solid #d0d2ca}.brand{font-size:32px;letter-spacing:-.065em}.hero{background:#e9efe9;border-radius:0;position:relative}.hero .wrap{display:block}.hero .copy{width:46%;padding:clamp(85px,8.7vw,140px) 0}.hero img{position:absolute;inset:0 0 0 auto;width:51%;height:100%;object-fit:cover;object-position:46% 50%;border-radius:140px 0 0 0}.hero h1{font-size:clamp(50px,6.3vw,90px);letter-spacing:-.069em;line-height:1.01;font-weight:680}.hero .tag{color:#914322}.hero .lead{max-width:35ch;margin:24px 0 29px}.hero .btn{padding:15px 27px;font-size:16px}.hero .text{padding:10px}.plan:nth-child(2){background:#f7e9de;border-color:#e3c5a8}.plan{border-radius:12px}.band .split{align-items:center}.band img{display:block;width:100%;border-radius:14px}.band h2{margin:0 0 22px}.band .btn{background:#f9e1cb}.plan h3{font-weight:600}.hero .actions{gap:8px}
 @media(max-width:820px){.hero .copy{width:auto;padding:37px 0 32px}.hero img{position:static;width:calc(100% + 5.55vw);border-radius:65px 0 0 0;height:clamp(246px,66vw,355px)}.hero .lead{margin:16px 0}.hero h1{font-size:clamp(50px,12vw,70px)}.hero .btn{padding:13px 18px;font-size:15px}.hero .actions{gap:4px}.hero .text{font-size:14px}.band img{order:2}.hero .copy .tag{margin-bottom:13px}}
+
+.pathway{display:inline-flex;align-items:center;min-height:44px;margin-block:8px 14px;font-size:1rem;font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pathway:hover{text-decoration-thickness:2px}
+main :is(.actions,.controls){row-gap:12px}
+main :is(button,a.btn,a.button){min-height:44px}
+main a:focus-visible,main button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:720px){header nav a{display:inline-flex;align-items:center;min-height:42px}main h1{overflow-wrap:anywhere}main :is(.actions,.controls){flex-wrap:wrap}}
+.example{display:grid;align-items:center;gap:24px;grid-template-columns:1fr 3fr auto;padding:22px 0;border-bottom:1px solid var(--line)}
+.meter{background:#dfe6ed;margin-top:12px;border-radius:8px;overflow:hidden}
+.meter div{height:14px;background:var(--accent)}
+.amount{padding:12px 16px;border:1px solid var(--line);border-radius:24px}
+.amount[aria-current]{color:white;background:var(--ink)}@media(max-width:650px){.example{grid-template-columns:1fr;gap:12px}}
 </style>
 </head>
 <body>
@@ -56,7 +69,7 @@ const plans=[
 const events=['A broken desk lamp','Water on the living room rug','A damaged kitchen chair'],rooms=['Living room','Kitchen','Study'],dates=['Monday','Wednesday','Saturday'];
 const stages=['Recorded','In sample review','Demo complete'];
 const money=n=>'$'+n.toLocaleString('en-US');
-let annual=false;
+let annual=state.annual===true;
 function card(i,detail=false){
  const [name,cost,limit,share,nights,desc]=plans[i];
  return `<article class="plan"><h3>${name}</h3><div class="rate">${money(cost*(annual?12:1))}<small> / ${annual?'year':'month'}</small></div><p>${desc}</p><dl>${[['Belongings',money(limit)],['Deductible',money(share)],['Guest stay',nights+' nights']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${detail?`<button class="btn" data-plan="${i}">${state.plan===i?'View my plan':'Save sample plan'} →</button>`:link('plan/'+i,'Explore '+name+' →')}</article>`;
@@ -66,10 +79,19 @@ const faq=`<details open><summary>How are the totals calculated?</summary><p>The
 function view(route,id){
  const p=plans[state.plan],c=state.claim;
  if(route==='home')return `<section class="hero"><div class="wrap"><div class="copy"><p class="tag">Home insurance / Sample plans</p><h1>Make sense of<br>home cover.</h1><p class="lead">See what three sample plans cost and how they differ on belongings, deductibles and temporary stays.</p><div class="actions">${link('compare','Compare plans →')}${link('claims','Explore claims','text')}</div></div>${art}</div></section>
- <section class="wrap section"><p class="tag">Sample policies / USD</p><h2>What's in a plan?</h2>${cards()}</section>
+ <section class="wrap section"><p class="tag">Sample policies / USD</p><h2>What's in a plan?</h2><a class="pathway" href="#deductibles">See deductible examples →</a>${cards()}</section>
  <section class="section band"><div class="wrap split"><img src="living.webp" alt="A dog resting by a sunny living room window" loading="lazy"><div><p class="tag">Claims studio</p><h2>Try a practice claim.</h2><p>Pick a sample mishap, check the details and follow the review one step at a time. No real incident details needed.</p><div class="actions">${link('claims','See how it works →')}</div></div></div></section>
  <section class="wrap section split"><h2>Common questions</h2><div>${faq}</div></section>`;
- if(['plans','compare'].includes(route))return page(route==='plans'?'Sample plans':'Compare plans',`<p class="lead">Explore three fictional homes. All amounts are examples in US dollars.</p><div class="actions">${['Monthly','Annual'].map((s,i)=>`<button class="pill" data-period="${i}" aria-pressed="${annual===Boolean(i)}">${s}</button>`).join('')}</div>${cards()}<div class="section">${faq}</div>`);
+ if(route==='deductibles'){
+  const amounts=[300,900,1500];
+  const total=amounts.find(value=>String(value)===id)||900;
+  return page('Deductible examples',`<p class="lead">Select an invented repair cost to see the arithmetic. The shaded share is the smaller of the cost and the plan deductible. All figures are in USD.</p>
+   <div class="actions">${amounts.map(amount=>`<a href="#deductibles/${amount}" class="amount" ${total===amount?'aria-current="page"':''}>${money(amount)}</a>`).join('')}</div>
+   ${plans.map(([name,,,share],i)=>`<article class="example"><h3>${name}</h3><div>${money(Math.min(total,share))} of ${money(total)} · ${money(share)} deductible
+   <div class="meter"><div style="width:${Math.min(100,100*share/total)}%"></div></div></div>${link('plan/'+i,'Plan details →','text')}</article>`).join('')}
+   <p>These examples show how subtraction works. No claim is assessed and no payout is quoted.</p>${link('compare','Compare plans →','pathway')}`);
+ }
+ if(['plans','compare'].includes(route))return page(route==='plans'?'Sample plans':'Compare plans',`<p class="lead">Explore three fictional homes. All amounts are examples in US dollars.</p><div class="actions">${['Monthly','Annual'].map((s,i)=>`<button class="pill" data-period="${i}" aria-pressed="${annual===Boolean(i)}">${s}</button>`).join('')}</div>${link('deductibles','See deductible examples →','pathway')}${cards()}<div class="section">${faq}</div>`);
  if(route==='plan'&&/^[0-2]$/.test(id))return page(plans[id][0],`<div class="split"><div><h2>Inside this example</h2><p class="lead">${plans[id][5]} The sample shows a belongings limit, a deductible and nights away during repairs. These figures describe a fictional policy only.</p>${link('compare','Compare all plans →','text')}<div class="section">${faq}</div></div>${card(+id,true)}</div>`);
  if(route==='account')return page('My plan',p?`<div class="split">${card(state.plan)}<div><p class="lead">Your saved simulation. No policy has been issued.</p>${link('claims','Practice a claim →')}<div class="actions">${link('compare','Change plan','text')}${link('remove','Remove plan','text')}</div></div></div>`:'<p class="lead">Choose a sample plan to begin.</p>'+link('compare','Compare plans →'));
  if(route==='remove'&&p)return page('Remove '+p[0]+'?',`<p class="lead">Existing mock claims will stay available.</p><div class="actions">${link('account','Keep it')}<button class="text" data-remove>Remove selection</button></div>`);
@@ -89,7 +111,7 @@ app.onsubmit=e=>{
 app.onclick=e=>{
  const b=e.target;if(b.tagName!=='BUTTON'||b.form)return;
  const d=b.dataset;
- if('period'in d){annual=!!Number(d.period);render();app.querySelector('[aria-pressed=true]').focus();return}
+ if('period'in d){annual=!!Number(d.period);state.annual=annual;save();render();app.querySelector('[aria-pressed=true]').focus();return}
  let route='claims';
  if('plan'in d){state.plan=+d.plan;delete state.draft;route='account'}
  if('remove'in d){delete state.plan;delete state.draft;route='account'}
@@ -108,5 +130,6 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Nestwood - Furniture shop demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Browse a modern furniture collection and explore individual pieces in an editorial storefront.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/nestwood/">
 <meta property="og:title" content="Nestwood - Furniture shop demo | OpenWebX">
@@ -79,6 +80,18 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:15px;bo
   .panel h1{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:translateY(7px)}}
 }
+
+.hero-image figcaption{padding:0;background:#242521ec}
+.hero-image figcaption a{display:inline-flex;padding:15px 18px;align-items:center;min-height:44px}
+.hero-image figcaption a:hover{background:#783724}
+.piece-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:20px}
+.piece-links a{padding-block:10px}
+.choices label:has(:checked){background:#ebe0cd;border-color:#783724}
+.choices label{cursor:pointer;min-height:44px}
+.steps{gap:12px}.step{min-width:44px;min-height:44px}
+@media(max-width:530px){.cart-row:has(.steps){grid-template-columns:1fr}.steps{justify-content:flex-start}}
+
+h1[tabindex="-1"]:focus{outline:none}
 </style>
 </head>
 <body>
@@ -96,7 +109,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:15px;bo
       <p>Generous shapes, honest materials, and a softer place to land.</p>
       <a class="cta" href="#collection">Explore the collection <span aria-hidden="true">→</span></a>
     </div>
-    <figure class="hero-image"><img src="field-chair.webp" srcset="field-chair-small.webp 690w, field-chair.webp 1180w" sizes="(max-width:720px) calc(100vw - 32px), 57vw" alt="Sunlight falls across a deep upholstered armchair and matching ottoman" width="1180" height="1770" fetchpriority="high"><figcaption>Field Chair · Lounge seating</figcaption></figure>
+    <figure class="hero-image"><img src="field-chair.webp" srcset="field-chair-small.webp 690w, field-chair.webp 1180w" sizes="(max-width:720px) calc(100vw - 32px), 57vw" alt="Sunlight falls across a deep upholstered armchair and matching ottoman" width="1180" height="1770" fetchpriority="high"><figcaption><a href="#product-chair">Shop Field Chair · $840 ↗</a></figcaption></figure>
   </section>
   <section class="collection" id="collection" aria-labelledby="collection-title">
     <div class="section-head"><div><p class="micro">The collection</p><h2 id="collection-title">Objects to live with</h2></div><p>Seating, surfaces &amp; light.</p></div>
@@ -166,6 +179,17 @@ function renderRoute() {
   else if (view === 'checkout') showCheckout();
   else if (view === 'order') showOrder();
   else if (view === 'return' && order) showReturn();
+  else if (view.startsWith('fit-') && products.some(item=>view==='fit-'+item.id)) {
+    const item=products.find(item=>view==='fit-'+item.id)
+    const advice={
+      chair:'Mark the front corners with tape. Sit in a nearby chair and check that you can stand up without brushing the table.',
+      table:'Tape out the tabletop in front of your sofa. Walk around both ends and reach forward from your usual seat.',
+      lamp:'Mark a 39 cm circle on the surface. Check the shade clears the wall and the cable can reach an outlet.'
+    }
+    openPage('Check the fit',`<div class="product-page">${art(item,true)}<div><span class="micro">Room planning / ${item.name}</span><h1>Check the fit</h1>
+    <h2>${item.size}</h2><p>${item.id==='lamp'?'Diameter × height':'Width × depth × height'}</p><p>${advice[item.id]}</p>
+    <a href="#product-${item.id}">Return to ${item.name} →</a></div></div>`,null,true)
+  }
   else if (view === 'studio') openPage('The studio', '<div class="product-page">' + art(products[1],true) + '<div><span class="micro">Nestwood / studio notes</span><h1 tabindex="-1">A quiet corner.</h1><p>Our first collection began as a sketch for a single corner in a rented apartment. A broad chair for reading, a low table for an open book and a lamp for the last light of the day.</p><p>Plan the room from the floor up. Mark out the chair and table dimensions in paper, checking the door swing before you settle on a layout.</p><a href="#product-chair">Start with the Field Chair →</a></div></div>',null,true);
   else if (view === 'care') openPage('Materials & care','<h2>Woven upholstery</h2><p>Vacuum lightly along the weave. Blot spills with a clean dry towel without rubbing.</p><a href="#product-chair">Field Chair →</a><h2>Finished timber</h2><p>Use a coaster, wipe with a soft damp cloth and dry immediately. Keep the surface away from direct heat.</p><a href="#product-table">Mesa Table →</a><h2>Pleated paper</h2><p>Unplug the lamp and let it cool. Dust between the folds with a clean soft brush.</p><a href="#product-lamp">Husk Lamp →</a>');
   else if (view === 'delivery') openPage('Delivery & returns','<h2>Studio pickup</h2><p>Free for the whole order. Choose pickup at checkout and allow two working days for packing.</p><h2>Room delivery</h2><p>One $45 charge per order. Allow five working days and measure the narrowest doorway before ordering.</p><h2>Returns</h2><p>In this sample policy, unused objects can be returned in their original packaging within 14 days. This demo never dispatches goods or takes payment.</p><a href="#bag">Go to bag →</a>');
@@ -177,8 +201,14 @@ function renderRoute() {
     else if(view === 'home') window.scrollTo(0,0);
   }
 }
+const chosenFinish = new Map()
 function showProduct(product) {
-  openPage(product.name, '<div class="product-page">' + art(product,true) + '<div><span class="micro">' + product.type + '</span><h1 tabindex="-1">' + product.name + '</h1><p>' + product.text + '</p><p class="note">' + product.size + '</p><form><fieldset><legend>Finish</legend><div class="choices">' + product.finishes.map((finish, index) => '<label><input type="radio" name="finish" value="' + finish + '"' + (index === 0 ? ' checked' : '') + '>' + finish + '</label>').join('') + '</div></fieldset><button class="primary">Add to bag · ' + money.format(product.price) + '</button></form><a href="#care">Materials &amp; care →</a> · <a href="#delivery">Delivery →</a></div></div><h2>Pair with</h2><div class="items">' + products.filter(p=>p!==product).map(p=>'<a class="item" href="#product-'+p.id+'">'+art(p)+p.name+' · '+money.format(p.price)+'</a>').join('') + '</div>',null,true);
+  const selected=chosenFinish.get(product.id) ?? 0
+
+  openPage(product.name, '<div class="product-page">' + art(product,true) + '<div><span class="micro">' + product.type + '</span><h1 tabindex="-1">' + product.name + '</h1><p>' + product.text + '</p><p class="note">' + product.size + '</p><p class="note">Reference photograph. Choose a finish below for your sample order.</p><form><fieldset><legend>Finish</legend><div class="choices">' + product.finishes.map((finish, index) => '<label><input type="radio" name="finish" value="' + finish + '"' + (index === selected ? ' checked' : '') + '>' + finish + '</label>').join('') + '</div></fieldset><button class="primary">Add to bag · ' + money.format(product.price) + '</button></form><div class="piece-links"><a href="#fit-' + product.id + '">Check the fit →</a><a href="#care">Care →</a><a href="#delivery">Delivery →</a></div></div></div><h2>Pair with</h2><div class="items">' + products.filter(p=>p!==product).map(p=>'<a class="item" href="#product-'+p.id+'">'+art(p)+p.name+' · '+money.format(p.price)+'</a>').join('') + '</div>',null,true);
+  page.querySelector('form').onchange = event => {
+    chosenFinish.set(product.id,product.finishes.indexOf(event.target.value))
+  }
   page.querySelector('form').onsubmit = event => {
     event.preventDefault();
     const finish = new FormData(event.currentTarget).get('finish');
@@ -286,5 +316,6 @@ window.addEventListener('hashchange',renderRoute);
 save();
 renderRoute();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

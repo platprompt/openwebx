@@ -2,14 +2,23 @@
 Create Trestle, a fictional project management SaaS for creative studios.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Workspace, invites, roles, plans and sign-out, guest access and example billing. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Let the board columns reflect the studio process. Reuse task IDs across board, workload and project progress. Give each access level an explicit description.
 
 Start with Arial at weight 700 for the main heading. Aim for 95px at 1440px and 54px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #211F36 for the headline and #F9F8F3 for the page ground.
 
+Put the task identifier beside the project on tickets. Give account links their own ruled rows and leave space between guest controls.
+
 03 / Screen map
 Workspace, invites, roles, plans and sign-out.
 Implement these navigation targets with safe fallbacks when required data is missing: #account, #home, #features, #pricing, #board, #workload. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+Link #board, #task/{id}, #new, #workload, #account, #onboarding, #team and #billing from the public site and studio account.
 
 04 / Product requirements
 Deliver one offline HTML file with inline CSS, original SVG and JavaScript. Use English, cream paper, indigo, peach, compact black type and a large italic serif accent. Give the opening a photograph of a team discussing work in a real studio. Extend the homepage with a three-step illustrated workflow, live project progress, pricing and common questions.
@@ -22,6 +31,8 @@ Add a clearly simulated account area with sample sign-in and onboarding, workspa
 
 Use a locally credited photograph of a team gathering around a work table.
 
+Explain the selected guest role before the local invite is recorded. Show pending access and a revoke action. For the four sample seats, show the studio total and corresponding per-seat amount.
+
 05 / Interaction and recovery
 Interaction cues: studio photography and board controls.
 Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
@@ -31,7 +42,10 @@ Scope limits: Browser-only identity and billing.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Review both access descriptions, revoke Lee, refresh and switch the example plan. Check that four seats reconcile with the monthly total.
 - Journey to reproduce: Invite, change access, revoke and review plan.
 - Move a task using only the editor, then change the owner. Check both workloads. Revoke a pending invitation and verify it is gone after reload.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

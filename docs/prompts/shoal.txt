@@ -2,16 +2,24 @@
 Build Shoal as a responsive, interactive English shop with a single index.html.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Catch list, species filters, saved fish, weight and prep selector, basket, checkout, order history and guide. Include Compare weights at #weights. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Give each catch a distinct specimen photo with a clear unit price. Keep preparation separate from weight and restate both on the order line.
 
 Start with Georgia at weight 400 for the main heading. Aim for 125px at 1440px and 62px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #07384C for the headline and #F4F7F0 for the page ground.
 
 03 / Screen map
+Provide a direct link to Compare weights (#weights) and a clear path back into the main task.
 Catch list, species filters, saved fish, weight and prep selector, basket, checkout, order history and guide.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #shop, #guide, #orders, #cart. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Show four price points per cut, skin notes and packed weight per piece for two equal portions. Link to the selector.
+
 Design a quiet North Quay fish counter with a line-drawn fish mark, flowing pale blue waterline, petrol green controls, serif headlines and a large organic crop of salmon. Use local credited food photography and original SVG artwork. No external scripts, fonts, APIs or payment forms.
 
 Start with a substantial homepage, then let visitors filter the selection and save favourites. Provide a useful buying guide and practical answers about collection and delivery. Offer salmon fillet, tuna loin and salmon tail by packed weight in 250 g increments up to 1 kg. Show the rate per kilogram, skin choice for each cut, a moving scale dial, and one piece, two portions or diced preparation.
@@ -29,7 +37,10 @@ Scope limits: No live landings, variable-weight settlement, catch traceability o
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Check the two 375 g portions for a 750 g pack.
 - Journey to reproduce: Weigh 750 g of salmon, reload, change to diced prep and verify $33 delivered. Move the time, cancel and reorder through delivery.
 - Edit the preparation of a weighted item and return to checkout. Verify the unit, weight, preparation and delivery cost agree with the receipt.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

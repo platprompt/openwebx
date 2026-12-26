@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Folio - Print design journal | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Read illustrated essays, explore the archive and save a reading list.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/folio/">
 <meta property="og:title" content="Folio - Print design journal | OpenWebX">
@@ -63,6 +64,20 @@ header{border-bottom:1px solid}.brand{font:bold 50px/.91 Georgia,serif;letter-sp
 .reading{max-width:910px}.reading figure{max-width:710px;margin:25px auto}
 .reading h1{font-size:clamp(49px,6vw,99px);margin-top:15px}
 @media(max-width:730px){.cover{grid-template-columns:1fr;padding:15px 0}.cover article{gap:20px}.cover h1{font-size:clamp(60px,14vw,92px)}.copy{font-size:20px}.brand{font-size:42px}}
+
+
+  .press-note{max-width:690px;margin:32px auto;padding:24px 0;border-block:1px solid}
+  .press-note p{font:22px/1.45 Georgia,serif;margin:12px 0}
+  .shelf-link,.press-note a{display:inline-block;padding:12px 0;text-decoration:underline;text-underline-offset:5px}
+  .issue-shelf a{padding:22px 0;display:grid;grid-template-columns:minmax(110px,25%) 1fr;gap:6%;border-top:1px solid;align-items:center}
+  .issue-shelf h2{font-size:clamp(26px,4vw,56px);margin-block:12px}
+  .issue-shelf :is(svg,figure){width:100%;height:auto;margin:0}
+  @media(max-width:520px){.issue-shelf a{grid-template-columns:1fr;gap:16px}}
+
+
+ .actions{display:flex;flex-wrap:wrap;gap:12px}
+ .actions :is(button,a){min-height:44px}
+ .actions :is(button,a):focus-visible{outline:3px solid currentColor;outline-offset:4px}
 
 </style>
 <header class="wrap"><a href="#home" class="brand">Folio.</a><nav><a href="#archive">Archive</a><a href="#saved">Reading list</a><a href="#about">About</a></nav></header>
@@ -144,19 +159,28 @@ function controls(p){
 }
 function story(p){
  const next=stories[(p.i+1)%stories.length];
- return `<article class="wrap page reading">${back(archiveTitle,'archive')}
+ return `<article class="wrap page reading">${back(archiveTitle,'archive/'+(state.archiveSection||0))}
  <span class="k">${p.section} / ${p.date}</span><h1>${p.title}</h1><p class="lead">${p.deck}</p><p class="by">By ${p.by} · ${project}</p>
  ${controls(p)}${art(p)}
+ <aside class="press-note"><span class="k">At the worktable / ${p.date}</span><p>${[
+ 'Print one circle twice. Move the second impression a few millimeters and trace the shared edge.',
+ 'Fold a proof down the gutter. Mark where a thumb lands, then measure the space left for notes.',
+ 'Fold a paper swatch into a shallow ridge. Compare the lit face with its shadow before mixing ink.',
+ 'Number a folded dummy in pencil, unfold it and check which pages sit next to each other.'
+ ][p.i]}</p><a href="#issues">Browse the issue shelf →</a></aside>
  <div class="copy">${p.text.map(t=>'<p>'+t+'</p>').join('')}<div class="rule"><span class="k">Next story</span><a href="#story/${next.i}"><h3>${next.title} →</h3></a></div></div></article>`;
 }
 function indexPage(id){
  const sections=['All',...new Set(stories.map(p=>p.section))];
  const filter=sections[id]||'All';
- main.innerHTML=`<section class="wrap page">${back()}<h1>${archiveTitle}</h1>
+ state.archiveSection=sections.indexOf(filter);
+ main.innerHTML=`<section class="wrap page">${back()}<h1>${archiveTitle}</h1><a class="shelf-link" href="#issues">Issue shelf →</a>
  <div class="actions">${sections.map((s,i)=>link(s,'archive/'+i,s!==filter)).join('')}</div>
  <label>Search headlines, summaries or authors<input id="query" type="search" placeholder="Search the archive"></label>
  <p role="status" id="status"></p><div id="matches"></div></section>`;
  const input=main.querySelector('#query');
+ const activeFilter=main.querySelector('a[href="#archive/'+state.archiveSection+'"]')
+ activeFilter?.setAttribute('aria-current','page')
  input.value=state.query||'';
  function search(){
   state.query=input.value;save();
@@ -169,6 +193,12 @@ function indexPage(id){
  input.oninput=search;search();
 }
 function display(route,id){
+ if(route==='issues'){
+  main.innerHTML='<section class="wrap page">'+back('Archive','archive')+'<h1>Issue shelf</h1><p class="lead">Four editions of Folio Press, from a folded booklet to a two-pass print.</p><div class="issue-shelf">'+stories.map(p=>
+   '<a href="#story/'+p.i+'">'+art(p)+'<div><span class="k">'+p.date+' / '+p.section+'</span><h2>'+p.title+'</h2><p>'+p.by+' · '+(state.picks.includes(p.i)?'Read':'Unread')+'</p></div></a>'
+  ).join('')+'</div></section>'
+  return
+ }
  const p=stories.find(p=>String(p.i)===id);
  if(route==='story'&&p){
   main.innerHTML=story(p);
@@ -187,4 +217,5 @@ function display(route,id){
 }
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

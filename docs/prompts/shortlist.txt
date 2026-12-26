@@ -2,16 +2,24 @@
 Build Shortlist, a fictional creative and technology job board.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Saved role comparison. Role and employer search, filters, favorites, application review, progress and withdrawal. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Keep role, company and eligibility details in a stable order across the list and full posting. Separate saved roles from submitted sample applications.
 
 Start with system-ui at weight 750 for the main heading. Aim for 102px at 1440px and 50px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #18172A for the headline and #FFFFFF for the page ground.
 
 03 / Screen map
+Saved role comparison
 Role and employer search, filters, favorites, application review, progress and withdrawal.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #jobs, #teams, #saved, #applications. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Link both #jobs and #saved to #compare. Compare the selected roles by team, work mode, pay and first project, with links to each role and a way to remove it. Include a useful empty state. Keep application review and withdrawal on separate routes.
+
 Use oversized editorial sans type, violet accents, lavender and a candid professional photograph of colleagues working together around a table. Give each employer a unique team photograph alongside its original mark. Include a live search panel, recent positions, an application tracking introduction and a company directory. Create six distinct jobs and three employer profiles with original marks, culture notes and links to open positions.
 
 Filter by role, employer, field and work arrangement. Support saving and removing roles and opening full job descriptions, compensation examples and requirements. Let visitors select a fictional CV and start window, review and edit, submit once, track a three-stage simulation or withdraw with confirmation. No uploads, personal details, real recruitment or employer contact.
@@ -27,7 +35,10 @@ Scope limits: No employer portal, CV upload, account verification or external ap
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Save the Product Designer role, open its comparison and follow it into sample application review.
 - Journey to reproduce: Filtered roles, recovered from no matches, saved a job, submitted a sample CV and withdrew.
 - Apply with the sample CV and refresh. Reject a second active application for the same role. Withdraw and verify that the saved role remains accessible.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

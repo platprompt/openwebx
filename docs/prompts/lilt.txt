@@ -2,6 +2,11 @@
 Build Lilt, a fictional English conversation school for adults.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Level questions, recommendation, course detail, trial calendar, review and booking management. Teacher profiles and pair exercises. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Give each placement question a visible position. Show the rationale for the suggested level next to a course preview and the trial calendar.
 
@@ -11,7 +16,11 @@ Start with Arial at weight 700 for the main heading. Aim for 138px at 1440px and
 Level questions, recommendation, course detail, trial calendar, review and booking management.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #courses, #schedule, #teachers, #visit, #book, #manage, #test. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
+Add direct links for teacher profiles and pair exercises (#teacher/conversation). Include a return path and a fallback for unavailable records.
+
 04 / Product requirements
+Link every teacher to a profile with a practice exercise, level, class time, related course and matching trial calendar. Keep the quiz recommendation available separately from trial selection.
+
 Give the homepage a bold compressed sans headline, warm paper background, orange announcement rail, lime speech sticker and local classroom and study group photographs. Continue with three course previews, a classroom story, teacher introduction, level check and arrival FAQ.
 
 Include individual course details, CEFR ranges, weekly schedule, fees, sample lessons and teachers. Offer a short three-question grammar check with previous and retry controls and a suggested course. Make clear this is an informal recommendation. Allow visitors to choose a free trial date from three weeks of matching weekdays, review, confirm, reschedule or cancel. Keep one sample booking in the browser. Use hash routes, keyboard-friendly controls, reduced motion and mobile layouts. Request no personal information or payment. Serve all assets locally, credit photos in CREDITS.md.
@@ -25,7 +34,9 @@ Scope limits: No validated placement, live teacher calendar, messages or paid en
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
-- Journey to reproduce: Revise an answer, confirm a trial, change dates, keep then cancel, reload and retry.
+- Open Leo Hart’s profile and follow the warm-up to the Conversation Club calendar. Review and cancel a local trial.
 - Revise an earlier answer and ensure the recommendation reflects the latest set. Keep a trial when dismissal is chosen, then cancel and retry.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

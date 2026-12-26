@@ -2,6 +2,11 @@
 Build Atrium, an editorial architecture practice site with enormous lightweight lettering, cool white materials, generous space and four local architectural photographs.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Architecture archive, typology filters, four project studies, studio profile and brief builder. Design studies. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Use the building silhouette to anchor each study and keep scale, typology and practice details consistent. Separate inspiration saved from a study from the intended use of a new brief.
 
@@ -11,7 +16,11 @@ Start with Arial at weight 400 for the main heading. Aim for 230px at 1440px and
 Architecture archive, typology filters, four project studies, studio profile and brief builder.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #work, #studio, #saved, #brief. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
+Add direct links for design studies (#study/villa). Include a return path and a fallback for unavailable records.
+
 04 / Product requirements
+Link each project to a design study. Explain one spatial decision, show the correct photograph and offer a question to consider for a new brief. Allow shortlisting from the study. Preserve the typology filter separately from the brief use.
+
 Include a project archive filtered by typology, practice statement, individual case notes and a shortlist. Let visitors add unique references, remove choices, choose a building type, review a project brief and save, reopen or delete it. Deliver a self-contained English static site with hash navigation, mobile and desktop layouts, visible focus, local assets and a fictional demo notice. Use browser-only state with recovery after reload. Collect no personal details, send no messages and process no payments.
 
 05 / Interaction and recovery
@@ -23,7 +32,9 @@ Scope limits: No client upload, consultation scheduling, brief delivery or colla
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
-- Journey to reproduce: Filtered homes, shortlisted a project, chose a cultural brief, saved, reloaded, edited and removed it.
+- Open Garden edge from Orchard Lane. Add the reference, save a cultural brief and check that the archive still shows Homes after reload.
 - Save a residential reference and start a cultural brief. Edit the brief after reload. Its project type must stay independent of the reference category.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

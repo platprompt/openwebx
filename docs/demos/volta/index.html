@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Volta One - Electric car configurator | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/volta/">
 <meta name="description" content="Explore the Volta One electric fastback, compare two drivetrains and configure a paint and price combination with an optional 3D concept study.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/volta.webp">
@@ -30,7 +31,7 @@ details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}
 header{background:#eff2f0}.logo{letter-spacing:.27em;font-size:22px;font-weight:800}.btn{border-radius:60px}
 .studio{background:linear-gradient(#eff2f0,#d4dedf 57%,#e0e5e5 58%,#f2f3f1);padding:40px 0 30px;text-align:center}
 .studio h1{font-size:clamp(62px,9.5vw,154px);font-weight:500;letter-spacing:-.085em}.studio p{margin:auto}
-canvas{width:min(96%,1100px);height:clamp(240px,34vw,510px);display:block;margin:-2% auto 0;cursor:grab;touch-action:pan-y}
+canvas{width:min(96%,1100px);height:clamp(240px,34vw,510px);display:block;margin:14px auto 0;cursor:grab;touch-action:pan-y}
 .controls{display:flex;justify-content:center;align-items:center;gap:15px}.controls button{padding:9px 14px;border:1px solid #52626088;border-radius:50px}.controls button:hover{background:white}
 .specs{background:#1c3332;color:#f3f7f4;padding:30px 0}.specs .btn{background:#e4ecea;color:#1c3332}.specs b{display:block;font-size:clamp(23px,3vw,47px);letter-spacing:-.06em;font-weight:500}
 .swatches{display:flex;gap:12px}.swatches button{width:46px;height:46px;border:1px solid #0002;border-radius:100%}
@@ -44,6 +45,10 @@ canvas{width:min(96%,1100px);height:clamp(240px,34vw,510px);display:block;margin
 :root{--bg:#f5f6f3;--action:#153c37}.logo{font-weight:600;letter-spacing:.39em}.logo:before{content:'';display:inline-block;width:32px;height:19px;background:currentColor;margin-right:12px;clip-path:polygon(0 0,23% 0,50% 66%,77% 0,100% 0,58% 100%,42% 100%)}header{background:white}header .wrap{padding-block:17px}nav{gap:32px}.btn{border-radius:5px;font-weight:500}.summit{background:#1c2d34;color:white;position:relative;min-height:clamp(525px,47vw,775px);display:grid;overflow:hidden}.summit img{width:78%;height:100%;position:absolute;inset:0 0 0 auto;object-position:50% 53%}.summit:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#172a30 22%,#172a30c9 31%,#172a3000 59%)}.summit .wrap{z-index:1;position:relative}.summit h1{font-size:clamp(72px,7.2vw,120px);letter-spacing:-.075em;font-weight:500}.summit .label{font:500 12px Arial;letter-spacing:.2em}.summit .lead{max-width:29ch}.summit .btn{background:white;color:#172a30}.summit .actions{margin-top:40px;gap:25px}.specs{background:white;color:#182d2e}.specs b{font-size:clamp(26px,2.4vw,40px)}.specs .btn{background:#153c37;color:white}.cabin{aspect-ratio:1.34}.build .stack{margin-top:0}.build{align-items:start}.build h1{font-size:clamp(42px,4.3vw,70px)}.build .panel{padding:24px;background:white}.color{height:15px;border-radius:4px}.studio p{padding:0 18px}.studio .link{display:inline-block;margin-top:20px}
 @media(max-width:840px){nav{gap:9px}.summit{padding:0;display:flex;flex-direction:column-reverse}.summit img{position:static;width:100%;height:clamp(285px,65vw,440px)}.summit:after{display:none}.summit .wrap{padding:38px 0 18px}.summit{background:#172a30}.summit img{mask-image:linear-gradient(transparent,#000 28%)}.summit h1{font-size:clamp(58px,13vw,88px);margin-top:12px}.summit .lead{margin-top:14px;font-size:16px}.summit .actions{margin-top:22px}.specs .row{justify-content:space-between}.specs .btn{width:100%}.build{gap:32px}.logo:before{width:25px;height:15px;margin-right:7px}}
 @media(prefers-reduced-motion:no-preference){.summit img{animation:approach 1.25s ease-out}@keyframes approach{from{transform:scale(1.035)}}.choice{transition:background .2s}}
+
+.power-grid article{padding:clamp(22px,3vw,46px);background:#edf3f0;border-top:3px solid #16403b}
+.power-grid strong{font-size:clamp(32px,4vw,60px);font-weight:400}.power-grid meter{display:block;width:100%;height:18px;margin:10px 0 20px}
+.power-grid meter::-webkit-meter-optimum-value{background:#285e55}.power-grid .btn{margin-top:24px}.swatches{gap:14px}
 </style>
 <header><div class="wrap"><a class="logo" href="#home">VOLTA</a><nav><a href="#compare">Compare trims</a><a href="#saved">My build</a><a href="#guide">Guide</a></nav><a class="btn" href="#build">Configure →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Volta One - Electric car configurator</h1><p>Explore the Volta One electric fastback, compare two drivetrains and configure a paint and price combination with an optional 3D concept study.</p><a class="link" href="../../prompts/volta.txt">Read the prompt</a></section></main>
@@ -201,13 +206,26 @@ function car(s){return `<div class="studio"><p class="label">3D concept study ·
 function controls(){return `<section class="wrap split build"><div class="stack"><p class="label">01 / Drivetrain</p><h2>Choose a trim</h2>${models.map((m,i)=>`<button class="choice" data-trim="${i}" aria-pressed="${state.trim===i}"><b>${m} · ${money(price[i])}</b><br>${i?'Twin motors · 505 km · 315 kW':'Single motor · 460 km · 190 kW'}</button>`).join('')}</div>
 <div class="stack"><p class="label">02 / Exterior</p><h2>${paint[state.paint]}</h2><div class="swatches">${['#dedcd4','#518486','#c84b31','#414759'].map((c,i)=>`<button aria-label="${paint[i]}" aria-pressed="${state.paint===i}" data-paint="${i}" style="background:${c}"></button>`).join('')}</div>
 <div class="color" style="background:${['#dedcd4','#518486','#c84b31','#414759'][state.paint]}"></div><p>Trim ${money(price[state.trim])} + paint ${money(cost[state.paint])}</p><h3>Estimate ${money(price[state.trim]+cost[state.paint])}</h3><p>USD estimate before taxes and delivery.</p><div class="actions"><button id="save" class="btn">Save this build</button>${link('studio','Optional 3D study')}</div></div></section>`}
+function drivetrains(){
+ const finish=paint[state.paint];
+ return `<section class="wrap stack">
+ <p class="label">One / Powertrain</p><h1>Compare drivetrains</h1>
+ <p class="lead">The Dual adds 45 km of estimated range and 125 kW for ${money(price[1]-price[0])} more. Both estimates below include ${finish} paint.</p>
+ <div class="split power-grid">${models.map((name,i)=>`<article>
+ <p class="label">${i?'Twin motors / AWD':'Single motor / RWD'}</p><h2>${name}</h2>
+ <strong>${i?505:460} km</strong><meter aria-label="${name} estimated range in km" min="0" max="505" value="${i?505:460}"></meter>
+ <p>${i?315:190} kW output · ${money(price[i]+cost[state.paint])} USD</p>
+ <button class="btn" data-trim="${i}">Configure ${name} →</button></article>`).join('')}</div>
+ <div class="actions">${link('build','Choose paint')}${link('studio','Explore the 3D model')}</div></section>`
+}
 function page(view){
  if(view==='saved')return `<section class="wrap stack"><p class="label">My garage</p><h1>${saved?'Volta '+models[saved.trim]:'No saved build.'}</h1>${saved?`<p class="lead">${paint[saved.paint]} · ${money(price[saved.trim]+cost[saved.paint])} USD<br>Saved in this browser. No order placed.</p><div class="actions"><button id="edit" class="btn">Edit build</button>${link('remove','Remove build')}</div>`:button('build','Create a build')}</section>`
  if(view==='remove'&&saved)return '<section class="wrap stack"><h1>Remove saved build?</h1><button class="btn" id="clear">Remove</button> '+link('saved','Keep it')+'</section>'
  if(view==='guide')return '<section class="wrap stack"><h1>Studio guide.</h1><details open><summary>How do I rotate the car?</summary><p>Open the optional 3D study from Configure. The simplified model illustrates paint options and differs from the reference photograph. Drag horizontally over the vehicle, tap the direction controls, or focus the 3D view and use your keyboard arrows. When motion is enabled, the optional 360° tour completes one turn. Stop it at any angle.</p></details><details><summary>What does the price include?</summary><p>One drivetrain and the selected paint. All prices in USD and vehicle figures are fictional. No tax, delivery, orders or real vehicles.</p></details><details><summary>Where is my configuration?</summary><p>My build keeps the last version you saved. Draft edits stay separate until you save again.</p></details>'+button('build','Start configuring')+'</section>'
  if(view==='studio')return car(state)+controls()
- if(view==='compare'||view==='build')return '<div class="wrap build" style="padding-top:40px"><h1>'+(view==='compare'?'Compare drivetrains':'Configure One')+'</h1></div>'+controls()
- return `<section class="summit"><img src="summit.webp" alt="White electric fastback on a mountain road at dusk"><div class="wrap stack"><p class="label">All-electric fastback</p><h1>Volta One</h1><p class="lead">Up to 505 km of estimated range.<br>Starting at $38,900.</p><div class="actions">${button('build','Build yours')}${link('compare','Compare trims')}</div></div></section>
+ if(view==='compare')return drivetrains()
+ if(view==='build')return '<div class="wrap build" style="padding-top:40px"><h1>Configure One</h1></div>'+controls()
+ return `<section class="summit"><img src="summit.webp" alt="White electric fastback on a mountain road at dusk"><div class="wrap stack"><p class="label">EV concept · Tesla reference photo</p><h1>Volta One</h1><p class="lead">Up to 505 km of estimated range.<br>Starting at $38,900.</p><div class="actions">${button('build','Build yours')}${link('compare','Compare trims')}</div></div></section>
  <div class="specs"><div class="wrap row"><div><b>505 km</b>Dual range</div><div><b>315 kW</b>Dual output</div><div><b>AWD</b>Dual drive</div>${button('studio','Explore 3D concept')}</div></div>
  <section class="wrap split"><img src="cabin.webp" class="cabin" alt="Light interior with a low dashboard and wide display"><div class="stack"><p class="label">One / Inside</p><h2>Space to settle in.</h2><p class="lead">A low dashboard and an open console leave room for the day ahead. Choose rear-wheel drive for the lower entry price, or add a second motor for another 45 km of estimated range.</p>${button('compare','Compare trims')}<p><small>Photography is illustrative. All specifications and prices are fictional.</small></p></div></section>`
 
@@ -235,4 +253,5 @@ function render(focus=true){
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

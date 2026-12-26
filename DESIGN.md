@@ -2,11 +2,23 @@
 
 ## Bayline
 
-Help a depot operator locate a low bin, check reservations and record a receipt. Use Segoe UI with tabular figures, a navy rail (#101f30), a light canvas (#f1f3f5) and white work surfaces. Keep the slash mark white and orange. A single orange crate and a text count signal low availability. Blue stacks indicate healthy stock. These are status symbols, not a count of physical cartons. Pair the floor map with a keyboard-accessible list. At 1020px move navigation above the content. At 800px put dispatch below the map. Keep Viewer changes disabled.
+Use Segoe UI for operations, Impact or Arial Narrow for large manifest figures, warm paper #f7f7f2 and an orange #ff6230 dispatch strip. Put access and navigation above the queue. Pair the Pier 04 warehouse photograph and open count with three linked stages. Prioritize the oldest open orders with bin, quantity and next action. Put a flat six-bin rack plan and text equivalents alongside, then weekly bars, recent orders, stock alerts and activity. On mobile stack the photograph, manifest, queue and bins.
 
 ## Pulse
 
-Help a studio manager identify where and when energy consumption changed. Use Helvetica Neue with Arial fallback, midnight (#090e16), slate (#111b29) and mint (#51f2cb). Use the waveform mark and the current reading trace for different purposes. Only the latter reflects data. Compare a solid line to a dashed baseline. Keep the all-room scale explicit after drilldown. At 810px place the room list below the chart. At phone widths put the total above the other metrics. Hide readings and peaks together during an outage.
+Set an open white canvas with a blue waveform, restrained navigation and tabular Helvetica Neue figures. Pair a dominant energy total with daily or hourly mean and the peak. Draw four cumulative blue bands (#294bff, #567cff, #80adff, #acdbff) at identical timestamps, a dashed ink comparison and a labelled peak. Link the legend to rooms. Place room shares and the intensity matrix below the chart. Stack them on phones.
+
+## Silica
+
+Use an off-white comparison desk, black type and burnt orange accents. Place transparent product illustrations for both candidates at equal scale without coloured top borders. Use distinct art for every SKU, sync the image on swap or replacement and disclose that cooler designs are illustrative. Never put another model photograph beside an exact model claim.
+
+## Radial
+
+Lead with the red wheel photograph. Add a zoomable inspection of spokes, cap, brake and lip using the same photographic source. Keep the exploded assembly in its own technical drawing view, followed by finish swatches, per-wheel and four-wheel totals, a diameter table and fitment questions.
+
+## Driftline
+
+Lead with Guided fly fishing, the party size, starting rate and gear. Provide distinct links for Pine bend, Cedar gorge and Willow run. Each trip needs timing, meeting point, itinerary, included gear, preparation and a date selector. Separate adjacent booking controls by at least 12 pixels.
 
 ## Publishing
 

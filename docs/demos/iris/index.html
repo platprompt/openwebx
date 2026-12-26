@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iris - The camera atelier</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Explore a fictional camera shop, take an optical assembly apart on screen and build a compatible camera kit for studio collection.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/iris/">
 <meta property="og:title" content="Iris - The camera atelier">
@@ -27,6 +28,8 @@ h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}h1{fon
 table{width:100%;border-collapse:collapse;margin-top:32px}th,td{padding:18px 10px;border-bottom:1px solid var(--line);text-align:left}th{font-weight:600}.sum{font-weight:700;font-size:22px;margin-top:16px}.wide{max-width:850px}.count{border:1px solid var(--line);width:40px;height:40px;border-radius:50%}.qty{display:flex;gap:14px;align-items:center}.count:hover{border-color:currentColor}.wrap+.wrap{border-top:1px solid var(--line)}
 @media(max-width:850px){nav{gap:14px}.hero img{width:73%}.hero .lead{max-width:29ch}.item{margin-bottom:24px}.grid .art{max-height:340px}}
 @media(max-width:670px){.bar nav{gap:7px;font-size:12px}.hero img{position:relative;display:block;width:100%;height:285px;object-position:50% 40%;mask-image:linear-gradient(#000 75%,transparent)}.hero .section{padding:0 0 42px;margin-top:-24px}.hero .lead{margin-top:15px;max-width:100%}.hero .tag{margin-bottom:14px}.hero h1 br{display:none}.hero .text{margin:0}.hero .actions{gap:20px}.hero h1{font-size:53px}.btn{padding:11px 14px}.rack{gap:12px}.rack label{flex:1 0 100%;order:-1}.parts{gap:9px 18px;font-size:14px}th,td{padding:13px 3px;font-size:13px}table{table-layout:fixed}.stage{padding:0}table .text{font-size:12px}.actions .btn{font-size:14px}}
+
+.kit-guide .item{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.kit-guide .item p{margin:0}.kit-guide .btn{margin-top:auto}.kit-guide .text{padding-block:10px}.hero .actions{gap:18px 26px}
 </style>
 </head>
 <body>
@@ -151,20 +154,36 @@ function order(slot,id){
  }else if(!state.orders[id].cancelled)state.orders[id].slot=slot;
  save();location.hash='order/'+id
 }
+function kitGuide(){
+ const suggestions=[
+  ['Street','Keep people and their surroundings in the same frame with the 35 mm prime.',0,0],
+  ['Portrait','Pair the high-resolution body with the longer lens for a tighter studio composition.',1,1],
+  ['Travel','Pack a smaller APS-C body and a short prime for an all-day walk.',2,2]
+ ]
+ return page('Start with the shot.',`<p class="lead">Three starting kits, each with a matching mount and sensor coverage.</p>
+ <div class="grid kit-guide">${suggestions.map(([subject,copy,i,j])=>{
+  const b=bodies[i],l=lenses[j]
+  return `<article class="item">${art(i)}<p class="tag">${subject} / ${b[2]} mount</p>
+  <h3>${b[0]} + ${l[0]}</h3><p>${copy}</p><p>${b[4]} MP · ${l[4]} mm ${l[5]}</p>
+  <button class="btn" onclick="kit(${i},${j+3})">Add kit · ${money(b[1]+l[1])}</button>
+  ${link('lens/'+i,'Check other lenses →','text')}</article>`
+ }).join('')}</div><div class="actions">${link('bodies','All cameras','text')}</div>`,'Camera atelier / Field kits')
+}
 function view(r,id){
  if(id!==undefined&&!/^[0-9]+$/.test(id))return;
  const count=Object.values(state.cart).reduce((a,b)=>a+b,0);
  document.querySelector('nav [href="#cart"]').textContent='Bag'+(count?' '+count:'');
- if(r==='home')return `<div class="hero"><img alt="Illustrative studio photograph of a camera and lenses" src="studio.webp"><div class="wrap section"><p class="tag">Camera atelier / Collection 01</p><h1>Follow <br>the <em>light.</em></h1><p class="lead">Three mirrorless bodies. A family of primes. Find the pair that fits the way you see.</p><div class="actions">${link('bodies','Explore cameras →')}${link('inside','Inside the lens','text')}</div></div></div>
+ if(r==='home')return `<div class="hero"><img alt="Illustrative studio photograph of a camera and lenses" src="studio.webp"><div class="wrap section"><p class="tag">Camera atelier / Collection 01</p><h1>Follow <br>the <em>light.</em></h1><p class="lead">Three mirrorless bodies. A family of primes. Find the pair that fits the way you see.</p><div class="actions">${link('bodies','Explore cameras →')}${link('kits','Field kits','text')}${link('inside','Inside the lens','text')}</div></div></div>
  <section class="wrap section"><p class="tag">01 / Camera bodies</p><div class="row"><h2>Pick your perspective.</h2>${link('compare','Compare all three →','text')}</div>${cards([0,1,2])}</section>
  <section class="wrap section"><p class="tag">02 / Optical study</p><h2>One axis. Six assemblies.</h2>${stage()}${link('inside','Explore the construction →','text')}</section>
  <section class="wrap section"><p class="tag">03 / Lens finder</p><h2>Complete the kit.</h2>${cards([3,4,5])}${link('lens','Check compatibility →')}</section>`;
  if(r==='inside')return page('Along the optical axis.',`<p class="lead">Iris 1 with the Field 35. Drag the slider to bring each assembly back onto the camera.</p>${stage()}<div class="split"><div><h3>From glass to sensor</h3><p class="lead">Light enters from the right. The front optics and rear group bend the incoming rays. Between them, the iris sets the aperture. The image forms on a sensor recessed inside the body.</p></div><div><h3>One shared centerline</h3><p class="lead">The bayonet seats against the camera flange. It fixes the lens at the designed distance from the sensor. The drawing shows axial spacing, omitting the locking twist, internal fasteners and overlapping sleeves. Schematic only.</p>${link('lens/0','Build this kit')}</div></div>`,'Field notes / 01');
  if(r==='bodies')return page('Camera bodies.',cards([0,1,2])+'<div class="actions">'+link('compare','Compare cameras')+'</div>','The collection');
  if(r==='compare')return page('Side by side.',`<table><thead><tr><th>Body</th>${bodies.map((b,i)=>'<th>'+link('product/'+i,b[0],'text')+'</th>').join('')}</tr></thead><tbody>${['Sensor','Pixels','Burst','Mount','USD'].map((k,j)=>`<tr><th>${k}</th>${bodies.map(b=>`<td>${[b[3],b[4]+' MP',b[5]+' fps',b[2],money(b[1])][j]}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="lead">Pick the 1R for fine detail, the Mini for compact travel or the 1 for a balance of resolution and burst speed. Body prices exclude the lens.</p>${link('lens','Find a lens')}`,'Camera comparison');
+ if(r==='kits')return kitGuide();
  if(r==='lens'){
  const i=bodies[id]?+id:0,b=bodies[i];
- return page('Check the fit.',`<p class="lead">Choose a body. A direct fit requires a matching mount and an image circle covering the sensor.</p><div class="narrow" onchange="location.hash='lens/'+event.target.value">${select('body','Camera body',bodies.map(x=>x[0]+' / '+x[2]+' mount'),i)}</div><div class="grid">${lenses.map((l,j)=>`<article class="item">${art(j+3)}<h3>${l[0]}</h3><p>${spec(l,3)}</p>${link('product/'+(j+3),'Lens details','text')}${fits(b,l)?`<p>Fits ${b[0]} · ${money(l[1]+b[1])} with body</p><button class="btn" onclick="kit(${i},${j+3})">Add kit to bag</button>`:`<p>Does not fit the ${b[2]} mount.</p>`}</article>`).join('')}</div>`,'Lens finder')
+ return page('Check the fit.',`<p class="lead">${link('kits','Browse kits by subject →','text')}</p><p class="lead">Choose a body. A direct fit requires a matching mount and an image circle covering the sensor.</p><div class="narrow" onchange="location.hash='lens/'+event.target.value">${select('body','Camera body',bodies.map(x=>x[0]+' / '+x[2]+' mount'),i)}</div><div class="grid">${lenses.map((l,j)=>`<article class="item">${art(j+3)}<h3>${l[0]}</h3><p>${spec(l,3)}</p>${link('product/'+(j+3),'Lens details','text')}${fits(b,l)?`<p>Fits ${b[0]} · ${money(l[1]+b[1])} with body</p><button class="btn" onclick="kit(${i},${j+3})">Add kit to bag</button>`:`<p>Does not fit the ${b[2]} mount.</p>`}</article>`).join('')}</div>`,'Lens finder')
  }
  if(r==='product'&&all[id]){
  const i=+id,p=all[i];
@@ -189,5 +208,6 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

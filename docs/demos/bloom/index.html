@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloom - Nail studio | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Preview nail colors, choose a service and manage a sample appointment.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/bloom/">
 <meta property="og:title" content="Bloom - Nail studio | OpenWebX">
@@ -78,6 +79,18 @@ header{padding:16px 0}.brand{font-size:45px;letter-spacing:-.075em}nav{gap:32px;
 .grid img,.page figure img,.band img{height:100%;object-fit:cover}.grid img{transition:transform .55s}.grid a:hover img{transform:scale(1.04)}
 @media(max-width:730px){.hero .split{grid-template-columns:1fr}.hero article{padding:27px 5% 28px}.hero h1{font-size:clamp(58px,15.8vw,82px);margin-top:10px}.hero .campaign{height:clamp(280px,78vw,440px);min-height:0}.hero .lead{font-size:16px;margin:12px 0 16px}.hero .btn{padding:11px 22px;min-height:45px}.brand{font-size:38px}header{padding:10px 0;gap:7px}nav{gap:8px;font-size:13px}nav a:last-child{padding:6px 14px}#sample{padding:12px;min-width:160px}#sample .k{font-size:10px}.chips{margin-top:8px}.chips i{height:19px}.grid figure{aspect-ratio:1.2}}
 
+
+.pathway{display:inline-flex;align-items:center;min-height:44px;margin-block:8px 14px;font-size:1rem;font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pathway:hover{text-decoration-thickness:2px}
+main :is(.actions,.controls){row-gap:12px}
+main :is(button,a.btn,a.button){min-height:44px}
+main a:focus-visible,main button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:720px){header nav a{display:inline-flex;align-items:center;min-height:42px}main h1{overflow-wrap:anywhere}main :is(.actions,.controls){flex-wrap:wrap}}
+.swatch{display:grid;gap:14px;align-content:start}
+.swatch>div{height:clamp(92px,10vw,170px);border-radius:60px 60px 6px 6px}
+.swatch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.swatch button{min-height:46px}
+.hero .color{min-width:40px;min-height:40px}
 </style>
 <header class="wrap"><a href="#home" class="brand">bloom.</a><nav><a href="#list">Menu</a><a href="#saved">Favorites</a><a href="#visit">Studio</a><a href="#wallet">Visits</a><a href="#book">Book</a></nav></header>
 <main></main>
@@ -110,9 +123,9 @@ const entries=[
  ['Garden tips','50 min · $48','A soft blush base with a hand-painted edge in your favorite shade.','Select a whisper-thin crescent or a wide, playful curve.'],
  ['Flower study','70 min · $64','A tiny floral motif and an accent color on a pair of feature nails.','Choose two colors for the petals and center. Each miniature flower is painted by hand.']
 ].map(([name,meta,copy,detail],i)=>({i,name,meta,copy,detail,slots:['10:00','11:30','13:30','15:00','16:30'],meet:'Willow Arcade · Street level · Choose a color at the chair.'}));
-const questions=[['Can I try colors first?','Use the swatches on the homepage to preview a palette. The swatches are a digital preview. The photographs show past studio work. Choose the final shade at the studio.'],['Can I bring an idea?','Bring a sketch to a Flower study appointment. Each booking includes time to discuss color and shape.'],['How do I change a visit?','Go to Visits, open the appointment and choose Change booking or Cancel booking.']];
+const questions=[['Can I try colors first?','Use the swatches on the homepage to preview a palette. The swatches are a digital preview. The photographs are style references. Choose the final shade at the studio.'],['Can I bring an idea?','Bring a sketch to a Flower study appointment. Each booking includes time to discuss color and shape.'],['How do I change a visit?','Go to Visits, open the appointment and choose Change booking or Cancel booking.']];
 const palette=[['Rose jam','#b9304e','#f58a98','#681b38'],['Fig syrup','#702849','#bc5e87','#421334'],['Apricot','#ea754c','#ffb78f','#ab4932']];
-let tone=Number(state.tone)||0;
+let tone=palette[Number(state.tone)]?Number(state.tone):0;
 
 const treatmentPhotos=[
  ['polish','Glossy dark polish on short rounded nails'],
@@ -131,9 +144,13 @@ function sample(){
 function home(){return `<section class="hero"><div class="wrap split"><article><span class="k">Willow Arcade / Nail atelier</span><h1>At your<br><i>fingertips.</i></h1><p class="lead">Hand-painted manicures at our two-chair studio. Choose a palette for your visit.</p>
  <div class="actions">${palette.map(([n,c],i)=>`<button class="color" aria-label="${n}" data-tone="${i}" aria-pressed="${i===tone}" style="--color:${c}"></button>`).join('')}<span id="shade" role="status">${palette[tone][0]}</span></div>
  <br>${link('Book a visit','book')}</article><figure class="campaign"><img src="campaign.webp" alt="Glossy rose manicures on a warm neutral backdrop"><figcaption id="sample">${sample()}</figcaption></figure></div></section>
- <section class="wrap pad"><h2>At the nail bar</h2>${listView(entries)}</section>
+ <section class="wrap pad"><h2>At the nail bar</h2><a class="pathway" href="#palettes">Explore the shade book →</a>${listView(entries)}</section>
  <section class="band"><div class="wrap split pad"><figure><img src="studio.webp" alt="A nail artist applying polish at the work table"></figure><div><h2>Two chairs on Willow Arcade.</h2><p class="lead">Find the studio, see our opening hours and make a little room in your day.</p>${link('Visit the studio','visit')}</div></div></section>${faq()}`}
 main.addEventListener('click',e=>{
+ if(e.target.hasAttribute('data-palette')){
+   tone=Number(e.target.dataset.palette);state.tone=tone;save();render();
+   main.querySelector('[data-palette][aria-pressed=true]').focus();return;
+ }
  if(e.target.dataset.tone===undefined)return;
  tone=+e.target.dataset.tone;state.tone=tone;save();main.querySelector('#sample').innerHTML=sample();
  main.querySelector('#shade').textContent=palette[tone][0];
@@ -198,6 +215,17 @@ function wallet(r){
  }
 }
 function display(route,id){
+ if(route==='palettes'){
+  const notes=['A raspberry base with pale pink tips.','A plum accent over a muted berry base.','Warm coral with a light peach edge.'];
+  main.innerHTML=`<section class="wrap page">${back()}<h1>Shade book</h1>
+    <p class="lead">Choose a digital palette for your visit. The final shade is chosen in the studio.</p>
+    <div class="grid">${palette.map(([name,mid,light,dark],i)=>`<article class="swatch">
+    <div aria-hidden="true" style="background:linear-gradient(110deg,${light} 33%,${mid} 33% 67%,${dark} 67%)"></div>
+    <h3>${name}</h3><p>${notes[i]}</p>
+    <button class="alt" data-palette="${i}" aria-pressed="${tone===i}">${tone===i?'Selected':'Choose '+name}</button></article>`).join('')}</div>
+    <div class="actions">${link('Book with '+palette[tone][0],'book')}${link('See treatments','list',true)}</div></section>`;
+  return;
+ }
  const r=state.bookings.find(x=>x.id===id),e=entries.find(x=>String(x.i)===id);
  if(route==='book'||route==='change'&&r&&!r.cancelled)booking(route==='change'?r:null,e?.i);
  else if(['wallet','ticket','change'].includes(route))wallet(r);
@@ -208,7 +236,7 @@ function display(route,id){
   update();b.onclick=()=>{toggle(e.i);update()};
  }else if(route==='list'||route==='saved'){
   const saved=route==='saved',list=saved?entries.filter(e=>state.saved.includes(e.i)):entries;
-  main.innerHTML=`<section class="wrap page">${back()}<h1>${saved?savedTitle:title}</h1><p class="lead">${saved?'Keep your picks here. Booking is separate.':intro}</p>${list.length?listView(list):link('Browse '+title,'list')}</section>${faq()}`;
+  main.innerHTML=`<section class="wrap page">${back()}<h1>${saved?savedTitle:title}</h1><a class="pathway" href="#palettes">Shade book →</a><p class="lead">${saved?'Keep your picks here. Booking is separate.':intro}</p>${list.length?listView(list):link('Browse '+title,'list')}</section>${faq()}`;
  }else if(route==='visit')main.innerHTML='<section class="wrap page narrow">'+back()+'<h1>'+guideTitle+'</h1><p class="lead">'+guideText+'</p>'+faq()+'<div class="actions">'+link(action,'book')+'</div></section>';
  else main.innerHTML=home();
 }
@@ -216,4 +244,5 @@ function listView(list){return `<div class="grid">${list.map(e=>`<a href="#item/
 function faq(){return '<div class="wrap pad split"><h2>'+faqTitle+'</h2><article>'+questions.map(([q,a],i)=>'<details '+(i?'':'open')+'><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</article></div>'}
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

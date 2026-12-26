@@ -2,16 +2,24 @@
 Create Zestpop, an original motion storefront for three fictional sparkling fruit sodas.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Flavor hero, interactive can anatomy, product packs, mixed six, basket, checkout and receipts, plus tasting flight and editable sampler. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Give the label a clear silhouette in every flavor. Offset fruit and droplets from the purchase controls, and keep the pack count in a fixed reading position as the art moves. Use the selected flavor as the single source for the hero, can and pack link.
 
 Start with "Arial Black" at weight 1000 for the main heading. Aim for 136px at 1440px and 66px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Use #340F19 for the headline and #FFF7E3 for the page ground.
 
 03 / Screen map
+Open tasting flight and editable sampler at #flight. Use the existing hash navigation, support direct entry and keep browser Back usable.
 Flavor hero, interactive can anatomy, product packs, mixed six, basket, checkout and receipts.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #shop, #inside, #mix, #orders, #basket. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Present three illustrated tasting notes in order from orange to grapefruit to lime. Keep each can inside its own fruit-colored row. Link to each pack and start #mix/flight with two cans per flavor for $20. Allow edits before adding the box to the basket.
+
 Deliver a single English HTML file with inline CSS, JavaScript and original SVG. No remote assets, remote fonts, libraries or services. Give the shop a punchy editorial voice and use ordinary hyphens and horizontal navigation arrows.
 
 Lead with Citrus Crush in tangerine, sunshine yellow and burgundy. Use huge angled lettering with a warm cream outlined second line, an overprinted wordmark and a floating silver-rimmed can. Model an aluminum cylinder in SVG with curved shoulders, metallic seams, realistic specular shading, condensation and custom illustrated labels. Layer detailed citrus slices, orbital fizz and shine behind and in front of the product. Animate typography, the can, fruit and ticker. Let visitors switch in either direction between Citrus Crush, Ruby Rush and Lime Loop, updating the whole palette, copy and label together. Give the site full-page transitions, a working motion toggle and a still reduced-motion mode.
@@ -33,9 +41,11 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: No real payment, carrier tracking or returns service. The seam is separated for illustration.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Embed all artwork and keep rendering local. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return index.html with runnable CSS and JavaScript, a local favicon.svg and guide.html with links to #about, #faq, #contact, #privacy and #terms. The contact form prepares a local draft download. Use relative asset paths. Embed all artwork and keep rendering local. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
-- Journey to reproduce: Switch flavor, separate and reassemble the can, inspect parts, choose a pack, edit a mix, order, refund and reorder.
+- Journey to reproduce: Open the tasting flight, check the 2/2/2 mix, add it, complete local checkout and reload the sample receipt. Exercise flavor and assembly controls separately.
 - Rapidly cycle all three flavors, then open the basket. No stray splash may survive the transition. Try five cans, complete six and edit the mix. A mixed box with delivery must total $24 and refund only $20.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

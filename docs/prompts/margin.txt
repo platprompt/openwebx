@@ -2,19 +2,30 @@
 Design Margin, a writing assistant interface with a restrained teal ink palette, serif drafting space, history rail and three muted sample cards.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Draft editor, options, history, comparison and export, revision library. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Place the editable source and revision in a shared reading grid. On a phone use explicit original and revision labels. Keep export beside the selected version.
 
 Start with Georgia at weight 400 for the main heading. Aim for 63px at 1440px and 44px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #202C31 for the headline and #F6F5F2 for the page ground.
 
+Set the previous version on a muted green sheet and give each saved revision its own labeled control.
+
 03 / Screen map
 Draft editor, options, history, comparison and export.
 Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
+Use #editor, #versions, #settings and #help. Preserve #history as a shortcut to the saved list.
+
 04 / Product requirements
-The AI interaction must be a transparent offline simulation. Turn input notes into a numbered outline, a short extract or checklist using local text rules. Include empty and storage errors, unsaved confirmation, editing, version history, previous version comparison, download, preferences and help. Use safe text rendering and keyboard controls. Test changes across reload, phone layouts and export. Never request credentials or call a model.
+Label draft preparation as a local simulation. Turn input notes into a numbered outline, a short extract or checklist using local text rules. Include empty and storage errors, unsaved confirmation, editing, version history, previous version comparison, download, preferences and help. Use safe text rendering and keyboard controls. Test changes across reload, phone layouts and export. Never request credentials or call a model.
 
 Use a locally credited photograph of a writing desk with a notebook.
+
+Group saved versions by draft, retain the source and format for each version, and let users open an earlier revision without overwriting the latest. Compare against its predecessor or the last opened version when editing.
 
 05 / Interaction and recovery
 Interaction cues: editor feedback.
@@ -25,7 +36,10 @@ Scope limits: No inference service.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Save different texts as versions one and two. Reload, reopen version one, download and compare the text to the original.
 - Journey to reproduce: Generate a local sample, compare revisions and export.
 - Create two sample revisions, return to the earlier one and export it. Verify the downloaded content matches the selected revision rather than the newest entry.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

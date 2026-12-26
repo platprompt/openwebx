@@ -2,16 +2,24 @@
 Build Sprig, an English-language indoor plant finder with the visual character of a botanical field guide.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Saved care comparison. Plant finder, light and care filters, no results, care sheets and saved collection. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Let leaf form identify a plant. Keep light level and care requirements together on cards and at the start of each care sheet.
 
 Start with Georgia at weight 400 for the main heading. Aim for 101px at 1440px and 47px at 390px. Set body copy in Arial around 15px. Allow for font fallback and zoom. Set the heading in #F9F3E0 against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Saved care comparison
 Plant finder, light and care filters, no results, care sheets and saved collection.
 Implement these navigation targets with safe fallbacks when required data is missing: #guides, #saved, #plant-prayer. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Link #saved to #compare. Align the thumbnail, light range and watering cue for each saved plant. On phones stack the advice below each name. Link each specimen back to its #plant- detail. Include a recovery link when the comparison is empty and offer a filter reset in the no-match view.
+
 Use a full-width macro photograph of leaf structure above a compact light and care form. Keep results in specimen rows so the photograph, common name, scientific name and growing conditions are easy to compare. Use actual photographs of the relevant plants, crop each view around useful identifying details and keep compressed assets local. Record the source page, photographer and license for each picture in CREDITS.md.
 
 Filter immediately as visitors choose available light and a care routine. Show a clear recovery when no plants match. Each result opens a care sheet with light, watering and a save action. Keep the selected filters when visitors go Back and persist saved plants in the browser. Test filtering, details, browser Back, saving, refreshing and removing a saved plant on desktop and mobile.
@@ -27,7 +35,10 @@ Scope limits: No regional availability, nursery inventory or synchronized collec
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Filter for low light, save the ZZ plant, reload #compare and inspect its watering instructions.
 - Journey to reproduce: Recover from no matches, save a plant, reload, remove it and reset the collection filters.
 - Choose filters with no matches, clear them and save a plant. Change the search and confirm the saved collection is independent.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

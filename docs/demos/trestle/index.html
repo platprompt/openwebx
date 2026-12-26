@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f9f8f3">
 <title>Trestle - Project management SaaS demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Compare plans and open a creative studio workspace to assign and move tasks.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/trestle/">
 <meta property="og:title" content="Trestle - Project management SaaS demo | OpenWebX">
@@ -89,6 +90,17 @@ progress{width:100%;height:10px;accent-color:var(--blue)}
 @media(max-width:540px){.board{grid-template-columns:1fr}header nav{width:100%;justify-content:space-between}header .cta{padding:9px 12px}.toolbar select{width:100%}}
 header.wrap,header nav{flex-wrap:wrap;gap:14px}#controls{display:grid;gap:12px;justify-items:start;margin:16px 0}#controls br{display:none}@media(max-width:780px){header.wrap{height:auto;padding:14px 0}header nav a[href="#account"]{display:inline-flex}}
 .hero img{width:100%;height:clamp(338px,37vw,660px);object-fit:cover;border-radius:20px 20px 20px 0}.hero figure{position:relative;margin:0}.hero figcaption{position:absolute;inset:auto auto 0 0;background:#36309f;color:white;padding:16px 22px;font-weight:650}@media(max-width:700px){.hero img{height:270px}}
+
+#controls{display:flex;align-items:start;flex-wrap:wrap;gap:14px;margin:26px 0}
+#controls br{display:none}
+#controls p,#controls label,#controls h3{width:100%;margin:0;line-height:1.5}
+#controls a{display:block;padding:13px 0;width:100%;border-top:1px solid #c9c7da;color:#4939b0;font-weight:bold}
+#controls select{max-width:340px}
+#controls .cta{margin:0;min-height:46px}
+.ticket .k{letter-spacing:.04em;line-height:1.5}
+.ticket strong{overflow-wrap:anywhere}
+@media(max-width:600px){.form h1{font-size:clamp(36px,10vw,54px)}.form .line{gap:16px;flex-wrap:wrap}}
+
 </style>
 <header class="wrap">
 <a class="brand" href="#home"><svg viewBox="0 0 35 32" aria-hidden="true"><path d="M3 1h32l-3 7H0zm5 10h8L8 31H0zm10 0h8l8 20h-8z"/></svg>Trestle</a>
@@ -137,7 +149,7 @@ function metrics(team=false){
  }).join('')}</div>`;
 }
 function ticket(t){
- return `<a class="ticket" draggable="true" data-id="${t.id}" href="#task/${t.id}"><span class="k">${projects[t.project]}</span><strong>${esc(t.title)}</strong><span class="line"><span><span class="avatar">${people[t.owner].slice(0,2).toUpperCase()}</span> ${people[t.owner]}</span><span>${t.due?new Date(t.due+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'No date'}</span></span></a>`;
+ return `<a class="ticket" draggable="true" data-id="${t.id}" href="#task/${t.id}"><span class="k">AL-${t.id} / ${projects[t.project]}</span><strong>${esc(t.title)}</strong><span class="line"><span><span class="avatar">${people[t.owner].slice(0,2).toUpperCase()}</span> ${people[t.owner]}</span><span>${t.due?new Date(t.due+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'No date'}</span></span></a>`;
 }
 function lanes(){
  const filtered=tasks.filter(t=>(project===''||String(t.project)===project)&&(owner===''||String(t.owner)===owner));
@@ -154,7 +166,7 @@ function workspace(workload){
 }
 function editor(task,stage){
  const data=task||{title:'',project:Number(project),owner:Number(owner),stage:Number(stage)||0,due:'',notes:''};
- return `<section class="wrap workspace"><form class="form" id="editor"><a href="#board">← Back to board</a><h1>${task?'Edit task':'New task'}</h1>
+ return `<section class="wrap workspace"><form class="form" id="editor"><a href="#board">← Back to board</a><h1>${task?'Edit task AL-'+task.id:'New task'}</h1>
  <p class="muted">Local demo · Use fictional details only.</p><br>
  <label>Task title<input name="title" maxlength="95" required pattern=".*\\S.*" value="${esc(data.title)}"></label>
  <div class="grid">${[['Project','project',projects],['Owner','owner',people],['Stage','stage',statusNames]].map(([label,name,list])=>`<label>${label}<select name="${name}">${options(list,data[name])}</select></label>`).join('')}
@@ -194,7 +206,17 @@ function accountPage(page){
   select.setAttribute('aria-label','Guest role')
   for(const r of ['Editor','Viewer'])select.add(new Option(r,r))
   select.value=profile.role
-  controls.append(select)
+  const labelRole=document.createElement('label')
+  labelRole.textContent='Access for Lee'
+  labelRole.append(select)
+  controls.append(labelRole)
+  const description=document.createElement('p')
+  function describeRole(){
+   description.textContent=select.value==='Editor'?'Editor · Create, assign and move studio tasks.':'Viewer · Inspect briefs and progress without changing tasks.'
+  }
+  select.onchange=describeRole
+  describeRole()
+  controls.append(description)
   const p=document.createElement('p')
   controls.append(p)
   function info(){p.textContent=profile.invite==='None'?'No pending invitations.':'Lee · '+profile.role+' · Pending · '+(profile.role==='Editor'?'Can edit tasks':'Read only')}
@@ -206,6 +228,9 @@ function accountPage(page){
   function label(){return profile.plan==='Collective'?'Collective · $120 per month':'Studio · $60 per month'}
   const bill=document.createElement('h3');bill.textContent=label();controls.append(bill)
   action(profile.plan==='Collective'?'Switch to Studio':'Switch to Collective',()=>{profile.plan=profile.plan==='Collective'?'Studio':'Collective';view()})
+  const equivalent=document.createElement('p')
+  equivalent.textContent='Four sample seats · '+(profile.plan==='Collective'?'$30':'$15')+' per seat per month.'
+  controls.append(equivalent)
   link('Compare pricing','pricing');link('Account','account')
  }else{
   show('My studio','Rae / Workspace owner')
@@ -282,4 +307,5 @@ main.addEventListener('drop',e=>{
 addEventListener('hashchange',()=>view(true));
 view();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

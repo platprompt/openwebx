@@ -3,6 +3,7 @@ import argparse
 import os
 from urllib.parse import quote, urlsplit
 import html
+from urllib.parse import quote
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -99,8 +100,14 @@ def export(src, dest, title, lang, *, cms=None, native=False):
     section = f'<div class="owx-page" lang="{lang}">\n{body}\n</div>'
     script = f"\n<script>\n{js}\n</script>" if js else ""
     fragment = f"<style>\n{css}\n</style>\n{section}{script}"
+    initial = next((char for char in title if char.isalnum()), "O")
+    mark = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+            '<rect width="32" height="32" rx="6" fill="#182124"/>'
+            f'<text x="16" y="23" text-anchor="middle" font-size="22" font-family="sans-serif" fill="white">{initial}</text></svg>')
+    icon = quote(mark, safe="")
     page = (f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{icon}">'
             f'<title>{html.escape(title)}</title><style>body{{margin:0}}</style></head>'
             f'<body>{fragment}</body></html>\n')
     package(dest, title, fragment, page, cms=cms, native=native)

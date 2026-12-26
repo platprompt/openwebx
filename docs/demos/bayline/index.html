@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10263b">
 <title>Bayline - Order operations demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Inspect order status, receive inventory and export filtered fulfillment records.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/bayline/">
 <meta property="og:title" content="Bayline - Order operations demo | OpenWebX">
@@ -111,71 +112,56 @@ footer a{font-weight:650}.notice{font-weight:600;color:var(--teal);margin:12px 0
  .ring{width:117px}.ringrow{padding:23px 0}.plot .day{font-size:11px}
  .top .actions{width:100%}.top .actions>*{flex:auto}
 }
-body{--navy:#122438;--teal:#184a68;--line:#d8dfe6;--muted:#516378;--sea:#f76a25;--orange:#ff722d;--mono:Consolas,monospace;background:#f1f3f5;font-family:"Segoe UI",Arial,sans-serif;padding-left:216px}
-::selection{background:#ffcfad;color:#121e2d}
-header{position:fixed;inset:0 auto 0 0;width:216px;z-index:2;background:#101f30;overflow:auto}
-.bar{flex-direction:column;align-items:stretch;gap:14px;width:auto;min-height:100%;padding:25px 16px}
-.brand{padding:0 9px;letter-spacing:-.04em;margin-bottom:22px}.brand svg{width:34px}
-.bar .k{display:block;margin:0 10px;font:600 11px var(--mono);letter-spacing:.1em;color:#a7b7c8}
-.bar nav{display:grid;gap:6px}nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:6px;font-weight:500}
-nav svg,.tools svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
-nav [aria-current],nav a:hover{background:#26394c;text-decoration:none;color:white}nav [aria-current] svg{color:#ff894a}
-header .depot{margin-top:auto;padding:17px 13px;border-top:1px solid #33465a;color:#fff;font-weight:600}
-.depot small{display:block;color:#b8c5d2;font-size:13px;font-weight:400;margin-top:3px}
-.depot i{display:inline-block;background:repeating-linear-gradient(115deg,#ff7a32 0 6px,transparent 6px 10px);width:33px;height:10px;margin-bottom:10px}
-.wrap:not(.bar){width:min(94%,1400px)}
-.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);min-height:68px;font-size:14px;color:var(--muted)}
-.tools label,.location{display:flex;align-items:center;gap:10px}.tools select{min-height:38px;padding:6px 12px;font-weight:600;color:var(--navy)}
-.location strong{color:var(--navy)}#access-hint{margin-left:auto;font-size:13px}
-main{padding-top:24px}.top{margin-bottom:20px}h1{font-size:clamp(30px,3.1vw,44px);font-weight:650}
-h1:focus{outline:none}.primary{background:var(--navy);border-color:var(--navy)}.primary:hover{background:#294360}
-.textlink{display:inline-flex;min-height:40px;align-items:center}.actions{gap:18px}
-.stats{gap:0;background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.stat{border:none;border-radius:0;padding:17px 22px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}.stat:hover{background:#f7fafc}.stat:focus-visible{outline-offset:-4px}
-.stat strong{font-size:36px;margin:3px 0;letter-spacing:-.035em}
-.stat .k{font:600 14px "Segoe UI",sans-serif;color:#46596a;text-transform:none;letter-spacing:0}
-.stat svg{width:20px;height:20px;stroke:#53697c}
-.stat:last-child strong{color:#c44105}.stat:last-child svg{stroke:#de5216}
-.stat p{font-size:13px}.panel{border-radius:9px;padding:21px}
-.panel.table{padding:0}h2{font-size:21px;letter-spacing:-.031em}
-.floor{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(295px,1fr);gap:16px;margin:16px 0}
-.plan{padding:0;overflow:hidden;background:#fff}.plan .line{padding:18px 21px 8px}
-.plan svg{width:100%;display:block;max-height:305px}
-.plan svg a:hover use,.plan svg a:focus use{filter:brightness(1.15)}
-.plan svg a:focus-visible rect{stroke:#091525;stroke-width:4}
-.plan svg text{font:bold 14px var(--mono)}.plan .key{display:flex;gap:16px;align-items:center;font-size:13px;color:var(--muted)}
-.key i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#627f96;margin-right:5px}
-.key span:last-child i{background:#f76a25}
-.binrows{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.binrows a{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:9px 14px;font-size:13px;border-right:1px solid var(--line)}
-.binrows a:hover{background:#e4ebf2}.binrows b{font:600 14px var(--mono)}
-.binrows .alert{color:#a83c09;background:#fff1e7}
-.dark{border:0;background:#152a40;overflow:hidden;position:relative}
-.dark h2,.dark .ringrow,.dark .line{position:relative}
-.dark .line{margin-top:auto;border-top:1px solid #43586b;padding-top:12px}
-.dark a{color:white}.dark .line a{font-size:14px;color:#ffab73}
-.dark .ringrow{flex:1;gap:15px;justify-content:center;padding:22px 0}
-.ring{width:145px}.ring div{background:#152a40;width:80%;height:80%;color:#cddeec}
-.ring strong{font-weight:600;letter-spacing:-.04em}
-.legend{width:100%;grid-template-columns:repeat(3,1fr);gap:0}
-.legend span{display:grid;grid-template-columns:10px auto;font-size:13px;color:#c8d5e2;font-weight:400;gap:5px}
-.legend b{grid-column:2;color:white;font:600 23px "Segoe UI";margin:0}
-.lower{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(295px,1fr);gap:16px;align-items:start}
-.lower>.table{margin-top:0}.lower .plot{height:185px;gap:6px}.day span{background:#adc0d1}.day:last-child span{background:var(--sea)}
-.day:hover span{background:#d0490c}.lower .day{font-size:12px}
-.lower .row{grid-template-columns:.8fr 1.4fr 1fr .7fr .8fr 12px;gap:7px;padding:14px 17px}
-.lower .row>span:nth-child(4){display:none}.row.labels>span:last-child{font:inherit;color:inherit}
-@media(max-width:1220px){body{padding-left:180px}header{width:180px}.bar{padding:24px 10px}.lower{grid-template-columns:1fr}.stat svg{display:none}.stat{padding:16px}.floor{grid-template-columns:minmax(0,1.65fr) minmax(253px,1fr)}.binrows a{padding:10px 8px}.plan{display:flex;flex-direction:column}.plan svg{margin:auto}}
-@media(max-width:1020px){body{padding:0}header{position:static;width:100%}.bar{flex-direction:row;align-items:center;padding:12px 0;min-height:0;width:94%}.bar .k,.depot{display:none}.brand{margin:0;padding:0}.bar nav{display:flex;gap:5px;margin-left:auto}.bar nav a{padding:10px 12px}}
-@media(max-width:800px){.floor{grid-template-columns:1fr}.panel.plan{padding:0}.dark .ringrow{justify-content:space-around}.legend{width:min(100%,296px)}.lower .row{grid-template-columns:1fr auto auto}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}#access-hint{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}.tools{min-height:54px}.location{font-size:0;gap:4px}.location strong{font-size:14px}.stat strong{font-size:30px}.stat p{font-size:12px}.plan .line{padding:14px;gap:6px}}
-@media(max-width:610px){.bar{gap:10px}.brand{font-size:23px}.brand svg{width:27px}.bar nav{width:100%;justify-content:space-between}.bar nav a{padding:10px 8px;font-size:14px;gap:6px}.bar nav svg{width:16px}.top{gap:12px}.top .actions{width:auto;gap:14px}.actions .primary{padding:8px 12px}.tools label{font-size:12px}.stat{padding:12px}.plan .key{gap:8px;font-size:12px}.binrows{grid-template-columns:repeat(2,1fr)}.binrows a{min-height:44px;padding:9px 12px}.lower .row{grid-template-columns:1fr auto}.lower .row>span:nth-child(4){display:block}.plot{gap:3px}.day{min-width:0}.lower .day{font-size:10px}.stat .k{font-size:13px}.floor{margin:12px 0}.line.top{margin-bottom:14px}main{padding-top:17px}.panel h2{font-size:19px}}
-@media(max-width:365px){.bar nav svg,.location svg{display:none}.stat p{font-size:11px}.stat{padding:10px}.binrows a{font-size:12px}.tools label{gap:4px}.top .actions{width:100%}}
 
-.bar nav a[aria-current]{border:0;background:#26394c}
-.depot{background:linear-gradient(#101f30c9,#101f30ed),url(context.webp) center/cover}
-.plan svg a:focus-visible path,.plan svg a:hover path{stroke:#122438}
-.dark .ringrow{flex-direction:column}
+:root{--navy:#1b1b18;--muted:#595a56;--teal:#20211d;--sea:#fa5725;--line:#d5d5cb}
+body{background:#f7f7f2}
+header{background:var(--navy)}.brand svg path:first-child{fill:#ff632f}.brand svg path:last-child{fill:#fff}
+nav a{display:flex;align-items:center;gap:9px;color:#d1d1c9}nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+nav [aria-current]{border-color:#ff6433}.bar{justify-content:space-between}
+.depot{font:600 15px var(--mono)}.depot small,.depot br,.bar>.k,.location{display:none}
+.tools{display:flex;align-items:center;gap:16px;justify-content:end;padding-top:14px;font-size:13px;color:var(--muted)}
+.tools select{min-height:34px;padding:4px 8px;font-weight:600;margin-left:7px}
+main{padding-top:8px}button,select,.primary,.panel,input{border-radius:2px}
+h1,.ticket strong,.ticket h2{font-family:Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.015em}
+h1{font-size:clamp(40px,4.4vw,70px)}.top p{margin-top:1px}.top{margin-bottom:22px}
+.ticket{display:grid;grid-template-columns:1fr 1.5fr;background:#ff6230;margin-bottom:38px}
+.ticket .photo{color:white;display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding:24px 28px;background:linear-gradient(90deg,#0c0d0cea,#0c0d0c40),url(context.webp) center/cover}
+.ticket h2{font-size:clamp(40px,5vw,74px)}.photo p{font-weight:600}.tag{font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.manifest{padding:24px 30px}.manifest .tag{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.codes{background:repeating-linear-gradient(90deg,#191912 0 2px,transparent 2px 4px,#191912 4px 5px,transparent 5px 8px,#191912 8px 13px,transparent 13px 15px,#191912 15px 16px,transparent 16px 18px);width:116px;height:25px}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:17px;border-block:1px solid #20201c}
+.counts a{padding:16px 0;font-weight:650;font-size:16px;display:grid;gap:6px}
+.ticket strong{font-size:clamp(50px,5vw,80px);line-height:1}
+.manifest>a{display:block;margin-top:12px;font-weight:600}
+.dispatch,.lower{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr);gap:4vw;margin-bottom:32px}
+.dispatch>*,.lower>*{min-width:0}.dispatch .line{padding-bottom:16px;border-bottom:2px solid;gap:6px}
+.pick{display:grid;align-items:center;grid-template-columns:1fr 2fr .7fr .8fr 1fr;gap:12px;min-height:63px;border-bottom:1px solid var(--line)}
+.pick span:first-child,.pick b{font:600 14px var(--mono)}.pick span:last-child{text-align:right;font-weight:650}
+.pick.labels{min-height:36px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font:12px var(--mono)}
+.pick:hover,.binrows a:hover{background:#e6e7de;text-decoration:none}
+.plan svg{display:block;width:100%;margin-block:20px 10px}.plan svg a:hover rect,.plan svg a:focus rect{stroke:var(--navy);stroke-width:3}
+.binrows a{border-bottom:1px solid var(--line);display:grid;grid-template-columns:50px 1fr auto;gap:6px;padding:9px 0;font-size:14px}
+.binrows b{font-family:var(--mono)}.binrows .alert{color:#a23104;font-weight:650}
+.lower{gap:16px}.lower .table{margin-top:0}.lower .plot{gap:4px}.lower .day{font-size:12px}
+@media(max-width:1080px){.lower,.dispatch{grid-template-columns:1fr}.plan svg{max-width:470px}.depot{display:none}}
+@media(max-width:790px){
+ .ticket{grid-template-columns:1fr}.ticket .photo{min-height:160px;padding:18px;background-position:center}
+ .manifest{padding:18px}.bar{gap:10px;padding-top:10px}.tools{justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+ nav{justify-content:space-between;width:100%}.bar nav a{font-size:14px;padding:12px 0}.depot{display:block;order:-1}.brand{order:-2}
+ .pick{grid-template-columns:1fr 1.6fr 1fr;gap:4px;font-size:14px;padding:12px 0}.pick.labels{display:none}
+ .pick span:first-child{font-size:12px}.pick b{grid-area:2/1}.pick span:last-child{grid-area:1/3/3/4}.pick span:nth-child(4):before{content:"Qty "}
+ .counts a{font-size:13px}.codes{width:60px}.manifest .tag{font-size:11px}.ticket{margin-bottom:27px}
+ .actions{flex-wrap:wrap}.dispatch .line{font-size:13px}.dispatch h2{font-size:20px}
+}
+@media(max-width:410px){nav a svg,.codes{display:none}.lower .day{font-size:10px}.lower .panel:not(.table){padding:10px}.bar nav{gap:10px}}
+
+.activity a{display:block;padding:18px 0;border-bottom:1px solid #d3d2cb;font-variant-numeric:tabular-nums}
+.activity a:hover{text-decoration:underline}
+#forecast:not(:empty){display:block;margin-top:16px;background:#f4ecda;padding:14px;font-weight:600}
+.detail form,.filters,.actions{gap:12px}
+.detail form{flex-wrap:wrap}
+@media(max-width:600px){.detail form input,.detail form label{max-width:100%}.activity a{line-height:1.55}}
+
 </style>
 <header><div class="wrap bar"><a class="brand" href="#overview"><svg viewBox="0 0 36 33" aria-hidden="true"><path d="M0 27 12 4h8L8 27zm12 0L24 4h9L21 27z" fill="#fff"/><path d="M25 27 35 9v18z" fill="#ff905a"/></svg>Bayline</a>
 <span class="k">Operations</span><nav><a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Overview</a><a href="#orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4z M8 2h8v6H8z M8 12h8M8 16h6"/></svg>Orders</a><a href="#inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10M8 4l9 5"/></svg>Inventory</a></nav><div class="depot"><i></i><br>Pier 04<small>Demo warehouse</small></div></div></header>
@@ -222,49 +208,31 @@ function table(list,stock=false,title='',link=''){
  ${list.map(t=>stock?`<a class="row stock" href="#item/${t.sku}"><span>${t.name}</span><b>${t.sku}</b><span data-label="On hand">${t.stock}</span><span data-label="Held">${hold(t)}</span><span data-label="Free">${available(t)}</span>${stockPill(t)}<span>→</span></a>`:
  `<a class="row" href="#order/${t.id}"><b>${t.id}</b><span>${catalog[t.sku].name} × ${t.qty}</span><span>${t.channel}</span><span>Apr ${t.day}</span><span>${money(total(t))}</span>${stagePill(t.stage)}<span>→</span></a>`).join('')||'<p class="empty">No matches. Try clearing your filters.</p>'}</div>`
 }
-const icons=['M3 6h18v14H3zM3 10h18M7 16h5','M4 5h16v16H4zM8 2v6m8-6v6M4 11h16M8 15h4','M2 5h12v12H2zM14 10h5l3 4v3h-8M5 17v3h3v-3m9 0v3h3v-3','M12 2 2 20h20zM12 8v6m0 1v2'];
 function overview(){
  const counts=statuses.map((s,i)=>orders.filter(o=>o.stage===i).length);
- const pct=i=>100*i/orders.length;
- const stats=[['Order value',money(amount(orders)),orders.length+' orders','orders'],['To pack',counts[0],'Awaiting picking','orders/Queued'],['Ready to ship',counts[1],'Packed orders','orders/Packed'],['Low stock',catalog.filter(low).length,'5 free units or fewer','inventory/Low']];
- return pageHeading('Fulfillment overview','Apr 3 - 9, 2027 · All channels · USD','<a href="#inventory" class="textlink">View inventory</a>'+exportBtn)+
- `<section class="stats">${stats.map(([label,n,note,url],i)=>`<a class="stat" href="#${url}"><span class="k">${label}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg><strong>${n}</strong><p>${note} →</p></a>`).join('')}</section>
- <section class="floor">
- <article class="panel plan"><div class="line"><h2>Warehouse floor</h2><div class="key"><span><i></i>Healthy</span><span><i></i>Low stock</span></div></div>
- <svg viewBox="0 0 640 260" aria-label="Pier 04 inventory by bin">
- <defs>
-  <pattern id="mesh" width="36" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L36 16M0 16L36 0" stroke="#dfe6ec" stroke-width=".7"/></pattern>
-  <g id="crate" stroke="white" stroke-width=".9" stroke-linejoin="round">
-   <path d="M0 -17L38 0 0 17 -38 0Z M-38 0L0 17V49L-38 32Z M38 0L0 17V49L38 32Z" fill="currentColor"/>
-   <path d="M0 -17L38 0 0 17 -38 0Z" fill="white" opacity=".38"/>
-   <path d="M38 0L0 17V49L38 32Z" fill="#061f39" opacity=".32"/>
-   <path d="M-19 40V9L19 -9M-19 -9L19 9V40" stroke-width="5" opacity=".42" fill="none"/>
-   <path d="M-34 9l10 4v7l-10-4z" fill="#fff"/>
-  </g>
- </defs>
- <rect width="640" height="260" fill="url(#mesh)"/>
- <g fill="none" stroke="#afbeca" stroke-width="1.4"><path d="M12 127L270 12 628 170 448 251M31 185L176 249M66 47L204 107M453 18L607 86"/>
- <path stroke="#f47730" stroke-dasharray="9 5" d="M9 170L264 57 626 217M200 252L475 130"/></g>
- ${catalog.map((p,i)=>{
-    const x=[155,87,330,262,508,440][i], y=[73,148,73,148,73,148][i];
-    const color=low(p)?'#fa7027':'#597992';
-    return `<a href="#item/${p.sku}" aria-label="${p.bin}, ${p.name}, ${available(p)} free" transform="translate(${x} ${y})">
-    <path d="M-55 30L0 6 55 30V38L0 62 -55 38Z" fill="#879bae"/>
-    <path d="M-55 30L0 6 55 30 0 54Z" fill="#d0dce5" stroke="#fff"/>
-    <use href="#crate" y="-6" color="${color}"/>${low(p)?'':'<use href="#crate" y="-39" color="'+color+'"/>'}
-    <rect x="44" y="0" width="45" height="24" rx="4" fill="${low(p)?'#b73e00':'#233d54'}"/>
-    <text x="66" y="17" fill="white" text-anchor="middle">${p.bin}</text></a>`;
- }).join('')}
+ const open=orders.filter(o=>o.stage<2).reverse();
+ const lowCount=catalog.filter(low).length;
+ return pageHeading('Dispatch board','April 3 - 9, 2027 · All channels',exportBtn)+
+ `<section class="ticket">
+ <div class="photo"><span class="tag">Bayline / Pier 04</span><div><h2>${open.length} open</h2><p>${open.length?'Oldest order · April '+open[0].day:'All orders shipped'}</p></div></div>
+ <div class="manifest"><div class="tag">Weekly manifest / Apr 09 <i class="codes" aria-hidden="true"></i></div>
+ <div class="counts">${['To pack','To ship','Shipped'].map((label,i)=>`<a href="#orders/${statuses[i]}"><strong>${String(counts[i]).padStart(2,'0')}</strong>${label} →</a>`).join('')}</div>
+ <a href="#orders">${orders.length} orders · ${money(amount(orders))} USD →</a></div></section>
+ <section class="dispatch"><article>
+ <div class="line"><h2>Dispatch queue</h2><a href="#orders">All orders →</a></div>
+ <div class="pick labels"><span>Order</span><span>Product</span><span>Bin</span><span>Qty</span><span>Next</span></div>
+ ${open.slice(0,7).map(o=>`<a class="pick" href="#order/${o.id}"><span>${o.id}</span><span>${catalog[o.sku].name}</span><b>${catalog[o.sku].bin}</b><span>${o.qty}</span><span>${o.stage?'Ship':'Pack'} →</span></a>`).join('')||'<p class="empty">Queue cleared.</p>'}
+ </article><article class="plan"><div class="line"><h2>Stock locations</h2><a href="#inventory/Low">${lowCount} low →</a></div>
+ <svg viewBox="0 0 390 116" aria-label="Pier 04 bins. Orange indicates low stock.">
+ ${catalog.map((p,i)=>`<a href="#item/${p.sku}" aria-label="${p.bin} ${p.name}, ${available(p)} free" transform="translate(${Math.floor(i/2)*132+2} ${i%2*59+2})">
+ <rect width="122" height="51" fill="${low(p)?'#ff6533':'#e2e3da'}"/><text x="12" y="33" font-family="Consolas,monospace" font-size="21" font-weight="bold">${p.bin}</text><text x="105" y="33" text-anchor="end">${low(p)?'Low':'→'}</text></a>`).join('')}
  </svg>
- <div class="binrows">${catalog.map(p=>`<a class="${low(p)?'alert':''}" href="#item/${p.sku}"><b>${p.bin}</b>${available(p)} free</a>`).join('')}</div></article>
- <article class="panel dark"><h2>Dispatch progress</h2><div class="ringrow"><div class="ring" style="background:conic-gradient(#7ed3ff ${pct(counts[2])}%,#6487a9 0 ${pct(counts[2]+counts[1])}%,#ff905a 0)"><div><strong>${Math.round(pct(counts[2]))}%</strong>Shipped</div></div>
- <div class="legend">${[2,1,0].map(i=>`<a href="#orders/${statuses[i]}"><span><i style="background:${['#ff905a','#6487a9','#7ed3ff'][i]}"></i>${statuses[i]}<b>${counts[i]}</b></span></a>`).join('')}</div></div>
- <div class="line"><a href="#orders">Manage orders →</a></div></article></section>
+ <div class="binrows">${catalog.map(p=>`<a class="${low(p)?'alert':''}" href="#item/${p.sku}"><b>${p.bin}</b><span>${p.name}</span><span>${available(p)} free</span></a>`).join('')}</div></article></section>
  <section class="lower">${table(orders.slice(0,5),false,'Latest orders','<a class="textlink" href="#orders">All orders →</a>')}
  <article class="panel"><div class="line"><h2>Incoming orders</h2><span class="muted">April</span></div>
  <div class="plot">${dates.map(d=>{const n=orders.filter(o=>o.day===d).length;return `<a class="day" href="#orders/day-${d}" aria-label="April ${d}, ${n} orders"><b>${n}</b><span style="height:${n*10}px"></span>Apr ${d}</a>`}).join('')}</div></article>
  </section>${table(catalog.filter(low),true,'Restock watch','<a class="textlink" href="#inventory">All inventory →</a>')}
- <div class="panel table"><div class="line"><h2>Depot activity</h2><span class="muted">Latest local changes</span></div>${updates.slice(0,5).map(t=>'<div class="line">'+t+'</div>').join('')||'<p class="empty">Packing, dispatch and stock changes will appear here.</p>'}</div>`;
+ <div class="panel table"><div class="line"><h2>Depot activity</h2><a class="textlink" href="#activity">All changes →</a></div>${updates.slice(0,5).map(t=>'<div class="line">'+t+'</div>').join('')||'<p class="empty">Packing, dispatch and stock changes will appear here.</p>'}</div>`;
 }
 let visible=orders;
 function listing(stock,param){
@@ -322,8 +290,13 @@ function itemPage(p,message=''){
  main.innerHTML='<a class="back" href="#inventory">← All inventory</a>'+pageHeading(p.name,p.sku+' · Bin '+p.bin,stockPill(p))+
  `<div class="detail"><article class="panel"><h2>Available stock</h2>${facts([['On hand',p.stock],['Held for orders',hold(p)],['Free to sell',available(p)],['Unit price',money(p.price)]])}</article>
  <article class="panel"><h2>Receive stock</h2><p>Enter the number of units received at Pier 04. Existing reservations stay in place.</p>
- <form><label>Units received<input type="number" required min="1" max="9999" step="1" name="units"></label><button class="primary">Add to inventory</button></form><p class="notice" role="status">${message}</p></article></div>
+ <form><label>Units received<input type="number" required min="1" max="9999" step="1" name="units"></label><button class="primary">Add to inventory</button></form><output id="forecast" aria-live="polite"></output><p class="notice" role="status">${message}</p></article></div>
  ${open.length?table(open,false,'Reserved orders'):'<p class="panel">No open orders for this product.</p>'}`;
+ const units=main.querySelector('[name=units]')
+ units.oninput=()=>{
+   main.querySelector('#forecast').textContent=units.value&&units.validity.valid?
+     'After receipt: '+(available(p)+units.valueAsNumber)+' free · '+hold(p)+' reserved':''
+ }
  main.querySelector('form').onsubmit=e=>{
    e.preventDefault();
    if(access.value==='Viewer')return;
@@ -349,7 +322,18 @@ access.onchange=()=>{try{sessionStorage.setItem('bayline.access',access.value)}c
 function render(focus=false){
  const [route,param]=location.hash.slice(1).split('/');
  const o=orders.find(t=>t.id===param),p=catalog.find(t=>t.sku===param);
- if(route==='orders'||route==='inventory')listing(route==='inventory',param);
+ if(route==='activity'){
+   main.innerHTML='<a class="back" href="#overview">← Dispatch board</a>'+pageHeading('Depot activity','Stock and fulfillment changes recorded in this browser, newest first.')+'<div class="panel activity"></div>'
+   const list=main.querySelector('.activity')
+   if(!updates.length)list.textContent='No local changes yet. Receive inventory or pack an order to begin.'
+   for(const change of updates){
+     const code=change.split(' · ')[0]
+     const row=document.createElement('a')
+     row.href=(catalog.some(item=>item.sku===code)?'#item/':'#order/')+code
+     row.textContent=change+' →'
+     list.append(row)
+   }
+ }else if(route==='orders'||route==='inventory')listing(route==='inventory',param);
  else if(route==='order'&&o)orderPage(o);
  else if(route==='item'&&p)itemPage(p);
  else{visible=orders;main.innerHTML=overview()}
@@ -365,4 +349,5 @@ main.addEventListener('click',e=>{if(e.target.closest('#csv'))download()});
 addEventListener('hashchange',()=>render(true));
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

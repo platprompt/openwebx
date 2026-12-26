@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Sprig - Plant finder demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Find plants that suit the light and space you have, then explore the options before choosing.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/sprig/">
 <meta property="og:title" content="Sprig - Plant finder demo | OpenWebX">
@@ -95,6 +96,17 @@ footer{border-top:1px solid var(--rule);display:flex;justify-content:space-betwe
  .guide-list{gap:24px}.top{gap:8px}.top nav{gap:12px}footer{flex-wrap:wrap}
 }
 @media(max-width:395px){.top{flex-wrap:wrap;padding-top:12px}.top nav{width:100%;justify-content:space-between}}
+
+.comparison{display:grid;grid-template-columns:1.1fr .75fr 1.5fr;align-items:center;gap:20px;padding:20px 0;border-top:1px solid var(--rule)}
+.comparison a{display:flex;gap:14px;align-items:center;font:22px Georgia}
+.comparison img{width:88px;height:96px;object-fit:cover}
+.comparison b{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.comparison p{margin:4px 0}
+.compare-link{display:inline-flex;margin-bottom:18px;padding:12px 0}
+.row:hover strong{text-decoration:underline;text-underline-offset:.16em}
+@media(max-width:720px){.comparison{grid-template-columns:1fr;gap:10px}.row{grid-template-columns:76px minmax(0,1fr) 18px;row-gap:2px}.row-photo{grid-row:1/3;height:82px}.row-traits{display:flex;flex-wrap:wrap;gap:2px 10px;grid-column:2;grid-row:2}.row-meta:nth-child(2){display:block}.row-meta b{display:none}.row-open{grid-column:3;grid-row:1/3}.finder .reset{min-height:44px}.row strong{font-size:20px}}
+
+h1[tabindex="-1"]:focus{outline:none}
 </style>
 </head>
 <body>
@@ -194,7 +206,7 @@ function updateResults() {
   try { sessionStorage.setItem('sprig.filters',JSON.stringify({light:light.value,care:care.value})); } catch {}
   const matches = plants.filter(plant => (!light.value || plant.lights.includes(light.value)) && (!care.value || plant.care === care.value));
   document.querySelector('#result-count').textContent = matches.length + (matches.length === 1 ? ' plant' : ' plants');
-  document.querySelector('#results').innerHTML = matches.length ? matches.map(plant => row(plant)).join('') : '<p class="empty">No plants match both filters. Try a different light level or care routine.</p>';
+  document.querySelector('#results').innerHTML = matches.length ? matches.map(plant => row(plant)).join('') : '<p class="empty">No plants match both filters. <button type="button" class="return" onclick="document.forms[0].reset()">Clear filters</button></p>';
 }
 const sections=items=>items.map(([title,text])=>`<article><h2>${title}</h2><p>${text}</p></article>`).join('');
 const back='<button class="return" type="button">← Back</button>';
@@ -203,7 +215,7 @@ function renderRoute(focus=true){
   const view=location.hash.slice(1);
   const plant=plants.find(p=>view==='plant-'+p.id);
   const guide=guides.find(g=>view==='guide-'+g.id);
-  const detail=!!(plant||guide||view==='saved'||view==='guides');
+  const detail=!!(plant||guide||view==='saved'||view==='compare'||view==='guides');
   home.hidden=detail;
   profile.hidden=!detail;
   document.querySelectorAll('.top nav a').forEach(a=>{
@@ -216,7 +228,12 @@ function renderRoute(focus=true){
     if(view==='finder')document.querySelector('#finder').scrollIntoView({behavior:'instant'});
     return;
   }
-  if(plant){
+  if(view==='compare'){
+    const list=plants.filter(p=>saved.includes(p.id))
+    profile.innerHTML=back+'<h1>Care side by side</h1><p>Compare the light and watering needs of your saved plants.</p>'+
+      (list.length?list.map(p=>`<article class="comparison"><a href="#plant-${p.id}"><img src="${p.id}-thumb.webp" alt=""><strong>${p.name}</strong></a>
+      <div><b>Light</b><p>${lightRange(p)}</p></div><div><b>When to water</b><p>${p.water}</p></div></article>`).join(''):'<p>Save a plant from its care sheet to start comparing.</p>')+links
+  }else if(plant){
     const [place,watch]=tips[plant.id];
     profile.innerHTML=back+`<div class="feature"><img src="${plant.id}.webp" alt="${plant.name}" style="--crop:${plant.crop}"><div>
       <span class="eyebrow">Specimen 0${plants.indexOf(plant)+1} / Care sheet</span><h1>${plant.name}</h1><p class="latin">${plant.latin}</p><p>${plant.summary}</p>
@@ -237,7 +254,7 @@ function renderRoute(focus=true){
     };
     updateButton();
   }else if(view==='saved'){
-    profile.innerHTML=back+'<h1>Saved plants</h1><p>Your collection stays in this browser. Open a care sheet to remove a plant.</p>'+
+    profile.innerHTML=back+'<h1>Saved plants</h1><p>Your collection stays in this browser. Open a care sheet to remove a plant.</p><a class="under compare-link" href="#compare">Compare care needs →</a>'+
       (saved.length?saved.map(id=>row(plants.find(p=>p.id===id))).join(''):'<p class="empty">No plants saved yet. Choose a plant in the finder and select Save plant.</p>')+links;
   }else if(guide){
     profile.innerHTML=back+`<div class="feature"><img src="${guide.image}.webp" alt="${plants.find(p=>p.id===guide.image).name}"><div>
@@ -273,5 +290,6 @@ updateSaved();
 updateResults();
 renderRoute(false);
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

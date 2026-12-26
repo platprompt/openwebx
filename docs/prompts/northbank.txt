@@ -2,12 +2,19 @@
 Build Northbank Hospital, a fictional outpatient visitor guide with a clear blue and white identity, custom cross and river symbol, two-level navigation and a wide local hospital reception photo.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Four departments, six physician profiles, language search, facilities, visiting hours and appointment management. Include #desks. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Keep department, language and consultation availability adjacent in physician search. Separate visit logistics from booking. Show the chosen physician and slot above the confirmation action.
 
 Start with "Segoe UI" at weight 590 for the main heading. Aim for 96px at 1440px and 46px at 390px. Set body copy in "Segoe UI" around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Link to the #desks view. Group four reception desks by floor, give directions from the blue entrance and lifts, and link each desk to its department and physicians.
+
 Four departments, six physician profiles, language search, facilities, visiting hours and appointment management.
 Implement these navigation targets with safe fallbacks when required data is missing: #visit, #manage, #home, #departments, #doctors, #facilities, #book. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
@@ -23,9 +30,12 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: No live hospital schedules, referrals, patient portal, medical information or emergency services.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep About, FAQ, Contact, Privacy and Terms available as guide.html hash views. Download the contact draft on the device. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
+- Open #desks through its visible link, reload it and follow the relevant action to #department/family. Verify state transfer and browser history.
 - Journey to reproduce: Found a Hindi-speaking physician, picked a date, confirmed, reloaded, switched slots and cancelled.
 - Find a Hindi-speaking physician, change the time and revisit the booking. Verify language and physician remain paired. Never request medical history or give a diagnosis.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

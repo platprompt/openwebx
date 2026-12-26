@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Formwork - Construction projects and preliminary quotes | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/formwork/">
 <meta name="description" content="Browse a fictional general contractor’s project archive, compare scope and finish options and prepare a local construction estimate.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/formwork.webp">
@@ -37,6 +38,11 @@ header{border-bottom:1px solid var(--rule)}h1,h2,h3{font-family:Georgia,serif;fo
 .filter button{border:1px solid var(--rule);padding:9px 15px;border-radius:50px}.filter [aria-pressed=true]{color:white;background:var(--ink)}
 @media(max-width:840px){.projects{display:flex;flex-direction:column}.projects a:first-child:nth-last-child(3) img{aspect-ratio:1.4}.logo{font-size:25px}.hero .row{margin-bottom:26px}.filter{gap:7px}.filter button{font-size:14px;padding:8px 12px}}
 
+
+.actions{align-items:center;gap:14px 20px;flex-wrap:wrap}.actions>a,.actions>button,.stack>a.link{display:inline-flex;align-items:center;min-height:44px}.stack,.split>*{min-width:0}.stack>h1{overflow-wrap:break-word}summary{padding-block:10px}
+@media(max-width:650px){.row{row-gap:12px}.stack>.btn{white-space:normal;max-width:100%;text-align:left}.actions{gap:12px 16px}}
+.allowances{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:18px}.allowances article{padding:24px;background:#e9ebe0;border-top:2px solid #294d3b}.allowances p{flex-grow:1}.allowances strong{font:36px Georgia}.filter button{min-height:44px}
+.allowances article{display:flex;flex-direction:column;align-items:flex-start;gap:16px}.allowances article>*{margin:0}.allowances article strong{font-variant-numeric:tabular-nums}
 </style>
 <header><div class="wrap"><a href="#home" class="logo"><b>▰</b>Formwork</a><nav><a href="#projects">Projects</a><a href="#approach">Our process</a><a href="#saved">My quote</a></nav><a class="btn" href="#quote">Get a quote →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Formwork - Construction projects and preliminary quotes</h1><p>Browse a fictional general contractor’s project archive, compare scope and finish options and prepare a local construction estimate.</p><a class="link" href="../../prompts/formwork.txt">Read the prompt</a></section></main>
@@ -57,11 +63,12 @@ const work=[
 ]
 const rates=[1850,1320,1550],finishes=['Standard','Enhanced','Bespoke'],factors=[1,1.18,1.38]
 const valid=d=>d&&[0,1,2].includes(d.project)&&[0,1,2].includes(d.finish)&&Number.isInteger(d.area)&&d.area>=40&&d.area<=10000
-let draft=read('draft'),saved=read('saved'),filter='All'
+let draft=read('draft'),saved=read('saved'),filter=read('filter','All')
+if(!work.some(p=>p.type===filter))filter='All'
 if(!valid(draft))draft={project:1,area:180,finish:0}
 if(!valid(saved))saved=null
 const photo=(p,cls='')=>`<img class="${cls}" src="${p.id}.webp" alt="${p.alt}">`
-const grid=()=>`<div class="projects">${work.filter(p=>filter==='All'||filter===p.type).map(p=>`<a href="#project/${p.id}">${photo(p)}<h3>${p.name} →</h3><span class="label">${p.type} / ${p.size.toLocaleString('en')} m² / ${p.year}</span></a>`).join('')}</div>`
+const grid=(all=false)=>`<div class="projects">${work.filter(p=>all||filter==='All'||filter===p.type).map(p=>`<a href="#project/${p.id}">${photo(p)}<h3>${p.name} →</h3><span class="label">${p.type} / ${p.size.toLocaleString('en')} m² / ${p.year}</span></a>`).join('')}</div>`
 const guide=`<div><details open><summary>How is the estimate calculated?</summary><p>The sample base rates per m² are $1,320 for homes, $1,550 for commercial spaces and $1,850 for civic projects. Enhanced finishes add 18%, bespoke finishes add 38%.</p></details>
 <details><summary>Which costs are excluded?</summary><p>Land, permits, design fees, financing and tax sit outside this fictional construction model. The estimate is for a demo only.</p></details>
 <details><summary>Can I keep a copy?</summary><p>Save one quote in this browser, then use the print option to keep a paper or PDF copy. No details are sent to a contractor.</p></details></div>`
@@ -71,26 +78,37 @@ function page(view,id){
  if(view==='projects'||view==='project'&&!p)return `<section class="wrap stack"><p class="label">01 / Portfolio</p><h1>Project archive.</h1><div class="actions filter">${['All',...work.map(p=>p.type)].map(t=>`<button data-filter="${t}" aria-pressed="${filter===t}">${t}</button>`).join('')}</div>${grid()}</section>`
  if(view==='project')return `<section class="wrap split">${photo(p,'feature')}<div class="stack">${link('projects','← Project archive')}<h1>${p.name}</h1><p class="label">${p.type} / ${p.year} / ${p.size} m²</p><p class="lead">${p.scope}</p><p>${p.detail}</p><button id="similar" class="btn">Estimate a similar project →</button></div></section>`
  if(view==='approach')return `<section class="wrap split"><div class="stack"><p class="label">02 / Construction management</p><h1>How we build.</h1><p class="line"><b>01 · Brief</b><br>Map the proposed rooms, site limits and finish level. Compare a base cost against the available budget.</p><p class="line"><b>02 · Programme</b><br>Agree on milestones, a materials schedule and time for client reviews.</p><p class="line"><b>03 · Handover</b><br>Walk the finished spaces together and record remaining items in the project file.</p>${button('quote','Explore costs')}</div><img class="feature" src="plan.webp" alt="Reviewing plans at a drawing table"></section>`
+ if(view==='finishes'){
+  const scope=['Standard joinery and stock fittings.','Selected hardware and upgraded floor finishes.','Custom cabinetry, made-to-measure details and specialist finishes.']
+  return `<section class="wrap stack"><p class="label">Finish allowances / USD</p><h1>Finish options.</h1>
+  <p class="lead">${work[draft.project].type} · ${draft.area} m² at ${money(rates[draft.project])} per m²</p>
+  <div class="allowances">${finishes.map((name,n)=>`<article class="stack"><h3>${name}</h3><p>${scope[n]}</p><strong>${money(Math.round(rates[draft.project]*draft.area*factors[n]))}</strong><button class="btn" data-allowance="${n}">Use ${name} →</button></article>`).join('')}</div>
+  <p>Illustrative totals for this floor area. Site work, fees and land are separate.</p>${link('quote','← Back to quote')}</section>`
+ }
  if(view==='guide')return '<section class="wrap split"><div class="stack"><h1>Estimate guide.</h1>'+button('quote','Calculate a quote')+'</div>'+guide+'</section>'
  if(view==='quote')return `<section class="wrap split"><form class="stack" id="estimate"><p class="label">03 / Budget planning</p><h1>Project quote.</h1>
  <label>Building type<select id="project">${work.map((p,n)=>option(n,p.type,draft.project)).join('')}</select></label>
  <label>Floor area · m²<input id="area" required type="number" value="${draft.area}" min="40" max="10000"></label>
  <label>Finishes<select id="finish">${finishes.map((f,n)=>option(n,f,draft.finish)).join('')}</select></label>
- <button class="btn">Review estimate →</button></form><div class="paper stack" id="total" aria-live="polite"></div></section><section class="wrap split"><h2>What’s included?</h2>${guide}</section>`
+ ${link('finishes','Compare finish costs →')}<button class="btn">Review estimate →</button></form><div class="paper stack" id="total" aria-live="polite"></div></section><section class="wrap split"><h2>What’s included?</h2>${guide}</section>`
  if(view==='review'||view==='saved'){
  const d=view==='review'?draft:saved
  if(!d)return '<section class="wrap stack"><h1>No saved estimate.</h1>'+button('quote','Start a quote')+'</section>'
  return `<section class="wrap split"><div class="stack"><h1>${view==='review'?'Review estimate.':'Saved estimate.'}</h1><p>One fictional quote per browser. Saving a new version replaces the previous quote.</p><div class="actions">${view==='review'?'<button id="save" class="btn">Save quote</button>':'<button id="print" class="btn">Print quote</button>'+link('delete','Remove')}<button class="link" id="edit">Edit details</button></div></div><div class="stack paper">${breakdown(d)}</div></section>`
  }
  if(view==='delete'&&saved)return '<section class="wrap stack"><h1>Remove estimate?</h1><button id="remove" class="btn">Remove</button> '+link('saved','Keep quote')+'</section>'
- filter='All'
  return `<section class="hero"><div class="wrap row"><h1>Building for<br><i>the everyday.</i></h1><div class="stack"><p class="lead">A general contractor for homes, workplaces and public buildings.</p>${link('projects','Selected projects →')}</div></div><a href="#project/hall">${photo(work[0])}</a></section>
- <section class="wrap"><div class="row"><h2>Selected projects</h2>${link('projects','Explore the archive →')}</div>${grid().replace(/<a href="#project\/hall".*?<\/a>/,'')}</section>
+ <section class="wrap"><div class="row"><h2>Selected projects</h2>${link('projects','Explore the archive →')}</div>${grid(true).replace(/<a href="#project\/hall".*?<\/a>/,'')}</section>
  <section class="dark"><div class="wrap split"><img src="site.webp" alt="Construction crew preparing a concrete floor"><div class="stack"><p class="label">On site</p><h2>From drawings to handover.</h2><p class="lead">Our project leads coordinate the trades, track material deliveries and host regular site walks from the first pour to the final inspection.</p>${link('approach','How we build →')}</div></div></section>
  <section class="wrap split"><div class="stack"><h2>Start with a number.</h2>${button('quote','Get an estimate')}</div>${guide}</section>`
 }
 function bind(view,id){
- main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render(false);main.querySelector('[aria-pressed=true]').focus()})
+ main.querySelectorAll('[data-allowance]').forEach(b=>b.onclick=()=>{
+  draft.finish=Number(b.dataset.allowance)
+  write('draft',draft)
+  location.hash='quote'
+ })
+ main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;write('filter',filter);render(false);main.querySelector('[aria-pressed=true]').focus()})
  if($('similar'))$('similar').onclick=()=>{draft={project:work.findIndex(p=>p.id===id),area:work.find(p=>p.id===id).size,finish:0};write('draft',draft);location.hash='quote'}
  if($('estimate')){
   const calc=()=>{
@@ -115,4 +133,5 @@ function render(focus=true){
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

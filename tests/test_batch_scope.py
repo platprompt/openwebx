@@ -28,7 +28,7 @@ class BatchScope(unittest.TestCase):
             self.assertEqual(row, json.loads(one))
             self.assertIn(request["idea"], row["prompt"])
             self.assertEqual(row["status"], "draft")
-        self.assertEqual(len(rows[0]["pages"]), 11)
+        self.assertEqual(len(rows[0]["pages"]), 15)
         self.assertIn("Billing", rows[1]["pages"])
         self.assertEqual(rows[2]["pages"], ["Orders", "Returns"])
 

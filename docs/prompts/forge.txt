@@ -2,16 +2,24 @@
 Build Forge Supply, a B2B industrial equipment catalogue using dark plant photography, orange accents, strong typography and original technical SVG illustrations.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Six equipment models, family filters, MX 18 exploded view, buyer guide and RFQ editor, plus family-specific model comparison. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Lead with the motor photograph, then use the MX 18 shaft as the common axis of the schematic. Keep the stator fixed. Clear bolts and shields before drawing the rotor outward. Keep labels beside their own parts even at half travel.
 
 Start with Arial at weight 900 for the main heading. Aim for 104px at 1440px and 47px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Open family-specific model comparison at #compare/Motor. Use the existing hash navigation, support direct entry and keep browser Back usable.
 Six equipment models, family filters, MX 18 exploded view, buyer guide and RFQ editor.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #catalogue, #assembly, #support, #saved, #rfq. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Link the equipment directory to a comparison of two models at a time. Switch between Motor, Pump and Fan. Pair output with shaft speed, flow with head, or airflow with diameter. Show mass for all families and link the illustrated model directly to quantity selection.
+
 Offer six fictional motors, pumps and fans with family filters, model pages, shipping weight, sample ratings and related equipment. Let purchasers assemble a multi-line request for quotation, validate integer quantities from 1 to 99, remove lines and review a local RFQ before saving. Allow reload, editing a saved request, cancellation of deletion, and final removal. Include empty states, a buyer guide, mobile navigation and keyboard focus. Collect no identity, transmit no data and make clear all specifications are illustrative.
 
 Add a user-operated exploded view of the MX 18 motor to the homepage and an expanded assembly page linked from its product. Draw original shaded vector parts including the shroud, stator, rotor and shaft, bearing, end shield and four bolts. Show progressive separation on a common axis with five labelled stages, part callouts and reversible assembly. Support pause, continuous slider input, keyboard, touch and instant transitions for reduced motion. Keep all illustrations fictional and clearly distinguish this model from workshop instructions.
@@ -25,9 +33,11 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: Fictional ratings and drawings. No certified product files, inventory, supplier pricing or RFQ delivery.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return index.html with runnable CSS and JavaScript, a local favicon.svg and guide.html with links to #about, #faq, #contact, #privacy and #terms. The contact form prepares a local draft download. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
-- Journey to reproduce: Paused and reversed the motor, selected all five stages, used the slider and opened the motor RFQ. Created a two-line request, reloaded, revised and deleted it.
+- Journey to reproduce: Compare pumps, select CP 12, add one unit, review the RFQ and verify the saved line after reload. Check multi-line edits and removal.
 - Reverse from an intermediate assembly stage. Check shaft alignment at rest. Add a second model to the RFQ, reject 0, 1.5 and 100 units, and prove that editing the second line leaves the first unchanged.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

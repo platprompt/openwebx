@@ -3,19 +3,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vanta | Race car engineering</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Rotate an open-wheel racer, separate its assemblies and save a track build.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/vanta/">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/vanta.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 Arial,sans-serif}button,input,select,textarea{font:inherit;color:inherit;padding:10px 16px;background:none;border:1px solid;border-radius:6px;max-width:100%}button{cursor:pointer}button:hover{filter:brightness(.89);text-decoration:underline}button:focus-visible{outline:3px solid #ef6437;outline-offset:3px}button:disabled{cursor:default;opacity:.55}a{color:inherit}h1,h2,p{margin:0}h1,h2{line-height:1.03;letter-spacing:-.045em}dialog{color:inherit;padding:28px;width:min(92%,500px);border:0;border-radius:14px}dialog::backdrop{background:#1119}dialog>*+*{margin-top:18px}dialog h2{font-size:32px}dialog input,dialog textarea{width:100%}small{font-size:13px}footer{padding:30px 5%;font-size:13px} [hidden]{display:none!important}
 body{background:#f2f3f0;color:#152022;font-family:Arial,sans-serif}header,.bar,.tools,.steps,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header{padding:18px 4%;border-bottom:1px solid #cdd1cf}header strong{font-size:30px;font-weight:1000;letter-spacing:-.09em;font-style:italic}header strong:before{content:"";display:inline-block;background:repeating-linear-gradient(115deg,#ff4512 0 7px,transparent 7px 10px);width:35px;height:20px;margin-right:7px;transform:skewX(-8deg)}small,.tag,output{font:600 12px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}.bar{width:92%;margin:32px auto 0;align-items:end}h1{font-size:clamp(55px,8vw,122px);font-weight:900;line-height:.95;letter-spacing:-.09em;font-style:italic}h1 i{color:#f44412}.bar p{max-width:25em}button{border-radius:2px;border-color:#a6adaa;font-size:14px;font-weight:600}button.primary,button[aria-pressed=true]{background:#152022;color:white;border-color:#152022}button.primary:after{content:' →' / ''}button:hover{background:#fb5724;color:#130f0a}.studio{position:relative;background:radial-gradient(ellipse at 50% 65%,#d0d6d5,transparent 67%);overflow:hidden}canvas{display:block;width:100%;height:clamp(400px,39vw,630px);touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}.tools{padding:10px 4% 22px}.tools label{flex:1;min-width:180px;display:flex;align-items:center;gap:12px;font:13px monospace}.tools input{accent-color:#f44613;padding:0;flex:1;min-width:60px}#state{background:#142024;color:white;padding:32px 4%;display:grid;grid-template-columns:1fr 1.2fr;gap:26px}#state h2{font-size:clamp(26px,3vw,45px);margin-top:10px}#state output{color:#fc946c}#state p{max-width:520px;color:#c7d1cd}#settings{padding:42px 4%;display:grid;grid-template-columns:1fr 1fr;gap:34px}#settings h2{font-size:38px;margin-bottom:25px}#settings button{margin:6px 8px 6px 0}.pane{border-top:2px solid;padding:23px 0}details{border-top:1px solid #b9bfbd;padding:16px 0}summary{cursor:pointer;font-weight:600}#settings p{margin:10px 0}dialog button{margin:16px 10px 0 0}.tools>button{font-size:15px;padding:12px 17px}.actions{display:flex;gap:8px;flex-wrap:wrap}#cost{display:block;font-size:32px;letter-spacing:-.04em}footer{border-top:1px solid #cdd1cf}@media(max-width:760px){header{padding:12px 4%;gap:6px}header button{font-size:12px;padding:9px}header strong{font-size:22px}header strong:before{width:20px;height:15px}.bar{margin-top:24px}.bar p{font-size:14px}canvas{height:clamp(246px,68vw,400px)}#settings,#state{grid-template-columns:1fr}#state{gap:12px;padding:22px 5%}.tools label{order:3;min-width:90%;padding:8px 0}.tools{gap:8px}.tools>button{font-size:13px;padding:10px}.actions button{padding:10px}.tag{font-size:10px}}
+
+ .record-index{padding:48px 6%;border-block:1px solid currentColor;line-height:1.5;text-align:left;max-width:100%}
+ .record-index h2{font-size:clamp(26px,3vw,46px);margin:0 0 24px;overflow-wrap:anywhere}
+ .record-index a{display:inline-block;margin:0 24px 12px 0;padding-block:10px;text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere;color:inherit}
+ .record-index p{margin:14px 0;max-width:60ch}.record-index button{margin:12px 0}
+ dialog button+button{margin-inline-start:10px}dialog button{margin-block:8px}
+
+header a{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;text-decoration:none;border:1px solid #929d9a;font-size:14px}header a:hover{border-color:#ff631c;text-decoration:underline}
+#record{width:min(90%,1120px);margin:auto;padding:clamp(36px,6vw,100px) 0;min-height:66vh;display:grid;align-content:start;gap:26px}
+#record h1:focus{outline:none}#record h1{font-size:clamp(42px,7vw,94px);letter-spacing:-.055em}#record h2{font-size:clamp(27px,3.5vw,54px)}#record p{max-width:65ch;font-size:18px}#record>a{width:fit-content;padding:8px 0}
+.record-actions{display:flex;gap:16px;flex-wrap:wrap}
+.track-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px}.track-pair article{display:grid;gap:18px;justify-items:start;background:#162226;color:#fafafa;padding:clamp(22px,4vw,56px);border-top:6px solid #ff631c}.track-pair article+article{border-color:#e9c932}.track-pair button.primary{background:#ff702e;color:#141719;border-color:#ff702e}.track-pair strong{font-size:32px}#colors,#packages{display:flex;gap:10px;flex-wrap:wrap}#settings #cost{display:block;margin:18px 0}#settings .primary{margin:0 10px 10px 0}
+@media(max-width:360px){header a{font-size:12px;padding:7px 10px}header{gap:8px}}
 </style><style>
 .race{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(580px,53vw,900px);background:linear-gradient(180deg,#06101ee6,transparent 52%,transparent 68%,#07101bbb),url(reference.webp) center 62%/cover;color:white}
 .race .bar{margin:0 auto;padding-top:4vw;align-items:center}.race h1{font-size:clamp(95px,12vw,190px)}.race h1 i{color:#ff6417}.race p{display:none}.race button,.race button.primary{background:#ff661f;color:#120d0b;border:none;padding:16px 24px}.race button:hover{background:white;filter:none}.telemetry,.lab{display:flex;align-items:center;justify-content:space-between;padding:24px 4%;gap:16px;flex-wrap:wrap}.telemetry button{background:white}.lab{background:#172023;color:white}
 @media(max-width:670px){.race{min-height:clamp(410px,121vw,560px);background-position:64% 65%}.race .bar{padding-top:24px;align-items:flex-start;flex-direction:column}.race h1{font-size:23vw}.race button{padding:12px}.telemetry small{display:none}.telemetry{padding-bottom:18px}}
 </style></head><body>
-<header><strong>VANTA</strong><div class="actions"><button onclick="spec()">Spec sheet</button><button onclick="saved()">Saved build</button></div></header>
-<main><section class="race"><div class="bar"><div><small>Vanta racing &nbsp; / &nbsp; Single-seater</small><h1>VX<i>•</i>01</h1></div><p>Track series &nbsp; / &nbsp; 01</p><button class="primary" onclick="$('#settings').scrollIntoView()">Configure</button></div>
+<header><strong>VANTA</strong><div class="actions"><a href="#specs">Spec sheet</a><a href="#saved">Saved build</a></div></header>
+<section id="record" tabindex="-1" hidden></section><main><section class="race"><div class="bar"><div><small>Vanta racing &nbsp; / &nbsp; Single-seater</small><h1>VX<i>•</i>01</h1></div><p>Track series &nbsp; / &nbsp; 01</p><button class="primary" onclick="$('#settings').scrollIntoView()">Configure</button></div>
 <div class="telemetry"><button onclick="document.querySelector('.studio').scrollIntoView({block:'center'})">Explore assembly →</button><small>Track study &nbsp; / &nbsp; Silverstone</small></div></section>
 <div class="studio"><div class="lab"><small>VX•01 &nbsp; / &nbsp; Engineering model</small><span>Drag to rotate or separate the parts.</span></div><canvas id="vehicle" tabindex="0" aria-label="VX 01 racing car. Drag or use left and right arrow keys to rotate."></canvas></div>
 <div class="tools"><button id="split" class="primary">Explode view</button><label>Assembly <input type="range" id="slide" min="0" max="100" value="0"><output id="pct">0%</output></label><div class="actions"><button aria-label="Rotate left" id="left">←</button><button id="reset">Reset view</button><button id="right" aria-label="Rotate right">→</button></div></div>
@@ -28,8 +42,19 @@ body{background:#f2f3f0;color:#152022;font-family:Arial,sans-serif}header,.bar,.
 const $=s=>document.querySelector(s), panel=$('#panel')
 const closePanel=()=>panel.close()
 function show(markup){panel.innerHTML=markup+'<button onclick="closePanel()">Close</button>';panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'Details');if(!panel.open)panel.showModal()}
-function loadData(fallback){try{return JSON.parse(localStorage.getItem('vanta-demo'))??fallback}catch{return fallback}}
-function persist(value){try{localStorage.setItem('vanta-demo',JSON.stringify(value))}catch{document.querySelector('footer').textContent='Storage unavailable. Changes last only for this session.'}}
+let sessionRecord
+function loadData(fallback){
+ if(sessionRecord!==undefined)return sessionRecord??fallback
+ try{
+  const data=JSON.parse(localStorage.getItem('vanta-demo'))
+  return Array.isArray(data)&&[0,1,2].includes(data[0])&&[0,1].includes(data[1])?data:fallback
+ }catch{return fallback}
+}
+function persist(value){
+ sessionRecord=value
+ try{localStorage.setItem('vanta-demo',JSON.stringify(value))}
+ catch{document.querySelector('footer').textContent='Storage unavailable. Changes last only for this session.'}
+}
 const surface=$('#vehicle'),ctx=surface.getContext('2d')
 const colors=['Signal orange','Lagoon','Racing red'],paints=['#fa500d','#008475','#ed2339'],packages=['Circuit','Endurance']
 const stages=[['Race trim','Rotate the complete vehicle to study the low nose, sculpted sidepods and twin wing planes.'],['Aero surfaces','The front splitter and rear wing move away from the carbon floor. Both shape airflow around the chassis.'],['Wheel assemblies','The slick tires move out along their axles. The exposed links connect the hubs to the chassis.'],['Upper body','The engine cover and cockpit surround lift above the floor, exposing the battery and drive unit.']]
@@ -163,10 +188,87 @@ function update(){
  draw()
 }
 function spec(){show('<h2>Two tracks</h2><p>Circuit · $180,000<br>460 kW / 61 kWh / orange slicks</p><p>Endurance · $198,000<br>460 kW / 83 kWh / yellow slicks</p><p>Both include an adjustable aero kit.</p>')}
-function save(){persist([paint,pack]);saved()}
+function save(){persist([paint,pack]);location.hash='saved'}
 function saved(){const data=loadData(null);show('<h2>Saved build</h2>'+(data?'<p>'+colors[data[0]]+' / '+packages[data[1]]+'</p><button onclick="edit()">Edit build</button><button onclick="clearBuild()">Remove</button>':'<p>No saved build.</p>'))}
 function edit(){[paint,pack]=loadData([0,0]);closePanel();update();$('#settings').scrollIntoView()}
 function clearBuild(){persist(null);saved()}
 new ResizeObserver(()=>{w=surface.clientWidth;h=surface.clientHeight;const r=Math.min(2,devicePixelRatio);surface.width=w*r;surface.height=h*r;ctx.setTransform(r,0,0,r,0,0);draw()}).observe(surface)
 w=surface.clientWidth;h=surface.clientHeight;update()
-</script><aside style="font:12px/1.6 system-ui;padding:14px 5%;background:#121514;color:#eee">Reference photography · <a style="color:inherit;text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:2024_British_Grand_Prix%2C_Norris_%281%29.jpg">Jen Ross</a> · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · WebP, responsive crop. Product designs are illustrative.</aside></body></html>
+function packageSheet(){
+ return `<small>VX 01 / Engineering brief</small><h1>Two tracks</h1><p>Both configurations use a 460 kW drive and an adjustable aero kit. Endurance adds 22 kWh of battery capacity and $18,000 to the sample price.</p>
+ <div class="track-pair">${packages.map((name,i)=>`<article><small>0${i+1} / ${i?'Yellow':'Orange'} slicks</small><h2>${name}</h2>
+ <strong>${i?83:61} kWh</strong><p>${i?'$198,000':'$180,000'} USD</p>
+ <button class="primary" onclick="pack=${i};update();location.hash='settings'">Configure ${name}</button></article>`).join('')}</div>`
+}
+function buildPage(){
+ const data=loadData(null)
+ return `<small>VX 01 / Local garage</small><h1>Saved build</h1>`+(data?
+ `<h2>${packages[data[1]]} · ${colors[data[0]]}</h2><p>460 kW / ${data[1]?'83 kWh / $198,000':'61 kWh / $180,000'} USD</p>
+ <p>Studio estimate only. This configuration stays on this device.</p>
+ <div class="record-actions"><button class="primary" onclick="edit();location.hash='settings'">Edit build</button><button onclick="persist(null);openRecord()">Remove</button></div>`:
+ '<p>No build saved. Choose a livery and track package in the configurator.</p><a href="#settings">Configure VX 01 →</a>')
+}
+const originalTitle=document.title
+const records=new Map([['specs',packageSheet],['saved',buildPage]])
+function openRecord(){
+ const route=location.hash.slice(1)
+ const content=records.get(route)
+ const area=$('#record')
+ const wasOpen=!area.hidden
+ if(panel.open)panel.close()
+ $('main').hidden=!!content
+ area.hidden=!content
+ if(!content){
+  document.title=originalTitle
+  if(wasOpen){
+   const target=document.getElementById(route)
+   if(target)target.scrollIntoView()
+   else scrollTo(0,0)
+  }
+  return
+ }
+ area.innerHTML='<a href="#home">← Overview</a>'+content()
+ document.title=area.querySelector('h1').textContent+' | '+originalTitle.split(' | ')[0]
+ const heading=area.querySelector('h1')
+ heading.tabIndex=-1
+ heading.focus({preventScroll:true})
+ scrollTo(0,0)
+}
+addEventListener('hashchange',openRecord)
+openRecord()
+</script><aside style="font:12px/1.6 system-ui;padding:14px 5%;background:#121514;color:#eee">Reference photography · <a style="color:inherit;text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:2024_British_Grand_Prix%2C_Norris_%281%29.jpg">Jen Ross</a> · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · WebP, responsive crop. Product designs are illustrative.</aside>
+<div class="record-index" tabindex="-1"></div>
+<script>
+{
+ const root=document.querySelector('.record-index')
+ const records=stages
+ const title=v=>v[0]
+ function readRecord(){
+  const route=location.hash.match(/^#entry-([0-9]+)$/)
+  const i=route?Number(route[1]):-1
+  const v=records[i]
+  root.replaceChildren()
+  function add(tag,copy){
+   const node=document.createElement(tag)
+   node.textContent=copy
+   root.append(node)
+   return node
+  }
+  if(v){
+   add('a','← Engineering notes').href='#entries'
+   add('h2',title(v))
+   const lines=[v[1],"Use the model controls to inspect the surfaces. Dimensions are illustrative."]
+   lines.forEach(line=>add('p',line))
+   add('button','Inspect the car').onclick=()=>{document.querySelector('canvas').scrollIntoView({block:'center'})}
+  }else{
+   add('h2','Engineering notes')
+   records.forEach((item,j)=>add('a',title(item)+' →').href='#entry-'+j)
+  }
+  if(route||location.hash==='#entries'){root.focus({preventScroll:true});root.scrollIntoView({block:'start'})}
+ }
+ readRecord()
+ addEventListener('hashchange',readRecord)
+}
+</script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</body></html>

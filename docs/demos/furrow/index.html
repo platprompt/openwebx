@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Furrow - Farm shop demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Browse weekly farm boxes, edit quantities and arrange a farm gate pickup.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/furrow/">
 <meta property="og:title" content="Furrow - Farm shop demo | OpenWebX">
@@ -21,6 +22,7 @@
   .paper h1{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:translateY(7px)}}
 }
+.shares>div{padding:18px 0;border-top:1px solid #667459}.shares h3{margin:0}.shares p{max-width:58ch}.paper .row{gap:16px;flex-wrap:wrap}.hero p{text-shadow:0 1px 6px #10220b}@media(max-width:650px){.hero{background-image:linear-gradient(90deg,#101c0ecc,#101c0e40),url(wheat.webp)}}
 </style>
 <header><a class="logo" href="#home"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M3 23q19 0 31 20M7 31q11 1 19 14M13 37l4 6M12 24q13-9 32-4M20 29q12-8 25-4M26 34q8-6 18-4M31 39l9-4M10 19a9 9 0 0 1 18-1"/></svg>Furrow</a><nav><a href="#shop">Farm shop</a><a href="#farm">Our fields</a><a href="#pickup">Pickups</a><a href="#orders">My box</a></nav><a class="btn" href="#basket" id="count">Basket</a></header>
 <main><h1>Furrow</h1><p>Browse weekly farm boxes, edit quantities and arrange a farm gate pickup.</p><p>This fictional demo requires JavaScript for interaction. <a href="../../prompts/furrow.txt">Read the brief</a> or <a href="../../">browse other projects</a>.</p></main><footer><p>Furrow is a fictional farm. This demo has no real pickups, payments or deliveries.</p><a href="#help">Farm shop FAQ</a><a href="https://platprompt.github.io/work/furrow/">Project notes →</a></footer>
@@ -35,7 +37,7 @@ let basket=[0,0,0],order=null,slot=0
 try{const state=JSON.parse(localStorage.getItem('furrow.shop'));if(state)({basket,order,slot}=state)}catch{}
 const save=()=>{try{localStorage.setItem('furrow.shop',JSON.stringify({basket,order,slot}))}catch{}}
 const main=document.querySelector('main'),link=(id,label)=>'<a class="btn" href="#'+id+'">'+label+' →</a>'
-const collection=()=>'<div class="items">'+boxes.map(([name,price,img],i)=>'<a class="item" href="#box/'+i+'"><img src="'+img+'.webp" alt=""><h3>'+name+'</h3><b>$'+price+' / box · See what’s inside →</b></a>').join('')+'</div>'
+const collection=(omit)=>'<p><a href="#shares">Compare all three shares →</a></p><div class="items">'+boxes.map(([name,price,img],i)=>String(i)===omit?'':'<a class="item" href="#box/'+i+'"><img src="'+img+'.webp" alt="Farm reference for '+name+'"><h3>'+name+'</h3><b>$'+price+' / box · See what’s inside →</b></a>').join('')+'</div>'
 const faq='<details><summary>Can I choose the vegetables?</summary><p>Boxes are packed to match the week’s harvest. Pick a box to see its sample mix. Substitutions are not available in this example.</p></details><details><summary>What should I bring?</summary><p>Bring a reusable bag to the farm gate. Flour comes in paper sacks. Vegetable crates stay on the farm for reuse.</p></details><details><summary>Can I change my collection?</summary><p>Open My box and change the pickup slot, or cancel the reservation and build another basket.</p><a href="#orders">Open My box →</a></details>'
 const calendar='<h2>Meet at the gate.</h2><p>Find the yellow shed just past the orchard at the fictional Willow Bend Farm. The farm shop packs boxes to order twice a week.</p>'+times.map(t=>'<div class="line">'+t+'</div>').join('')
 function summary(items,edit=false){
@@ -46,12 +48,14 @@ function render(){
  document.querySelector('#count').textContent='Basket ('+n+')'
  let html='',title='Farm shop'
  const paper=(heading,body)=>{title=heading;return '<div class="wrap paper"><h1>'+heading+'</h1>'+body+'</div>'}
- if(v==='shop')html='<div class="wrap"><small>Weekly harvest</small><h1>Farm shop</h1>'+collection()+'</div>'
+ if(v==='shares')html=paper('Compare shares',`<p>Every share is a single pickup. Compare the garden harvest with the milling options before packing your basket.</p>
+ <div class="shares">${boxes.map(([name,price,img,copy,idea],i)=>`<div><h3>${name} · $${price}</h3><p>${copy}</p><p><em>${idea}</em></p>${link('box/'+i,'View box')}</div>`).join('')}</div><p><a href="#pickup">Pickup windows →</a></p>`)
+ else if(v==='shop')html='<div class="wrap"><small>Weekly harvest</small><h1>Farm shop</h1>'+collection()+'</div>'
  else if(v==='box'&&/^[012]$/.test(id)){
   const [name,price,img,copy,idea]=boxes[id];title=name
-  html='<div class="split"><img src="'+img+'.webp" alt=""><div><small>Weekly harvest / $'+price+'</small><h1 style="font-size:clamp(42px,5vw,82px)">'+name+'</h1><p>'+copy+'</p><p>'+idea+'</p><button id="add" '+(basket[id]>=9?'disabled':'')+'>'+(basket[id]>=9?'Box limit reached':'Add to basket · $'+price)+'</button><p><a href="#basket">View basket →</a></p></div></div><div class="wrap"><h2>Other boxes</h2>'+collection()+'</div>'
+  html='<div class="split"><img src="'+img+'.webp" alt="Farm reference for '+name+'"><div><small>Weekly harvest / $'+price+'</small><h1 style="font-size:clamp(42px,5vw,82px)">'+name+'</h1><p>'+copy+'</p><p>'+idea+'</p><button id="add" '+(basket[id]>=9?'disabled':'')+'>'+(basket[id]>=9?'Box limit reached':'Add to basket · $'+price)+'</button><p><a href="#basket">View basket →</a></p></div></div><div class="wrap"><h2>Other boxes</h2>'+collection(id)+'</div>'
  }
- else if(v==='farm'){title='Our fields';html='<div class="split"><img src="field.webp" alt="Hands touching tall wheat"><div><small>Willow Bend / Farm journal</small><h1 style="font-size:clamp(42px,5vw,82px)">Two fields, one harvest.</h1><p>The field beside the orchard grows wheat for our mill. Across the track, the vegetable beds follow a shorter rhythm. We harvest greens on pickup mornings and lift carrots the day before.</p>'+link('shop','Find a box')+'</div></div><div class="wrap">'+calendar+'</div>'}
+ else if(v==='farm'){title='Our fields';html='<div class="split"><img src="field.webp" alt="Two people walking through a wheat field"><div><small>Willow Bend / Farm journal</small><h1 style="font-size:clamp(42px,5vw,82px)">Two fields, one harvest.</h1><p>The field beside the orchard grows wheat for our mill. Across the track, the vegetable beds follow a shorter rhythm. We harvest greens on pickup mornings and lift carrots the day before.</p>'+link('shop','Find a box')+'</div></div><div class="wrap">'+calendar+'</div>'}
  else if(v==='pickup')html=paper('Pickup days',calendar+'<p>'+link('shop','Choose a box')+'</p>'+faq)
  else if(v==='help')html=paper('Farm shop FAQ',faq+link('pickup','See pickup times'))
  else if(v==='basket'||(v==='checkout'&&!n))html=paper('Your basket',n?summary(basket,true)+link('checkout','Choose pickup')+'<p><a href="#shop">Continue shopping</a></p>':'<p>Your basket is empty.</p>'+link('shop','See boxes'))
@@ -69,4 +73,5 @@ function render(){
  if(form)form.onsubmit=e=>{e.preventDefault();slot=Number(new FormData(form).get('slot'));if(v==='change')order.slot=slot;else{order={items:basket,slot};basket=[0,0,0]}save();location.hash='orders'}
 }
 onhashchange=()=>{render();scrollTo(0,0)};render()
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

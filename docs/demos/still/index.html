@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Still - Landscape photography portfolio | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Explore photo series, shortlist images and download a creative brief.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/still/">
 <meta property="og:title" content="Still - Landscape photography portfolio | OpenWebX">
@@ -65,6 +66,8 @@ header{min-height:85px}.brand{font:400 33px/1 Georgia,serif;letter-spacing:.19em
 .bio{background:#223731;color:#f8f6eb}
 @media(max-width:730px){.gallery{grid-template-columns:1fr}.hero h1{font-size:clamp(62px,15vw,104px)}.hero article{padding:35px 0}.row{grid-template-columns:64px 1fr;gap:10px}.row img{width:64px}.row button{grid-column:2;text-align:left}}
 
+
+.proof figure{margin:0;min-width:0}.proof figure>div{width:100%;position:relative}.proof figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.proof figcaption{padding-block:14px}.proof .actions{margin-block:25px;gap:15px}.hero [data-step]{min-width:44px;min-height:44px}@media(min-width:800px){.proof figure>div[style*="2/3"]{width:min(100%,48vh)}}
 </style>
 <header class="wrap"><a href="#home" class="brand">STILL</a><nav><a href="#series">Series</a><a href="#studio">Studio</a><a href="#saved">Shortlist</a><a href="#brief">Brief</a></nav></header>
 <main></main>
@@ -112,11 +115,23 @@ function hero(){
  <div class="actions"><button data-step="-1" aria-label="Previous image">←</button><span>0${slide+1} / 06</span><button data-step="1" aria-label="Next image">→</button></div></div></article>`;
 }
 const about=`<section class="bio"><div class="wrap pad split"><h2>Working with Still</h2><div><p class="lead">Build a shortlist, choose an intended use and export a brief to discuss the image selection with your team.</p><a class="under" href="#studio">How the studio works →</a></div></div></section>`;
-function display(route,id){
+function cropStudy(s,sub){
+ const i=['0','1','2'].includes(sub)?Number(sub):0
+ main.innerHTML=`<section class="wrap page">${back(s.name,'image/'+s.i)}
+ <div class="split proof"><div><p class="k">Composition / ${s.series}</p><h1>${s.name}</h1>
+ <p class="lead">Compare a centered crop in three editorial formats. The frame is a preview. The original file stays intact.</p>
+ <div class="actions">${shapes.map((shape,j)=>link(shape,'crop/'+s.i+'/'+j,i!==j)).join('')}</div>
+ <div class="actions"><button class="btn" id="save">${state.saved.includes(s.i)?'Remove from shortlist':'Add to shortlist'}</button>
+ <a class="under" href="#brief">Creative brief →</a></div></div>
+ <figure><div style="aspect-ratio:${['3/2','2/3','1/1'][i]}">${photo(s)}</div><figcaption>${shapes[i]} · ${['3:2','2:3','1:1'][i]} · Photograph by ${s.by}</figcaption></figure></div></section>`
+ main.querySelector('#save').onclick=()=>{toggle(s.i);render();main.querySelector('#save').focus()}
+}
+function display(route,id,sub){
  const s=shots.find(x=>String(x.i)===id);
+ if(route==='crop'&&s){cropStudy(s,sub);return}
  if(route==='image'&&s){
  main.innerHTML=`<section class="wrap page">${back('Series','series')}<div class="line"><h1>${s.name}</h1><span class="k">${s.series} / 0${s.i+1}</span></div><p class="lead">${s.copy}</p><figure class="full">${photo(s)}</figure>
- <div class="line"><div class="actions"><button class="btn" id="save">${state.saved.includes(s.i)?'Remove from shortlist':'Add to shortlist'}</button><a href="#saved">Shortlist (${state.saved.length})</a></div><a href="#image/${(s.i+1)%6}">Next image →</a></div>
+ <div class="line"><div class="actions"><button class="btn" id="save">${state.saved.includes(s.i)?'Remove from shortlist':'Add to shortlist'}</button><a class="under" href="#crop/${s.i}/0">Preview crops →</a><a href="#saved">Shortlist (${state.saved.length})</a></div><a href="#image/${(s.i+1)%6}">Next image →</a></div>
  <p>Photograph by ${s.by} · <a class="under" href="CREDITS.md">Source credits</a></p></section>`;
  main.querySelector('#save').onclick=()=>{toggle(s.i);render()};
  }else if(route==='series'){
@@ -150,4 +165,5 @@ main.addEventListener('click',e=>{
 });
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

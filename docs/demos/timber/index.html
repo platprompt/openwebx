@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Timber - Cabin builder | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/timber/">
 <meta name="description" content="Configure a timber cabin, compare upgrades and save a build estimate. A fictional offline demo.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/timber.webp">
@@ -40,6 +41,11 @@ header{background:#1d3027;color:#fff9e2}.brand{font-family:Georgia;font-weight:4
 .catalog img{aspect-ratio:1}.panel{background:#fffbed}.band{background:#c9cfad}.btn{border-radius:3px}.built{aspect-ratio:1.65;margin-bottom:20px}.hero .link{color:#fff9e2}
 @media(max-width:840px){.hero{grid-template-columns:1fr}.hero img{height:354px}.hero .stack{padding:38px 6%}.hero h1{font-size:14vw}}
 
+
+.actions{align-items:center;gap:14px 20px;flex-wrap:wrap}.actions>a,.actions>button,.stack>a.link{display:inline-flex;align-items:center;min-height:44px}.stack,.split>*{min-width:0}.stack>h1{overflow-wrap:break-word}summary{padding-block:10px}
+@media(max-width:650px){.row{row-gap:12px}.stack>.btn{white-space:normal;max-width:100%;text-align:left}.actions{gap:12px 16px}}
+.catalog article{padding-bottom:18px;border-bottom:1px solid #797050}.catalog article img{height:clamp(180px,19vw,290px);width:100%;object-fit:cover}.cost{font:34px Georgia;border-top:1px solid #b5aa8d;padding-top:14px}.catalog article>p:not(.cost){flex:1}
+.catalog article{display:flex;flex-direction:column;gap:15px}.catalog article>*{margin-block:0}.catalog article .btn{display:inline-flex;align-self:start}
 </style>
 <header><div class="wrap"><a class="brand" href="#home"><b>△</b> Timber</a><nav><a href="#models">Cabins</a><a href="#guide">Build guide</a><a href="#saved">My plan</a></nav><a href="#configure" class="btn">Design yours →</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Timber - Cabin builder</h1><p>Configure a timber cabin, compare upgrades and save a build estimate. A fictional offline demo.</p><a class="link" href="../../prompts/timber.txt">Read the prompt</a></section></main>
@@ -88,12 +94,15 @@ const faq='<div><details open><summary>What does the base price cover?</summary>
 function page(view,id){
  const shared=savedPage(view);if(shared)return shared
  const m=models.find(o=>o[0]===id)
+ if(view==='compare')return screen(`<p class="label">Cabin collection / USD</p><h1>Compare cabins.</h1>
+ <p class="lead">All three layouts with ${finishes[draft.finish][0].toLowerCase()} and ${draft.deck?'a 12 m² deck':'no deck'}. Land and site work are separate.</p>
+ <div class="catalog">${models.map(([id,name,size,base,description])=>`<article class="stack">${photo(id,name+' cabin')}<h3>${name} / ${size} m²</h3><p>${description}</p><p class="cost">${money(base+finishes[draft.finish][1]+(draft.deck?7500:0))}</p>${button('configure/'+id,'Choose '+name)}</article>`).join('')}</div>${link('configure','← Edit finish and deck')}`)
  if(view==='guide')return pair('<h1>Build guide.</h1>'+button('configure','Explore options'),faq)
  if(view==='model'&&m)return pair(photo(m[0],m[1]+' cabin','half'),`<h1>${m[1]}.</h1><p class="label">${m[2]} m² / ${money(m[3])}</p><p class="lead">${m[4]}</p>${button('configure/'+m[0],'Choose this model')}<br>${link('models','All cabins')}`)
- if(view==='models'||view==='model')return screen('<h1>Cabin collection.</h1>'+cards)
+ if(view==='models'||view==='model')return screen('<h1>Cabin collection.</h1>'+link('compare','Compare configured costs →')+cards)
  if(view==='configure'){
   if(m){draft.model=models.indexOf(m);persist();history.replaceState(null,'','#configure')}
-  return pair(`<h1>Your cabin.</h1><label>Layout<select id="model">${models.map((o,i)=>option(i,o[1]+' · '+o[2]+' m²',draft.model)).join('')}</select></label><label>Interior finish<select id="finish">${finishes.map(([name,cost],i)=>option(i,name+' · +'+money(cost),draft.finish)).join('')}</select></label><label>Exterior<select id="deck">${option(false,'No deck',draft.deck)}${option(true,'Add a 12 m² deck',draft.deck)}</select></label>${button('review','Review cabin')}<br>${link('guide','Included costs')}`,`<div id="estimate" aria-live="polite">${summary(draft)}</div>`)
+  return pair(`<h1>Your cabin.</h1><label>Layout<select id="model">${models.map((o,i)=>option(i,o[1]+' · '+o[2]+' m²',draft.model)).join('')}</select></label><label>Interior finish<select id="finish">${finishes.map(([name,cost],i)=>option(i,name+' · +'+money(cost),draft.finish)).join('')}</select></label><label>Exterior<select id="deck">${option(false,'No deck',draft.deck)}${option(true,'Add a 12 m² deck',draft.deck)}</select></label>${link('compare','Compare these options on all cabins →')}${button('review','Review cabin')}<br>${link('guide','Included costs')}`,`<div id="estimate" aria-live="polite">${summary(draft)}</div>`)
  }
  return `<div class="hero"><div class="stack"><span class="label">Cabins by Timber / Collection I</span><h1>At home<br>in the woods.</h1><p class="lead">Three timber cabins. Choose a floor plan, finish the interior and make room for the view.</p>${button('models','Explore cabins')}</div>${photo('lodge','Timber cabin nestled in a forest clearing')}</div>
  <section class="wrap"><div class="row"><h2>Find your footprint.</h2>${link('configure','Plan a cabin →')}</div>${cards}</section><section class="band"><div class="wrap split"><h2>Before we build.</h2>${faq}</div></section>`
@@ -109,4 +118,5 @@ function render(focus=true){
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

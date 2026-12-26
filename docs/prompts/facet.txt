@@ -2,16 +2,24 @@
 Design Facet, a luxury phone concept with an interactive exploded assembly as the centerpiece.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: 3D product teardown, part isolation, specs, comparison, configurator, bag, checkout, receipt and tracking, plus storage tier guide. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Keep a fixed chassis datum under the layer labels. Separate parts only after the covering layer has cleared. Use a still labeled stack for visitors who skip movement and keep configuration independent of the renderer.
 
 Start with Arial at weight 500 for the main heading. Aim for 130px at 1440px and 78px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #141A23 for the headline and #F8F9FB for the page ground.
 
 03 / Screen map
+Open storage tier guide at #storage. Use the existing hash navigation, support direct entry and keep browser Back usable.
 3D product teardown, part isolation, specs, comparison, configurator, bag, checkout, receipt and tracking.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #specs, #compare, #orders, #configure. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Link Specs and Configure to a capacity comparison with blue bars proportional to 128, 256 and 512 GB. Display the current model and finish, typical uses, the surcharge and final device price. Selecting a tier keeps the model and finish in #configure.
+
 Use minimal typography, subtle cool-gray studio lighting and precise blue controls. The phone must be an original procedural 3D model. Build real layered geometry with a ceramic rear housing, copper charging coil, machined chassis and side buttons, battery, camera modules, optical glass, circuit boards and flex ribbon, plus an OLED panel with original luminous wallpaper. Use local rendering and math, no stock device mockup, third-party library or network dependency.
 
 Let visitors drag and use the arrow keys to orbit the assembly. Include a native separation slider, assembly and explosion commands, reversible motion, play, pause, reset and five component isolation controls. Provide keyboard focus and touch input. Honor reduced motion, stay still until activated, stop when hidden and clean up rendering when leaving the page. Present an anatomy guide, hardware benefits, specifications and model comparison.
@@ -27,9 +35,11 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: Illustrative hardware geometry and specifications. One device per order, no inventory, payments or shipping.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return index.html with runnable CSS and JavaScript, a local favicon.svg and guide.html with links to #about, #faq, #contact, #privacy and #terms. The contact form prepares a local draft download. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
-- Journey to reproduce: Rotated and reassembled the phone, isolated layers, changed a Plus configuration, checked totals, tracked delivery and cancelled a pickup order.
+- Journey to reproduce: Choose 512 GB, check the $180 surcharge and finish a simulated pickup review. Reload the receipt and check capacity. Test layer isolation and reassembly separately.
 - Scrub partway, isolate a layer and then reassemble. Change a Plus option and ensure both bag and receipt use the updated variant. Returning to the viewer must not add another item.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

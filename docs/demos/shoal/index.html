@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shoal | Fish by weight</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Browse the fish counter, weigh a salmon fillet or tuna loin, and choose a preparation before booking a collection or delivery.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/shoal/">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/shoal.webp">
@@ -30,6 +31,13 @@ section{margin:0 var(--edge);padding:70px 0}h1,h2,h3,h4,p{margin:0}h1,h2,h3{font
 body{--paper:#f4f7f0;--ink:#07384c;--accent:#08605f;--button:white;--display:Georgia,'Times New Roman',serif;--logo:bold 43px/1 Georgia,serif;--bold:400;--radius:100px;--corner:12px}
 header{background:#d5eae7}.brand svg{width:56px}.hero{margin:0;background:#d5eae7;padding:52px var(--edge) 88px;grid-template-columns:.85fr 1.15fr;gap:4vw;isolation:isolate;overflow:hidden}.hero:after{content:"";position:absolute;left:0;bottom:0;right:0;height:4vw;background:var(--paper);clip-path:polygon(0% 70%,5% 57%,12% 50%,20% 55%,33% 81%,40% 73%,49% 42%,60% 18%,67% 15%,74% 22%,89% 54%,96% 55%,100% 47%,100% 100%,0 100%)}.hero h1{font-size:clamp(78px,8.65vw,152px);line-height:.89}.hero em{color:var(--accent)}.hero img{border-radius:51% 49% 46% 54% / 49% 57% 43% 51%;object-position:28% 50%}.hero figure:before{content:'';position:absolute;inset:3% -1% -2% -1%;border:1px solid var(--accent);border-radius:50%;transform:rotate(-12deg);z-index:-1}.hero .seal{right:auto;left:0;bottom:2%;transform:rotate(-11deg);background:var(--paper);color:var(--ink);font:italic bold clamp(18px,1.8vw,28px)/.92 Georgia;text-transform:lowercase}.hero .seal:before{content:'≈';font-size:30px;margin-bottom:7px}.listing{border:0;padding-top:42px}.card h3{font-size:clamp(32px,3vw,50px)}.card figure{aspect-ratio:1.32}.card strong,.text{color:var(--accent)}.scale{height:60px;width:124px;margin:8px auto 4px;background:repeating-conic-gradient(from 269deg at 50% 100%,var(--ink) 0deg 1.4deg,transparent 1.4deg 12deg);position:relative;border-radius:100px 100px 0 0;overflow:hidden;border:1px solid var(--line)}.scale:after{content:'';position:absolute;inset:10px;background:var(--paper);bottom:0;border-radius:100px 100px 0 0}.scale i{position:absolute;bottom:0;left:49%;width:3px;z-index:1;height:53px;transform-origin:bottom;transform:rotate(calc(-60deg + var(--size)*40deg));background:#ce481e}.detail .head h1{font-size:clamp(46px,5vw,78px)}.buy{margin-block:15px}
 @media(max-width:760px){.hero{padding:34px var(--edge) 46px}.hero h1{font-size:clamp(57px,15.8vw,94px)}.hero h1 br:nth-of-type(2){display:inline}.hero img{height:66vw}.hero .seal{left:2%;bottom:0}.listing{padding-top:34px}}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(22px,3vw,46px);margin:36px 0}
+.specs article{border-top:1px solid #166061;padding:22px 0 8px}
+.specs h3{margin:12px 0}.specs dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #91847777;padding:12px 0}.specs dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.compare-link{margin:24px 0}.compare-link a,.specs .text{display:inline-flex;align-items:center;min-height:44px}
+#options>.text,.narrow .cta+.text{margin-inline-start:12px}.choices,.filters{gap:12px}.step button{min-width:42px;min-height:42px}
+@media(max-width:530px){#options>.text,.narrow .cta+.text{display:inline-flex;align-items:center;margin:12px 14px 0 0;min-height:44px}}
+
 </style>
 </head>
 <body>
@@ -48,7 +56,7 @@ const D={
  "guide": "Prep guide",
  "micro": "Fishmonger   /   North Quay",
  "hero": "From the<br><em>morning</em><br>boats.",
- "sub": "Small landings, cut to order. Choose the weight and tell us how you’d like your fish prepared.",
+ "sub": "Salmon and tuna by packed weight. Choose a whole piece, two portions or a chunky dice.",
  "cover": "side",
  "small": "Today’s landing",
  "list": "At the counter",
@@ -162,16 +170,27 @@ const D={
   return `<section class="faq"><h2>Counter notes</h2>${[[D.help,D.a],['Where can I collect?',D.address+'. Select a collection window during checkout. Our local delivery option costs '+money(D.fee)+' per order.'],['How can I change my order?','Open Orders to move a confirmed time or cancel before packing starts. Reorder a previous selection to edit the items in your '+D.bag.toLowerCase()+'.'],['Is this a real shop?','This is a fictional shop. Orders, times and status updates are simulated in this browser. No payments or personal information are collected.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`
  }
  const indices=products.map((_,i)=>i);
+ function comparison(){
+  const rows=products.map((product,i)=>{
+   const entries=D.sizes.map((size,j)=>[size+' · 2 × '+(j+1)*125+' g',money(product[4][j])]);
+   return `<article><small>${product[5][0]}</small><h3>${product[1]}</h3>
+    <dl>${entries.map(([name,cost])=>`<div><dt>${name}</dt><dd>${cost}</dd></div>`).join('')}</dl>
+    ${link('item/'+i,'Choose weight →','text')}</article>`
+  }).join('');
+  return `<section class="comparison">${head(D.micro,'Compare weights')}<p>Compare prices after trimming. The middle figure shows the weight of each piece if you select two portions. Preparation is included.</p>
+
+   <div class="specs">${rows}</div>${link('shop',D.shop+' →')}</section>`
+ }
  function front(){
   return `<section class="hero"><article>${kicker(D.micro)}<h1>${D.hero}</h1><p>${D.sub}</p>${link('shop',D.button+' <span>→</span>')}</article><figure>${image(D.cover,box?'Lobsters on ice':fish?'A detail of fresh salmon':'Steaks, salt and a butcher knife',true)}<div class="seal">${box?'4 PACKS<br>YOUR MIX':fish?'NORTH<br>QUAY':'HAND<br>CUT'}</div></figure></section>
-  <section class="listing">${kicker(D.small)}<div class="inline"><h2>${D.list}</h2>${link('shop',D.shop+' →','text')}</div>${cards(indices)}</section>${guide()}${faq()}`
+  <section class="listing">${kicker(D.small)}<div class="inline"><h2>${D.list}</h2>${link('shop',D.shop+' →','text')}</div>${cards(indices)}<p class="compare-link">${link('weights','Compare weights →','text')}</p></section>${guide()}${faq()}`
  }
  const head=(caption,title)=>`<div class="head">${kicker(caption)}<h1>${title}</h1></div>`;
  const empty=(text,go='shop',label=D.shop)=>`<section class="empty"><p>${text}</p>${link(go,label)}</section>`;
  function shop(filter){
   const narrowed=D.filters.includes(filter)?filter:'All';
   const ids=filter==='Saved'?state.favorites:indices.filter(i=>narrowed==='All'||products[i][2]===filter);
-  return `<section>${head(D.small,D.list)}<nav class="filters">${['All',...D.filters,'Saved'].map(x=>link('shop/'+encodeURIComponent(x),x,'btn '+(x===(filter==='Saved'?filter:narrowed)?'active':''))).join('')}</nav>${ids.length?cards(ids):empty('Save an item at the counter to find it here.')}</section>${guide()}`
+  return `<section>${head(D.small,D.list)}<p class="compare-link">${link('weights','Compare weights →','text')}</p><nav class="filters">${['All',...D.filters,'Saved'].map(x=>link('shop/'+encodeURIComponent(x),x,'btn '+(x===(filter==='Saved'?filter:narrowed)?'active':''))).join('')}</nav>${ids.length?cards(ids):empty('Save an item at the counter to find it here.')}</section>${guide()}`
  }
  function choices(key,list,v){return `<div class="choices">${list.map((title,i)=>`<button data-action="${key}" data-n="${i}" aria-pressed="${i===v}" class="btn ${v===i?'active':''}">${title}</button>`).join('')}</div>`}
  function counter(kind,v,n,label,lo,hi){
@@ -250,8 +269,9 @@ const D={
   [route,a,b]=location.hash.slice(1).split('/');
   if(!keep&&b==='move')newslot=slots.findIndex(slot=>slot!==state.orders.find(o=>o.id===a)?.time);
   app.classList.toggle('intro',!keep);
-  app.innerHTML=route==='shop'?shop(a):route==='item'?item(+a,b):route==='cart'?basket(false):route==='checkout'?basket(true):route==='orders'?orders():route==='receipt'?receipt(a,b):route==='guide'?`<section>${head(D.micro,D.guide)}<p>${D.more}</p></section>${guide().replace(/<a class="text"[^>]+>.*?<\/a>/,link('shop',D.button))}${faq()}`:!route||route==='home'?front():missing();
+  app.innerHTML=route==='weights'?comparison():route==='shop'?shop(a):route==='item'?item(+a,b):route==='cart'?basket(false):route==='checkout'?basket(true):route==='orders'?orders():route==='receipt'?receipt(a,b):route==='guide'?`<section>${head(D.micro,D.guide)}<p>${D.more}</p></section>${guide().replace(/<a class="text"[^>]+>.*?<\/a>/,link('shop',D.button))}${faq()}`:!route||route==='home'?front():missing();
   if($('#config'))config();
+  document.title=(route&&route!=='home'?app.querySelector('h1')?.innerText+' | ':'')+D.title;
   if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}
   save()
  }
@@ -300,5 +320,6 @@ const D={
  render()
 
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

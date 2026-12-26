@@ -2,16 +2,24 @@
 Design Vanta VX 01, an offline motorsport engineering showroom.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Car viewer, parts explorer, options and saved build, plus track package comparison and saved build detail. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Frame the orange car in motion with room ahead of the nose. Below the photo keep the carbon floor fixed as the splitter and rear wing clear the body, the wheel units travel along their axles and the upper shell lifts. Keep signal orange against cool grey with italic lettering and compact technical labels. Use the same camera and phase value in both directions. Separate the schematic from the photograph with a technical caption.
 
 Start with Arial at weight 900 for the main heading. Aim for 173px at 1440px and 90px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Open track package comparison and saved build detail at #specs. Use the existing hash navigation, support direct entry and keep browser Back usable.
 Car viewer, parts explorer, options and saved build.
 Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Compare the two 460 kW packages with orange and yellow accents. Show 61 versus 83 kWh and $180,000 versus $198,000. A package action leads into #settings. Provide #saved for local review, editing and removal. Retain the engineering notes and individual assembly entries.
+
 Open with an original or licensed trackside photograph of a bright orange single-seater at speed. Place VX 01 and the track series above the fold. On a phone preserve the cockpit and front wing in the crop. Keep the interactive study below the photo and identify the real vehicle as a visual reference.
 
 Construct a low electric single-seater with a tapered nose, open cockpit, shaped sidepods, carbon floor, suspension links, four slick tires, battery, drive unit and two wing planes. Use a shared origin and depth-sorted projection. Name four stops in order: Race trim, Aero surfaces, Wheel assemblies, Upper body. Map the slider to a normalized phase from zero to one. Overlap the three moves only while parts have clearance. Label the schematic and avoid repair instructions or real vehicle claims.
@@ -25,9 +33,11 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: Schematic chassis and aerodynamic groups, no CAD or performance simulation.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return index.html with runnable CSS and JavaScript, a local favicon.svg and guide.html with links to #about, #faq, #contact, #privacy and #terms. The contact form prepares a local draft download. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
-- Journey to reproduce: Separate and reassemble, rotate with keys, save, edit and remove.
+- Journey to reproduce: Choose Endurance and Lagoon, save locally, reload #saved and verify the livery, package and amount. Check teardown controls, editing and removal.
 - Stop halfway through Wheel assemblies, rotate and reverse. All four slicks must meet their hubs without a jump. Switch Circuit to Endurance and Lagoon to Racing red. Reopen the saved build and verify both labels and paint.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

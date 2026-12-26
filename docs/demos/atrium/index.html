@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atrium - Architecture studio | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/atrium/">
 <meta name="description" content="Explore case studies and shortlist references for a project brief. A fictional offline demo.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/atrium.webp">
@@ -36,10 +37,14 @@ nav a:hover,.link:hover{opacity:.78}.btn[disabled]{opacity:.45;cursor:default}
 :root{--bg:#f8f9f7;--ink:#262724;--action:#262724;--fg:white;--rule:#a9ada7}
 .brand{font-weight:400;font-size:36px;letter-spacing:-.085em}.hero{padding:32px 0 0}.hero h1{font-size:clamp(84px,16vw,256px);font-weight:400;letter-spacing:-.095em;line-height:.9}
 .hero .row{align-items:end;margin-bottom:34px}.hero p{max-width:25ch}.wide{height:clamp(300px,36vw,570px)}
-header{border-bottom:1px solid var(--rule)}h1,h2,h3{font-weight:400}.catalog{grid-template-columns:1.18fr .82fr;gap:52px 40px}.catalog a:nth-child(2){margin-top:110px}.catalog a:nth-child(3){margin-top:-65px}.catalog img{aspect-ratio:1.42}
+header{border-bottom:1px solid var(--rule)}h1,h2,h3{font-weight:400}.catalog{grid-template-columns:1.18fr .82fr;gap:52px 40px;align-items:start}.catalog a:nth-child(2){margin-top:110px}.catalog img{aspect-ratio:1.42}
 .catalog img:hover{filter:contrast(1.1)}.catalog h3{font-size:33px}.soft{background:#e5e7e3}.panel{border:none;background:#e8eae6}.select{padding:10px 0}.select button{border-bottom:1px solid transparent}.select button[aria-pressed=true]{border-color:black}
 @media(max-width:840px){.catalog{grid-template-columns:1fr;gap:38px}.catalog a:nth-child(n){margin:0}.hero h1{font-size:23vw}.hero .row{gap:24px}.wide{height:325px}}
 
+
+.actions{align-items:center;gap:14px 20px;flex-wrap:wrap}.actions>a,.actions>button,.stack>a.link{display:inline-flex;align-items:center;min-height:44px}.stack,.split>*{min-width:0}.stack>h1{overflow-wrap:break-word}summary{padding-block:10px}main .btn:focus-visible,main .link:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:650px){.row{row-gap:12px}.stack>.btn{white-space:normal;max-width:100%;text-align:left}.actions{gap:12px 16px}}
+.study{border-block:1px solid;padding:24px 0}.study h2{font-size:clamp(26px,3vw,46px);margin-bottom:12px}.select button{min-height:44px}.select [aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
 </style>
 <header><div class="wrap"><a href="#home" class="brand">a / a</a><nav><a href="#work">Work</a><a href="#studio">Practice</a><a href="#saved">Saved brief</a></nav><a href="#brief" class="btn">Shortlist (<span id="count"></span>)</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Atrium - Architecture studio</h1><p>Explore case studies and shortlist references for a project brief. A fictional offline demo.</p><a class="link" href="../../prompts/atrium.txt">Read the prompt</a></section></main>
@@ -80,23 +85,33 @@ let saved=read('saved'),draft=read('draft')
 if(!valid(saved))saved=null
 if(!valid(draft))draft=fresh()
 
-let filter='All'
-const gallery=(first=0)=>`<div class="catalog">${work.slice(first).filter(p=>filter==='All'||p[2]===filter).map(([id,name,type,year,alt])=>`<a href="#project/${id}">${photo(id,alt)}<h3>${name}</h3><small>${type} / ${year}</small></a>`).join('')}</div>`
+let filter=read('type','All')
+if(!['Public','Homes','Interiors'].includes(filter))filter='All'
+const studies={
+ gallery:['Threshold','A turn in the entry path puts the street behind the visitor before the first artwork comes into view.','Sketch two possible entrances. Which one keeps the gallery quiet while making the door easy to find?'],
+ villa:['Garden edge','A sheltered strip beside the lawn gives the dining room a second edge in summer.','Mark where the afternoon sun falls and which trees should stay visible from the table.'],
+ house:['Joinery','Deep storage shares a wall with open shelves. A seat occupies the gap where the wall meets the window.','List the things you reach for every day and which ones belong behind a door.'],
+ archive:['Window depth','The outer frame shades the reading table while a low sill makes a place to pause.','Compare a shared window bench with individual recesses. Consider where a reader puts a bag.']
+}
+const gallery=(first=0)=>`<div class="catalog">${work.slice(first).filter(p=>first>0||filter==='All'||p[2]===filter).map(([id,name,type,year,alt])=>`<a href="#project/${id}">${photo(id,alt)}<h3>${name}</h3><small>${type} / ${year}</small></a>`).join('')}</div>`
 const studio='<div class="stack"><p class="label">Studio / 01</p><h2>Start with the site.</h2><p class="lead">We design public rooms, homes and interiors. Each project begins with a walk to map thresholds, views and the changing light.</p><p>Collect project references and choose a building type to prepare a short, illustrated brief for your own review.</p>'+button('work','Browse the archive')+'</div>'
 function page(view,id){
  const shared=savedPage(view);if(shared)return shared
  const p=work.find(o=>o[0]===id)
+ if(view==='study'&&p){
+  const [theme,detail,question]=studies[id]
+  return pair(`${link('project/'+id,'← '+p[1])}<p class="label">Design study / ${p[3]}</p><h1>${theme}.</h1><p class="lead">${detail}</p><div class="study"><h2>For your brief</h2><p>${question}</p></div>${draft.refs.includes(id)?button('brief','Open shortlist'):'<button class="btn" id="add">Add to shortlist</button>'}`,photo(id,p[4],'half'))
+ }
  if(view==='studio')return pair('<h1>Atrium practice.</h1>'+photo('house',work[2][4],'half'),studio)
- if(view==='project'&&p)return pair(photo(p[0],p[4],'half'),`<p class="label">${p[2]} / ${p[3]}</p><h1>${p[1]}</h1><p class="lead">${p[5]}</p><div class="actions">${draft.refs.includes(id)?button('brief','In shortlist'):'<button id="add" class="btn">Add to shortlist</button>'}${link('work','All projects')}</div>`)
+ if(view==='project'&&p)return pair(photo(p[0],p[4],'half'),`<p class="label">${p[2]} / ${p[3]}</p><h1>${p[1]}</h1><p class="lead">${p[5]}</p>${link("study/"+id,"Read the design study →")}<div class="actions">${draft.refs.includes(id)?button('brief','In shortlist'):'<button id="add" class="btn">Add to shortlist</button>'}${link('work','All projects')}</div>`)
  if(view==='work'||view==='project')return screen(`<h1>Projects</h1><div class="actions select">${['All','Public','Homes','Interiors'].map(o=>`<button data-filter="${o}" aria-pressed="${filter===o}">${o}</button>`).join('')}</div>${gallery()}`)
  if(view==='brief')return valid(draft)?pair(`<h1>Shortlist.</h1><label>Project type<select id="use">${uses.map(o=>option(o,o,draft.use)).join('')}</select></label>${button('review','Review brief')}<br>${link('work','Add references')}`,selected(draft).map(p=>`<div class="line row"><h3>${p[1]}</h3><button class="link" data-remove="${p[0]}">Remove</button></div>`).join('')):screen('<h1>Your shortlist is empty.</h1>'+button('work','Explore projects'))
- filter='All'
  return `<section class="hero wrap"><div class="row"><h1>Atrium.</h1><p class="lead">Architecture and interiors.<br>Selected projects, 2023 - 25.</p>${link('work','View all work →')}</div><a href="#project/gallery">${photo('gallery',work[0][4],'wide')}</a></section>
 <section class="wrap"><div class="row"><h2>Selected works</h2>${link('brief','Build a project brief →')}</div>${gallery(1)}</section><section class="soft"><div class="wrap split">${studio}${photo('studio','Material study in a spare white room','half')}</div></section>`
 }
 function bind(view,id){
  manage();$('count').textContent=draft.refs.length
- main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render(false);main.querySelector('[aria-pressed=true]').focus()})
+ main.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;write('type',filter);render(false);main.querySelector('[aria-pressed=true]').focus()})
  if($('add'))$('add').onclick=()=>{draft.refs.push(id);persist();location.hash='brief'}
  if($('use'))$('use').onchange=()=>{draft.use=$('use').value;persist()}
  main.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{draft.refs=draft.refs.filter(id=>id!==b.dataset.remove);persist();render(false)})
@@ -111,4 +126,5 @@ function render(focus=true){
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

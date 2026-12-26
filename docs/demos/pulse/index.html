@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pulse - Energy dashboard demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Track and compare energy use across multiple rooms in a studio.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/pulse/">
 <meta property="og:title" content="Pulse - Energy dashboard demo | OpenWebX">
@@ -19,7 +20,7 @@
     color-scheme: light;
     --ink: #111c30;
     --muted: #4d5e77;
-    --blue: #51f2cb;
+    --blue: #294bff;
     --wash: #eaf0ff;
     --line: #dae3f1;
     --paper: #f4f7fd;
@@ -88,7 +89,7 @@
   .legend { display: flex; flex-wrap: wrap; gap: 9px 14px; padding-top: 6px; font: 11px var(--mono); color: var(--muted); }
   .legend span { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
   .legend i { width: 15px; border-top: 2px solid var(--blue); }
-  .legend .comparison-key i { border-top: 2px dashed #95a9c4; }
+  .legend .comparison-key i { border-top: 2px dashed #111931; }
   .plot { position: relative; margin-top: 13px; border-radius: 3px; }
   .plot > svg { display: block; width: 100%; height: 256px; overflow: visible; }
   .chart-label { fill: var(--muted); font: 11px var(--mono); }
@@ -196,33 +197,65 @@
   }
 .interval{display:grid;grid-template-columns:minmax(95px,1fr) 2fr minmax(85px,1fr);align-items:center;width:100%;background:none;border:none;text-align:left;color:inherit;gap:12px;padding:13px 0;cursor:pointer;font:inherit;font-size:14px}.interval:hover{text-decoration:underline}.interval b{text-align:right}.interval i{display:block;height:6px;background:#328a71;border-radius:6px}@media(max-width:540px){.interval{grid-template-columns:1fr auto;font-size:12px}.interval i{grid-row:2;grid-column:1/-1}}
 
-:root{color-scheme:dark;--paper:#090e16;--ink:#eff8ff;--white:#111b29;--muted:#a1b4c9;--blue:#51f2cb;--wash:#1a3040;--line:#263748}
-body{background:radial-gradient(ellipse at 28% 0%,#102533 0%,transparent 55%);min-height:100vh}
-.masthead{background:#0b121d}.brand-mark{background:none;color:var(--blue);width:36px}.brand-mark svg{height:36px;width:36px;stroke-width:2.2}
-.navigation a[aria-current="page"],.navigation a:hover,.room:hover,.room.is-selected,.segments button:hover{background:#1a3040;color:var(--blue)}
 .demo{border:none;background:transparent;color:var(--muted);padding:0}.demo select{min-width:0;width:auto;padding:4px 7px;height:35px;appearance:auto}
-.eyebrow,.room.is-selected .room-name,.room-icon,.table-link,.settings .settings-status,footer a{color:var(--blue)}
-select,.panel,.room,.segments{color:var(--ink);background:var(--white)}.room{background:transparent}.room-list li+li{border-color:var(--line)}
-.action,.segments button[aria-pressed="true"],#retry-data{background:var(--blue);color:#071921}
-.action:hover{background:#9dffea}#retry-data{border:0;padding:12px 16px;border-radius:5px;cursor:pointer;margin-top:16px}
-h1{font-weight:550;letter-spacing:-.045em;font-size:clamp(32px,3.1vw,46px)}h2{font-weight:550;letter-spacing:-.025em}
-main.wrap{padding-top:34px}.intro{align-items:center}
-.summary{gap:0;background:linear-gradient(105deg,#123239,#102030 48%,#121c2b);border:1px solid #254051;border-radius:12px;overflow:hidden}
-.metric,.metric:first-child{background:transparent;border:none;border-radius:0;min-height:0;padding:22px 25px}
-.metric+.metric{border-left:1px solid var(--line)}
-.metric dt,.metric:first-child :is(.unit,p){color:#b7cad8}.metric dt svg,.metric:first-child dt svg,.metric:first-child dd strong{color:var(--blue)}
-.metric dd strong{font-size:clamp(30px,3vw,44px);font-weight:500;letter-spacing:-.055em}
-.spark{position:absolute;width:30%;right:6%;top:32%;height:40%;color:var(--blue)}
-.panel{border-radius:12px}.panel .bar,.comparison-key{color:#c0cbe0}.bar{background:#263748}
-.chart-grid{stroke:#2a394a}.tooltip{background:#08101c;box-shadow:0 0 0 1px #4d6577}.interval i{background:var(--blue)}
 .heat{grid-column:1/-1}.heat a{display:grid;grid-template-columns:130px repeat(var(--count),minmax(0,1fr));gap:4px;align-items:center;min-height:36px;color:var(--ink);text-decoration:none;font-size:14px}
 .heat i{height:25px;border-radius:3px;background:var(--blue)}.heat a:hover{text-decoration:underline}.heat i:hover{outline:2px solid white}
 .scale{display:flex;align-items:center;gap:5px;font:12px var(--mono);color:var(--muted)}.scale i{height:12px;width:12px}
-.settings .panel:last-child{background:linear-gradient(90deg,#111b29fa,#111b29df),url(context.webp) center/cover}
-@media(max-width:1100px){.spark{display:none}.intro{align-items:start}.metric,.metric:first-child{padding:18px}.masthead .wrap{gap:12px}}
-@media(max-width:810px){.intro{flex-direction:column;gap:16px}.panels{grid-template-columns:minmax(0,1fr)}.heat a{grid-template-columns:96px repeat(var(--count),minmax(0,1fr));gap:2px;min-height:44px;font-size:13px}.heat i{border-radius:1px}.metric dd strong{font-size:27px}}
-@media(max-width:600px){main.wrap{padding-top:22px}.metric,.metric:first-child{padding:15px 12px}.metric:first-child{border-bottom:1px solid var(--line)}.metric:first-child .spark{display:block}.metric:first-child dd strong{font-size:36px}.metric:nth-child(2){border:0}.demo{font-size:10px;gap:4px}.demo select{font-size:11px}.heat a{grid-template-columns:80px repeat(var(--count),minmax(0,1fr));font-size:11px}.panel{padding:16px}.heat .panel-head{flex-wrap:wrap}.metric .unit{font-size:11px}}
-@media(max-width:540px){.workspace{display:none}.masthead .wrap{gap:5px}} .metric .spark{pointer-events:none}</style>
+
+:root{--paper:white;--ink:#101429;--blue:#274bfa;--muted:#505a72;--line:#dce0ea}
+.brand-mark{background:none;color:var(--blue)}.brand-mark svg{width:34px;height:34px}
+.demo::before,.eyebrow,.metric svg,.filter-label,.intro:has(+.summary:not([hidden])) p{display:none}
+.navigation a{border-radius:0;padding-block:14px}
+.navigation a[aria-current=page]{color:var(--blue);background:white;box-shadow:0 2px var(--blue)}
+.intro{align-items:center;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:0}
+h1{font-size:clamp(30px,3vw,44px);font-weight:550;letter-spacing:-.055em}
+.summary{grid-template-columns:1.6fr 1fr 1fr;align-items:center;padding-block:28px 24px}
+.metric,.metric:first-child{background:none;color:var(--ink);padding:0;border:none;min-height:0;overflow:visible}
+.metric dt{font:500 14px Arial;letter-spacing:0;text-transform:none;color:var(--muted)}
+.metric dd strong{font-size:clamp(26px,3vw,46px);font-weight:500}
+#total{font-size:clamp(45px,5.4vw,88px);letter-spacing:-.075em}
+.metric:first-child :is(.unit,p),.unit{color:var(--muted);font:14px Arial}
+#change{color:#2345ce;font-size:13px}
+.panels{grid-template-columns:minmax(285px,1fr) minmax(0,2fr);gap:30px 4vw;margin-top:0}
+#analytics .panel,#readings{border:0;border-top:1px solid var(--line);padding:24px 0;border-radius:0}
+#analytics .panel:first-child{grid-column:1/-1;border:none;padding:10px 0 0}
+#analytics .heat{grid-column:auto}
+#matrix{margin-top:22px}.heat a{min-height:54px}.heat i{height:44px;border-radius:1px}
+.scale i{height:12px}.room{min-height:54px}.room-icon{color:var(--blue)}
+.plot>svg{height:clamp(245px,23vw,385px)}
+.chart-rule{stroke:var(--line)}.chart-label{font:12px Arial}
+.legend{font:13px Arial;align-items:center;justify-content:flex-end}
+.legend a{display:flex;align-items:center;gap:6px;text-decoration:none;min-height:28px}
+.legend a:hover{text-decoration:underline}.legend a i{width:11px;height:11px;border:0;border-radius:50%}
+.legend .comparison-key i{border-color:#1b2544}.interval i{background:var(--blue)}
+.settings .panel:last-child{background:linear-gradient(#ffffffee,#ffffffcf),url(context.webp) center/cover}
+#retry-data{background:var(--blue);border:none;color:white;padding:12px;margin-top:12px}
+@media(max-width:940px){
+ .workspace{display:none}.panels{grid-template-columns:minmax(0,1fr);gap:8px}
+ .masthead .wrap{gap:8px}.panel-head{flex-wrap:wrap}.legend{justify-content:start;gap:3px 12px}
+}
+@media(max-width:720px){
+ .intro{align-items:start;flex-direction:column;gap:14px;padding-bottom:14px}
+ .summary{grid-template-columns:1fr 1fr;gap:18px 8px;padding-block:18px}
+ .metric:first-child{grid-column:1/-1}.metric dt,.unit{font-size:12px}
+ .metric dd{margin-top:4px}.metric p{margin-top:5px}.metric dd strong{font-size:26px}
+ .heat a{grid-template-columns:80px repeat(var(--count),minmax(0,1fr));font-size:12px;gap:2px}
+ .heat i{height:27px}.scale i{height:10px}.heat a{min-height:42px}
+ .demo{gap:3px;font-size:10px}.demo select{font-size:11px}.legend{font-size:12px}
+ .plot>svg{height:240px}.chart-label{font-size:10px}
+}
+
+#inspect-peak,#peak-back{display:inline-block;color:#173aaa;padding-block:16px;font-weight:600;text-underline-offset:4px}
+#peak-view{margin-bottom:32px;max-width:840px}
+#peak-view h2{margin:20px 0 8px}
+#peak-total{font-size:24px;font-variant-numeric:tabular-nums}
+#peak-rooms{margin:26px 0}
+#peak-rooms a{display:block;line-height:1.6;padding:18px 0;text-decoration:none;background:linear-gradient(to right,var(--blue) var(--share),#e4ebfa var(--share)) left bottom/100% 5px no-repeat}
+#peak-rooms a:hover{text-decoration:underline}
+#peak-view p:last-child{color:var(--muted);line-height:1.5}
+#interval-rows button{min-height:46px}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -239,7 +272,7 @@ main.wrap{padding-top:34px}.intro{align-items:center}
 <header class="masthead">
   <div class="wrap">
     <div class="brand">
-      <span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h5l3-7 4 12 3-5h5"/></svg></span>
+      <span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m5-8v12m5-16v20m5-16v12m5-8v4"/></svg></span>
       Pulse
     </div>
     <span class="workspace">Northline Studio</span>
@@ -279,7 +312,6 @@ main.wrap{padding-top:34px}.intro{align-items:center}
   </section>
   <dl class="summary" id="summary" aria-label="Energy metrics">
     <div class="metric">
-      <svg id="trace" class="spark" viewBox="0 0 120 44" aria-hidden="true"></svg>
       <dt><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#icon-spark"/></svg>Total energy</dt>
       <dd><strong id="total"></strong><span class="unit">kWh</span></dd>
       <p id="change"></p>
@@ -299,7 +331,7 @@ main.wrap{padding-top:34px}.intro{align-items:center}
     <section class="panel" aria-labelledby="chart-title">
       <div class="panel-head">
         <div><h2 id="chart-title">Energy timeline</h2><p id="chart-context"></p></div>
-        <div class="legend"><span><i></i>Selected period</span><span class="comparison-key" id="comparison-legend"><i></i>Previous period</span></div>
+        <div class="legend"><span id="bands" style="display:contents"></span><span class="comparison-key" id="comparison-legend"><i></i>Previous period</span></div>
       </div>
       <figure>
         <div class="plot" id="plot" tabindex="0" role="group" aria-label="Interactive energy chart" aria-describedby="chart-instructions">
@@ -323,9 +355,16 @@ main.wrap{padding-top:34px}.intro{align-items:center}
   </div>
   <section class="panel" id="readings" style="margin-top:20px">
     <div class="panel-head"><div><h2>Peak intervals</h2><p id="interval-note"></p></div><a href="#reports">Reports →</a></div>
-    <div id="interval-rows"></div>
+    <div id="interval-rows"></div><a id="inspect-peak" href="#peak">Inspect highest reading →</a>
   </section>
-  <section class="panel" id="reports-view" aria-labelledby="report-title" hidden>
+  <section id="peak-view" class="panel" hidden>
+  <a id="peak-back" href="#dashboard">← Energy timeline</a>
+  <h2 id="peak-stamp"></h2>
+  <p id="peak-total"></p>
+  <div id="peak-rooms"></div>
+  <p>Room contributions are measured at the same time, across the entire studio.</p>
+</section>
+<section class="panel" id="reports-view" aria-labelledby="report-title" hidden>
     <div class="panel-head">
       <div><h2 id="report-title">Room energy report</h2><p id="report-period"></p></div>
       <button class="action" id="download-report" type="button">Download CSV</button>
@@ -372,10 +411,10 @@ main.wrap{padding-top:34px}.intro{align-items:center}
 <div id="announcement" class="sr-only" role="status"></div>
 <script>
   const rooms = [
-    { name: "LED Stage", icon: "led", color: "#51f2cb", base: 123, variation: 16, phase: 0 },
-    { name: "Camera Bay", icon: "camera", color: "#54caff", base: 83, variation: 13, phase: 1 },
-    { name: "Edit Suite", icon: "edit", color: "#b59cff", base: 57, variation: 9, phase: 2 },
-    { name: "Sound Booth", icon: "sound", color: "#ffb97a", base: 42, variation: 8, phase: 3 }
+    { name: "LED Stage", icon: "led", color: "#294bff", base: 123, variation: 16, phase: 0 },
+    { name: "Camera Bay", icon: "camera", color: "#567cff", base: 83, variation: 13, phase: 1 },
+    { name: "Edit Suite", icon: "edit", color: "#80adff", base: 57, variation: 9, phase: 2 },
+    { name: "Sound Booth", icon: "sound", color: "#acdbff", base: 42, variation: 8, phase: 3 }
   ];
   const element = (id) => document.getElementById(id);
   const filter = element("room-filter");
@@ -473,6 +512,21 @@ main.wrap{padding-top:34px}.intro{align-items:center}
     const total = sum(current);
     const studioTotal = sum(allCurrent.map(sum));
     const peak = Math.max(...current);
+    const peakIndex=current.indexOf(peak)
+    element('inspect-peak').href='#peak/'+selected+'/'+range
+    element('peak-back').href=selected==='all'?'#dashboard':'#rooms/'+selected
+    element('peak-stamp').textContent=pointLabel(peakIndex)+' · UTC+07'
+    element('peak-total').textContent=filter.selectedOptions[0].text+' · '+reading.format(peak)+' kWh'
+    const atPeak=allCurrent.map(series=>series[peakIndex])
+    element('peak-rooms').replaceChildren()
+    rooms.forEach((room,index)=>{
+      const link=document.createElement('a')
+      link.href='#rooms/'+room.icon
+      const value=atPeak[index]
+      link.textContent=room.name+' · '+reading.format(value)+' kWh · '+reading.format(value/sum(atPeak)*100)+'% →'
+      link.style.setProperty('--share',value/sum(atPeak)*100+'%')
+      element('peak-rooms').append(link)
+    })
     const roomName = selectedIndex === -1 ? "All rooms" : rooms[selectedIndex].name;
     const hourly = range === 24;
     element("readings").hidden = !["dashboard","rooms"].includes(view);
@@ -491,9 +545,6 @@ main.wrap{padding-top:34px}.intro{align-items:center}
       `<a href="#rooms/${rooms[r].icon}">${rooms[r].name}${series.map((value,i) =>
         `<i title="${pointLabel(i)} · ${reading.format(value)} kWh" style="opacity:${.12+.88*value/maxRoom}"></i>`).join("")}</a>`
     ).join("");
-    const minUse = Math.min(...current);
-    const points = current.map((v,i) => `${2+i*116/(current.length-1)},${40-36*(v-minUse)/(peak-minUse||1)}`).join(" ");
-    element("trace").innerHTML = `<polyline points="${points}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`;
     element("total").textContent = reading.format(total);
     element("change").textContent = `${percentChange(total, sum(previous))} vs. previous period`;
     element("average-label").textContent = hourly ? "Hourly average" : "Daily average";
@@ -536,7 +587,8 @@ main.wrap{padding-top:34px}.intro{align-items:center}
         <td role="cell" data-label="Change">${percentChange(energy, previous)}</td>
         <td role="cell" data-label="Studio share">${reading.format(share)}%</td></tr>`).join("");
     }
-    currentSeries = { current, previous };
+    currentSeries = { current, previous, allCurrent, selectedIndex };
+    element("bands").innerHTML = focusRooms.map(r => `<a href="#rooms/${r.icon}"><i style="background:${r.color}"></i>${r.name}</a>`).join("");
     clearPoint();
     drawChart();
   }
@@ -549,7 +601,7 @@ main.wrap{padding-top:34px}.intro{align-items:center}
     if (!width || !height) return;
     const left = 37;
     const right = width - 13;
-    const top = 27;
+    const top = 44;
     const bottom = height - 28;
     const maximum = Math.max(...current, ...(preferences.comparison ? previous : []));
     const rawStep = maximum / 5;
@@ -559,8 +611,23 @@ main.wrap{padding-top:34px}.intro{align-items:center}
     const limit = step * divisions;
     const x = (index) => left + index * (right - left) / (current.length - 1);
     const y = (value) => bottom - value / limit * (bottom - top);
-    const line = (series) => series.map((value, index) => `${index ? "L" : "M"}${x(index).toFixed(2)},${y(value).toFixed(2)}`).join(" ");
-    const path = line(current);
+    const line = series => series.map((value, i) => {
+      if (!i) return `M${left},${y(value)}`;
+      return `C${x(i-.58)},${y(series[i-1])} ${x(i-.42)},${y(value)} ${x(i)},${y(value)}`;
+    }).join(" ");
+    const {allCurrent,selectedIndex} = currentSeries;
+    const active = selectedIndex < 0 ? rooms : [rooms[selectedIndex]];
+    const bands = active.map((r,i)=>{
+      const series = selectedIndex < 0 ? combined(allCurrent.slice(i)) : current;
+      return `<path d="${line(series)} L${right},${bottom} H${left} Z" fill="${r.color}"/>`;
+    }).join("");
+    const peak = Math.max(...current), index = current.indexOf(peak);
+    const px=x(index), py=y(peak), bx=Math.min(right-132,Math.max(left,px-66));
+    const stamp = range === 24 ? hourLabel(index) : shortDate.format(dateFor(index-range+1));
+    const annotation=`<g id="high"><line x1="${px}" y1="${py}" x2="${px}" y2="${py-14}" stroke="#101429"/>
+      <circle cx="${px}" cy="${py}" r="4" fill="#101429" stroke="white" stroke-width="2"/>
+      <rect x="${bx}" y="${py-38}" width="132" height="25" fill="#101429" rx="5"/>
+      <text x="${bx+66}" y="${py-21}" fill="white" font-size="12" text-anchor="middle">${stamp} · ${reading.format(peak)} kWh</text></g>`;
     const grid = Array.from({ length: divisions + 1 }, (_, index) => {
       const value = step * index;
       return `<line class="chart-rule" x1="${left}" x2="${right}" y1="${y(value)}" y2="${y(value)}"/>
@@ -576,26 +643,15 @@ main.wrap{padding-top:34px}.intro{align-items:center}
       const last = index === current.length - 1;
       return `<text class="chart-label" x="${x(index)}" y="${height - 7}" text-anchor="${first ? "start" : last ? "end" : "middle"}">${label}</text>`;
     }).join("");
-    const markers = current.length === 7 ? current.map((value, index) =>
-      `<circle cx="${x(index)}" cy="${y(value)}" r="3.5" fill="#102232" stroke="#51f2cb" stroke-width="2"/>`
-    ).join("") : "";
     chart.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const comparisonPath = preferences.comparison ?
-      `<path d="${line(previous)}" fill="none" stroke="#95a9c4" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round"/>` : "";
+      `<path d="${line(previous)}" fill="none" stroke="#111931" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round"/>` : "";
     const chartTitle = preferences.comparison ? "Selected and previous period" : "Selected period";
     chart.innerHTML = `<title id="svg-title">${chartTitle} electricity consumption in kilowatt-hours</title>
-      <defs><linearGradient id="energy-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-        <stop stop-color="#21eac6" stop-opacity=".42"/><stop offset="1" stop-color="#21eac6" stop-opacity=".025"/>
-      </linearGradient></defs>
-      <text class="chart-label" x="${left}" y="13">kWh</text>
-      ${grid}
-      <path d="${path} L${right},${bottom} H${left} Z" fill="url(#energy-fill)"/>
-      ${comparisonPath}
-      <path d="${path}" fill="none" stroke="#51f2cb" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-      ${markers}${labels}
+      ${grid}${bands}${comparisonPath}${annotation}${labels}
       <g id="chart-cursor" visibility="hidden">
         <line class="cursor" y1="${top}" y2="${bottom}"/>
-        <circle r="5" fill="#51f2cb" stroke="white" stroke-width="2"/>
+        <circle r="5" fill="#294bff" stroke="white" stroke-width="2"/>
       </g>`;
     geometry = { left, right, width, x, y };
     if (activePoint >= 0) showPoint(activePoint);
@@ -614,6 +670,7 @@ main.wrap{padding-top:34px}.intro{align-items:center}
     const comparison = `Previous: ${reading.format(previous[index])} kWh`;
     const comparisonLabel = preferences.comparison ? `<span>${comparison}</span>` : "";
     tooltip.innerHTML = `<span>${pointLabel(index)}</span><strong>${value}</strong>${comparisonLabel}`;
+    element("high").style.visibility="hidden";
     tooltip.hidden = false;
     const preferredLeft = pointX + tooltip.offsetWidth + 12 <= geometry.width ? pointX + 10 : pointX - tooltip.offsetWidth - 10;
     tooltip.style.left = `${Math.max(0, preferredLeft)}px`;
@@ -623,6 +680,7 @@ main.wrap{padding-top:34px}.intro{align-items:center}
 
   function clearPoint() {
     activePoint = -1;
+    if(element("high")) element("high").style.visibility="visible";
     tooltip.hidden = true;
     element("chart-cursor")?.setAttribute("visibility", "hidden");
   }
@@ -631,20 +689,26 @@ main.wrap{padding-top:34px}.intro{align-items:center}
   sampleState.onchange=()=>showRoute()
   element('retry-data').onclick=()=>{sampleState.selectedIndex=0;showRoute(true)}
   function showRoute(focusHeading = false) {
-    const [requested, roomId] = location.hash.slice(1).split("/");
+    const [requested, roomId, peakRange] = location.hash.slice(1).split("/");
     view = Object.hasOwn(headings, requested) ? requested : "dashboard";
-    const room = view === "rooms" ? rooms.find((item) => item.icon === roomId) : undefined;
+    if(requested==='peak'&&[7,24,30].includes(Number(peakRange))){
+      view='peak'
+      range=Number(peakRange)
+    }
+    const room = view === "rooms" || view === "peak" ? rooms.find((item) => item.icon === roomId) : undefined;
     selected = view === "dashboard" ? dashboardRoom : room?.icon ?? "all";
     const analytics = view === "dashboard" || view === "rooms";
     element("summary").hidden = !analytics;
     element("analytics").hidden = !analytics;
     element("reports-view").hidden = view !== "reports";
     element("settings-view").hidden = view !== "settings";
-    element("filters").hidden = view === "settings";
+    element("filters").hidden = view === "settings" || view === "peak";
+    element("peak-view").hidden = view !== "peak";
     element("room-control").hidden = !analytics;
     filter.value = selected;
-    pageTitle.textContent = room?.name ?? headings[view];
+    pageTitle.textContent = view==="peak"?"Peak breakdown":room?.name ?? headings[view];
     element("page-description").textContent = room ? "Inspect this room’s electricity consumption and peak intervals." : descriptions[view];
+    if(view==='peak')element("page-description").textContent='Highest interval in the selected '+(range===24?'24 hours':range+' days')+'.'
     document.title = `${pageTitle.textContent} - Pulse`;
     for (const link of document.querySelectorAll("[data-view]")) {
       if (link.dataset.view === view) link.setAttribute("aria-current", "page");
@@ -660,7 +724,7 @@ main.wrap{padding-top:34px}.intro{align-items:center}
     if(unavailable){
       msg.querySelector('h2').textContent=sampleState.selectedIndex===1?'No readings yet':'Room connection offline'
       msg.querySelector('p').textContent='No measurements are shown. Restore the local sample to continue.'
-      for(const id of ['summary','analytics','reports-view','filters','readings'])element(id).hidden=true
+      for(const id of ['summary','analytics','reports-view','filters','readings','peak-view'])element(id).hidden=true
     }
     if (focusHeading) {
       window.scrollTo(0, 0);
@@ -742,5 +806,6 @@ main.wrap{padding-top:34px}.intro{align-items:center}
   showRoute();
   new ResizeObserver(drawChart).observe(plot);
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

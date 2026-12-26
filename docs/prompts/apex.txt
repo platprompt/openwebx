@@ -2,12 +2,19 @@
 Build Apex, a fictional independent motorcycle workshop with a charcoal and acid-green identity, speed-inspired slanted typography, wide local motorcycle photo and workshop hours strip.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Service comparison, three workshop options, directions, storage add-on and booking management. Include #costs. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Make the workshop photograph establish the service location. Align the inclusions of each service so a rider can compare them line by line. Keep dates next to the count of motorcycles.
 
 Start with Arial at weight 950 for the main heading. Aim for 127px at 1440px and 59px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #FAFAFA for the headline and #101112 for the page ground.
 
 03 / Screen map
+Link to the #costs view. Compare workshop totals for one or two motorcycles, with same-day pickup and a single storage charge per visit. Each price selects the service, quantity and storage option in the scheduler.
+
 Service comparison, three workshop options, directions, storage add-on and booking management.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #services, #visit, #saved, #book. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
@@ -21,9 +28,12 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: No real bay capacity, bike history, parts inventory or work orders.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep About, FAQ, Contact, Privacy and Terms available as guide.html hash views. Download the contact draft on the device. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
+- Open #costs, choose two bikes, reload, then select touring with storage through #book/1/2/1. Verify $465. Verify state transfer and browser history.
 - Journey to reproduce: Selected touring service for two bikes, added storage, confirmed, reloaded, changed date and cancelled.
 - Compare the same service for one and two bikes. Toggle storage twice and confirm the original total returns. Changing a date must preserve the service.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

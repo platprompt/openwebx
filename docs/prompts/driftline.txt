@@ -2,16 +2,25 @@
 Create Driftline, a fictional fly fishing guide.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Guided trips, Pine bend, Cedar gorge, Willow run, guide, dates, guest count, review and saved trip. Include Dates and rates at #departures. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
+Lead with Guided fly fishing, the party size, starting rate and gear. Provide distinct links for Pine bend, Cedar gorge and Willow run. Each trip needs timing, meeting point, itinerary, included gear, preparation and a date selector. Separate adjacent booking controls by at least 12 pixels.
 Use the river photograph to establish the setting. Compare outing length, guide availability and party pricing before the date choice. Keep the selected trip visible during changes.
 
 Start with Georgia at weight 400 for the main heading. Aim for 115px at 1440px and 56px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Provide a direct link to Dates and rates (#departures) and a clear path back into the main task.
 Guided trips, guide, dates, guest count and booking.
 Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Provide a departures view with all three sample dates, the full day, solo and two-person rates and direct planning buttons. Keep the guide fictional and distinguish the reference photo from a portrait.
+
 Give the river the first screen, a serif headline and a yellow booking link. Let guests compare three reaches and review timing, skill, gear, rate and meeting point. Offer the next three dates, mark one full and recalculate for one or two guests. Review, persist one sample trip, reopen, edit and cancel. Keep the guide visible without opening a booking. Inspect small touch screens and reduced motion. Never send a request.
 
 05 / Interaction and recovery
@@ -23,7 +32,10 @@ Scope limits: No guide calendar or payments.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Compare Cedar gorge for two at $480, verify the unavailable date, and start a trip from departures.
 - Journey to reproduce: Verify full day, change guests, review total, change date, reload and cancel.
 - Change the party size twice on a full day, then move the date. Check that the review preserves the final guest count and quotes that trip once.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

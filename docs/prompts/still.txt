@@ -2,16 +2,24 @@
 Create Still, an original English landscape photography portfolio.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Photography carousel, image detail, series, shortlist, brief export and studio, plus editorial crop previews. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Let the photograph set the proportions of the page. Show series and image names beside the current frame, then attach usage choices to the selected image.
 
 Start with Georgia at weight 400 for the main heading. Aim for 148px at 1440px and 62px at 390px. Set body copy in Arial around 17px. Allow for font fallback and zoom. Set the heading in #F6F8EC against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Open editorial crop previews at #crop/0/0. Use the existing hash navigation, support direct entry and keep browser Back usable.
 Photography carousel, image detail, series, shortlist, brief export and studio.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #series, #studio, #saved, #brief. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Open an image-specific crop page from every photograph. Offer centered landscape 3:2, portrait 2:3 and square 1:1 frames. Keep the source image, attribution and shortlist intact. Use separate links for each crop. The brief builder controls the format of the exported text.
+
 Explore photo series, shortlist images and download a creative brief.
 
 Use six locally stored licensed photographs of mist, mountains and lakes. Keep the original photographer credits visible. Present a large cover viewer with next and previous controls on a restrained evergreen and off-white page. Include two series, full photograph pages, a studio statement, a saved shortlist and a creative brief builder. Let the visitor remove images, choose an intended use and format, and download a text file with image names and credits. Do not send anything or suggest new image rights.
@@ -25,9 +33,11 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: No license clearance, full-resolution delivery or live commission requests.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return index.html with runnable CSS and JavaScript, a local favicon.svg and guide.html with links to #about, #faq, #contact, #privacy and #terms. The contact form prepares a local draft download. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
-- Journey to reproduce: Change images, save and reload, download a portrait book-cover brief, inspect the file, remove and filter.
+- Journey to reproduce: Preview First ferry in portrait, shortlist it, choose Portrait in the brief and download. Inspect the text for the title, credit and format. Verify persistence and removal.
 - Save a photograph, switch series and export a portrait book-cover brief. Verify the saved image identity survives the series change.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

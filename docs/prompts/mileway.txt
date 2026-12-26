@@ -2,16 +2,24 @@
 Build Mileway, a friendly car rental service with cobalt and yellow graphics, local city car photography and a high contrast search form.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Trip cost comparison. Rental search, pickup locations, guide, date error, available cars, vehicle details, cover and extras, review, booking and cancellation. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Place location and dates before the fleet results. Show a daily price separately from the rental total. Put the selected vehicle, coverage and optional extras together at review.
 
 Start with Arial at weight 700 for the main heading. Aim for 109px at 1440px and 55px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Trip cost comparison
 Rental search, pickup locations, guide, date error, available cars, vehicle details, cover and extras, review, booking and cancellation.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #locations, #help, #manage. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+From #results link to #compare. Show available vehicles only, with seat count, bag capacity and a base total for the selected days. Carry the selected dates through vehicle details and label optional upgrades separately. Show Rental saved on #manage.
+
 Search airport, station and seafront desks, validate 1 to 30 days, filter three cars using sample availability and show individual rates, bags and seats. Offer simulated coverage, a driver and child seat with an itemized live total. Include location details, guide, review, booking, editing, cancellation and an empty state. Build a self-contained fictional English demo using local photography with credits, hash navigation, visible keyboard focus, mobile layouts, reduced motion and local browser state. Provide clear recovery after reload or invalid input. Collect no private information or payments, make no external calls and place no real bookings.
 
 05 / Interaction and recovery
@@ -23,7 +31,10 @@ Scope limits: Sample inventory and cover only. No driver verification, insurance
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Compare a three-day airport trip, choose the City mini and verify a $117 base total before upgrades.
 - Journey to reproduce: Rejected equal pickup and return dates, selected a car and three extras, confirmed $201, reloaded, updated to $225, kept then cancelled the rental and checked location filtering.
 - Set the return equal to pickup, correct it and then remove an extra. Recompute the quote from the rental period and selected extras without duplicating a booking.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

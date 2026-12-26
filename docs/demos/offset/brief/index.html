@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project planner | Offset Studio</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <meta name="description" content="Choose a project format and schedule, then download an editable text brief.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/offset/brief/">
 <meta property="og:type" content="website"><meta property="og:title" content="Project planner | Offset Studio">
@@ -11,15 +12,21 @@
 </head><body><nav><a href="../" class="logo"><i></i>Offset</a><div><a href="../">Work</a><a href="../studio/">Studio</a><a href="../brief/">Start a project →</a></div></nav><main class="detail"><h1>Project brief</h1><p>Prepare a starting point for your team. Nothing is sent to the studio.</p>
 <form><label for="kind">What are you making?</label><select id="kind"><option>Record sleeve</option><option>Book series</option><option>Event identity</option></select>
 <label for="schedule">Target schedule</label><select id="schedule"><option>Four weeks</option><option>Eight weeks</option><option>Flexible</option></select>
-<output for="kind schedule"></output><a class="cta" download="offset-brief.txt">Download brief ↓</a> <button type="reset">Reset</button></form></main>
+<label for="direction">Creative direction</label>
+<textarea id="direction" rows="4" maxlength="1600" placeholder="Describe the audience, format and artwork you already have."></textarea>
+<output for="kind schedule direction" aria-live="polite"></output><a class="cta" download="offset-brief.txt">Download brief ↓</a> <button type="reset">Reset</button></form></main>
 <script>
 const f=document.querySelector('form'),out=f.querySelector('output'),download=f.querySelector('a')
+const preset=['sleeve','book','event'].indexOf(new URLSearchParams(location.search).get('type'))
+if(preset>=0)f.elements.kind.selectedIndex=preset
 function update(){
  const deliverables=['Sleeve artwork, disc label, digital cover','Series grid, cover layouts, spine designs','Poster, schedule, social formats']
- out.textContent=[f.elements.kind.value,f.elements.schedule.value,deliverables[f.elements.kind.selectedIndex],'Next step: confirm dimensions, copy and image rights.'].join('\n')
+ out.textContent=[f.elements.kind.value,f.elements.schedule.value,deliverables[f.elements.kind.selectedIndex],f.elements.direction.value,'Next step: confirm dimensions, copy and image rights.'].filter(Boolean).join('\n')
  download.href='data:text/plain;charset=utf-8,'+encodeURIComponent(out.textContent)
 }
+f.oninput=update
 f.onchange=update
 f.onreset=()=>setTimeout(update,0)
 update()
-</script><footer><a href="../">Offset Studio</a><span>Fictional design portfolio</span><a href="../brief/">Project brief →</a></footer></body></html>
+</script><footer><a href="../">Offset Studio</a><span>Fictional design portfolio</span><a href="../brief/">Project brief →</a></footer><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="../guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="../guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="../guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="../guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="../guide.html#terms">Terms and conditions</a></div>
+</body></html>

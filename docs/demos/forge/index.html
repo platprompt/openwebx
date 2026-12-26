@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forge Supply - Industrial equipment catalogue | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/forge/">
 <meta name="description" content="Explore a fictional plant equipment catalogue, compare machine specifications and assemble a local request for quotation.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/forge.webp">
@@ -59,6 +60,8 @@ details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}
 .assembly #motor{max-width:1010px;margin:auto}
 @media(max-width:980px){.hero .intro{grid-template-columns:1fr}.hero h1{font-size:clamp(47px,8vw,88px)}.hero h1 br{display:none}.hero .lead{max-width:50ch}.machine{margin-top:14px}.transport{gap:12px}}
 @media(max-width:710px){.hero{padding:34px 0}.transport{grid-template-columns:1fr 1fr;padding:12px 14px;gap:6px 12px}.transport label{grid-column:1/-1;grid-row:1}.transport button{padding:10px 6px}.model-top{padding:13px;font-size:10px;gap:8px}.stage-keys{grid-template-columns:1fr 1fr}.stage-keys button{padding:12px;font-size:13px}.stage-keys button:last-child{grid-column:1/3}.stage-desc{grid-template-columns:1fr;padding:18px}.stage-desc p{font-size:14px}#motor #labels{display:none}.hero .stack>*+*{margin-top:14px}.hero h1{font-size:11vw}.hero .label{font-size:11px}.hero .intro{width:90%}nav{font-size:13px}.assembly{padding-top:24px}.assembly.wrap{width:94%}.more-model{padding:13px}.machine #motor{padding:12px 0}.stage-keys button span{font-size:11px}}
+
+.equipment-pair article{background:#edf0ef;color:#16201f;padding:clamp(16px,3vw,40px)}.equipment-pair .row{padding:14px 0;border-top:1px solid #b5bfba}.equipment-pair .btn{margin-top:24px}.families.actions{justify-content:flex-start;gap:26px}.families a{padding:10px 0}.families [aria-current]{text-decoration-color:#ec5829;text-decoration-thickness:3px}
 </style><style>
 .hero{background:linear-gradient(90deg,#090f11f2 3%,#10171ac4 35%,#0f131800 80%),url(reference.webp) 50% 46%/cover;min-height:clamp(590px,50vw,820px)}.hero .intro{grid-template-columns:1fr}.hero h1{font-size:clamp(60px,7.2vw,135px)}.hero .stack{justify-items:start}.hero .inspect{display:block;color:white;font-weight:bold;text-decoration:underline;text-underline-offset:5px}.motor-lab{display:grid;grid-template-columns:1fr 1.65fr;gap:6%;background:#101619;color:#fff;align-items:center;padding:52px 5%}.motor-lab .label{color:#ff8350}
 @media(max-width:900px){.motor-lab{display:block;padding:32px 4%}.hero{min-height:540px;background-position:63% center}.hero h1{font-size:12vw;text-wrap:balance}.hero br{display:inline!important}.hero .intro{grid-template-columns:1fr}}
@@ -87,7 +90,7 @@ if(!valid(cart))cart={}
 if(!valid(saved))saved=null
 const art=p=>`<svg class="diagram" viewBox="0 0 360 224" role="img" aria-label="${p.code} illustrative equipment drawing">
  <g stroke="#9ea9a5" fill="none" stroke-width=".65">${Array.from({length:13},(_,i)=>`<path d="M${30*i} 0v224M0 ${30*i}h360"/>`).join('')}</g>
- <g fill="#49565b" stroke="#172328" stroke-width="2">
+ <g transform="${['mx30','cp26','ax65'].includes(p.id)?'translate(-18 -22) scale(1.13)':'translate(10 13) scale(.92)'}" fill="#49565b" stroke="#172328" stroke-width="2">
  <path d="M85 178h191v9H85z" fill="#1e292d"/>
  ${p.type==='Motor'?`<path d="M110 74h138l20 17v64l-19 13H110l-15-14V90z"/><path fill="#9aabaa" d="M54 114h49v14H54zM122 49h66v22h-66zM135 168v9h100v-9z"/><path fill="#ff6534" d="M200 74h27v94h-27z"/>${Array.from({length:7},(_,i)=>`<path d="M109 ${83+i*12}h136" stroke="#152126" stroke-width="5"/>`).join('')}`:p.type==='Pump'?`<path d="M92 158h155l18 19H82zM90 85h148v73H90zM163 102V42h37v69zM151 34h62v9h-62z"/><circle cx="170" cy="121" r="54" fill="#ff6534"/><circle cx="170" cy="121" r="27" fill="#aab8b7"/><circle cx="170" cy="121" r="16" fill="#243136"/>`:`<path d="M114 50h132v129H114z"/><circle cx="180" cy="114" r="62" fill="#151f24"/>${Array.from({length:7},(_,i)=>`<path fill="#a8b4b5" transform="rotate(${i*360/7} 180 114)" d="M180 115q-49-38 0-56l13 5z"/>`).join('')}<circle cx="180" cy="114" r="16" fill="#ff6534"/>`}
  </g><text x="16" y="24" font-family="monospace" font-size="12">F / ${p.code}</text></svg>`
@@ -244,14 +247,26 @@ function bindMotor(){
  $('return').onclick=()=>moveMotor(0)
  main.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>moveMotor(+b.dataset.stage*25))
 }
+function familyComparison(id){
+ const group=['Motor','Pump','Fan'].includes(id)?id:'Motor'
+ const pair=products.filter(p=>p.type===group)
+ const fields={Motor:['Rated output','Shaft speed'],Pump:['Flow','Head'],Fan:['Airflow','Diameter']}[group]
+ return `<section class="wrap stack"><p class="label">Field selection / ${group}</p>
+ <h1>Compare equipment</h1><div class="actions families">${['Motor','Pump','Fan'].map(type=>`<a class="link" href="#compare/${type}" ${type===group?'aria-current="page"':''}>${type}s</a>`).join('')}</div>
+ <div class="split equipment-pair">${pair.map(p=>`<article>${art(p)}<h2>${p.code}</h2><p>${p.title}</p>
+ ${[...fields,'Mass'].map((label,i)=>`<div class="row"><span>${label}</span><b>${[p.capacity,p.size,p.weight][i]}</b></div>`).join('')}
+ ${button('equipment/'+p.id,'Inspect '+p.code)}</article>`).join('')}</div>
+ <p>Illustrative ratings. Open a model to set the quantity for your local RFQ.</p>${link('catalogue','Return to equipment')}</section>`
+}
 function page(view,id){
+ if(view==='compare')return familyComparison(id)
  if(view==='assembly')return `<section class="wrap assembly">
  <div class="row"><h1>Inside the MX 18.</h1>${button('equipment/mx18','View motor')}</div>
  ${rigPanel(true)}
  <div class="row"><p>Move the slider or select a stage. With the slider focused, use arrow keys to adjust the separation.</p><p>Illustrative motion study only. Fictional model for exploring component relationships.</p></div></section>`
 
  const p=product(id)
- if(view==='catalogue'||view==='equipment'&&!p)return `<section class="wrap stack"><p class="label">06 models / 03 families</p><h1>Equipment</h1><div class="filters actions">${['All','Motor','Pump','Fan'].map(c=>`<button data-filter="${c}" aria-pressed="${category===c}">${c}</button>`).join('')}</div>${cards(products.filter(p=>category==='All'||p.type===category))}</section>`
+ if(view==='catalogue'||view==='equipment'&&!p)return `<section class="wrap stack"><p class="label">06 models / 03 families</p><div class="row"><h1>Equipment</h1>${link('compare/'+(category==='All'?'Motor':category),'Compare models →')}</div><div class="filters actions">${['All','Motor','Pump','Fan'].map(c=>`<button data-filter="${c}" aria-pressed="${category===c}">${c}</button>`).join('')}</div>${cards(products.filter(p=>category==='All'||p.type===category))}</section>`
  if(view==='equipment')return `<section class="wrap split"><div>${art(p)}<div class="actions">${link('catalogue','← All equipment')}${id==='mx18'?button('assembly','Explore assembly'):''}</div></div><div class="stack"><p class="label">${p.code} / ${p.type}</p><h1>${p.title}</h1><p class="strip">Model rating · ${p.capacity}<br>Nominal specification · ${p.size}<br>Shipping weight · ${p.weight}</p><form id="add" class="stack"><label>Units · up to 99<input id="qty" type="number" required min="1" max="99" value="${cart[p.id]||1}"></label><button class="btn">${cart[p.id]?'Update':'Add to'} RFQ →</button></form></div></section><section class="wrap"><h2>Same family</h2>${cards(products.filter(o=>o.type===p.type&&o!==p))}</section>`
  if(view==='support')return '<section class="wrap split"><div class="stack"><h1>Buyer guide.</h1>'+button('catalogue','Browse catalogue')+'</div>'+faq+'</section>'
  if(view==='remove'&&saved)return '<section class="wrap stack"><h1>Delete RFQ 004?</h1><button class="btn" id="delete">Yes, delete</button> '+link('saved','Keep request')+'</section>'
@@ -259,7 +274,7 @@ function page(view,id){
   const draft=view==='rfq',list=view==='saved'?saved:cart
   if(!list||!Object.keys(list).length)return '<section class="wrap stack"><h1>No '+(draft?'equipment selected':'request here')+'.</h1>'+button('catalogue','Find equipment')+'</section>'
   return `<section class="wrap stack"><p class="label">Purchasing / Sample RFQ</p><h1>${draft?'Request list':view==='saved'?'Saved RFQ 004':'Review request'}</h1><form id="order" class="stack">
-  ${Object.entries(list).map(([id,n])=>`<div class="strip row"><h3>${link('equipment/'+id,product(id).code+' · '+product(id).title)}</h3>${draft?`<label>Units <input type="number" class="amount" required min="1" max="99" data-qty="${id}" value="${n}"></label><button type="button" class="link" data-remove="${id}">Remove</button>`:n+' units'}</div>`).join('')}
+  ${Object.entries(list).map(([id,n])=>`<div class="strip row"><h3>${link('equipment/'+id,product(id).code+' · '+product(id).title)}</h3>${draft?`<label>Units <input type="number" class="amount" required min="1" max="99" data-qty="${id}" value="${n}"></label><button type="button" class="link" data-remove="${id}">Remove</button>`:n+(n===1?' unit':' units')}</div>`).join('')}
   <p>Saving replaces your last request. No messages or orders are sent.</p><div class="actions">${draft?'<button class="btn">Review RFQ →</button>'+link('catalogue','Add equipment'):view==='saved'?'<button type="button" id="copy" class="btn">Edit request</button>'+link('remove','Delete'):'<button class="btn">Save demo RFQ</button>'+link('rfq','Edit list')}</div></form></section>`
  }
  return `<section class="hero"><div class="intro"><div class="stack"><p class="label">Industrial equipment / Series 06</p><h1>Power the <br>plant floor.</h1><p class="lead">Compare motors, pumps and fans. Assemble a single request for your next equipment order.</p>${button('catalogue','Explore equipment')}<a class="inspect" href="#assembly">Inspect the MX 18 →</a></div></div></section>
@@ -290,4 +305,5 @@ function render(focus=true){
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script><aside style="font:12px/1.6 system-ui;padding:14px 5%;background:#121514;color:#eee">Reference photography · <a style="color:inherit;text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Commutator_and_brushes_DC_motor.jpg">Christian Kral</a> · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · WebP, responsive crop. Product designs are illustrative.</aside></body></html>
+</script><aside style="font:12px/1.6 system-ui;padding:14px 5%;background:#121514;color:#eee">Reference photography · <a style="color:inherit;text-decoration:underline" href="https://commons.wikimedia.org/wiki/File:Commutator_and_brushes_DC_motor.jpg">Christian Kral</a> · <a style="color:inherit;text-decoration:underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · WebP, responsive crop. Product designs are illustrative.</aside><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</body></html>

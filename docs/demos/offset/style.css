@@ -20,3 +20,13 @@ label{display:block;margin:24px 0 10px}select{padding:16px;border:1px solid;widt
 output{display:block;border-left:4px solid #e53715;padding:18px;margin-top:28px;line-height:1.6;white-space:pre-line}
 @media(max-width:740px){.grid{grid-template-columns:1fr}.lead{display:block;margin:50px 0 22px}.lead p{margin-top:24px;width:auto}nav{font-size:15px;gap:12px}.logo{font-size:25px}.meta{gap:4px}button{font-size:14px;padding:9px 13px}.detail{margin:45px auto}h1{font-size:clamp(52px,14vw,86px)}}
 @media(prefers-reduced-motion:reduce){.work:hover img{transform:none}.work img{transition:none}}
+
+
+.filters{gap:12px;margin-bottom:15px}
+.filters button{min-height:44px}
+.brief-link{display:block;font-size:18px;padding:12px 0;text-decoration:underline;text-underline-offset:5px}
+.detail textarea{display:block;width:100%;font:inherit;resize:vertical;padding:16px;border:1px solid;color:inherit}
+.detail output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f1e9}
+.detail form button{margin:16px 12px 0 0}
+.detail form .cta{margin-right:14px}
+@media(max-width:470px){.filters{display:grid;grid-template-columns:1fr 1fr}.detail h1{font-size:clamp(40px,12vw,56px)}nav{flex-wrap:wrap}nav div{display:flex;gap:16px;flex-wrap:wrap}}

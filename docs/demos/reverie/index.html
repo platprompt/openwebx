@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reverie - Music festival weekend | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Plan a two-night festival, hear original music previews, save sets and manage demo passes.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/reverie/">
 <meta property="og:title" content="Reverie - Music festival weekend | OpenWebX">
@@ -84,6 +85,8 @@ footer{border-top:1px solid var(--rule);padding:25px 0;font-size:14px}
  .row .k{grid-column:1/-1}.row h3{font-size:30px}.row p{grid-column:1/-1;font-size:14px}
  .page h1{font-size:clamp(48px,11vw,71px)}.k{font-size:11px}.page .split{gap:27px}.pass{padding:26px 22px}
 }
+
+.list .row{padding-block:clamp(20px,3vw,36px)}.list .row a:hover h3{color:#eeff68}.list .row .k span{font-variant-numeric:tabular-nums}.page .actions{gap:14px 18px}.hero .actions{gap:14px}
 </style>
 <header class="wrap"><a class="brand" href="#home">Reverie ✳</a><nav><a href="#lineup">Lineup</a><a href="#plan">My plan</a><a href="#visit">Visit</a><a href="#wallet">Wallet</a><a href="#passes">Passes</a></nav></header>
 <main></main>
@@ -125,7 +128,7 @@ function choices(){return `<div class="choose">${days.map((d,i)=>`<article class
 function lineup(id,plan){
  const list=artists.filter(a=>plan?state.saved.includes(a.i):!days[id]||a.day===Number(id));
  return `<section class="wrap page">${back('Home','home')}<h1>${plan?'My plan':'Lineup'}</h1><p class="lead">${plan?'Your saved sets stay in this browser. A saved set does not reserve entry.':'Choose a name to hear a short sound study. All sets run for one hour in local festival time.'}</p>
- ${plan?link('Get passes'):`<div class="actions">${['All nights','Friday','Saturday'].map((d,i)=>link(d,i?'lineup/'+(i-1):'lineup',i?String(i-1)!==id:id!==undefined)).join('')}</div>`}${rows(list)}</section>`
+ ${plan?link('Get passes'):`<div class="actions">${['All nights','Friday','Saturday'].map((d,i)=>link(d,i?'lineup/'+(i-1):'lineup',i?String(i-1)!==id:id!==undefined)).join('')}${link('By stage','stages/meadow',true)}</div>`}${rows(list)}</section>`
 }
 function profile(a){return `<section class="wrap page">${back()}<div class="split"><figure class="art">${spiral(a.i)}</figure><div><p class="k">${a.genre}</p><h1>${a.name}</h1><p class="lead">${a.bio}</p><p>${days[a.day]} · ${a.time} · ${a.stage} stage</p><div class="actions"><button class="btn" id="sound">Play 4s preview</button>${toggle(a)}</div><p id="audioStatus">Original synthesized sound study</p><div class="actions">${link('Day pass','buy/'+a.day)}<a href="#plan">My plan →</a></div></div></div></section>`}
 function visit(){return `<section class="wrap page narrow">${back('Home','home')}<h1>Field guide</h1><p class="lead">Willow Fields · 20 + 21 August 2027. All places and event details in this guide are fictional.</p>
@@ -145,8 +148,8 @@ function ticket(r){
  return `<article class="pass"><div class="k">Reverie · 2027 · ${r.cancelled?'Cancelled':'Demo only'}</div><h2>${days[r.type]}</h2><p>Willow Fields · Gates 17:00</p><div class="line"><b>${r.qty} × $${fees[r.type]}</b><strong>$${r.qty*fees[r.type]} USD</strong></div></article>`;
 }
 function wallet(r){
- if(!r)return `<section class="wrap page narrow">${back('Passes','passes')}<h1>My wallet</h1><p class="lead">Sample passes saved on this device.</p>${state.passes.map(x=>`<a href="#ticket/${x.id}" class="row"><span class="k">${x.cancelled?'Cancelled':'Confirmed'}</span><h3>${days[x.type]}</h3><span>× ${x.qty} · $${x.qty*fees[x.type]}</span><span>View →</span></a>`).join('')||link('Choose passes')}</section>`;
- return `<section class="wrap page narrow">${back('Wallet','wallet')}<h1>${r.cancelled?'Cancelled':'You’re on the list.'}</h1><p class="lead">RV-${r.id} · Simulation only. No charge or entry.</p>${ticket(r)}
+ if(!r)return `<section class="wrap page narrow">${back('Passes','passes')}<h1>My wallet</h1><p class="lead">Sample passes saved on this device.</p>${state.passes.map(x=>`<a href="#ticket/${x.id}" class="row"><span class="k">${x.cancelled?'Cancelled':'Saved locally'}</span><h3>${days[x.type]}</h3><span>× ${x.qty} · $${x.qty*fees[x.type]}</span><span>View →</span></a>`).join('')||link('Choose passes')}</section>`;
+ return `<section class="wrap page narrow">${back('Wallet','wallet')}<h1>${r.cancelled?'Cancelled':'Demo pass saved.'}</h1><p class="lead">RV-${r.id} · Simulation only. No charge or entry.</p>${ticket(r)}
  <div class="actions">${r.cancelled?link('Book again'):`${link('Change passes','edit/'+r.id)}<button class="ghost" id="cancel">Cancel order</button>`}</div>
  <div class="box" id="check" hidden><p class="lead">Cancel all passes in this demo order?</p><button class="btn" id="yes">Confirm cancellation</button> <button class="ghost" id="keep">Keep passes</button></div></section>`;
 }
@@ -166,11 +169,21 @@ function preview(a){
  b.textContent='Stop preview';label.textContent='Playing sound study';
  timer=setTimeout(()=>{stop();b.textContent='Play 4s preview';label.textContent='Preview complete'},4000);
 }
+function stages(id){
+ const selected=id==='orchard'?'Orchard':'Meadow'
+ return `<section class="wrap page">${back('Lineup','lineup')}<p class="k">Willow Fields / Stage times</p>
+ <h1>${selected} stage</h1>
+ <div class="actions">${['Meadow','Orchard'].map(stage=>link(stage,'stages/'+stage.toLowerCase(),stage!==selected)).join('')}</div>
+ <p class="lead">Each set lasts an hour. Save a name to add it to My plan, or open the artist page for a sound preview.</p>
+ ${rows(artists.filter(a=>a.stage===selected))}
+ <div class="actions">${link('My plan','plan')}${link('Field guide','visit',true)}</div></section>`
+}
 function view(focus=false){
  stop();
  const [route,id]=location.hash.slice(1).split('/');
  const artist=artists.find(a=>String(a.i)===id),r=state.passes.find(t=>t.id===id);
- if(route==='lineup'||route==='plan')main.innerHTML=lineup(id,route==='plan');
+ if(route==='stages')main.innerHTML=stages(id);
+ else if(route==='lineup'||route==='plan')main.innerHTML=lineup(id,route==='plan');
  else if(route==='artist'&&artist){main.innerHTML=profile(artist);main.querySelector('#sound').onclick=()=>preview(artist)}
  else if(route==='visit')main.innerHTML=visit();
  else if(route==='passes')main.innerHTML='<section class="wrap page">'+back('Home','home')+'<h1>Passes</h1><p class="lead">Admission to both stages. All prices in USD.</p>'+choices()+'</section>';
@@ -220,4 +233,5 @@ main.addEventListener('click',e=>{
 });
 addEventListener('hashchange',()=>view(true));view();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

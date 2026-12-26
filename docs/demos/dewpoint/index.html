@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dewpoint - Cosmetics and color studio | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Match a color palette, preview makeup shades and try a sample cosmetics checkout.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/dewpoint/">
 <meta property="og:title" content="Dewpoint - Cosmetics and color studio | OpenWebX">
@@ -76,6 +77,15 @@ header{min-height:82px}.intro{background:#f8ced6;overflow:hidden}
 .tones{display:flex;gap:8px}.tones i{display:block;width:23px;height:23px;border-radius:50%}.tones i.selected{outline:1px solid var(--ink);outline-offset:3px}.swatch{background:var(--chosen);border:5px solid var(--paper);outline:1px solid var(--rule);border-radius:50%;aspect-ratio:1}.row figure{margin:0;width:45px}
 @media(max-width:730px){.intro .split{grid-template-columns:1fr}.intro .split>div{padding:28px 5% 32px}.intro h1{font-size:clamp(61px,16vw,90px)}.intro .lead{font-size:16px;margin:16px 0 19px}.campaign{min-height:0;height:clamp(330px,99vw,540px)}.intro .actions{gap:18px;font-size:14px}.primary{padding:11px 17px;min-height:47px}.strip{font-size:11px;letter-spacing:.065em}.cards{grid-template-columns:1fr}.card figure,.page .split figure{aspect-ratio:1.13}.banner .split{gap:26px}.editorial figcaption{padding:11px 15px}.row figure{width:38px}}
 
+.pick{grid-template-columns:26% 1fr auto}.pick:hover{background:#f3e6e2}.pigment{height:54px;border-radius:80% 30% 60% 40%}.pick b{font:24px Georgia}.buy .note{font-size:14px}
+.pick{display:grid;align-items:center;gap:14px;padding:19px 8px;border-top:1px solid currentColor;text-decoration:none}
+.option-link{display:inline-flex;width:fit-content;align-items:center;min-height:44px}
+#yes{margin:0 12px 12px 0}#no{min-height:44px}
+.qty{gap:12px}.qty button{min-height:42px;min-width:42px}
+.actions{column-gap:18px;row-gap:14px}
+@media(max-width:550px){.actions.filters{gap:12px}.buy .actions>*{min-height:44px}}
+
+h1[tabindex="-1"]:focus{outline:none}
 </style>
 <header class="wrap"><a href="#home" class="brand">dewpoint.</a><nav><a href="#shop">Shop</a><a href="#guide">Shade finder</a><a href="#saved">Saved</a><a href="#orders">Orders</a><a href="#bag">Bag (<span id="count">0</span>)</a></nav></header>
 <main></main>
@@ -85,13 +95,13 @@ header{min-height:82px}.intro{background:#f8ced6;overflow:hidden}
 const main=document.querySelector('main');
 const brand='Dewpoint',variant='Shade',guide='Finish and texture',collection='The color shelf';
 const products=[
- ['balm','Melt balm','Lips · Sheer',22,'Lips','A soft veil of color in a slim twist-up stick. The finish catches a little light without hiding the natural lip tone.','Sheer tint with a glossy finish. Pair with a deeper lip color for a soft highlight.',['Peach tea','Petal','Mulberry'],['#e47053','#df759a','#a24166'],'#ffccc0'],
+ ['balm','Melt balm','Lips · Sheer',22,'Lips','A soft veil of color with a soft applicator. The finish catches a little light without hiding the natural lip tone.','Sheer tint with a glossy finish. Pair with a deeper lip color for a soft highlight.',['Peach tea','Petal','Mulberry'],['#e47053','#df759a','#a24166'],'#ffccc0'],
  ['blush','Cloud blush','Cheeks · Satin',32,'Cheeks','A creamy cheek tint with a whipped texture and a soft satin sheen. Try a second layer to bring out the color.','A fine wash of color with a soft edge. Tap a little into the center of the cheek and blend outward.',['Apricot','Rosewater','Plum jam'],['#df6b48','#dc5577','#973659'],'#f3b1c3'],
  ['oil','Glass oil','Lips · Gloss',26,'Lips','A reflective lip oil with a transparent wash of color. Light catches the curve of the lip for a glassy look.','Clear and luminous. Wear the gloss on its own or layer a single swipe over Melt balm.',['Sunbeam','Lychee','Fig'],['#ef8750','#ed7596','#b44e74'],'#fddeb2']
 ].map(([id,name,note,price,group,copy,details,options,colors,tone],i)=>({id,name,note,group,copy,details,options,colors,tone,i,cost:Array(3).fill(price)}));
 
 function visual(p,shade=0,mini=false){
- const desc=['A translucent lip color being applied','Makeup brush with a pot of peach pigment','Rose gloss tube and a stroke of lip color'][p.i];
+ const desc=['A translucent lip color being applied','Makeup brush with a pot of peach pigment','Rose gloss with a swatch on a pale surface'][p.i];
  const color=p.colors[shade],name=p.options[shade];
  if(mini)return '<figure class="swatch" style="--chosen:'+color+'" aria-label="'+name+' shade"></figure>';
  const dots=p.colors.map((tone,i)=>'<i class="'+(i===shade?'selected':'')+'" style="background:'+tone+'"></i>').join('');
@@ -102,7 +112,7 @@ function home(){return `<section class="intro"><div class="wrap split"><div><spa
  <a href="#shop" class="campaign"><img src="editorial.webp" alt="Two glossy berry lip looks from the color collection"><span>Explore the collection →</span></a></div></section>
  <div class="strip">SHEER BALM &nbsp; / &nbsp; SATIN BLUSH &nbsp; / &nbsp; GLASS OIL</div>
  <section class="wrap pad"><h2>Soft little luxuries</h2>${cards()}</section>${extra()}
- <section class="wrap split pad"><h2>The finishing touch</h2><div><details open><summary>What should I layer?</summary><p>Pair a tinted balm with Glass oil for a high-shine lip. Wear Cloud blush alone for a softer satin finish.</p></details><details><summary>How do I compare shades?</summary><p>Try the shade finder to explore warm, pink or berry tones. The photographs show the finish. Use the swatches to compare tones. Colors can vary by display.</p></details></div></section>`}
+ <section class="wrap split pad"><h2>The finishing touch</h2><div><p class="note">Finish photograph for reference. The swatch shows your selected shade.</p><details open><summary>What should I layer?</summary><p>Pair a tinted balm with Glass oil for a high-shine lip. Wear Cloud blush alone for a softer satin finish.</p></details><details><summary>How do I compare shades?</summary><p>Try the shade finder to explore warm, pink or berry tones. The photographs show the finish. Use the swatches to compare tones. Colors can vary by display.</p></details></div></section>`}
 function extra(){return `<section class="banner"><div class="wrap split pad"><div><span class="k">A palette for every mood</span><h2>Your shade, in two picks.</h2><p class="lead">Choose a finish and a color family to meet your match.</p>${link('Open shade finder','guide')}</div><div class="palette"><img src="textures.webp" alt="Three translucent cosmetic textures in close-up">
 </div></div></section>`}
 function guidePage(){return `<section class="wrap page narrow">${back('Shop')}<h1>Shade finder</h1><p class="lead">Start with a texture. Then choose the colors that feel most like you.</p><form class="buy"><label>Favorite finish<select id="texture">${options(products.map(p=>p.note),0)}</select></label>
@@ -136,8 +146,17 @@ const options=(a,v)=>a.map((opt,i)=>`<option value="${i}" ${i===v?'selected':''}
 function cards(list=products){
  return `<div class="cards">${list.map(p=>`<a class="card" href="#product/${p.id}">${visual(p,state.selections[p.id]??0)}<div class="line"><h3>${p.name}</h3><span>$${p.cost[0]}</span></div><p>${p.note}</p></a>`).join('')}</div>`;
 }
+function compareOptions(p){
+ return `<section class="wrap page narrow">${back(p.name,'product/'+p.id)}
+ <span class="k">${p.name} / ${p.note}</span><h1>Compare shades</h1>
+ <p class="lead">Select a swatch to open that shade. Colors are digital references and may vary by display.</p>
+ ${p.options.map((name,i)=>`<a class="pick" href="#product/${p.id}/${i}">
+ <span class="pigment" style="background:${p.colors[i]}"></span><span><b>${name}</b><br>${['Sunlit peach','Petal pink','Deep berry'][i]}</span><span>→</span></a>`).join('')}
+ <p>${p.details}</p><a href="#guide" class="under">Try another finish →</a></section>`
+}
 function detail(p){
  return `<section class="wrap page">${back('Shop')}<div class="split">${visual(p)}<div class="buy"><span class="k">${p.note}</span><h1>${p.name}</h1><p class="lead">${p.copy}</p><strong class="price" id="unit">$${p.cost[0]}</strong>
+ <a class="under option-link" href="#options/${p.id}">Compare shades →</a>
  <label>${variant}<select id="variant">${options(p.options,0)}</select></label>
  <div class="actions"><button class="primary" id="add">Add to bag →</button><button class="under" aria-pressed="${saved.includes(p.id)}" id="save">${saved.includes(p.id)?'Remove from saved':'Save for later'}</button></div>
  <details open><summary>${guide}</summary><p>${p.details}</p></details>
@@ -146,7 +165,7 @@ function detail(p){
 }
 function browse(id){
  const groups=['All',...new Set(products.map(p=>p.group))];
- const n=Number(id)||0;
+ const n=groups[Number(id)]?Number(id):0;
  return `<section class="wrap pad"><h1>${collection}</h1><div class="actions filters">${groups.map((g,i)=>`<a class="${i===n?'primary':'secondary'}" href="#shop/${i}">${g}</a>`).join('')}</div>${cards(products.filter(p=>!n||p.group===groups[n]))}</section>${extra()}`;
 }
 const piece=t=>products.find(p=>p.id===t.id);
@@ -174,7 +193,8 @@ function historyPage(r){
 function view(focus=false){
  const [route,id]=location.hash.slice(1).split('/');
  const p=products.find(x=>x.id===id),order=orders.find(o=>o.id===id);
- if(route==='shop')main.innerHTML=browse(id);
+ if(route==='options'&&p)main.innerHTML=compareOptions(p);
+ else if(route==='shop')main.innerHTML=browse(id);
  else if(route==='product'&&p){
   main.innerHTML=detail(p);
   const opt=Number(location.hash.split('/')[2]??state.selections[p.id]??0);
@@ -238,4 +258,5 @@ main.addEventListener('click',e=>{
 addEventListener('hashchange',()=>view(true));
 save();view();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dispatch - Transit news desk | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Follow transit reports by line and build a personalized briefing.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/dispatch/">
 <meta property="og:title" content="Dispatch - Transit news desk | OpenWebX">
@@ -79,6 +80,17 @@ header{padding:24px 0 22px;border-bottom:4px solid}nav{font-weight:bold}.headlin
 .grid figure{aspect-ratio:1.55}.grid img{transition:transform .5s ease}.grid a:hover img{transform:scale(1.045)}.morning .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid h3{font:600 clamp(26px,2.4vw,41px)/1.08 Georgia,serif;letter-spacing:-.035em}.alert{border-left:0;background:#f3d956}
 @media(max-width:730px){header{padding:15px 0 11px;gap:12px}.brand{font-size:44px}.headline figure{height:clamp(212px,61vw,390px)}.headline{grid-template-columns:1fr;gap:21px;padding:19px 0 23px}.headline h1,.reading h1{font-size:clamp(42px,11.7vw,65px)}.headline .lead{font-size:16px;margin:13px 0}.headline .k{padding-top:7px;font-size:11px}.dateline{margin-bottom:15px;font-size:11px}.headline .btn{padding:10px 18px;min-height:44px}.morning .grid{grid-template-columns:1fr}.banner{font-size:10px}.headline .k+h1{margin-top:11px}.alert{padding:13px;font-size:13px}}
 
+
+  .route-link{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0;padding:16px 0;border-block:1px solid #9cabb8;font-weight:bold}
+  .route-link:hover{text-decoration:underline}
+  .panel .line{gap:16px;flex-wrap:wrap}
+  .panel .line a{display:inline-flex;gap:10px;align-items:center;padding:10px 0}
+
+
+ .actions{display:flex;flex-wrap:wrap;gap:12px}
+ .actions :is(button,a){min-height:44px}
+ .actions :is(button,a):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
 </style>
 <header class="wrap"><a href="#home" class="brand"><b aria-hidden="true"></b>Dispatch</a><nav><a href="#archive">News</a><a href="#about">My lines</a><a href="#saved">Saved</a></nav></header>
 <main></main>
@@ -106,6 +118,7 @@ addEventListener('hashchange',()=>render(true));
 
 const archiveTitle='All reports',savedTitle='Saved reports';
 const lines=['Blue','Orange','Green'];
+state.lines??=[];
 const colors=['#0056b5','#c63b14','#09654a'];
 const stories=[
  ['Night trains reach the river',0,'18:40','Jo Lane','Blue Line service will run two hours later on Fridays and Saturdays, connecting the theater district to Harbor Pier.',[
@@ -159,10 +172,9 @@ function home(){
  <section class="wrap pad morning"><h2>Morning edition</h2>${list(stories.slice(4))}</section>`
 }
 function about(){
- state.lines??=[];
  const selected=stories.filter(p=>state.lines.includes(p.line));
  main.innerHTML=`<section class="wrap page">${back()}<h1>My lines</h1><p class="lead">Select one or more lines for a local briefing. All reports are fictional and do not describe live services.</p>
- <article class="panel">${lines.map((line,i)=>`<div class="line">${tag(i)}<button class="alt" data-line="${i}" aria-pressed="${state.lines.includes(i)}">${state.lines.includes(i)?'Following':'Follow'}</button></div>`).join('')}</article>
+ <article class="panel">${lines.map((line,i)=>`<div class="line"><a href="#line/${i}">${tag(i)} ↗</a><button class="alt" data-line="${i}" aria-pressed="${state.lines.includes(i)}">${state.lines.includes(i)?'Following':'Follow'}</button></div>`).join('')}</article>
  <section class="pad"><h2>My briefing</h2>${selected.length?list(selected):'<p class="lead">Choose a line above to see reports for your commute.</p>'}</section></section>`;
  main.querySelectorAll('[data-line]').forEach(b=>b.onclick=()=>{
   const i=+b.dataset.line;
@@ -177,19 +189,22 @@ function controls(p){
 }
 function story(p){
  const next=stories[(p.i+1)%stories.length];
- return `<article class="wrap page reading">${back(archiveTitle,'archive')}
+ return `<article class="wrap page reading">${back(archiveTitle,'archive/'+(state.archiveSection||0))}
  <span class="k">${p.section} / ${p.date}</span><h1>${p.title}</h1><p class="lead">${p.deck}</p><p class="by">By ${p.by} · ${project}</p>
- ${controls(p)}${art(p)}
+ ${controls(p)}<a class="route-link" href="#line/${p.line}">${tag(p.line)} All reports on this line →</a>${art(p)}
  <div class="copy">${p.text.map(t=>'<p>'+t+'</p>').join('')}<div class="rule"><span class="k">Next story</span><a href="#story/${next.i}"><h3>${next.title} →</h3></a></div></div></article>`;
 }
 function indexPage(id){
  const sections=['All',...new Set(stories.map(p=>p.section))];
  const filter=sections[id]||'All';
+ state.archiveSection=sections.indexOf(filter);
  main.innerHTML=`<section class="wrap page">${back()}<h1>${archiveTitle}</h1>
  <div class="actions">${sections.map((s,i)=>link(s,'archive/'+i,s!==filter)).join('')}</div>
  <label>Search headlines, summaries or authors<input id="query" type="search" placeholder="Search the archive"></label>
  <p role="status" id="status"></p><div id="matches"></div></section>`;
  const input=main.querySelector('#query');
+ const activeFilter=main.querySelector('a[href="#archive/'+state.archiveSection+'"]')
+ activeFilter?.setAttribute('aria-current','page')
  input.value=state.query||'';
  function search(){
   state.query=input.value;save();
@@ -202,6 +217,19 @@ function indexPage(id){
  input.oninput=search;search();
 }
 function display(route,id){
+ if(route==='line'&&/^[012]$/.test(id)){
+  const line=Number(id)
+  const reports=stories.filter(p=>p.line===line)
+  const following=state.lines.includes(line)
+  main.innerHTML='<section class="wrap page">'+back('News','archive')+tag(line)+'<h1>'+lines[line]+' Line</h1><p class="lead">Fictional service desk · '+reports.length+' reports in this edition</p><div class="actions"><button class="btn" id="follow-line" aria-pressed="'+following+'">'+(following?'Unfollow ':'Follow ')+lines[line]+'</button>'+link('My lines','about',true)+'</div>'+list(reports)+'</section>'
+  main.querySelector('#follow-line').onclick=()=>{
+   state.lines=following?state.lines.filter(i=>i!==line):[...state.lines,line]
+   save()
+   render()
+   main.querySelector('#follow-line').focus({preventScroll:true})
+  }
+  return
+ }
  const p=stories.find(p=>String(p.i)===id);
  if(route==='story'&&p){
   main.innerHTML=story(p);
@@ -220,4 +248,5 @@ function display(route,id){
 }
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daymark - Daylight calculator demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Calculate daylight times for a date and city in Thailand, in a warm cream and orange interface.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/daymark/">
 <meta property="og:title" content="Daymark - Daylight calculator demo | OpenWebX">
@@ -8,6 +9,23 @@
 <meta property="og:description" content="Interactive demo. Calculate daylight times for a date and city in Thailand, in a warm cream and orange interface.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/daymark.webp">
 <meta name="twitter:card" content="summary_large_image"><style>body{margin:0}nav{display:flex;gap:5vw;padding-top:18px;font-size:clamp(13px,2vw,16px)}a{color:inherit}nav a[aria-current]{text-underline-offset:6px;text-decoration-thickness:2px}nav a:not([aria-current]){text-decoration:none}.owx-page h1{font-family:Georgia,serif;line-height:1.08;font-weight:400;letter-spacing:-.04em}.owx-page article{max-width:780px;min-height:60vh;margin:5% auto}.owx-page article p{max-width:60ch}.owx-page article button{align-items:center;border-radius:0}.owx-page article h2{font:normal clamp(36px,5vw,80px)/1 Georgia}.owx-page article[hidden],.owx-page section[hidden]{display:none}.owx-page .dm-sky{padding:34px 6%;margin-bottom:26px;background:linear-gradient(90deg,#25170bdd,#341d1222),url(context.webp) center 55%/cover;color:white;border-radius:3px}.owx-page .dm-sky .dm-tag,.owx-page .dm-sky p{color:#fff5e0}.owx-page .dm-sky h1{font-size:clamp(46px,5vw,75px);color:white}.owx-page .dm-sky p{margin-bottom:0;max-width:32ch}
+
+.owx-page nav{display:flex;gap:12px 28px;flex-wrap:wrap}
+.owx-page nav a{padding:10px 0;margin:0}
+#sun-times{font:14px/1.6 Tahoma,sans-serif;margin-top:8px;text-align:center}
+.date-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:20px}
+.owx-page .date-pair label{display:grid;gap:12px;min-width:0}
+.owx-page .date-pair input{max-width:100%;width:100%;text-align:left}
+#difference{padding:20px 0;border-block:1px solid;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.date-pair{grid-template-columns:1fr}.owx-page nav{gap:4px 20px;font-size:15px}.owx-page nav a{min-height:42px}}
+
+
+@media(max-width:560px){
+ .owx-page nav{justify-content:space-between;gap:12px}
+ .owx-page nav a{display:inline-flex;align-items:center;font-size:14px}
+ .owx-page nav a span{display:none}
+}
+
 </style></head><body><style>
 .owx-page{background:#faf6ea;color:#282b23;font:16px/1.6 Tahoma,Arial,sans-serif;padding:clamp(18px,4vw,72px);container-type:inline-size;min-height:100svh}
 .owx-page,.owx-page *{box-sizing:border-box}
@@ -35,7 +53,7 @@
 #year{border-top:1px solid;padding:42px 0}#year h2{font:normal clamp(36px,5vw,74px)/1 Georgia;margin:0 0 20px}#year p{max-width:68ch}#months{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}#months button{display:grid;gap:12px;text-align:left;background:#eee7d6;color:inherit;border-top:3px solid transparent;grid-template-columns:1fr;padding:15px}#months button:hover,#months button[aria-pressed=true]{border-color:#ab3618;background:#f0dfc7}#months i{display:block;background:#cc4426;height:7px}#months b{font:normal clamp(18px,2vw,36px)/1.15 Georgia}@media(max-width:760px){#months{grid-template-columns:1fr 1fr;gap:7px}#months button{padding:10px}}
 </style>
 <div class="owx-page" lang="en">
-<header><strong><svg width="36" height="33" viewBox="0 0 36 33" aria-hidden="true"><path d="M1 19a17 17 0 0 1 34 0Z" fill="currentColor"/><path d="M1 23h34m-30 4h26m-20 4h14" stroke="currentColor" stroke-width="2"/></svg>Daymark</strong><span>SOLAR ALMANAC &nbsp; / &nbsp; 01</span></header><nav><a href="#calculator">Calculator</a><a href="#compare">Compare cities</a><a href="#method">Method</a></nav>
+<header><strong><svg width="36" height="33" viewBox="0 0 36 33" aria-hidden="true"><path d="M1 19a17 17 0 0 1 34 0Z" fill="currentColor"/><path d="M1 23h34m-30 4h26m-20 4h14" stroke="currentColor" stroke-width="2"/></svg>Daymark</strong><span>SOLAR ALMANAC &nbsp; / &nbsp; 01</span></header><nav><a href="#calculator">Calculator</a><a href="#compare" aria-label="Compare cities"><span>Compare </span>Cities</a><a href="#dates" aria-label="Compare dates"><span>Compare </span>Dates</a><a href="#method">Method</a></nav>
 <section>
   <div class="dm-copy">
     <div class="dm-sky"><span class="dm-tag">Sunlight &nbsp; / &nbsp; Thailand</span>
@@ -55,7 +73,7 @@
       <g class="dm-water" stroke="currentColor" fill="none"></g>
     </svg>
     <output aria-live="polite">Computing</output>
-    <noscript>Turn on JavaScript to calculate daylight.</noscript>
+    <div id="sun-times"></div><noscript>Turn on JavaScript to calculate daylight.</noscript>
   </figure>
 </section>
 <div id="year">
@@ -96,6 +114,7 @@
     const valid = date.value && date.validity.valid
     find('.dm-plot').style.visibility = valid ? 'visible' : 'hidden'
     find('#year').hidden=!valid || find('section').hidden
+    find('#sun-times').hidden=!valid
     if (!valid) {
       out.textContent = 'Pick a date from 1900 to 2100'
       return
@@ -116,6 +135,9 @@
       months.append(button)
     }
     const total = Math.round(hours * 60)
+    const clock=minutes=>String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0')
+    const rise=Math.round(720-total/2)
+    find('#sun-times').textContent='Sunrise '+clock(rise)+' · Sunset '+clock(rise+total)+' · Solar time'
     find('.dm-sun').setAttribute('cy', 179 - (hours - 12) * 27)
     out.textContent = Math.floor(total / 60) + ' h ' + total % 60 + ' min'
   }
@@ -131,14 +153,42 @@
   const extra=find('article')
   function route(){
     const view=location.hash.slice(1)
-    const show=['compare','method'].includes(view)
+    const show=['compare','method','dates'].includes(view)
     if(!date.validity.valid||!date.value)today()
     find('section').hidden=show
     find('#year').hidden=show
     window.scrollTo(0,0)
     extra.hidden=!show
     root.querySelectorAll('nav a').forEach(a=>a.hash===(show?location.hash:'#calculator') ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'))
-    if(view==='method')extra.innerHTML='<h2>From angle to hours.</h2><p>Earth’s axis tilts about 23.44 degrees. As the year unfolds, the height of the sun at noon changes, stretching and shrinking our days.</p><p>We approximate the sun’s declination from the day of the year. Latitude then gives the angle the Earth turns between sunrise and noon. Double this and divide by 15 degrees per hour to get daylight.</p><p>The result excludes terrain, twilight and refraction. Select Chiang Mai in June and December to see the change.</p><a href="#compare">Compare the four cities →</a>'
+    if(view==='dates'){
+      extra.innerHTML='<h2>Between two dates.</h2><p></p><div class="date-pair"><label>First date<input id="first-date" type="date" min="1900-01-01" max="2100-12-31"></label><label>Second date<input id="second-date" type="date" min="1900-01-01" max="2100-12-31"></label></div><button id="swap-dates">Swap dates</button><p id="difference" role="status"></p><a href="#calculator">← Calculator</a>'
+      const first=find('#first-date'),second=find('#second-date')
+      extra.querySelector('p').textContent=city.selectedOptions[0].text+' · Geometric daylight at '+city.value+'° N'
+      first.value=date.value
+      second.value=date.value.slice(0,4)+(date.value.endsWith('-06-21')?'-12-21':'-06-21')
+      function minutes(input){
+        const day=(input.valueAsNumber-Date.UTC(input.valueAsDate.getUTCFullYear(),0,1))/86400000+1
+        return Math.round(daylight(day,Number(city.value))*60)
+      }
+      function compare(){
+        const out=find('#difference')
+        if([first,second].some(input=>!input.value||!input.validity.valid)){
+          out.textContent='Enter two dates between 1900 and 2100.'
+          return
+        }
+        const a=minutes(first),b=minutes(second),delta=b-a
+        out.textContent=a+' min → '+b+' min · '+(delta>0?'+':'')+delta+' min'
+      }
+      first.oninput=second.oninput=compare
+      find('#swap-dates').onclick=()=>{
+        const old=first.value
+        first.value=second.value
+        second.value=old
+        compare()
+      }
+      compare()
+    }
+    if(view==='method')extra.innerHTML='<h2>From angle to hours.</h2><p>Earth’s axis tilts about 23.44 degrees. As the year unfolds, the height of the sun at noon changes, stretching and shrinking our days.</p><p>We approximate the sun’s declination from the day of the year. Latitude then gives the angle the Earth turns between sunrise and noon. Double this and divide by 15 degrees per hour to get daylight.</p><p>The diagram uses local solar time with noon at 12:00. These are approximate geometric times. Clock time depends on longitude, time zone and the season. The result excludes terrain, twilight and refraction. Select Chiang Mai in June and December to see the change.</p><a href="#compare">Compare the four cities →</a>'
     if(view==='compare'){
       const current=city.value
       extra.innerHTML='<h2>Four horizons.</h2><p>Daylight on '+date.value+' · Pick a city to explore it.</p>'
@@ -158,4 +208,5 @@
   root.addEventListener('click',remember)
   window.addEventListener('hashchange',route);route()
 })()
-</script></body></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</body></html>

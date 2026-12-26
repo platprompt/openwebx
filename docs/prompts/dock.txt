@@ -2,19 +2,30 @@
 Design Dock, a local sprint board for a small studio.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Board, creation, edit and archive, task index and detail. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Keep status column names and counts visible while cards move. Provide the same state changes from the keyboard as from a pointer.
 
 Start with Arial at weight 700 for the main heading. Aim for 73px at 1440px and 41px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
+Distinguish column headings with small stage dots, paper textures on cards and a peach progress indicator.
+
 03 / Screen map
 Board, creation, edit and archive.
 Give every view an explicit entry and a return action. Use a dialog for a short decision and a dedicated view for a longer task. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
+
+Use #home for the board, #entries for the task index and #entry-{index} for an individual record.
 
 04 / Product requirements
 Give it a paper grey workspace, print-inspired art on selected cards and three clearly named columns. Show completed versus total work. Add a task, move it through statuses with keyboard-accessible controls, archive and restore it, and recover changes on reload. Handle empty columns and keep long titles inside cards. Present a single column on phones and clearly mark local storage.
 
 Use a locally credited photograph of the tools of the design studio.
+
+List task codes and stages in a full index. Show the department, current stage and a relevant next action on the detail page. Expose the detail link in the editor. Let archived tasks return to Planned.
 
 05 / Interaction and recovery
 Interaction cues: task dialog.
@@ -25,7 +36,10 @@ Scope limits: Single browser without team sync.
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Open a renamed task from the index. Reload its detail and verify the stage and identifier match the board.
 - Journey to reproduce: Create, rename, move, reload, archive and restore.
 - Rename a card, move it and archive it. Restore after reload and check that its latest title and a single board entry survive.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

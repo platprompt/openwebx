@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ledger - Monthly budget planner</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Build a monthly budget, compare spending scenarios and save a plan.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/ledger/">
 <meta property="og:title" content="Ledger - Monthly budget planner">
@@ -29,6 +30,20 @@ header{border-bottom:1px solid var(--line)}.hero{display:grid;grid-template-colu
   @keyframes arrive{from{opacity:.65;transform:scaleX(.65);transform-origin:left}}
 }
 .wrap.hero{width:100%;max-width:none;padding:5.5vw max(6%,calc((100vw - 1200px)/2));background:linear-gradient(94deg,#10231df7 5%,#0c251bbe 35%,#0a1f1626 90%),url(context.webp) center 58%/cover}.wrap.hero .graph{background:#132822ee;max-width:420px;justify-self:end;width:100%}@media(max-width:850px){.wrap.hero{padding-block:43px}.wrap.hero .graph{justify-self:start}}
+
+.deltas{margin:18px 0 26px;font-variant-numeric:tabular-nums}
+.deltas h3{font-size:19px;margin-bottom:12px}
+.deltas div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid #91b5a655;padding-block:11px}
+.deltas b{white-space:nowrap}
+#graph .money{font-variant-numeric:tabular-nums}
+@media(max-width:550px){.actions{gap:16px;flex-wrap:wrap}.actions a,.actions button{min-height:42px}.deltas{font-size:15px}}
+
+
+@media(max-width:700px){
+ .hero{box-shadow:inset 0 440px 170px -70px #111f1dc9}
+ .hero .lead{color:#edf9f2}
+}
+
 </style>
 </head>
 <body>
@@ -53,7 +68,7 @@ const saved=()=>state.saved||[],draft=()=>state.draft||samples[0];
 function graph(a){
  let prev=0;const sum=spent(a);
  const stops=a.slice(1).map((v,i)=>{const start=prev;prev+=100*v/(sum||1);return colors[i]+' '+start+'% '+prev+'%'}).join(',');
- return `<div class="graph"><p class="tag">${balance(a)<0?'Over budget':'Left this month'}</p><h3 class="money ${balance(a)<0?'negative':''}">${money(Math.abs(balance(a)))}</h3><div class="ring" style="background:${sum?'conic-gradient('+stops+')':'#405148'}"><b>${money(sum)}<small>Expenses</small></b></div><div class="key">${a.slice(1).map((v,i)=>`<span><i style="background:${colors[i]}"></i>${labels[i+1]} ${money(v)}</span>`).join('')}</div></div>`;
+ return `<div class="graph"><p class="tag">${balance(a)<0?'Over budget':'Left this month'}</p><h3 class="money ${balance(a)<0?'negative':''}">${money(balance(a))}</h3><div class="ring" style="background:${sum?'conic-gradient('+stops+')':'#405148'}"><b>${money(sum)}<small>Expenses</small></b></div><div class="key">${a.slice(1).map((v,i)=>`<span><i style="background:${colors[i]}"></i>${labels[i+1]} ${money(v)}</span>`).join('')}</div></div>`;
 }
 function summary(a,title,tools){
  return `<article class="box"><h3>${title}</h3><div class="barline">${a.slice(1).map((v,i)=>`<span style="width:${v/(spent(a)||1)*100}%;background:${colors[i]}"></span>`).join('')}</div><span class="money">${money(balance(a))}</span><p>Monthly balance · ${money(a[0])} income</p>${tools}</article>`;
@@ -76,7 +91,11 @@ function view(route,id){
 }
 function difference(a){
  const change=balance(draft())-balance(a);
- return summary(a,'Comparison',`<p>${change===0?'Balances are equal.':'Your current balance is '+money(Math.abs(change))+(change>0?' higher.':' lower.')}</p>`);
+ const rows=labels.map((name,i)=>{
+  const delta=draft()[i]-a[i]
+  return '<div><span>'+name+'</span><b>'+(delta>0?'+':'')+money(delta)+'</b></div>'
+ }).join('')
+ return '<div class="deltas"><h3>Current minus comparison</h3>'+rows+'</div>'+summary(a,'Comparison',`<p>${change===0?'Balances are equal.':'Your current balance is '+money(Math.abs(change))+(change>0?' higher.':' lower.')}</p>`);
 }
 app.oninput=e=>{
  const input=e.target;
@@ -89,7 +108,7 @@ app.onsubmit=e=>{
 app.onclick=e=>{
  const d=e.target.dataset;
  if('remove'in d){state.saved=saved().filter(x=>x.id!==+d.remove);save();location.replace('#saved')}
- if('use'in d||'copy'in d){state.draft='use'in d?samples[+d.use]:saved().find(r=>r.id===+d.copy).a;save();if(location.hash==='#edit')render(true);else location.hash='edit'}
+ if('use'in d||'copy'in d){state.draft=[...('use'in d?samples[+d.use]:saved().find(r=>r.id===+d.copy).a)];save();if(location.hash==='#edit')render(true);else location.hash='edit'}
 };
 function render(move=false){
  const [route,id]=(location.hash.slice(1)||'home').split('/');
@@ -101,5 +120,6 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

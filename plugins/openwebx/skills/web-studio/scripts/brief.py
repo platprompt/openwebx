@@ -16,6 +16,9 @@ CHECKS = {
     ],
 }
 COMMON = [
+    "List core pages, business pages and owner inputs first. Verify contact, Privacy and Terms before release.",
+    "Check favicon resolution per route. Match images to exact models and variants. Label illustrations.",
+    "Check caption overlap and action spacing on all routes. Test two motion cycles, pause and reduced motion.",
     "Test the success and failure described in the brief. Report evidence separately from assumptions.",
     "Check narrow phone and desktop, keyboard focus, long labels, contrast and reduced motion.",
 ]

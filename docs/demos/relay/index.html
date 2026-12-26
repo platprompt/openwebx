@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f3e7">
 <title>Relay - Home repairs demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Describe a home repair, get an estimate, and choose a service time.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/relay/">
 <meta property="og:title" content="Relay - Home repairs demo | OpenWebX">
@@ -84,6 +85,19 @@ details{border-top:1px solid var(--line)}summary{padding:18px 0;font-weight:700;
   .dates,.slots{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:translateY(5px)}}
 }
+
+.pathway{display:inline-flex;align-items:center;min-height:44px;margin-block:8px 14px;font-size:1rem;font-weight:650;line-height:1.4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pathway:hover{text-decoration-thickness:2px}
+main :is(.actions,.controls){row-gap:12px}
+main :is(button,a.btn,a.button){min-height:44px}
+main a:focus-visible,main button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:720px){header nav a{display:inline-flex;align-items:center;min-height:42px}main h1{overflow-wrap:anywhere}main :is(.actions,.controls){flex-wrap:wrap}}
+.districts{margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.districts a{display:grid;gap:10px;padding:22px;background:var(--cream);border:1px solid var(--line);border-radius:7px}
+.districts b{font:30px Georgia;color:var(--rust)}
+.districts a:hover{background:var(--mint)}
+.districts span{font-size:14px}
+.summary .pathway{display:flex}
 </style>
 </head>
 <body>
@@ -114,7 +128,7 @@ details{border-top:1px solid var(--line)}summary{padding:18px 0;font-weight:700;
 <ol class="steps-guide"><li><h3>Tell us what needs attention</h3><p>Choose one job per visit. Check the service guide for the repairs we cover and what needs a separate quote.</p></li>
 <li><h3>Check your price range</h3><p>See a low and high estimate for labor, then pick a district to factor in the travel fee.</p></li>
 <li><h3>Set aside two hours for arrival</h3><p>Pick a weekday window. Keep your reference in My visits, where you can check the details or cancel.</p></li></ol></section>
-<section class="spread coverage"><div><p class="tag">Service area / Weekdays</p><h2>Travel fees by district.</h2><p>We add the district fee once per appointment. The earliest arrival window starts at 09:00 and the last ends at 18:00.</p><a class="btn" href="#service">Check your estimate →</a></div><dl class="fees"></dl></section>
+<section class="spread coverage"><div><p class="tag">Service area / Weekdays</p><h2>Travel fees by district.</h2><a class="pathway" href="#districts">Compare district estimates →</a><p>We add the district fee once per appointment. The earliest arrival window starts at 09:00 and the last ends at 18:00.</p><a class="btn" href="#service">Check your estimate →</a></div><dl class="fees"></dl></section>
 <section class="spread"><div><p class="tag">Good to know</p><h2>Before you book.</h2><div class="controls"><a href="#help" class="inline">Visit the help center →</a></div></div><div class="answers"></div></section>
 </template>
 <script>
@@ -142,7 +156,7 @@ function servicePage(id){
  const [title,description,extra,prep]=guides[id],s=services[id];
  return `<section class="journey"><p class="tag"><a href="#services">← Services</a> / ${s.label}</p><h1 tabindex="-1">${title}</h1>
  <div class="panels scope"><div><h2>What we cover</h2><p>${description}</p><h3>Beyond this visit</h3><p>${extra}</p><h3>Before arrival</h3><p>${prep}</p><a class="inline" href="#help">Visit questions →</a></div>
- <aside class="summary">${icon(s)}<h2>${estimate({service:id})}</h2><p>Typical labor in USD, before travel and parts.</p><dl class="fees">${fees()}</dl><a href="#estimate" data-service="${id}" class="btn">Get my estimate →</a></aside></div></section>`;
+ <aside class="summary">${icon(s)}<h2>${estimate({service:id})}</h2><p>Typical labor in USD, before travel and parts.</p><dl class="fees">${fees()}</dl><a class="pathway" href="#districts/${id}">Compare districts →</a><a href="#estimate" data-service="${id}" class="btn">Get my estimate →</a></aside></div></section>`;
 }
 const areas={central:{name:'Central',fee:0},north:{name:'Northside',fee:12},riverside:{name:'Riverside',fee:8},west:{name:'West End',fee:15}};
 const slots=['09:00-11:00','11:00-13:00','14:00-16:00','16:00-18:00'];
@@ -206,6 +220,13 @@ function render(focus=false){
     app.querySelector('.fees').innerHTML=fees();
     app.querySelector('.answers').innerHTML=faq(3);
     app.querySelector('#featured').innerHTML=Object.entries(services).map(([id,s])=>`<a class="service-card" href="#estimate" data-service="${id}">${icon(s)}<span class="arrow" aria-hidden="true">→</span><strong>${s.label}</strong><small>${s.job}</small><span class="starting-price">From ${money(s.price[0])}</span></a>`).join('');
+  }else if(route==='districts'){
+    const job=Object.hasOwn(services,id)?id:'plumbing';
+    app.innerHTML=`<section class="journey"><p class="tag">Weekday visits / USD</p><h1 tabindex="-1">District estimates</h1>
+      <p class="lead">Pick a repair to compare labor and travel together. Parts are priced separately.</p>
+      <div class="controls">${Object.entries(services).map(([key,service])=>`<a class="btn ${key===job?'':'secondary'}" href="#districts/${key}" ${key===job?'aria-current="page"':''}>${service.label}</a>`).join('')}</div>
+      <div class="districts">${Object.entries(areas).map(([area,a])=>`<a href="#visit" data-service="${job}" data-district="${area}"><strong>${a.name}</strong><span>Travel ${money(a.fee)}</span><b>${estimate({service:job,area})} →</b></a>`).join('')}</div>
+      <a class="pathway" href="#repair/${job}">What this visit includes →</a></section>`;
   }else if(route==='services'){
     app.innerHTML=`<section class="journey"><p class="tag">The repair guide</p><h1 tabindex="-1">Our services</h1><p class="lead">Choose a repair to see what is included, how to prepare and what a typical visit costs.</p><div class="service-grid scope">${Object.entries(services).map(([slug,s])=>`<article class="panel">${icon(s)}<h2>${s.label}</h2><h3>${s.job}</h3><p>${guides[slug][1]}</p><strong>${estimate({service:slug})} USD</strong><br><a class="btn" href="#repair/${slug}">Explore ${s.label.toLowerCase()} →</a></article>`).join('')}</div><a href="#help" class="inline">Booking help →</a></section>`;
   }else if(route==='repair'&&Object.hasOwn(services,id)){
@@ -247,7 +268,13 @@ app.addEventListener('click',event=>{
   const control=event.target.closest('button,a[data-service]');
   if(!control)return;
   const {service,field,value,next,action}=control.dataset;
-  if(service){draft.service=service;save()}
+  if(service){
+    if(control.dataset.district&&draft.area!==control.dataset.district){
+      draft.area=control.dataset.district;
+      draft.slot='';
+    }
+    draft.service=service;save();
+  }
   if(field){
     if(draft[field]!==value&&(field==='area'||field==='day'))draft.slot='';
     draft[field]=value;
@@ -273,5 +300,6 @@ app.addEventListener('click',event=>{
 window.addEventListener('hashchange',()=>render(true));
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

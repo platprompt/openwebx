@@ -2,16 +2,24 @@
 Create Posy, a fictional luxury flower studio and complete English storefront in one standalone HTML file with inline CSS and JavaScript.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Product sizes, basket, checkout, order receipt, support and pre-fulfillment cancellation. Include Size guide at #sizes. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Frame the arrangement at bouquet scale. Place size choices beside the price, with delivery rules and availability visible before checkout. Repeat the exact composition on the receipt.
 
 Start with "Times New Roman" at weight 400 for the main heading. Aim for 150px at 1440px and 66px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Use #540D25 for the headline and #FFFAF4 for the page ground.
 
 03 / Screen map
+Provide a direct link to Size guide (#sizes) and a clear path back into the main task.
 Product sizes, basket, checkout, order receipt, support and pre-fulfillment cancellation.
 Implement these navigation targets with safe fallbacks when required data is missing: #shop, #care, #delivery, #home, #orders, #basket. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+Add a size guide linking each of three stem counts and vase suggestions to all three arrangements. Prices must come from the product and size data and the link must preselect that size.
+
 Use a modern fashion editorial concept with oxblood ink, a warm ivory page, and a blush hero that blends seamlessly into a local photograph of hands holding colorful flowers. Center a serif wordmark between navigation groups. Pair oversized italic type with compact labels, delicate dividers and generous spacing. Use local photos stems.webp, bouquet.webp and roses.webp with source credits in CREDITS.md. Continue the homepage with three arrangements, a red rose feature and practical studio questions.
 
 Build a shop with occasion and starting price filters, an empty state and reset. Create a product page for every arrangement with three selectable sizes, stem counts, updated prices and individual vase advice. Include dedicated flower care and pickup and delivery guides. Support basket quantities, removal and running totals in USD. Combine identical selections and preserve distinct sizes.
@@ -33,7 +41,10 @@ Scope limits: No stock or florist dispatch, customer addresses, real payments or
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Choose Classic Bonbon, verify 14 stems and $72, then add it to the basket.
 - Journey to reproduce: Placed a delivery order, kept it, advanced status, opened and closed support, then cancelled a second order.
 - Retain an order through the cancellation dialog, then cancel a different order before fulfillment. Check that opening support leaves the first order unchanged.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

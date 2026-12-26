@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2227aa">
 <title>Commonplace - Coworking directory demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Search and compare coworking spaces, save favorites and manage a day pass.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/commonplace/">
 <meta property="og:title" content="Commonplace - Coworking directory demo | OpenWebX">
@@ -37,6 +38,8 @@ label{display:block;font-size:13px;font-weight:bold}select,input{width:100%;min-
   .card .facts{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:translateY(6px)}}
 }
+
+.week{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}.week a{font-weight:bold;border:1px solid;border-radius:26px;padding:12px 16px}.week [aria-current]{background:#272baa;color:white}.desk-day img{display:block;width:100%;height:220px;border-radius:14px;object-fit:cover;margin-bottom:20px}.desk-day .btn,.desk-day .link,.day-switch{display:inline-flex;align-items:center;min-height:44px;margin:14px 0}.actions{gap:14px 18px;flex-wrap:wrap}.pair .compare{min-height:44px}
 </style>
 </head>
 <body>
@@ -114,15 +117,15 @@ function detail(s){
  return `<a class="link" href="#spaces">← All spaces</a><div class="detail"><figure>${photo(s)}</figure><div><p class="kicker">${s.area} / Day pass</p><h1>${s.name}</h1><p class="lead">${s.copy}</p>${facts(s)}<p>${s.arrival}</p><div class="actions"><a class="btn" href="#book/${s.id}">Get a day pass →</a>${toggler(s,'saved')}${toggler(s,'compare')}</div></div></div>`;
 }
 const taken=(space,day,ref)=>state.passes.some(p=>p.space===space&&p.day===day&&p.ref!==ref);
-function booking(s,pass){
+function booking(s,pass,preferredDay){
  const dates=days.filter(day=>!taken(s.id,day,pass?.ref));
  return `<a href="#space/${s.id}" class="link">← ${s.name}</a><div class="detail"><figure>${photo(s)}</figure><div><p class="kicker">${s.area} / ${s.hours}</p><h1>${pass?'Edit pass':'Day pass'}</h1><p class="lead">${s.name} · $${s.price} per seat</p>
  ${dates.length?`<form class="panel" id="reserve" data-space="${s.id}" data-ref="${pass?.ref||''}">
- <label>Visit date<select name="day">${dates.map(day=>`<option value="${day}" ${pass?.day===day?'selected':''}>${dateLabel(day)}</option>`).join('')}</select></label>
+ <label>Visit date<select name="day">${dates.map(day=>`<option value="${day}" ${(pass?.day||preferredDay)===day?'selected':''}>${dateLabel(day)}</option>`).join('')}</select></label>
  <label>Seats<select name="qty">${[1,2,3,4].map(q=>`<option ${pass?.qty===q?'selected':''}>${q}</option>`).join('')}</select></label>
  <div class="facts"><strong aria-live="polite" id="total">Total $${s.price*(pass?.qty||1)} USD</strong></div><p>Sample pass only. No payment or real reservation.</p>
  <div class="actions"><button class="btn">${pass?'Save changes':'Confirm demo pass'} →</button>${pass?`<a class="link" href="#pass/${pass.ref}">Keep original</a>`:''}</div></form>`:'<p>Every available day is already in My passes.</p>'}
- <a href="#bookings" class="link">My passes →</a></div></div>`;
+ <div class="actions"><a href="#bookings" class="link">My passes →</a><a class="link" href="#availability">Compare by date →</a></div></div>`;
 }
 function passInfo(p,full=false){
  const s=lookup(p.space);
@@ -130,7 +133,7 @@ function passInfo(p,full=false){
  ${full?`<p class="lead">${s.arrival}</p><div class="actions"><a class="btn" href="#edit/${p.ref}">Edit pass</a><a class="link" href="#cancel/${p.ref}">Cancel pass</a></div>`:`<div class="actions"><a class="link" href="#pass/${p.ref}">View pass →</a></div>`}</article>`;
 }
 function render(move=false){
- const [route,id]=(location.hash.slice(1)||'home').split('/');
+ const [route,id,day]=(location.hash.slice(1)||'home').split('/');
  const s=lookup(id),pass=state.passes.find(p=>p.ref===id);
  const main=(title,body,narrow=false)=>`<section class="wrap block ${narrow?'narrow':''}"><h1>${title}</h1>${body}</section>`;
  const active=({space:'spaces',book:'spaces',pass:'bookings',edit:'bookings',cancel:'bookings'})[route]||route;
@@ -141,14 +144,24 @@ function render(move=false){
  });
  if(route==='home')app.innerHTML=home();
  else if(route==='spaces'){
-  app.innerHTML=main('Find a space',`<div class="filters">${search()}${areaSelect()}${select('mode','Work style',spaces.map(s=>s.mode),'All seating')}${select('limit','Max per day',['25','30','40'],'Any price')}</div>
+  app.innerHTML=main('Find a space',`<a class="link day-switch" href="#availability">Compare by date →</a><div class="filters">${search()}${areaSelect()}${select('mode','Work style',spaces.map(s=>s.mode),'All seating')}${select('limit','Max per day',['25','30','40'],'Any price')}</div>
   <div class="row"><strong id="count" role="status"></strong><button class="link" data-reset>Clear filters</button></div><div id="results"></div>`);
   document.getElementById('search').value=query;results();
  }else if(route==='saved'||route==='compare'){
   const list=spaces.filter(s=>state[route].includes(s.id));
   app.innerHTML=main(route==='saved'?'Saved spaces':'Compare spaces',`<div class="actions"><a href="#spaces" class="link">Browse more spaces →</a></div>${cards(list,route==='compare')}`);
  }else if(route==='space'&&s)app.innerHTML=`<section class="wrap block">${detail(s)}</section>`;
- else if(route==='book'&&s||route==='edit'&&pass)app.innerHTML=`<section class="wrap block">${route==='book'?booking(s):booking(lookup(pass.space),pass)}</section>`;
+ else if(route==='book'&&s||route==='edit'&&pass)app.innerHTML=`<section class="wrap block">${route==='book'?booking(s,null,days.includes(day)?day:null):booking(lookup(pass.space),pass)}</section>`;
+ else if(route==='availability'){
+  const chosen=days.includes(id)?id:days[0];
+  app.innerHTML=main('Choose a workday',`<p class="lead">Compare all three spaces on one day. Each space accepts one sample pass per day in this browser.</p>
+  <nav class="week" aria-label="Available weekdays">${days.map(d=>`<a href="#availability/${d}" ${d===chosen?'aria-current="date"':''}>${dateLabel(d)}</a>`).join('')}</nav>
+  <div class="grid">${spaces.map(place=>{
+   const pass=state.passes.find(p=>p.space===place.id&&p.day===chosen);
+   return `<article class="desk-day">${photo(place)}<p class="kicker">${place.area} · ${place.hours}</p><h3>${place.name}</h3><p>${place.mode} · $${place.price} per seat</p>
+   ${pass?`<a class="link" href="#pass/${pass.ref}">View existing pass →</a>`:`<a class="btn" href="#book/${place.id}/${chosen}">Choose seats →</a>`}</article>`;
+  }).join('')}</div><a href="#spaces" class="link">← Space finder</a>`);
+ }
  else if(route==='guide')app.innerHTML=main('Your first visit',`<div class="grid">${[['01','Pick a space','Compare the daily rate, desk style and opening hours. Save a favorite so you can find it again.'],['02','Choose a day','Select a weekday and up to four seats. Review your total before confirming the demo.'],['03','Settle in','Bring your laptop and charger. Find arrival directions and a reference in My passes.']].map(([n,t,p])=>`<article class="panel"><p class="kicker">${n}</p><h3>${t}</h3><p>${p}</p></article>`).join('')}</div><div class="block">${help()}</div><a class="btn" href="#spaces">Explore spaces →</a>`);
  else if(route==='bookings')app.innerHTML=main('My passes',state.passes.length?[...state.passes].sort((a,b)=>a.day.localeCompare(b.day)).map(p=>passInfo(p)).join(''):'<p class="lead">No passes saved yet.</p><a class="btn" href="#spaces">Choose a space →</a>',true);
  else if(route==='pass'&&pass)app.innerHTML=main('Pass confirmed',`<p class="lead">Your demo pass is saved on this device.</p>${passInfo(pass,true)}<a class="link" href="#bookings">My passes →</a>`,true);
@@ -196,5 +209,6 @@ app.addEventListener('click',e=>{
 });
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

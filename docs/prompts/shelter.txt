@@ -2,12 +2,19 @@
 Create Shelter as a fictional home insurance simulator.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Monthly and annual plans, plan detail, account selection, sample claim review and status. Include #deductibles. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Use comparable plan columns and state the billing period with every price. Distinguish plan selection from the illustrative claim timeline.
 
 Start with system-ui at weight 680 for the main heading. Aim for 90px at 1440px and 50px at 390px. Set body copy in system-ui around 16px. Allow for font fallback and zoom. Use #192E44 for the headline and #FFFCF5 for the page ground.
 
 03 / Screen map
+Link to the #deductibles view. Show interactive, explicitly fictional deductible examples at $300, $900 and $1,500. Cap each highlighted share at the sample cost. Link to individual plans and remember monthly or annual display locally.
+
 Monthly and annual plans, plan detail, account selection, sample claim review and status.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #plans, #compare, #claims, #account. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
@@ -23,9 +30,12 @@ Keep the main task usable with a keyboard and touch. Restore focus after closing
 Scope limits: No underwriting, issued policy, document upload, adjudication or payment.
 
 06 / Delivery
-Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep About, FAQ, Contact, Privacy and Terms available as guide.html hash views. Download the contact draft on the device. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
+
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
 
 07 / Acceptance checks
+- Open #deductibles through its visible link, reload it and follow the relevant action to #plan/1. Verify state transfer and browser history.
 - Journey to reproduce: Compared totals, saved a plan, edited an incident, advanced its review and cleared the example.
 - Switch monthly to annual and back. Edit a sample incident and check its status without changing the plan. Clearing the example should remove incident data.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pleat - Printed silk accessories | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Compare original silk prints, choose a size and manage a sample order.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/pleat/">
 <meta property="og:title" content="Pleat - Printed silk accessories | OpenWebX">
@@ -64,6 +65,19 @@ header{border-bottom:1px solid}
 .card figure{transition:transform .28s}.card:hover figure{transform:rotate(-2deg)}.banner figure{transform:rotate(-5deg);width:83%;margin:auto}
 .patterns{display:flex;gap:8px}.patterns a{padding:8px;border:1px solid}
 @media(max-width:730px){.silk .split{grid-template-columns:1fr;gap:0}.silk article{padding:40px 0 0}.silk h1{font-size:clamp(65px,17vw,95px)}.silk figure{width:75%;margin:9% auto 12%}.cards{grid-template-columns:1fr}.brand{font-size:36px}}
+.scale-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,4vw,60px);margin:24px 0 44px}
+.scale-art{aspect-ratio:1;display:grid;place-items:center;background:#e7e1c9;padding:9%}
+.scale-art>*{width:100%;margin:0}.scale-piece:first-child .scale-art>*{width:61.11%}
+.scale-piece h3{margin-top:18px}.scale-piece:hover .under{color:#244eae}
+@media(max-width:550px){.scale-piece h3{font-size:20px}.scale-piece p{font-size:14px}.scale-piece .under{font-size:13px}}
+.pick{display:grid;align-items:center;gap:14px;padding:19px 8px;border-top:1px solid currentColor;text-decoration:none}
+.option-link{display:inline-flex;width:fit-content;align-items:center;min-height:44px}
+#yes{margin:0 12px 12px 0}#no{min-height:44px}
+.qty{gap:12px}.qty button{min-height:42px;min-width:42px}
+.actions{column-gap:18px;row-gap:14px}
+@media(max-width:550px){.actions.filters{gap:12px}.buy .actions>*{min-height:44px}}
+
+h1[tabindex="-1"]:focus{outline:none}
 </style>
 <header class="wrap"><a href="#home" class="brand">pleat.</a><nav><a href="#shop">Shop</a><a href="#guide">Ways to wear</a><a href="#saved">Saved</a><a href="#orders">Orders</a><a href="#bag">Bag (<span id="count">0</span>)</a></nav></header>
 <main></main>
@@ -88,7 +102,7 @@ function visual(p){
  ${Array.from({length:16},(_,j)=>`<g transform="translate(${40+j%4*120} ${40+Math.floor(j/4)*120}) rotate(${j%2*90+Math.floor(j/4)%2*180} 60 60)">${shapes[p.i]}</g>`).join('')}
  <rect width="560" height="560" fill="url(#${ref})"/><rect x="457" y="517" width="68" height="27" fill="${a}"/><text x="491" y="537" text-anchor="middle" font-weight="bold" font-style="italic" fill="${b}">pleat.</text></svg></figure>`
 }
-function home(){return `<section class="silk"><div class="wrap split"><article><span class="k">Printed silk / Series 01</span><h1>Color<br><i>unfolds.</i></h1><p class="lead">One silk square, two sizes and a hundred ways to tie it.</p>${link('Shop the prints')}<div class="hero-actions"><button data-dir="-1" aria-label="Previous print">←</button><button data-dir="1" aria-label="Next print">→</button><a id="pattern" class="under" href="#product/${products[current].id}">${products[current].name}</a></div></article><div id="sample">${visual(products[current])}</div></div></section>
+function home(){return `<section class="silk"><div class="wrap split"><article><span class="k">Printed silk / Series 01</span><h1>Color<br><i>unfolds.</i></h1><p class="lead">Three silk prints. Two sizes. Find your fold.</p>${link('Shop the prints')}<div class="hero-actions"><button data-dir="-1" aria-label="Previous print">←</button><button data-dir="1" aria-label="Next print">→</button><a id="pattern" class="under" href="#product/${products[current].id}">${products[current].name}</a></div></article><div id="sample">${visual(products[current])}</div></div></section>
  <section class="wrap pad"><h2>The first edition</h2>${cards()}</section>${extra()}`}
 function extra(){return `<section class="banner"><div class="wrap pad split">${visual(products[1])}<div><span class="k">The tying room</span><h2>One square, three looks.</h2><p class="lead">A small neck knot, a wide head wrap or a flash of color on your favorite bag.</p>${link('Ways to wear','guide')}</div></div></section>`}
 function guidePage(){return `<section class="wrap page narrow">${back('Shop')}<h1>Ways to wear</h1>
@@ -116,8 +130,18 @@ const options=(a,v)=>a.map((opt,i)=>`<option value="${i}" ${i===v?'selected':''}
 function cards(list=products){
  return `<div class="cards">${list.map(p=>`<a class="card" href="#product/${p.id}">${visual(p)}<div class="line"><h3>${p.name}</h3><span>$${p.cost[0]}</span></div><p>${p.note}</p></a>`).join('')}</div>`;
 }
+function compareOptions(p){
+ return `<section class="wrap page">${back(p.name,'product/'+p.id)}<h1>Compare square sizes</h1>
+ <p class="lead">The same ${p.name} print at two scales. Each square is shown in proportion to the other.</p>
+ <div class="scale-pair">${p.options.map((size,i)=>`<a class="scale-piece" href="#product/${p.id}/${i}">
+ <div class="scale-art">${visual(p)}</div><h3>${size} · $${p.cost[i]}</h3>
+ <p>${i?'Enough length for a wide headband or shoulder drape.':'A compact fold for a neck knot or a bag handle.'}</p>
+ <span class="under">Choose ${size} →</span></a>`).join('')}</div>
+ <a class="under" href="#guide">See tying instructions →</a></section>`
+}
 function detail(p){
  return `<section class="wrap page">${back('Shop')}<div class="split">${visual(p)}<div class="buy"><span class="k">${p.note}</span><h1>${p.name}</h1><p class="lead">${p.copy}</p><strong class="price" id="unit">$${p.cost[0]}</strong>
+ <a class="under option-link" href="#options/${p.id}">Compare square sizes →</a>
  <label>${variant}<select id="variant">${options(p.options,0)}</select></label>
  <div class="actions"><button class="primary" id="add">Add to bag →</button><button class="under" aria-pressed="${saved.includes(p.id)}" id="save">${saved.includes(p.id)?'Remove from saved':'Save for later'}</button></div>
  <details open><summary>${guide}</summary><p>${p.details}</p></details>
@@ -126,7 +150,7 @@ function detail(p){
 }
 function browse(id){
  const groups=['All',...new Set(products.map(p=>p.group))];
- const n=Number(id)||0;
+ const n=groups[Number(id)]?Number(id):0;
  return `<section class="wrap pad"><h1>${collection}</h1><div class="actions filters">${groups.map((g,i)=>`<a class="${i===n?'primary':'secondary'}" href="#shop/${i}">${g}</a>`).join('')}</div>${cards(products.filter(p=>!n||p.group===groups[n]))}</section>${extra()}`;
 }
 const piece=t=>products.find(p=>p.id===t.id);
@@ -154,7 +178,8 @@ function historyPage(r){
 function view(focus=false){
  const [route,id]=location.hash.slice(1).split('/');
  const p=products.find(x=>x.id===id),order=orders.find(o=>o.id===id);
- if(route==='shop')main.innerHTML=browse(id);
+ if(route==='options'&&p)main.innerHTML=compareOptions(p);
+ else if(route==='shop')main.innerHTML=browse(id);
  else if(route==='product'&&p){
   main.innerHTML=detail(p);
   const opt=Number(location.hash.split('/')[2]??state.selections[p.id]??0);
@@ -213,4 +238,5 @@ main.addEventListener('click',e=>{
 addEventListener('hashchange',()=>view(true));
 save();view();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

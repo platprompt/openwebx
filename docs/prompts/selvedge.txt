@@ -2,16 +2,24 @@
 Build Selvedge, a fictional editorial clothing store in English.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Garment-specific sizing. Shop, category, product sizes, favorites, editable bag, delivery, receipts and returns. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Use consistent garment crops to compare silhouettes. Show size availability before adding an item and repeat the size in the bag, order and return views.
 
 Start with Georgia at weight 400 for the main heading. Aim for 127px at 1440px and 65px at 390px. Set body copy in Arial around 16px. Allow for font fallback and zoom. Set the heading in #FFFFFF against a contrasting hero panel or photo overlay. Verify contrast at both crops.
 
 03 / Screen map
+Garment-specific sizing
 Shop, category, product sizes, favorites, editable bag, delivery, receipts and returns.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #shop, #guide, #saved, #orders, #bag. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
 04 / Product requirements
+From #product/ink link to #options/ink. Explain waist-based sizing for the dress and chest-based sizing for the other pieces. Show XS through L in centimeters. Selecting a row opens the product with its size preselected. Use sketches in the catalogue where the campaign already uses the garment photograph.
+
 Use a restrained ivory and ink palette, high contrast serif typography and a large split fashion campaign. Place a warm knit portrait beside a vertical trench coat detail. Continue with four new arrivals, a feature on the construction of a lapel and a practical fit guide. Use real local, licensed photography with source credits. Feature an oatmeal sweater, a stone trench, a black satin dress and a white tee.
 
 Build a collection index filtered by garment category. Give each piece its own page with fabric and fit information, a size selector, a save action and related pieces. Include a saved collection, size chart in centimeters, an editable bag, pickup and simulated delivery options, order review, confirmation and order history. Support quantity and size changes, removal, order cancellation, simulated receipt, whole-order returns and reordering. Keep totals consistent and include a clear recovery action when the bag is empty.
@@ -29,7 +37,10 @@ Scope limits: Live size availability, account sync, payment and reverse logistic
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
+- Open Ink dress, choose the S waist range, and confirm the selected size in the bag and receipt.
 - Journey to reproduce: Filter dresses, select a size, reload, edit the bag, order, return, reorder and cancel.
 - Choose two sizes of one garment. Change a quantity and verify the other line is unchanged. Reordering must preserve size.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

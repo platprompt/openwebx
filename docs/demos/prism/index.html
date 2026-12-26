@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prism - Design conference | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Explore talks, plan a day and reserve a sample conference pass.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/prism/">
 <meta property="og:title" content="Prism - Design conference | OpenWebX">
@@ -60,6 +61,8 @@ header{border-bottom:1px solid var(--line)}.brand{font-weight:900;letter-spacing
 .venue{background:#4527ea}
 @media(max-width:730px){.hero figure{position:static;width:100%;height:72vw;max-height:400px}.hero .wrap{padding:45px 0 0}.hero h1{font-size:18vw}.strip .line{font-size:14px;gap:8px}.strip span:last-child{display:none}nav{font-size:13px}}
 
+
+.schedule{margin:36px 0 60px}.schedule a{display:grid;grid-template-columns:18% 1fr auto;align-items:center;gap:20px;padding:28px 0;border-top:1px solid #545060}.schedule a:hover h3,.schedule time,.schedule strong{color:#e5ff50}.schedule time{font:24px monospace}.schedule p{max-width:60ch;margin:8px 0 0;color:#c6c1d2}.schedule h3{margin:0}@media(max-width:650px){.schedule a{grid-template-columns:1fr;gap:12px}.schedule time{font-size:18px}}
 </style>
 <header class="wrap"><a href="#home" class="brand"><i>△</i> Prism</a><nav><a href="#list">Talks</a><a href="#saved">My day</a><a href="#visit">Venue</a><a href="#wallet">Passes</a><a href="#book">Register</a></nav></header>
 <main></main>
@@ -147,10 +150,10 @@ function receipt(r){
 }
 function wallet(r){
  if(!r){
-  main.innerHTML=`<section class="wrap page narrow">${back()}<h1>${walletTitle}</h1><p class="lead">Your sample reservations on this device.</p>${state.bookings.map(r=>`<a href="#ticket/${r.id}" class="line rule"><span class="k">${r.cancelled?'Cancelled':'Confirmed'}</span><strong>${entries[r.pick].name}</strong><span>${days[r.day]} →</span></a>`).join('')||'<p class="lead">Nothing booked yet.</p>'}${link(action,'book')}</section>`;
+  main.innerHTML=`<section class="wrap page narrow">${back()}<h1>${walletTitle}</h1><p class="lead">Your sample reservations on this device.</p>${state.bookings.map(r=>`<a href="#ticket/${r.id}" class="line rule"><span class="k">${r.cancelled?'Cancelled':'Demo pass saved'}</span><strong>${entries[r.pick].name}</strong><span>${days[r.day]} →</span></a>`).join('')||'<p class="lead">Nothing booked yet.</p>'}${link(action,'book')}</section>`;
   return;
  }
- main.innerHTML=`<section class="wrap page narrow">${back(walletTitle,'wallet')}<h1>${r.cancelled?'Cancelled':'Confirmed'}</h1><p class="lead">Demo reference ${r.id} · No actual reservation</p>${receipt(r)}
+ main.innerHTML=`<section class="wrap page narrow">${back(walletTitle,'wallet')}<h1>${r.cancelled?'Cancelled':'Demo pass saved'}</h1><p class="lead">Demo reference ${r.id} · No actual reservation</p>${receipt(r)}
  <div class="actions">${r.cancelled?link('Book again','book/'+r.pick):link('Change booking','change/'+r.id)+'<button class="alt" id="cancel">Cancel booking</button>'}</div>
  <div hidden id="check"><p class="lead">Cancel this demonstration booking?</p><button class="btn" id="yes">Confirm cancellation</button> <button class="under" id="no">Keep booking</button></div></section>`;
  if(!r.cancelled){
@@ -160,7 +163,16 @@ function wallet(r){
   check.querySelector('#yes').onclick=()=>{r.cancelled=true;save();render(true)};
  }
 }
+function timetable(){
+ return `<section class="wrap page">${back('Talks','list')}<h1>Run of day</h1>
+ <p class="lead">The same program runs on ${days[0]} and ${days[1]}. All three talks and one hour-long workshop are included in the $95 day pass.</p>
+ <div class="schedule">${entries.map(e=>`<a href="#item/${e.i}"><time>${e.meta.split(' · ')[0]}</time><div><h3>${e.name}</h3><p>${e.meta.split(' · ')[1]}</p></div><span>${state.saved.includes(e.i)?'Saved · ':''}Talk →</span></a>`).join('')}</div>
+ <h2>Afternoon studios</h2><p class="lead">Choose one start time · ${entries[0].slots.join(' / ')}</p>
+ <div class="schedule">${entries.map(e=>`<a href="#book/${e.i}"><strong>Studio ${e.i+1}</strong><div><h3>${e.name}</h3><p>${e.detail}</p></div><span>Register →</span></a>`).join('')}</div>
+ ${link('My day','saved',true)}</section>`
+}
 function display(route,id){
+ if(route==='schedule'){main.innerHTML=timetable();return}
  const r=state.bookings.find(x=>x.id===id),e=entries.find(x=>String(x.i)===id);
  if(route==='book'||route==='change'&&r&&!r.cancelled)booking(route==='change'?r:null,e?.i);
  else if(['wallet','ticket','change'].includes(route))wallet(r);
@@ -171,7 +183,7 @@ function display(route,id){
   update();b.onclick=()=>{toggle(e.i);update()};
  }else if(route==='list'||route==='saved'){
   const saved=route==='saved',list=saved?entries.filter(e=>state.saved.includes(e.i)):entries;
-  main.innerHTML=`<section class="wrap page">${back()}<h1>${saved?savedTitle:title}</h1><p class="lead">${saved?'Keep your picks here. Booking is separate.':intro}</p>${list.length?listView(list):link('Browse '+title,'list')}</section>${faq()}`;
+  main.innerHTML=`<section class="wrap page">${back()}<h1>${saved?savedTitle:title}</h1><p class="lead">${saved?'Keep your picks here. Booking is separate.':intro}</p><div class="actions">${link('Full schedule','schedule',true)}</div>${list.length?listView(list):link('Browse '+title,'list')}</section>${faq()}`;
  }else if(route==='visit')main.innerHTML='<section class="wrap page narrow">'+back()+'<h1>'+guideTitle+'</h1><p class="lead">'+guideText+'</p>'+faq()+'<div class="actions">'+link(action,'book')+'</div></section>';
  else main.innerHTML=home();
 }
@@ -179,4 +191,5 @@ function listView(list){return `<div class="grid">${list.map(e=>`<a href="#item/
 function faq(){return '<div class="wrap pad split"><h2>'+faqTitle+'</h2><article>'+questions.map(([q,a],i)=>'<details '+(i?'':'open')+'><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</article></div>'}
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>

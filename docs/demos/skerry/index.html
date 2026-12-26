@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skerry - Private yacht charters | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/skerry/">
 <meta name="description" content="Choose a crewed yacht, compare island routes and plan a private sailing day with transparent sample pricing and a local booking manager.">
 <meta property="og:image" content="https://platprompt.github.io/openwebx/covers/skerry.webp">
@@ -39,10 +40,11 @@ details{border-top:1px solid var(--rule);padding:18px 0}summary{font-weight:700}
 @media(prefers-reduced-motion:no-preference){.cards img{transition:transform .65s}.cards a:hover img{transform:scale(1.035)}.hero{animation:sail 1.1s ease-out}@keyframes sail{from{background-position:55% 55%}}}
 @media(max-width:840px){.hero{background-position:66% center;min-height:68vh;background-image:linear-gradient(90deg,#162a2bce,#18252a40),url(sunset.webp)}.hero .lead{max-width:25ch}.hero .actions{gap:18px}.hero h1{font-size:16vw}.cards img{aspect-ratio:1.45}.brand{font-size:32px}}
 
+.rate-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(20px,4vw,64px)}.rate-list>div{border-top:1px solid;padding-block:20px}.rate-list a{display:inline-block;padding-block:8px}.rate-list .line{gap:12px;flex-wrap:wrap}.layout{gap:18px}.cards h3{margin-top:12px}@media(max-width:840px){.hero{background-image:linear-gradient(90deg,#142526da,#18252a4d),url(sunset.webp)}}
 </style>
 <header><div class="wrap"><a class="brand" href="#home">Skerry</a><nav><a href="#fleet">The fleet</a><a href="#routes">Itineraries</a><a href="#guide">Before you sail</a></nav><a class="btn" href="#manage">My charter</a></div></header>
 <main tabindex="-1"><section class="wrap stack"><h1>Skerry - Private yacht charters</h1><p>Choose a crewed yacht, compare island routes and plan a private sailing day with transparent sample pricing and a local booking manager.</p><a class="link" href="../../prompts/skerry.txt">Read the prompt</a></section></main>
-<footer><div class="wrap"><span>Skerry · Fictional interactive demo</span><a href="#guide">Charter guide</a><a href="#book">Plan a sailing</a><a href="../../">OpenWebX gallery →</a></div></footer>
+<footer><div class="wrap"><span>Skerry · Fictional interactive demo</span><a href="#rates">Charter rates</a><a href="#guide">Charter guide</a><a href="#book">Plan a sailing</a><a href="../../">OpenWebX gallery →</a></div></footer>
 <script>
 const main=document.querySelector('main'), $=id=>document.getElementById(id)
 const money=value=>'$'+value.toLocaleString('en-US',{maximumFractionDigits:2})
@@ -83,8 +85,13 @@ function cards(f){
 }
 const guide=`<details open><summary>Where do we meet?</summary><p>Find the teal desk at West Pier, Port Selene, 20 minutes before departure. All journeys return to this pier.</p></details><details><summary>What is included?</summary><p>Every sailing includes a skipper, fuel for your selected route, water, towels and port fees. A packed lunch is optional at $38 per guest. Meals ashore are separate.</p></details><details><summary>What if the route changes?</summary><p>Timings are illustrative. A skipper would adjust stops to local conditions. This fictional fleet has no live availability.</p></details><details><summary>Can I change my plans?</summary><p>Use My charter to replace or cancel your sample booking. There is one local sailing per browser. No money changes hands.</p></details>`
 function page(v,id){
- if(v==='fleet'||v==='routes')return screen('<div class="label">Port Selene / Day charters</div><h1>'+(v==='fleet'?'The fleet':'Island itineraries')+'</h1>'+cards(v==='fleet')+button('book','Plan a charter'))
- if(v==='guide')return pair('<h1>Before you sail</h1>'+pic('sunny','A sheltered anchorage in the evening','feature'),guide+button('fleet','Meet the fleet'))
+ if(v==='rates')return screen(`<p class="label">West Pier / Port Selene</p><h1>Charter rates</h1>
+ <p class="lead">Each total covers a private yacht with skipper, fuel, port fees, water and towels. Add a picnic for $38 per guest in the planner.</p>
+ <div class="rate-list">${boats.map(([key,name,type,max,base])=>`<div><h3>${link('boat/'+key,name+' →')}</h3><p>${type} · Up to ${max} guests</p>
+ ${routes.map(([key,title,time,fee])=>line(link('route/'+key,title),money(base+fee))).join('')}</div>`).join('')}</div>
+ <p>Vessel photographs illustrate the type of yacht. Names and rates are fictional.</p>${button('book','Plan a charter')}`)
+ if(v==='fleet'||v==='routes')return screen('<div class="label">Port Selene / Day charters</div><h1>'+(v==='fleet'?'The fleet':'Island itineraries')+'</h1>'+link('rates','Compare yacht and route prices →')+cards(v==='fleet')+button('book','Plan a charter'))
+ if(v==='guide')return pair('<h1>Before you sail</h1>'+pic('sunny','Overwater bungalows at sunset','feature'),guide+button('fleet','Meet the fleet'))
  if(v==='boat'||v==='route'){
   const f=v==='boat',idx=(f?boats:routes).findIndex(x=>x[0]===id),x=(f?boats:routes)[idx]
   if(!x)return screen('<h1>Listing unavailable</h1>'+button('fleet','Return to fleet'))
@@ -120,10 +127,12 @@ function bind(v){
 function render(focus=true){
  const [view,id]=location.hash.slice(1).split('/')
  main.innerHTML=page(view,id)
+ document.title=(main.querySelector('h1')?.innerText||'Private charters').replace(/\s+/g,' ')+' | Skerry'
  for(const item of document.querySelectorAll('nav a')){if(item.hash==='#'+view)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
  bind(view,id)
  if(focus){main.focus({preventScroll:true});scrollTo(0,0)}
 }
 addEventListener('hashchange',()=>render())
 render(false)
-</script></html>
+</script><div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
+</html>

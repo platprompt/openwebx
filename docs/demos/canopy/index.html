@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canopy - Forest restoration</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Explore restoration sites, sponsor a fictional grove and follow its growth.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/canopy/">
 <meta property="og:title" content="Canopy - Forest restoration">
@@ -30,6 +31,7 @@ body{font-family:Arial,sans-serif}h1,h2,h3,.brand{font-family:Georgia,serif;font
   .grove .trees{animation:arrive .38s cubic-bezier(.2,.68,.38,1) both}
   @keyframes arrive{from{opacity:.65;transform:translateY(5px) scale(.97)}}
 }
+.species-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:clamp(24px,4vw,64px);margin:32px 0}.species-list h3{margin-top:20px}.species-list svg{max-height:165px}.levels{display:grid;gap:4px}.levels a{padding-block:13px;border-top:1px solid #839282}.hero .lead{text-shadow:0 1px 5px #122d1d}.actions{gap:18px}
 </style>
 </head>
 <body>
@@ -61,16 +63,20 @@ const projects=()=>`<div class="grid">${sites.map((s,i)=>`<a class="site" href="
 const process=`<ol class="list">${steps.map((s,i)=>`<li><h3>0${i+1} / ${s}</h3><p>${notes[i]}</p></li>`).join('')}</ol>`;
 const detail=d=>`<h3>${sites[d.site][0]}</h3><p>${levels[d.count]} ${sites[d.site][2].toLowerCase()} trees × $${sites[d.site][3]} per tree</p><div class="cost">$${levels[d.count]*sites[d.site][3]}</div><p>Illustrative total only. No payment or actual planting.</p>`;
 function view(route,id){
+ if(route==='species')return page('Species and costs',`<p class="lead">Choose a landscape and compare the sample cost for each grove size. Each site has one nursery species.</p>
+ <div class="species-list">${sites.map(([name,place,species,rate,goal],i)=>`<div>${forest(i,3,1)}<h3>${species}</h3><p>${name} · $${rate} per tree</p><p>${goal}</p>
+ <div class="levels">${levels.map((count,j)=>link('plant/'+i+'/'+j,count+' trees · $'+count*rate+' →','text')).join('')}</div></div>`).join('')}</div>
+ <p>These are simulated amounts. No planting or carbon credits are issued.</p>${link('sites','See project locations →','text')}`,'Nursery guide');
  const r=state.record,s=/^[0-2]$/.test(id)?sites[id]:null,d=state.draft;
  if(route==='home')return `<section class="hero"><div class="wrap row"><div><p class="tag">Local forest restoration / Three landscapes</p><h1>A forest<br><i>in the making.</i></h1></div><div><p class="lead">Explore the places where new trees take root. Follow a sample grove from nursery to first season.</p>${link('sites','Explore projects →')}</div></div></section>
- <section class="wrap section"><p class="tag">The project atlas</p><h2>From the ridge to the river.</h2>${projects()}</section>
+ <section class="wrap section"><p class="tag">The project atlas</p><h2>From the ridge to the river.</h2>${projects()}<p>${link('species','Compare species and costs →','text')}</p></section>
  <section class="section forest"><div class="wrap split"><div><p class="tag">Your grove</p><h2>Watch a woodland grow.</h2><p class="lead">Choose the species and size of your sample grove. Return to see an illustration of each stage of its story.</p>${link('plant','Start a grove →')}</div>${forest(0,18,2)}</div></section>
  <section class="wrap section split"><div><h2>How it works</h2><p class="lead">A three-stage simulation. Every landscape and outcome is fictional.</p></div><div>${process}</div></section>`;
- if(route==='sites')return page('Restoration projects',projects());
+ if(route==='sites')return page('Restoration projects',link('species','Compare species and costs →','text')+projects());
  if(route==='site'&&s)return page(s[0],`<div class="split">${forest(+id,12,2)}<div><h3>${s[2]} woodland</h3><p class="lead">${s[5]}</p><p>Sample contribution · $${s[3]} per tree</p><div class="actions">${link('plant/'+id,'Choose grove size →')}</div></div></div>`,s[1]);
  if(route==='process')return page('Our approach',`<div class="split"><div>${process}</div><div>${forest(2,12,1)}<p class="lead">These are illustrative stages. There are no actual environmental credits or measured outcomes.</p>${link('sites','Explore projects →')}</div></div>`);
  if(route==='plant'){
-  const opts={site:s?+id:d?.site||0,count:d?.count||0};
+  const opts={site:s?+id:d?.site||0,count:/^#plant\/[0-2]\/[0-3]$/.test(location.hash)?Number(location.hash.split("/")[2]):d?.count||0};
   return page('Sponsor a grove',`<div class="split"><form class="box">${select('site','Project',sites.map(t=>t[0]),opts.site)}${select('count','Grove size',levels.map(x=>x+' trees'),opts.count)}<button class="btn">Review example →</button></form><div id="summary" aria-live="polite">${detail(opts)}</div></div>`);
  }
  if(route==='review'&&d)return page('Review your grove',`<div class="split">${forest(d.site,levels[d.count],0)}<div>${detail(d)}<p>Saving replaces any previous sample grove.</p><div class="actions">${link('plant','Edit','text')}<button class="btn" data-confirm>Confirm sample sponsorship →</button></div></div></div>`);
@@ -96,5 +102,6 @@ function render(move=false){
 }
 addEventListener('hashchange',()=>render(true));render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </body>
 </html>

@@ -2,6 +2,11 @@
 Build Formwork, a fictional general contractor with a spacious editorial layout, warm white background, serif headings, full-width architectural photography and dark green project features.
 Build the full working English frontend. Confirm any missing business decision before coding. Keep the supplied sample scenario when no customization is requested.
 
+Page plan before design
+Core pages: Home, About, FAQ and Contact with a local draft download.
+Business pages and states: Three case studies, project filters, process, pricing guide and quote review. Finish cost comparison. Give each primary task a reachable page with a return path. Short confirmations may use a dialog. Provide deep links to details and check browser back and reload.
+Owner input: confirm identity, contact destination, image rights, claims, pricing and data handling. Include Privacy and Terms and conditions for the demo. Hold live forms and production policies for owner approval.
+
 02 / Visual composition
 Pair each case study with its area and a direct way to estimate a similar project. Put the area unit on the input and show how components add up to the estimate.
 
@@ -11,19 +16,25 @@ Start with Georgia at weight 400 for the main heading. Aim for 101px at 1440px a
 Three case studies, project filters, process, pricing guide and quote review.
 Implement these navigation targets with safe fallbacks when required data is missing: #home, #projects, #approach, #saved, #quote, #guide. Keep the current selection visible when returning from detail. Give every action a working destination, a state change or an explanation of why it is disabled.
 
+Add direct links for finish cost comparison (#finishes). Include a return path and a fallback for unavailable records.
+
 04 / Product requirements
+Compare Standard, Enhanced and Bespoke finishes for the current valid building type and floor area. Show inclusions and rounded totals using the quote rates. Selecting a tier updates the quote and keeps its area.
+
 Include three filterable project types, case studies with areas, build notes and dates, construction process, FAQ and links to estimate similar projects. Calculate a fictional USD estimate from building type, floor area and finish tier. Show included components and exclusions, support validation, review, local saving, printing, reload, editing and confirmed removal. Use no personal information, external requests or real estimates. Provide keyboard focus, mobile layouts and image credits.
 
 05 / Interaction and recovery
 Interaction cues: static case studies with immediate estimate updates.
 Keep the main task usable with a keyboard and touch. Restore focus after closing an overlay. Honor reduced motion with a still state and manual controls. Preserve valid input on errors and explain how to retry. Keep local changes usable in memory if storage is blocked.
 
-Scope limits: No site survey, regional costing, contractor handoff or binding quote. Print dialogue untested.
+Scope limits: No site survey, regional costing, contractor handoff or binding quote. Offer printing from the saved estimate.
 
 06 / Delivery
 Return runnable HTML, CSS and JavaScript with local assets and a short launch guide. Use relative asset paths. Credit any photographs with source and usage rights. Use original copy, visible focus and descriptive image alternatives. Give public pages distinct titles and descriptions. Use a canonical URL only with a confirmed public base. Keep private and transient states out of the sitemap. Use local demo data. Do not deploy or send real transactions.
 
+Include a local brand favicon on every entry page. Match model and variant to the asset source. Use labelled illustrations for unverified product imagery. Reject clipped captions, touching actions and broken navigation at phone and desktop widths.
+
 07 / Acceptance checks
-- Journey to reproduce: Filtered homes, copied the project size, rejected an invalid area and checked $155,760 for 100 m². Saved, edited and removed the estimate.
+- Start from Courtyard House, enter 100 m² and select Enhanced in the comparison. Check that the quote reads $155,760.
 - Transfer a case area, reject an invalid value and restore 100 m². Check $155,760 against the example pricing before saving, editing and removing.
 - Test at 320, 390 and 1440 CSS pixels. Check navigation, refresh, keyboard actions and overflow. Capture the opening screen and the completed task. Report actual results by view, including failures and anything you could not run.

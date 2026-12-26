@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Fieldwork - Design school demo | OpenWebX</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Interactive demo. Explore the design curriculum and try the first lesson.">
 <link rel="canonical" href="https://platprompt.github.io/openwebx/demos/fieldwork/">
 <meta property="og:title" content="Fieldwork - Design school demo | OpenWebX">
@@ -53,6 +54,8 @@
  .foot .shell{flex-wrap:wrap}
 }
 .hero-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.hero-art{margin:0}.hero-art figcaption{font:13px monospace;position:absolute;right:16px;bottom:16px;background:#fff;color:#161719;padding:10px 16px}
+
+.proofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px;margin-top:32px}.proofs article{background:var(--stock);padding:clamp(20px,3vw,40px);border:1px solid;display:flex;flex-direction:column;gap:20px}.proofs article h2{font-size:clamp(34px,4vw,62px);margin:0}.proofs article p:last-of-type{flex:1}.proofs .button{align-self:start}.progress-link{display:inline-block;padding:10px 0;margin-bottom:20px}.filters .filter,.lab-panel .filter{min-height:44px}.studio-row{gap:18px}.review label{padding:12px 6px}
 </style>
 <header class="top"><div class="shell bar"><a href="#" class="brand" aria-label="Fieldwork home">
 <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M13 0h6v11l8-8 4 4-8 8h9v5H21l8 8-4 4-8-8v8h-5V21l-8 8-4-4 8-8H0v-5h11L3 4l4-4 6 7z"/></svg>fieldwork.</a>
@@ -133,7 +136,7 @@ function project(c){
  return `<section class="shell page"><a class="back" href="#course/${c.id}">← ${c.name}</a><article class="project" style="--stock:${c.color}"><p class="mono">${b.format} · A brief by ${b.teacher}</p><h1>${b.title}</h1><p>${b.task}</p></article>
  <h2>Pin it up.</h2><p>Step away from your work for a minute. Check each point as you revise. Your checklist stays in this browser.</p>
  <div class="review">${b.checks.map((q,i)=>`<label><input type="checkbox" data-review="${c.id}-${i}" ${state.reviews?.[c.id+'-'+i]?'checked':''}>${q}</label>`).join('')}</div>
- <div class="actions">${link('Study '+c.name,'#course/'+c.id)}${link('My studio','#studio','outline')}</div></section>`;
+ <div class="actions">${link('Study '+c.name,'#course/'+c.id)}${link('My studio','#studio','outline')}${link("Critique wall","#critique","outline")}</div></section>`;
 }
 function school(){
  return `<section class="shell page"><a class="back" href="#">← Home</a><p class="mono">Independent / Online / Free</p><h1>Our school</h1><p>Fieldwork grew out of a weekly print exchange. Each tutor brings one problem from their practice to the table. Work through three lessons, make a first version and use the tutor’s checklist to critique it.</p>
@@ -184,7 +187,7 @@ function updateSpecimen(){
 }
 function studio(){
  const active=courses.filter(c=>hasCourse(c)||completed(c).length);
- return `<section class="shell page"><a class="back" href="#courses">← Course catalog</a><h1>My studio</h1>${active.length?active.map(c=>`<article class="studio-row"><div><h2><a href="#course/${c.id}">${c.name}</a></h2>${progress(c)}</div>${hasCourse(c)?link(next(c)<0?'Review':'Continue',lessonUrl(c,Math.max(0,next(c))),'outline'):link('View course','#course/'+c.id,'outline')}</article>`).join(''):`<p>Your lessons and progress will appear here when you complete a preview or enroll.</p><div class="actions">${link('Browse courses','#courses')}</div>`}</section>`;
+ return `<section class="shell page"><a class="back" href="#courses">← Course catalog</a><h1>My studio</h1><a class="lab-link progress-link" href="#critique">Review all briefs →</a>${active.length?active.map(c=>`<article class="studio-row"><div><h2><a href="#course/${c.id}">${c.name}</a></h2>${progress(c)}</div>${hasCourse(c)?link(next(c)<0?'Review':'Continue',lessonUrl(c,Math.max(0,next(c))),'outline'):link('View course','#course/'+c.id,'outline')}</article>`).join(''):`<p>Your lessons and progress will appear here when you complete a preview or enroll.</p><div class="actions">${link('Browse courses','#courses')}</div>`}</section>`;
 }
 function render(){
  const [route,id,index]=location.hash.slice(1).split('/');
@@ -193,6 +196,15 @@ function render(){
  const active=route==='course'||route==='lesson'?'courses':route;
  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(!route||route==='courses')app.innerHTML=catalog(!route)+(!route?homeExtras():briefList());
+ else if(route==='critique'){
+  app.innerHTML=`<section class="shell page"><a class="back" href="#studio">← My studio</a>
+  <h1>Critique wall</h1><p>Revisit each brief after a break. The first unchecked question is your next revision.</p>
+  <div class="proofs">${courses.map(course=>{
+    const brief=briefs[course.id]
+    const open=brief.checks.filter((_,i)=>!state.reviews?.[course.id+'-'+i])
+    return `<article style="--stock:${course.color}"><p class="mono">${brief.checks.length-open.length} / ${brief.checks.length} checked</p><h2>${brief.title}</h2><p>${open[0]||'All checks complete. Compare the first and final drafts.'}</p>${link('Review brief','#brief/'+course.id)}</article>`
+  }).join('')}</div></section>`
+ }
  else if(route==='school')app.innerHTML=school();
  else if(route==='brief'&&c)app.innerHTML=project(c);
  else if(route==='type-lab'){app.innerHTML=typeLab();updateSpecimen();}
@@ -241,4 +253,5 @@ app.addEventListener('input',event=>{
 addEventListener('hashchange',()=>{render();scrollTo(0,0);const heading=app.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}});
 render();
 </script>
+<div data-visitor-guide="" role="navigation" aria-label="Visitor information" style="display:flex;flex-wrap:wrap;gap:10px 22px;padding:24px 5%;font:14px/1.6 system-ui;border-top:1px solid #8885;position:relative;clear:both"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#about">About</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#faq">FAQ</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#contact">Contact</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#privacy">Privacy</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="guide.html#terms">Terms and conditions</a></div>
 </html>
